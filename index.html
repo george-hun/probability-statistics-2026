@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>확률통계론 강의 노트 — 이성윤 교수님</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif;
+      background: #f5f6fa;
+      color: #1c1c2e;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #24324f 58%, #2f5f75 100%);
+      color: white;
+      padding: 52px 32px 44px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      opacity: 0.68;
+      letter-spacing: 0.4px;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 14px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 44px 20px 60px;
+    }
+
+    .month-block { margin-bottom: 44px; }
+
+    .month-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .month-heading span {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #24566c;
+    }
+
+    .month-heading::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #dde0ea;
+    }
+
+    .lecture-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .lecture-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+      background: white;
+      border-radius: 10px;
+      padding: 14px 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      transition: box-shadow 0.15s, transform 0.12s;
+    }
+
+    .lecture-row:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      transform: translateX(3px);
+    }
+
+    .lecture-row.no-note { opacity: 0.62; }
+    .lecture-row.no-note:hover {
+      transform: none;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .col-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #24566c;
+      white-space: nowrap;
+    }
+
+    .col-info { min-width: 0; }
+
+    .col-info .topic {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1c1c2e;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .col-info .keywords {
+      font-size: 0.75rem;
+      color: #888;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .col-links {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.12s, transform 0.1s;
+    }
+
+    .btn:hover {
+      opacity: 0.84;
+      transform: scale(0.97);
+    }
+
+    .btn-base { background: #24566c; color: white; }
+    .btn-codex { background: #2458b8; color: white; }
+    .btn-claude { background: #7048a8; color: white; }
+    .btn-version {
+      background: #edf3f6;
+      border: 1px solid #d5e0e6;
+      color: #3f5965;
+    }
+    .btn-txt {
+      background: #eef1f4;
+      border: 1px solid #dfe5ea;
+      color: #5f6d78;
+    }
+
+    .no-note-label {
+      font-size: 0.72rem;
+      color: #aaa;
+      font-style: italic;
+      white-space: nowrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      font-size: 0.77rem;
+      color: #bbb;
+    }
+
+    @media (max-width: 700px) {
+      header { padding: 42px 22px 36px; }
+      header h1 { font-size: 1.55rem; }
+      main { padding: 34px 14px 52px; }
+
+      .lecture-row {
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 10px 14px;
+        padding: 14px;
+      }
+
+      .col-links {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+      }
+
+      .col-info .topic,
+      .col-info .keywords {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>확률통계론 강의 노트</h1>
+  <p>이성윤 교수님 · 한양대학교</p>
+  <div class="badge">2026년 1학기</div>
+</header>
+
+<main>
+
+  <div class="month-block">
+    <div class="month-heading"><span>3월 &nbsp;March</span></div>
+    <div class="lecture-list">
+
+      <div class="lecture-row no-note">
+        <div class="col-date">3 / 10</div>
+        <div class="col-info">
+          <div class="topic">확률론 도입 — 표본공간과 사건</div>
+          <div class="keywords">Power Set · Inverse Image · Probability Measure · 확률 vs 통계적 추론</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-txt" href="3_10.txt" target="_blank">녹취록</a>
+          <span class="no-note-label">강의노트 없음</span>
+        </div>
+      </div>
+
+      <div class="lecture-row no-note">
+        <div class="col-date">3 / 11</div>
+        <div class="col-info">
+          <div class="topic">조건부 확률과 독립성</div>
+          <div class="keywords">Conditional Probability · Independence · 부분 정보 기반 추론 · Discrete Random Variable</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-txt" href="3_11.txt" target="_blank">녹취록</a>
+          <span class="no-note-label">강의노트 없음</span>
+        </div>
+      </div>
+
+      <div class="lecture-row no-note">
+        <div class="col-date">3 / 17</div>
+        <div class="col-info">
+          <div class="topic">확률 측도 복습 & Random Variable</div>
+          <div class="keywords">Event · Probability Measure · Random Variable · Inverse Image</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-txt" href="3_17.txt" target="_blank">녹취록</a>
+          <span class="no-note-label">강의노트 없음</span>
+        </div>
+      </div>
+
+      <div class="lecture-row no-note">
+        <div class="col-date">3 / 18</div>
+        <div class="col-info">
+          <div class="topic">Discrete Random Variable & PMF</div>
+          <div class="keywords">Binomial Distribution · PMF · Probability Distribution · CDF 도입</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-txt" href="3_18.txt" target="_blank">녹취록</a>
+          <span class="no-note-label">강의노트 없음</span>
+        </div>
+      </div>
+
+      <div class="lecture-row no-note">
+        <div class="col-date">3 / 31</div>
+        <div class="col-info">
+          <div class="topic">Expectation · Variance · Gaussian Distribution</div>
+          <div class="keywords">기댓값 정의 · 분산 · Joint Distribution · Gaussian 평균 계산</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-txt" href="3_31.txt" target="_blank">녹취록</a>
+          <span class="no-note-label">강의노트 없음</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="month-block">
+    <div class="month-heading"><span>4월 &nbsp;April</span></div>
+    <div class="lecture-list">
+
+      <div class="lecture-row no-note">
+        <div class="col-date">4 / 1</div>
+        <div class="col-info">
+          <div class="topic">Geometric Distribution & Conditional Expectation</div>
+          <div class="keywords">Geometric PMF · Law of Total Expectation · 조건부 기댓값 · Joint Expectation</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-txt" href="4_1.txt" target="_blank">녹취록</a>
+          <span class="no-note-label">강의노트 없음</span>
+        </div>
+      </div>
+
+      <div class="lecture-row no-note">
+        <div class="col-date">4 / 7</div>
+        <div class="col-info">
+          <div class="topic">Geometric Distribution & Total Variance</div>
+          <div class="keywords">Law of Total Variance · Conditional Variance · Binomial Distribution · Uniform Prior</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-txt" href="4_7.txt" target="_blank">녹취록</a>
+          <span class="no-note-label">강의노트 없음</span>
+        </div>
+      </div>
+
+      <div class="lecture-row no-note">
+        <div class="col-date">4 / 8</div>
+        <div class="col-info">
+          <div class="topic">Multivariate Distribution & Covariance Matrix</div>
+          <div class="keywords">Random Vector · Expected Vector · Covariance · Independence vs Uncorrelatedness</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-txt" href="4_8.txt" target="_blank">녹취록</a>
+          <span class="no-note-label">강의노트 없음</span>
+        </div>
+      </div>
+
+      <div class="lecture-row no-note">
+        <div class="col-date">4 / 14</div>
+        <div class="col-info">
+          <div class="topic">Functions of Random Variables</div>
+          <div class="keywords">Transformation · CDF Method · PDF 유도 · Uniform Distribution 예제</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-txt" href="4_14.txt" target="_blank">녹취록</a>
+          <span class="no-note-label">강의노트 없음</span>
+        </div>
+      </div>
+
+      <div class="lecture-row no-note">
+        <div class="col-date">4 / 15</div>
+        <div class="col-info">
+          <div class="topic">중간고사 전 범위 복습</div>
+          <div class="keywords">Sample Space · Probability Axioms · PMF/PDF/CDF · Conditional / Joint / Marginal Probability</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-txt" href="4_15.txt" target="_blank">녹취록</a>
+          <span class="no-note-label">강의노트 없음</span>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">4 / 28</div>
+        <div class="col-info">
+          <div class="topic">Bayesian Probability & Belief Update</div>
+          <div class="keywords">Bayesian Probability · Likelihood · Belief Update · MLE 도입</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-codex" href="4_28 확률통계론/4_28_확률통계론_강의노트(codex).html" target="_blank">Codex</a>
+          <a class="btn btn-claude" href="4_28 확통/4_28_강의노트(claude).html" target="_blank">Claude</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">4 / 29</div>
+        <div class="col-info">
+          <div class="topic">MLE에서 MAP으로</div>
+          <div class="keywords">MAP · Prior Strength · Bayesian Update · AI Model Bias</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-codex" href="4_29 확통/4_29_강의노트(codex).html" target="_blank">Codex</a>
+          <a class="btn btn-claude" href="4_29 확통/4_29_강의노트(claude).html" target="_blank">Claude</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="month-block">
+    <div class="month-heading"><span>5월 &nbsp;May</span></div>
+    <div class="lecture-list">
+
+      <div class="lecture-row">
+        <div class="col-date">5 / 6</div>
+        <div class="col-info">
+          <div class="topic">Bayesian · Hypothesis Space · Gaussian MLE</div>
+          <div class="keywords">Hypothesis Space · Gaussian MLE · Parameter Estimation · Likelihood</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-base" href="5_6 확률통계론/5_6_강의노트.html" target="_blank">강의노트</a>
+          <a class="btn btn-claude" href="5_6 확률통계론/5_6_강의노트(claude).html" target="_blank">Claude</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">5 / 12</div>
+        <div class="col-info">
+          <div class="topic">가설 함수로의 확장 — Classification & Regression</div>
+          <div class="keywords">Function Hypothesis · MSE · Cross-Entropy · Softmax</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-base" href="5_12 확률통계론/5_12_강의노트.html" target="_blank">강의노트</a>
+          <a class="btn btn-claude" href="5_12 확률통계론/5_12_강의노트(claude).html" target="_blank">Claude</a>
+          <a class="btn btn-codex" href="5_12 확통/5_12_강의노트(codex).html" target="_blank">Codex</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">5 / 13</div>
+        <div class="col-info">
+          <div class="topic">NLL · Cross-Entropy · KL Divergence · ERM</div>
+          <div class="keywords">Negative Log-Likelihood · Cross-Entropy · KL Divergence · Empirical Risk</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-base" href="5_13 확률통계론/5_13_강의노트.html" target="_blank">강의노트</a>
+          <a class="btn btn-codex" href="5_13 확률통계론/5_13_확률통계론_강의노트(codex).html" target="_blank">Codex</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">5 / 19</div>
+        <div class="col-info">
+          <div class="topic">Linear Regression</div>
+          <div class="keywords">함수 근사 · 선형 회귀 · Least Squares · 현대 AI의 확률통계적 뿌리</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-base" href="5_19 확률통계론/5_19_확률통계론_강의노트.html" target="_blank">강의노트</a>
+          <a class="btn btn-claude" href="5_19 확률통계론/5_19_확률통계론_전체강의노트(claude).html" target="_blank">전체 Claude</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">5 / 20</div>
+        <div class="col-info">
+          <div class="topic">Logistic Regression & Optimization</div>
+          <div class="keywords">Logistic Regression · Cross-Entropy · Gradient Descent · Newton · Softmax · Ridge</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-base" href="5_20 확률통계론/5_20_확률통계론_강의노트.html" target="_blank">강의노트</a>
+          <a class="btn btn-claude" href="5_20 확률통계론/5_20_전체강의노트(claude).html" target="_blank">전체 Claude</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">5 / 26</div>
+        <div class="col-info">
+          <div class="topic">Limit Theorems — Sample Mean · Markov · Chebyshev</div>
+          <div class="keywords">Sample Mean · Markov Inequality · Chebyshev Inequality · 확률적 수렴</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-base" href="5_26 확률통계론/5_26_확률통계론_강의노트.html" target="_blank">강의노트</a>
+          <a class="btn btn-version" href="5_26 확률통계론 ver2/5_26_확률통계론_강의노트_ver2.html" target="_blank">v2</a>
+        </div>
+      </div>
+
+      <div class="lecture-row">
+        <div class="col-date">5 / 27</div>
+        <div class="col-info">
+          <div class="topic">Chebyshev 부등식 · 큰 수의 법칙 · 중심극한정리</div>
+          <div class="keywords">Chebyshev Inequality · Law of Large Numbers · Central Limit Theorem · MathJax ver2</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-base" href="5_27 확률통계론/5_27_강의노트.html" target="_blank">강의노트</a>
+          <a class="btn btn-version" href="5_27 확률통계론 ver2/5_27_강의노트_ver2.html" target="_blank">v2</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="month-block">
+    <div class="month-heading"><span>기말 정리 &nbsp;Final Review</span></div>
+    <div class="lecture-list">
+
+      <div class="lecture-row">
+        <div class="col-date">Final</div>
+        <div class="col-info">
+          <div class="topic">학기 전체 복습 — 베이지안 추론에서 모델의 역사까지</div>
+          <div class="keywords">MAP · 4가지 문제 · ERM · 모델 역사 · 표본 수 · 기말고사 대비</div>
+        </div>
+        <div class="col-links">
+          <a class="btn btn-claude" href="finalsummary_class/finalsummary_강의노트(claude).html" target="_blank">Claude</a>
+          <a class="btn btn-claude" href="finalsummary_class ver2/finalsummary_강의노트(claude)_ver2.html" target="_blank">Claude v2</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  한양대학교 · 확률통계론 강의 · 이성윤 교수님 · 2026년 1학기
+</footer>
+
+</body>
+</html>

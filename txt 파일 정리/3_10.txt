@@ -1,0 +1,345 @@
+참석자 1 00:27
+First I just uploaded the lectronut Okay if you check the electronaute then you will see the last update March 10th today So please download this version of the rection Actually I'm gonna regularly update this rection So
+
+참석자 1 00:59
+yeah I will also upload the lecture note with the script Okay so I think today is the last day for you to change the courses right so I'd like to fix the mid time schedule next day okay tomorrow.
+So is there anyone who has a problem with the mid time date April 22 and the 준 10 이름 please let me know right now Okay if you have any problem with this please check your schedule Okay
+
+참석자 1 02:18
+do not have a aple sheet or pen please come here and get some chist or trans
+
+참석자 1 04:22
+And actually there are two reasons for running these two concepts Okay we run about set because we are going to talk about power set 어디서 파워 셋 도윤 강도윤 어디서 파워
+
+참석자 1 04:53
+You need to know what power set is to understand the concept for today 박 나무 나무 기 아 어디어 파워 set For example here P of S 파워 셋
+
+참석자 1 05:28
+Okay that contains all the subset of S Okay so it contains b에서 element where b is sub set of S So we are going to use Okay let me just use it e here for some reasons so we may write e is a subset of S or equivalently e is a element of this power set Okay these two notations are the same Okay we run about this and then next we run about function Okay
+
+참석자 1 06:40
+for example 어디서 an inverse 이미지 of be
+
+참석자 1 07:15
+this is not an 엘리먼트 A 에서 set a set This is a set C is this set x is the domain 오케이 b is here The set containing this 2 What is the inverse 이미지
+
+참석자 1 07:54
+set Bay This is the definition of inverse image Okay the element x in the domain such that 이미지 epex is in the set b 오케이
+
+참석자 1 08:22
+that maps to these two elements Okay for the first element let's say b1 b2 for B1 We have this x1 x2 These two elements x1 and x2 are mapped to b1 and x3 It's mapped to b2 Okay So the answer is x1 x2 x3
+
+참석자 1 09:00
+This is the definition of the inverse So please keep these two into your mind So again we don't know about set and function because of these two okay power set and inverse image.
+Today we are going to talk about how to measure the size of the set Okay we are going to measure the size of a set so you are given a subset of a given set S and then you want to give some number to that set okay so you are given a subset 2 and then you want to keep some number 오케이 위치에서 리얼 배
+
+참석자 1 09:51
+For example here this is your set You are given this subset You want to give some number to this set
+
+참석자 1 10:10
+Okay So we want to measure that kind of Okay Let's get started So first before we getting started let's solve this problem Okay I want you to solve this in five seconds Okay just using your intuition 가은 양 양 가 가은 오케이 를 if you 플립 헌 에어코인스 오케이 What is the chance of getting exactly 50 tail ifty tail 50 has okay What is the chance just using your intuition what is the chance okay about 10 percent 1 percent 1 percent or watch
+
+참석자 1 11:26
+오케이
+
+참석자 1 12:09
+The answer is about 8 percent 오케이 It's actually 7 9 something okay it is much The answer is A but here is the intrusion Okay there are only 헌드레드 possible outcomes 오케이 헌드레드 1 오케이 So T can be either zero 1 2 or up to 10 1 and 1 possible outcomes Okay and we all know that the outcome 50 is much more likely than the other numbers right so it is larger than 1 percent Okay so your intuition should answer either A or b Okay
+
+참석자 1 13:01
+but the answer is about 8 percent It is much more likely than 1 percent Okay this is just a concept so we want to do something like this Okay we want to measure some chance of getting some event We are going to name it event So there are two important concepts There are two important concepts here probability and the other way around statistical inference or motion learning.
+So first we are going to run about this probability first so probability
+
+참석자 1 13:38
+you are given this data generating process Okay from this data generating process some datas are generated okay so you observe data Okay So this arrow you are given a data generating process and you want to know that what are the properties of the outcome Okay you want to know what are the properties of these outcomes This is a probability so you use this probability to understand this errow however it is much more important to understand this error okay
+
+참석자 1 14:22
+so you are given observed data okay you are given data or you are given the outcomes and then you want to know what the data generating functions Okay so this is a very different So from here to here there is a paradigm shift between probability to motion.
+It's very important to understand this statistical inference and machine running So in this sense the observed data is called the observation or data or sometimes experiments okay and here data generating process
+
+참석자 1 15:09
+So for this statistical imprs and machine running sense we don't know what data generate process is okay we don't know
+
+참석자 1 15:29
+generating 프로ess is 안 나 Okay we want to know what this data generate process is okay So this is also called hypothesis or a mother Okay So last time we talked about the inductive reasoning right so we are given some data
+
+참석자 1 16:08
+here Okay you are given this observation or data then from that data you want to make some hypothesis Okay this is induct티브리즘
+
+참석자 1 16:29
+This is about this however we are going to talk about this first Okay what is the probability Okay So let me give you some examples Application of this part you are given some data and then you want to understand the data generating process Okay for example this is very very much exemple called generative mother.
+Have you ever heard of generative mother?
+In Korean is call 생성형 AR 서프타스 So you are given data Okay here these are data
+
+참석자 1 17:20
+for example you are given some set of X1 x2 and all the way up to xn or sometimes you are given these pairs of data X1 Y1
+
+참석자 1 17:36
+Understand what this PX is or sometimes PX B y is Okay We are going to talk about what these two are anyway As shown in here you are given data points So these are the data points black dots they are data points that you are given and then you want to understand how they are distributed like this Okay so you want to understand the probability and also here the if you are given some pairs of data like for example this is 이미지 and this is of some caption data then if you are providing some
+
+참석자 1 18:23
+캡션 and this conditional generative Model generates some 이미지 like for example if you provide some 아보카도 chair then disenerive 모델 generate 이미지로 아보카도 chir something like and you can even generate some video.
+This is 제널티 모델 제널티 모델 is based on the that kind of inductivism.
+So you are given data and you want to know what the data generate function is.
+Let me give you some more examples.
+This is 슈퍼바이저라는
+
+참석자 1 19:13
+here you are given data Okay you are given pairs of data xiyi and then you want to know what is the probability of y where x is given So here this x is also 이 y is the corresponding label Okay So if you are given images like this okay then the output yy should be something like So if you are given image then the output is the corresponding labor So you are given data and you want to know what the data generating function is Okay This is one example
+
+참석자 1 20:00
+and this is another example Here S is a sentence s sentence sentence is a sequence of words w1 w2 or드에어2 wl SU i 오케이 This is a sequence The order matters here and then we are given many sentences Okay there are many sentences for example you from 키피디어 page or something 할 때 you are given many sentences and then you want to understand what is this probability means that you are given words from 1 to t 1 Okay 프리센트 one two three four words Okay hell Such a this is some example you want to understand
+
+참석자 1 20:54
+which word is more likely to be the next word Okay this is an example of the I think it is called the
+
+참석자 1 21:16
+so I have such then some possible next word is great great time lovely
+
+참석자 1 21:36
+AI moder like 저지 PT It is called next token prediction So you are given okay You are given tus 1 words and then you want to predict the next word actually we do not use the word but token we are going to so we are given t 1 tokens and then we want to understand what the next token is.
+So if you use 지피티 채치 PT generate the sentence the order of this keep generating next tokens okay that is how 채 PT works okay actually there are other types of the
+
+참석자 1 22:18
+LG 지 모el that generates not in this order Okay sometimes the sentences are generated
+
+참석자 1 22:36
+okay so it's very important to understand this process so you are given data and then you want to understand what the data generating process is okay so there are many this part you want to understand these kind of things okay So to understand those data generating process we need to define some languages Okay okay so we are going to talk about this these six concepts First Samper space sample space sample space sample space is a set Okay this is just a set
+
+참석자 1 23:28
+so you use this capital as location okay sample space yes so it is a set There are some elements in the sample space Okay in this sample space there are many elements each element is called outcome and in sample space there are some subsets in the sample space right that subset is called event
+
+참석자 1 24:08
+circle is samper space so you are given this samper space Okay in this sample space many elements are in there for example here outcome s or outcome s prime and there are many other outcomes possible Okay there are many elements in the sample space so each element is called outcome okay and subset is called an event okay outcome is an element event is a subset okay so
+
+참석자 1 26:28
+okay one more thing the next thing is experiment experiment is nothing but a procedure that is an outcome okay for example single tost of a coin okay if you tost a single coin that is an example of experiment so for example this experiment if you do some experiments you can generate some outcomes okay so for example 레스 think 포인터
+
+참석자 1 27:10
+Okay let's think about one time okay if you did this single time what is the possible outcomes?
+
+참석자 1 27:39
+I don't care
+
+참석자 1 27:44
+event is a subset of the sample space Okay how many events?
+오케이 Last time we talked about SU
+
+참석자 1 28:07
+okay because you can either choose each element h or not t or not so you put there are four possible
+
+참석자 1 28:28
+There are four events Okay there are two outcomes in the center space that are
+
+참석자 1 28:57
+we start with the with this s Okay So we want to measure the size of the set Okay we use the word size but actually it is not size but we want to measure something so priority measure We are using priority measure we measure how likely an event is to occur how likely an event is to occur So you are given an event and then you want to measure how likely the event is to occur.
+For example you are given for example you are given a event of this event okay 생폰
+
+참석자 1 29:46
+Okay the set with only one element head So you are given this set You want to measure how likely this event is to occur Okay we are going to use this notation 오케이
+
+참석자 1 30:04
+or for example you are given this set h t and you want to measure how likely this event
+
+참석자 1 30:32
+what is the value for this p h t for the whole sample space what is the So you want to measure how likely this event is to occur had o
+
+참석자 1 31:25
+for example HMT is to occur Okay so if you to the then the outcome is either head or tail so there is no uncertainty in that Okay it is either head or tail Okay so you can always okay outcome in this event Okay So the probability of this event is one okay which means that you can always obtain that the outcome is in this event Okay this is a priority measure and we are going to talk about this random variable in the next lecture i guess Okay So let me skip this for a moment
+
+참석자 1 32:45
+this definition this is actually axioms Okay axioms means that if any function that satisfy these three can be called as a probability measure Okay so the probability measure need to satisfy only these three things Okay first this is very simple first it is non negative Okay the output is non negative So if you measure the size of a set it is always larger than or equal to 0 Okay it makes sense there is no negative likelihood Okay it makes sense
+
+참석자 1 33:22
+and second the probability of the whole sample space is one just like the previous case Okay So for the head and tail the probability of this event is 1 Okay this is just definition Okay so you define it as 1 and then you want to measure the relative defin i mean relative measure Okay for this okay this is called the normalization and the third one third one is the scary but don't worry about this so this is additivity so you are given Okay Let me draw some 이미지
+
+참석자 1 34:08
+so for example um this is sample space There are many um
+
+참석자 1 34:20
+there are many events in our subset of the super space and they are all these joints Okay there are no common elements between the e i Okay So we use the mutation
+
+참석자 1 35:10
+to measure this this is just a summation of all the size Okay
+
+참석자 1 35:30
+it's just a
+
+참석자 1 35:35
+p 1 플러스 p2 If you are given two events to disjoint event and the size of the distance union is just the first you compute the probability and then you add those two numbers Okay This is the third additivity Okay So only using these three we can provide the following properties Okay only using 3 We can obtain the following properties
+
+참석자 1 36:18
+d 이 있나요? Is equal to the sum of those two numbers
+
+참석자 1 36:52
+OK Let's skip this for a moment and then
+
+참석자 1 37:08
+okay Let's see this one this one so we know that the property of the simple space this 1 okay and the sample space is the distant union of e and the compriment of e right
+
+참석자 1 37:40
+Okay and then if you move this to the other side then you can obtain the property of the compliment is 1 minus priority of the set 오케이 근데 if you plug in 이 있고요 s then you can obtain the probability of empty set is equal to 0 and then the third b
+
+참석자 1 38:47
+플러스 b b 마이너스 오케이 We know that the probability is non negative so this is larger than or equal to
+
+참석자 1 39:08
+So the priority first is non negative So the output should be larger than or equal to zero and the probability cannot exceed 1 because the probability of the sample space is 1 and if so the property is defined for the subset of the sample space so they are all less than or equal to 1 Okay because of the
+
+참석자 1 39:42
+you can prove that the probability lies between zero and 1 Okay
+
+참석자 1 39:59
+which means that if you if your function p satisfy these three properties then that can be a property measure okay
+
+참석자 1 40:18
+So this is the first definition of the probability by raplus okay plus only consider the sub sample space with the finite example 오케이 sample space has 언니 파이 outcomes 오케이 s1 s2 오드 트 s 다가 언니 엔 엘리먼트 in the his definition Okay for example if you rolldize there are only six outcomes right if you to the point then there are only two outcomps I mean two outcomps right so these are some examples that
+
+참석자 1 41:07
+and they are all equally likely okay this is very important in his definition.
+In his definition four outcomes are equally likely 캠포 이전 풀 이퓨 토소포 head and T they are 이코리 라이크리 in his definion
+
+참석자 1 41:34
+if you buy 로터리 티켓 let's say there are only two outcomes win or loose there are only two outcomes.
+He라플스 definition the two outcomes are equally likely so in his definition he defined the probability as follows The probability of the subset e or the event e is relative a size to the whole sample space and for example
+
+참석자 1 42:28
+in this sample space what is the probability of e where e is either the outcome is one or two
+
+참석자 1 42:57
+size of each set so sample space has six elements sample space and there are two elements in the event so the answer is one third 오케이 This is 락플러스 definition 인 락 plus definition We measure the probability of an event 에서 live volum 오케 티브 as you can see here relative of the event set compared to the whole sample space 오케이 and then next we talk about we are going to talk about this set okay
+
+참석자 1 43:43
+singleton set okay the set with only one element this record singleton set because this notation is too crumsy so we
+
+참석자 1 43:59
+P is property property and property is defined for an event so this doesn't make sense right probability is defined for an event and as is not an event S is an outcome which is an element right so probability measure defined for an event which is a set so this PS actually is just a notation for this
+
+참석자 1 44:45
+use this notation probability of getting on head 오케이 이렇게 use this notation PH
+
+참석자 1 45:05
+this is just a notation probity measure is always defined for event okay this is just a notation okay so in laplast definition all outcomes are equally likely okay so we can easily define this 유니폼 distribution 유니orm distribution P is defined for each outcomes and this is called 유니폼 distribution If TS has the same value 1 over S 오케이
+
+참석자 1 45:51
+let's say this to paining this is defined as the size of the sample space over size of this single term 써요
+
+참석자 2 46:02
+I'm sorry I have to go for to see a young administration I have
+
+참석자 1 46:14
+So the numerator this number is 1 always 1 Okay it only has 1 every much or the size of the samph space 오케 So for all annment for all annment for all outcome s they all have the same number 1 over the size of the sample space.
+For example if you roll dice there are only six outcomes
+
+참석자 1 46:49
+then the probability PH or PT they are 1 over 2 Okay very simple Okay So let's solve this problem together.
+This is first quiz problem Let me give you
+
+참석자 1 47:20
+first Our experiment is a single tost 오 So the sample space is 2 sample space only contains 2 elements two outcomes So what are the possible events?
+This is the first problem and then the next one if the calling is fair which means that all the outcomes are equally likely then the probability of each outcome So probability of eight probability of 10 오 어디 Explain the answer for this Okay the next one now we tost
+
+참석자 1 48:06
+a point three times three times sequence Okay So you can obtain something like head head tail or tail head head 오케이 Please note that these two are different outcome 오케이 3 times 시스 아웃컴 오케이 So what is the sample space What is an event and what is the probability of getting exactly to has Okay Let me give you four minutes to solve these problems If you have any problem I question Please
+
+참석자 1 50:55
+let me clarify this for the second problem What is the sample space is the first
+
+참석자 1 51:15
+getting exactly to have What is an event for this?
+
+참석자 1 51:35
+So discurkay and then the third problem is the compute the priority of that event Okay
+
+참석자 1 51:58
+Is there anyone who already sort of problem
+
+참석자 1 53:58
+and what is this event
+
+참석자 1 54:17
+THH THH 이 오케이 되게 얼마지? So what is the probability?
+
+참석자 1 54:58
+Please note that we assume that the coin is fair okay which means that
+
+참석자 1 55:13
+okay Let's move on to the Let's keep this for a moment and see this one Okay
+
+참석자 1 55:31
+Okay So this is our floor and then we drop a NER Okay we drop a NER something like this Okay then we calculate the anger between the need and the ST This is the anger 오케이 What are the possible outcomes
+
+참석자 1 56:14
+How many elements are in this set
+
+참석자 1 56:31
+not count We talked we talked about this because there are two definitions of the probability.
+There are two types of the probability discrete proverty and continuous proverty.
+Recall something is discrete 언니 맨
+
+참석자 1 57:01
+So the previous examples like the tossing three coins is an example of discrete probability and if the sample space is countable it is also called discrete probability.
+If the set is uncountable it is called a continuous Sp.
+
+참석자 1 57:35
+First we mainly focus on discrete probability and then we move onto the continuous property because discrete property is somewhat easier than the continuous property.
+However we all know that LA pra definition has a problem Okay we assume that all outcomes are equally likely okay maybe posting a coin doesn't have a problem but okay we are going to talk about this in the very later lecture.
+If an alien come to you and alien has his own coin Okay and then he wants to play with you
+
+참석자 1 58:26
+토시모 Can you show that you can you show that it is equally likely Okay You are not sure okay Let's
+
+참석자 1 58:46
+it of point 1 TP and observe that all hundred outcomes are all head okay something like this then okay In this case it is hard to say the outcomes are equal
+
+참석자 1 59:14
+so we need to expand our definition okay So now so we assume that the outcomes may not be equally likely Okay in this case we assign this value PS for each outcome
+
+참석자 1 59:52
+they are they may not be equally likely We just assign some value to these two number Okay Let's say we assign some value Let's say set the probability of getting a head is set up Okay then what is the probability of getting a head?
+
+참석자 1 01:00:23
+The probe getting ahead is set that
+
+참석자 1 01:01:43
+complement set is 1마이너스 The priority of the set okay or you also can see here okay because of the 디비ity the priority of this set containing S1 or SN is some of the priority or singleton set 오케이 This is from the editivity Okay then let's go back to here Okay I think 주원 got the answer because probability of getting head and tail is probability of head vers probability of t but this is the sample space so this property is 1 So probability of getting a head is
+
+참석자 1 01:02:26
+a then the probative of getting a t is 1 minus a Okay so that the SU the two number is 1 Okay so again each of this value lies between zero and one and if you sum up all the numbers then this becomes 1k.
+This is a new definition of the property Okay let's skip this for a moment and then this is the definition by p
+
+참석자 1 01:03:13
+didn't assume these two 오케이 풀러서 defin션 the set as the camper space It's not necessarily finite Okay it can be counterset Okay it is either counter or finite and each outcome is not necessarily equally like they just have some value p of s Okay let's say
+
+참석자 1 01:04:19
+you may assign the value for each outcomes something like this Okay then the priority of the outcome is either one or two l is the probability of this event
+
+참석자 1 01:04:47
+okay so pon extend the definition okay and each outcome may have different value okay and this is the definition okay So if you know all the value this PS then you can compute the priority of a given event Okay just by adding all the numbers
+
+참석자 1 01:05:24
+for the remaining time I think it is good to solve this problem Okay average case time compacity So you are given line search algorithm and you want to compute the average case
+
+참석자 1 01:06:14
+So you need to understand the inverse 이미지 to understand the last topic 오케이 What is the last topic of the
+
+참석자 1 01:06:44
+Be comfortable with the concept of the inverse images So let's go back here Okay so here okay So here there are some sets Okay we want to compute the 이미지 This is 이미지 This is inverse 이미지 The definition of f a is a set of all elements that that are from a okay So you are f x where x is from a This is the definition of the image 이미지 So contains all the output from A Okay and what is the inverse image contains all the
+
+참석자 1 01:07:34
+elements from the domain that are mapped to be okay So first what is this what is the
+
+참석자 1 01:07:57
+they are mapped to these two element 오 The 이미지 of a is set b Okay this f of a is b 하ot the second one f inverse B We already compute this okay so all the
+
+참석자 1 01:08:45
+so it is always the case f inverse of f of A is A contains A sometimes they are equal but they are not necessarily the same okay and there are I want you to solve this problem for the remaining time to me Okay so you are given XR function I think you guys know what XR function is yes XR So you are given a true verse or TR verse XR You can either choose soup or cellad Okay that this is exclusive or problem Okay you can either choose soup or salad You cannot choose both of them Okay so
+
+참석자 1 01:09:40
+true true then this is first true first then this is true first true true first first than first Okay this is exclusive Okay
+
+참석자 1 01:10:02
+there are four points in the domain and they are mapped to two points.
+This is XR function Okay what is the inverse image of the singleton t Okay this is the problem.
+
+참석자 1 01:10:28
+If you get the answer then you may be okay the answer should be off set Okay.

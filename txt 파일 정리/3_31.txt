@@ -1,0 +1,481 @@
+
+참석자 1 03:06
+Last week we learn about expectation and variance.
+If I ask you to compute the mean or variance and you have to start with the definition
+
+참석자 1 05:46
+first for the discrete random variable for the discrete random variable, this is a weighted s
+
+참석자 1 06:02
+the summation of something with the weight our weight is.
+
+참석자 1 06:21
+Then we want to compute the value of the x.
+This is our definition. Another word explanation of the four real value x p x x
+
+참석자 1 06:44
+this is for the discrete random variable and for the continuous random variable this is, also, it is some but this is integral.
+This is integration of p times PDF function for this over the whole real line okay as you can see in here, these two looks very similar.
+This is a PMF function
+
+참석자 1 07:28
+this is PTF function. So this is a definition the definition for the expected value or expectation or mean similarly variance
+
+참석자 1 07:56
+here here again
+
+참석자 1 08:05
+this is weight this is weighted sum for weighted integral.
+So this is the definitions.
+Now let's move on to some other topics.
+So actually we, I talked about some Simil
+
+참석자 1 08:29
+expectation of f of x. This is very similar to the P this one okay here we use the x here okay x here for this
+
+참석자 1 09:06
+again, always we want to compute the weighted sum of weighted integral and our weight is always this PDF function or PMF functioning.
+And one more thing sometimes we want to compute this expectation for the two random variable.
+In this case, it means that we want to consider the two random variables together.
+
+참석자 1 09:50
+Discrete this is a summation of a sample space
+
+참석자 1 10:05
+this time zone
+
+참석자 1 10:11
+pity distribution continuous case
+
+참석자 1 10:26
+weighted integral and the weight is
+
+참석자 1 10:39
+this joint decision. Then we have to integrate this over the plane.
+So last time we compute somewhat similar to this.
+You remember we compute this time we have to integrate the output value over the joint distribution.
+This is some difference
+
+참석자 1 11:20
+I think let's move on to here first we are going to start with the expectation for the Gaussian distribution.
+Let me first show you how to compute the expectation variable for the Gosan by definition expectation value is integral of x with the weight of this PDF function.
+This is the PDF function for the Gosian distribution.
+We know that the Gaussian function looks like this.
+
+참석자 1 12:04
+We assume that this sigma squared is 1..
+Then you can obtain the borrowing PDF function.
+I'm going to give you the Gaussian distribution the, you can easily obtain this equation.
+Okay you have to compute this integral.
+Then from here to here next is x prime plus.
+To replace x minus mu to x prime we can obtain this x prime plus mu times this distribution here x prime squared this is the Gaussian distribution with the mean of zero.
+
+참석자 1 13:00
+You can decompose this into two terms this x prime and x prime term.
+
+참석자 1 13:15
+You can easily show that this first term is a function which means that it is symmetric with respect to the origin.
+If you take the integr, if you take the integral of this function over the whole real line, you can think of it as a integration over the negative real line plus integration over the positive real line.
+And this function is a function.
+So you can cancel these two terms and obtain this is zero.
+However, this term is not an odd function.
+
+참석자 1 13:58
+So you can easily see that this is a evo function.
+So a function something like this
+
+참석자 1 14:18
+positive part and the negative part this is not a nod function this is an even function.
+So now we have to compute this term, compute this term and actually we can show that integration of this function becomes square root of 2 PI.
+Then you can cancel this 2 PI square root of 2 PI with this thumb and obtain this is mu.
+In other words, our expectation is just a view for this PDF function.
+So the remaining part is that we want to show that
+
+참석자 1 15:10
+explain how it we have to compute this expectation of minus x squared 2.
+
+참석자 1 15:27
+We want to compute this term.
+Let's say this is i. We want to show that II is square root of 2 PI.
+So first over real i squared it's this done.
+
+참석자 1 15:51
+So you can write it equation and cover squared dates plans squared.
+We just write it with the difference variable just the same value and then you can think of it as a integral over the real plane 2 over x squared plus y squared is dy.
+So you are given this to the real plane the over this real plane you want to compute this value and then take an integral over the whole real plane okay
+
+참석자 1 16:50
+here DX and dy on this small area you compute this value, this value and then you have to sum this value over the whole real line we are playing okay actually you can think of in this similarly
+
+참석자 1 17:33
+we want to change the variable from x to y to rta.
+What is the area of this blue area?
+So here we can easily show that this area is DX times d1.
+How about this area this is the radius of and we have Dr here and then our cent this is the, what is the area of this
+
+참석자 1 18:36
+because here this is the set the, the length of this
+
+참석자 1 19:10
+okay so this area is RDRD so you can replace this with the RDRD and you have to take the integration or are from zero to infinity center from 0 to 5..
+Then this term becomes expectation of 2 over.
+So now x is, is what is x squared plus y squared r squared?
+So we can, okay, then this term, you can easily compute the, this integral expectation minus over r squared minus just minus from zero to infinity.
+And then there is no set time in here.
+So you just multiply 2 PI and you can easily show that
+
+참석자 1 20:24
+this is just a 1. If you plug in infinity here it becomes zero.
+If you plug in zero here it becomes minus 1.
+This term is 1.. So this answer is 2 PI.
+Again this is i squared is 2 PI.
+We can show that i is square root of i
+
+참석자 1 20:50
+so I just show you the expectation so i is 2 PI square root of 2 PI.
+So you can plug in here this integration this, this term is square root of PI over mu integration of 2.
+This term is square to PI so this square PI cancer then can the answer is so expected value of x becomes.
+Now we are going to compute this value.
+First we're going to compute the variance.
+I just showed you how to compute the
+
+참석자 1 21:48
+mean of the Gaussian NDOM variable.
+Now I want you to compute the variance of the Gaussian random variable and then
+
+참석자 1 22:06
+to also compute this value expectation of this x to the power of 2n minus 1 and x to the power of 2n for this standard normal random variable.
+Okay go to that here is zero and sigma square is one for this program.
+
+참석자 1 22:37
+So let me give you a five minutes to solve this problem.
+If you have enough time to solve this problem, then move on to the second problem.
+
+참석자 1 23:07
+So first line should be the definition of the variance and then you have to plug in the PDF function of the normal distribution.
+So please check the macronote or some errors to write down the PDF of the normal distribution to compute this value.
+
+참석자 1 34:46
+If you are done with the first problem, then I think it is easier for you to solve the second one.
+So first one, the variance of x first time should be the definition this square difference multiply with the PDF function.
+So you have to plug in view in here and then PDF function here.
+Then you replace this x prime with x minus.
+So you can this and then you decompose this into two terms like this x prime squared.
+Then you can apply the integration by parts.
+Then you can continu
+
+참석자 1 35:37
+solving the integration.
+Then you can obtain the answer is one what if the you should solve something like
+
+참석자 1 35:53
+expectation of the x to the power of 2n okay so this in this case, it said that ex is zero and this is 2n.
+There's no disp 2 2n 2 can be 2 minus 1.
+
+참석자 1 36:29
+This is also zero here this is x to the power of 2 minus 2, 2n minus 2 times this.
+So the answer is 2n minus times this utation at x to the power of 2n minus 2..
+
+참석자 1 36:59
+The expected value of x to the power of 2n is this and we know that expected value of x squared this is just the variance of x our expected value is qo.
+So if you apply this one here, a10 is 12 minus 1 times a20 minus 2.
+Then a1. Two is one. In other words, this is e b kk is k minus 1 times BK minus 1 and b1 is 1..
+
+참석자 1 38:51
+So in two is one in four is 3 times a2, which is 3.
+A 6 is five times a
+
+참석자 1 39:16
+is 7 times 85.
+
+참석자 1 39:42
+Then you can easily show that the expected value of this 2 minus 1 is 0 because this is, this is just the x2.2 minus 1.
+Here PDF function PDF function is even function.
+This is odd function together this is odd function integration of the odd function over the.
+
+참석자 1 40:24
+Let's move on to the next topic.
+
+참석자 1 40:31
+Okay I slightly modify the lecture node.
+So we already talked about the conditional distribution but here we are going to talk about the conditional distribution for the two random variables.
+So we are given two random variables capital x and capital.
+We want to consider the distribution is p x given y so y is given and we want to compute this conditional distribution.
+By definition you are given this two value small x and small y.
+The definition is your new
+
+참석자 1 41:11
+sample space is this in other words, your new sample space sample space this y is equal to ya.
+This is our new sample space so p of y is equal to y is just a py.
+This is our denominator the numerator is the joint distribution.
+So this is the visual explanation.
+Our new sample space is y is equal to y that this blue area is our new sample space.
+We only consider this blue area and then there are some axis value.
+So here the yellow area and here some red area.
+Let's say we pick this x equals smart
+
+참석자 1 42:18
+then this joint distribution is the probability of this intersection y equals y and x equals smart.
+Compute this probability and then divide this by the probability of the new sample space.
+This is the conditional distribution.
+So we can consider conditional distribution for these two random variables x and y.
+And sometimes we want to use this kind of notation.
+For example, p x0 y x y function with respect to small x and small y.
+
+참석자 1 43:07
+So if we are given two values, then we can determine this value.
+So this is a function with respect to x and y.
+Now we want to compute the conditional expectation something like this.
+So we are given this y value and then we want to compute the expectation of x when y is given
+
+참석자 1 43:42
+conditional expectation of x and y is given.
+So I want you to consider this as a something like this some y value is given so y is fixed and then we want to take a expectation for the other random variable x.
+So this is, let me use the continuous definition similar to the just the expectation.
+We want to compute this x.
+Yes and then this should be weighty.
+Our weight is where y is given the probability of the x.
+So this should be p x given y s x where y is given.
+Then my question is
+
+참석자 1 44:44
+this is a function this is a function what is the variable for this function?
+
+참석자 1 44:59
+So for that we already compute some value for this is it a function?
+
+참석자 1 45:11
+So as an expectation, it is a function.
+But if you take the expectation for some random variable, this becomes some scalar value like a zero or something like this.
+However, here you are given a value y and then you take an expectation for the other random variable x then this becomes a function with respect to small y because you have to integrate this over x variable x they are removed from this equation.
+Then the remaining equation is only for the small y.
+
+참석자 1 46:06
+So here let me explain about it.
+This part is x times.
+
+참석자 1 46:19
+This is a function with respect to small x and small y.
+So you may write this as a f of x, f x y and then you have to integrate this for the variable x.
+So for example, our dysfunction may be x squared plus y squared divided by 2 something like this
+
+참석자 1 46:54
+and this is the expectation minus n squared expectation the x squared DX.
+This part was a square root of 2 PI.
+The answer is square root of p expectation minus squared.
+The exact computation doesn't matter anyway the answer is a function with respect to small y.
+Okay so if you change the value of y, this value changes.
+So this is a function with respect to this y.
+In other words, if you compute this value, if you compute this value, this is a function with respect to random variable y
+
+참석자 1 47:45
+is going to be disappeared from this equation because we are going to take an integral over this random variable x so x will be disappeared and then y you only see y in this equation.
+So here I'm down here expected value of x when y is given is a function with respect to random variable y.
+So x will be removed from this equation.
+This is a function reduced to y.
+
+참석자 1 48:47
+Let's move on to this slide.
+I think you guys may remember the variance of x where x is binomial.
+
+참석자 1 49:04
+What is the variance for the binomial random variable?
+Do you remember how to compute this value
+
+참석자 1 49:22
+or before that what is the variance for the bany
+
+참석자 1 49:44
+variance should be a constant
+
+참석자 1 49:53
+for the variable random variable with the p1 is p and the variance is p times 1 minus p.
+Then binomial random variable for the binomial random variable variance of x is variance of x1 or x2 xn binomial random variable is summation of n independent vainly random variable.
+Okay so last time we show that show that this is same as variance of x1 plus
+
+참석자 1 50:45
+this is only when XI SAR IID.
+So let me go back to the slide
+
+참석자 1 51:00
+here we compute the variance of the x plus y variance of x plus y by definition the summation of this value square the difference from the expectation and then weighted with the probability.
+This is just by definition.
+Then we decompose this term into three terms.
+First two ton becomes the variance.
+First two ton becomes the variance and this third term becomes the some complex term which is two times expectation of x, y minus expectation of x times expectation of y.
+
+참석자 1 51:40
+And if x and y they are independent, we just show that this is zero Okay so last time we actually just compute this value for the value variable for example, x and y they are from boundary.
+If the p of 1 is 1, then e x y is just a square because it is only non-zero when both of them are one and and ey is p.
+However, more generally this is true for independent random variable.
+Let me show you why this is true Okay let's go back to here.
+
+참석자 1 52:37
+So to understand that, we have to prove this If x and y are independent, then expected value for XY is equal to expectation of x times expectation of y.
+So let me prove this. So expectation of XY by definition so this is something like XY We have to take an integration for this next slide Okay over the joint distribution
+
+참석자 1 53:24
+here we apply the independence.
+This is just the definition we apply the independence then if you apply the independence, then what is the equation inside the inval?
+
+참석자 1 53:56
+So let's say x and y are independent then you can obtain
+
+참석자 1 54:16
+Okay so this term
+
+참석자 1 54:29
+compute this joint distribution by multiplying this two PDF functions.
+So again, this is
+
+참석자 1 54:51
+by definition this is expectation of x by definition this is expectation of y.
+Here we apply this. If x and y are independent, then you can obtain that is the same as the multiplication of these two.
+However, our statement is this If this is true, then this is true.
+This is implication. However, the converse is not true.
+If some random variables satisfy, this does not mean that they are independent.
+
+참석자 1 55:37
+Actually there is a name for this there is a name for this.
+If two random variables satisfy this equation, then they are called x and y are uncorrelated.
+So in Korea they so the first time I ask you the question what is the independence?
+Some students answer that x and y they are uncorrelated actually uncorelatedness and independence independence implies uncorelatedness.
+However, uncorelatedness does not imply the independence.
+Okay we are going to show that
+
+참석자 1 56:22
+this left to right implication is true.
+I just show you that but the right to left implication is not true.
+How can you show that? How can you disprove this implication is not true?
+
+참석자 1 56:44
+You have to find the counterexample you have to find, find two random variables that does not satisfy they are not independent but satisfy this.
+So actually we already solved this problem okay again.
+So here this is uncrelatedness.
+Do you remember this problem?
+Do you remember this problem?
+We already showed that this x and y they are not independent okay because here of this is zero y is let's say zero.
+This is zero. There is no such pair x being zero and y being zero.
+However zero
+
+참석자 1 57:41
+OK y is 0. This is here you have 1 2 so 1 over 2 y 0 1 over 2..
+So they are not independent.
+However, if you compute this value expectation of the x y okay this is zero expectation of x y is zero.
+How about the expectation of x?
+There are four 0 1 minus 1 0.
+So the expectation of x is zero.
+Similarly, you can compute the expectation of y 1 0 0 negative 1..
+So also this is zero okay so these two random variables satisfy this equality.
+So they are uncorrelated x y they are uncorrelated.
+However,
+
+참석자 1 58:41
+x and y they are not independent.
+I just disproved that uncorelatedness does not imply they are independent.
+So this is one counterexample and then I think this one is also some counterexamples but I'm going to give you as an exercise for you okay anyway, I'm just this one is very important.
+If x and y are independent, then they are uncorrelated.
+Because of this you can show that variance of this summation can be written as this variance sum of the variance.
+
+참석자 1 59:43
+Then the last one this is the RA iterative expectation or so-called total expectation.
+Let's prove this expectation of x okay here I explicitly
+
+참석자 1 01:00:09
+x and y under e. It means that this is this expectation with respect to the random variable x.
+This expectation is with respect to the random variable y because as I just said, this is a conditional expectation.
+Conditional expectation is a function with respect to random variable y.
+This is a function with respect to y.
+So we have to compute this expectation with respect to y.
+Anyway, we want to show this.
+So let me start from the right-hand side expectation of y, expectation of x x given.
+
+참석자 1 01:01:12
+So what is the expectation of f of y is by definition.
+So over real line we compute f of y over p of y let's small minus dy okay and then this is p of y sorry fo y is an expected value conditional expectation over x when y is given as small y.
+And the definition of this is also integration over the whole real line where x is weighted with the something and then we have to take it take the integration over random variable x.
+So this weight should be conditionally.
+
+참석자 1 01:02:25
+So as you can see in here, if you change the value of y here, then this value changes.
+This is function with respect to y okay so you have to put this inside here.
+So again, x p is given y x y, DX p y y dy
+
+참석자 1 01:03:02
+p this inside this integral because this is a constant with respect to x.
+So this is just a r x times PX given y small is given p y given y DX dy.
+Let's consider this.
+
+참석자 1 01:03:26
+So here this is some conditional distribution times some distribution okay what is the definition of this conditional distribution?
+So the denominator should be the probability of the new sample space.
+The probability of the new sample space y is y.
+In other words, p sub y small y.
+This is our denominator and then the numerator is the
+
+참석자 1 01:04:11
+so if you multiply this with the py over y, you can cancel this one and the denominator you can obtain integration of the real plane x times p x and y
+
+참석자 1 01:04:43
+okay and then so here let me change the order of the integral.
+This is the same. This is x, PX y, XY, dy and DX.
+Then in the here this small x is a constant so you can take it out of the integral here and this is the integration of the joint distribution with respect to y.
+This becomes
+
+참석자 1 01:05:30
+so marginal distribution, marginal distribution this is just a p capital x x.
+So the answer is PX x, DX over r.
+This is by definition expectation x.
+So we just show that starting from this, this is just the expected of okay to compute this expected value sometimes it is hard to compute the expected value right away.
+So sometimes you give some value of y and then you compute this conditional expectation for some ys
+
+참석자 1 01:06:18
+and then you take the expectation with respect to y.
+Let me explain what it means.
+This is a good example. So this is one example.
+So we want to compute this value when y is 1 we want to compute this expectation conditional expectation.
+And here we want to compute the conditional expectation when y is larger than 1.
+Then you can apply this iterated expectation.
+We can compute this value.
+Actually this is same as expectation of x.
+So for this example,
+
+참석자 1 01:06:58
+it is hard to compute this expectation value.
+So instead of directly compute this expected value, we compute this two value and then apply this to compute this expected.
+So let me explain what this problem is.
+So you are given this
+
+참석자 1 01:07:48
+so you toss a point. The probability of getting head is p UN you get the head if you total point and then the output is outcome is head and that's it the random variable x is the number of tries to get the head.
+So if your output outcome is, then your x is 1.
+If your outcome is 1, then you toss the coin again and then let's say the second outcome is then x is 2.
+Okay and then TT h then x is 3 and so on.
+The t t t n minus 1 times and, and x is n and so on.
+Then we define new random variables.
+Y
+
+참석자 1 01:08:48
+is the first trial outcome.
+So first trial outcome should be either h or t
+
+참석자 1 01:09:27
+okay I think let's
+
+참석자 1 01:09:47
+the first trial outcome is either t or h t.
+This is this is 1 okay there is only one case of y is equal to 1.
+This is only one case and all the other cases, y is equal to zero.
+So now I want you to compute this PMF function and then compute this next two compute the PRF function that x is and then compute this two variable.
+
+참석자 1 01:12:40
+Okay the important one is the third one.
+So what is this conditional expectation where x, y is 0.
+When your first outcome is, what is the expected value for getting the number of tries to get the this is related to this value.
+
+참석자 1 01:13:14
+So if your first trial outcome is, then the expected value of x is just expected value of x plus 1.
+Because you fail at the first time, the expectation doesn't change after the first trial you only miss one time.
+So you can apply this into this equation then you can obtain this u of x in some equation with respect to e of x then you can compute this e of x from this equation.
+Okay I'm going to start from here tomorrow so please solve this two problem.
+Let's.

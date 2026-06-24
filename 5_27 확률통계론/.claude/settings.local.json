@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la ~/.codex/skills/record_report/ 2>&1 | head -30 && echo \"---\" && ls -la \"/Users/george_hun/Desktop/한양대/ㄱ 확률통계론 -이성윤-/수업 녹음/5_27 확률통계론/\" 2>&1)"
+    ]
+  }
+}

@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23fbeae6' stroke='%23823e2b' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23e06b4a'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>5</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23823e2b' text-anchor='middle'>13</text></svg>">
+<title>5_13 확률통계론 강의 노트 — NLL · 교차 엔트로피 · KL 발산 · ERM</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.toggle-close-wrap { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #d5dbdb; }
+.toggle-close-btn { background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); border: 1px solid #d5dbdb; color: #6c3483; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: bold; transition: all 0.2s ease; font-family: inherit; user-select: none; }
+.toggle-close-btn:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.toggle-close-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+</style>
+<script>
+function closeToggle(btn) {
+  const details = btn.closest('details');
+  if (!details) return;
+  const anchor = details.nextElementSibling;
+  if (!anchor) { details.open = false; return; }
+  const before = anchor.getBoundingClientRect().top;
+  details.open = false;
+  const after = anchor.getBoundingClientRect().top;
+  window.scrollBy({top: after - before, left: 0, behavior: 'instant'});
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>📚 확률통계론 강의 노트 — NLL · 교차 엔트로피 · KL 발산 · ERM</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.05.13 (수) | <strong>교수:</strong> 이성윤 | <strong>강의 시간:</strong> 약 67분<br>
+    <strong>학생:</strong> 조지훈<br>
+    <strong>주제:</strong> 회귀·분류의 NLL이 각각 MSE·교차 엔트로피로 환원되는 과정 → 엔트로피·교차 엔트로피·KL 발산 → 경험적 위험 최소화(ERM)로 통합<br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript (영어 강의)<br>
+    <strong>📊 다이어그램 16종 포함</strong> — 분류 vs 회귀 도메인 비교, NLL→MSE 유도 흐름도, 두 점 선형회귀, 카테고리컬 분포, 지시 벡터 e_i 트릭, 엔트로피 정의, 교차 엔트로피, KL 발산 분해, 두 가우시안 KL, 경험적 분포 P_S, KL 최소화 곡선, ERM 흐름도, 전체 통합 도식, Softmax+Argmax 회로, 손실 함수 가족 비교, 최종 한 페이지
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">전 시간 복습 — 분류 vs 회귀의 본질적 차이</a></li>
+    <li><a href="#sec2">회귀의 NLL → MSE 유도 (가우시안 가정)</a></li>
+    <li><a href="#sec3">5분 문제 — 두 점 (0,0)·(1,1)의 최적 선형 회귀</a></li>
+    <li><a href="#sec4">분류의 NLL → 교차 엔트로피 유도 (카테고리컬 가정)</a></li>
+    <li><a href="#sec5">지시 벡터 e<sub>i</sub> 트릭 — 교차 엔트로피를 내적으로</a></li>
+    <li><a href="#sec6">정보 이론 도입 — 엔트로피 H(P)의 정의</a></li>
+    <li><a href="#sec7">교차 엔트로피 H(P, Q)의 정의</a></li>
+    <li><a href="#sec8">1분 문제 — δ 분포 vs 카테고리컬의 교차 엔트로피</a></li>
+    <li><a href="#sec9">KL 발산 D(P‖Q)의 정의와 핵심 분해</a></li>
+    <li><a href="#sec10">6분 문제 — 같은 분산 두 가우시안의 KL</a></li>
+    <li><a href="#sec11">KL 발산 = 분포 사이의 '거리'</a></li>
+    <li><a href="#sec12">데이터 피팅의 일반 원리 — 경험적 분포 P<sub>S</sub></a></li>
+    <li><a href="#sec13">KL 최소화 ↔ 교차 엔트로피 최소화</a></li>
+    <li><a href="#sec14">Loss → Empirical Risk → ERM</a></li>
+    <li><a href="#sec15">전체 흐름 정리 — 동전·가우시안·회귀·분류</a></li>
+    <li><a href="#sec16">분류 출력의 내부 구성 — Softmax와 Argmax</a></li>
+    <li><a href="#summary">최종 요약</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. 전 시간 복습 — 분류 vs 회귀의 본질적 차이 <span class="timestamp">03:01</span><small style="font-size: 0.5em; color: #7f8c8d; font-weight: 600; vertical-align: middle;">p234</small></h2>
+
+<p>오늘 강의는 어제 다룬 두 가지 과제 — <strong>분류(classification)</strong>와 <strong>회귀(regression)</strong> — 를 다시 한 번 정리하면서 시작한다. 두 과제는 모두 데이터에서 함수 <code>f: X → Y</code>를 찾는 문제지만, 출력 공간 <code>Y</code>의 성격이 결정적으로 다르다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[03:01]</span>
+  <div class="english">"Let me first summarize what we learned yesterday. So we talked about two tasks, two tasks: one is classification and the other is regression. What is the difference between the two?"</div>
+  <div class="korean">"먼저 어제 배운 걸 정리해볼게요. 우리는 두 가지 과제를 다뤘죠. 하나는 분류, 다른 하나는 회귀였어요. 둘의 차이가 뭐였죠?"</div>
+  <span class="interpret">💬 풀어쓰면: 오늘 강의의 출발점. 두 과제의 차이를 분명히 한 뒤, 각 과제의 NLL(negative log-likelihood)이 어떻게 다른 손실 함수로 환원되는지가 강의 전반의 주제다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[05:21]</span>
+  <div class="english">"There is a difference in the domain. So classification — discrete; regression is continuous. In other words, usually this one is just a barline finite something. So we've done two tasks and for each task we computed the negative log likelihood."</div>
+  <div class="korean">"도메인에 차이가 있어요. 분류는 이산(discrete), 회귀는 연속(continuous)이죠. 다시 말해서 분류의 출력은 보통 유한한 값들이에요. 우리는 두 과제 각각에 대해 NLL(negative log likelihood)을 계산했죠."</div>
+  <span class="interpret">💬 풀어쓰면: 분류와 회귀의 차이는 단순히 라벨 모양이 아니라 <strong>출력 공간 Y의 구조</strong>에 있다. Y가 유한이면 분류, Y가 ℝ이면 회귀. 이 차이가 NLL을 계산할 때 사용하는 조건부 분포의 종류를 결정한다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: 분류 vs 회귀 — 출력 공간 Y의 차이</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- 좌측: 분류 -->
+    <text x="200" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">Classification (분류)</text>
+    <rect x="40" y="50" width="320" height="240" fill="#fdedec" stroke="#e74c3c" stroke-width="2" rx="8"/>
+
+    <!-- 입력 X -->
+    <text x="80" y="100" font-size="13" fill="#2c3e50">x ∈ ℝᴰ</text>
+    <line x1="130" y1="95" x2="180" y2="95" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr1)"/>
+    <!-- 함수 f -->
+    <rect x="185" y="75" width="80" height="40" fill="#3498db" rx="4"/>
+    <text x="225" y="100" text-anchor="middle" fill="white" font-weight="bold" font-size="13">f(x)</text>
+    <line x1="265" y1="95" x2="315" y2="95" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr1)"/>
+    <text x="335" y="100" font-size="13" fill="#2c3e50">y</text>
+
+    <!-- Y 공간 (이산) -->
+    <text x="200" y="160" text-anchor="middle" font-size="12" fill="#7f8c8d">출력 Y = {1, 2, …, C}</text>
+    <circle cx="100" cy="200" r="20" fill="#3498db"/>
+    <text x="100" y="206" text-anchor="middle" fill="white" font-weight="bold" font-size="14">1</text>
+    <circle cx="160" cy="200" r="20" fill="#9b59b6"/>
+    <text x="160" y="206" text-anchor="middle" fill="white" font-weight="bold" font-size="14">2</text>
+    <circle cx="220" cy="200" r="20" fill="#27ae60"/>
+    <text x="220" y="206" text-anchor="middle" fill="white" font-weight="bold" font-size="14">3</text>
+    <text x="285" y="206" font-size="22" fill="#7f8c8d">…</text>
+    <text x="200" y="250" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">이산 (discrete)</text>
+    <text x="200" y="270" text-anchor="middle" font-size="11" fill="#7f8c8d">→ Categorical 분포</text>
+
+    <!-- 우측: 회귀 -->
+    <text x="600" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">Regression (회귀)</text>
+    <rect x="440" y="50" width="320" height="240" fill="#eafaf1" stroke="#27ae60" stroke-width="2" rx="8"/>
+
+    <text x="480" y="100" font-size="13" fill="#2c3e50">x ∈ ℝᴰ</text>
+    <line x1="530" y1="95" x2="580" y2="95" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr1)"/>
+    <rect x="585" y="75" width="80" height="40" fill="#3498db" rx="4"/>
+    <text x="625" y="100" text-anchor="middle" fill="white" font-weight="bold" font-size="13">f(x)</text>
+    <line x1="665" y1="95" x2="715" y2="95" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr1)"/>
+    <text x="735" y="100" font-size="13" fill="#2c3e50">y</text>
+
+    <!-- Y 공간 (실수축) -->
+    <text x="600" y="160" text-anchor="middle" font-size="12" fill="#7f8c8d">출력 Y = ℝ</text>
+    <line x1="470" y1="200" x2="730" y2="200" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr1)"/>
+    <line x1="470" y1="200" x2="470" y2="195" stroke="#2c3e50" stroke-width="1"/>
+    <line x1="500" y1="200" x2="500" y2="195" stroke="#2c3e50" stroke-width="1"/>
+    <line x1="550" y1="200" x2="550" y2="195" stroke="#2c3e50" stroke-width="1"/>
+    <line x1="600" y1="200" x2="600" y2="195" stroke="#2c3e50" stroke-width="1"/>
+    <line x1="650" y1="200" x2="650" y2="195" stroke="#2c3e50" stroke-width="1"/>
+    <line x1="700" y1="200" x2="700" y2="195" stroke="#2c3e50" stroke-width="1"/>
+    <circle cx="528" cy="200" r="3" fill="#27ae60"/>
+    <circle cx="572" cy="200" r="3" fill="#27ae60"/>
+    <circle cx="615" cy="200" r="3" fill="#27ae60"/>
+    <circle cx="643" cy="200" r="3" fill="#27ae60"/>
+    <circle cx="680" cy="200" r="3" fill="#27ae60"/>
+    <text x="600" y="250" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">연속 (continuous)</text>
+    <text x="600" y="270" text-anchor="middle" font-size="11" fill="#7f8c8d">→ Gaussian 분포</text>
+  </svg>
+  <div class="figure-caption">두 과제 모두 <em>x → y의 함수를 찾는 문제</em>지만, Y의 모양이 다르면 P(y|x) 모델 가정과 NLL 계산이 완전히 달라진다.</div>
+</div>
+
+<div class="key">
+두 과제 모두 출발점은 같다: 데이터 <code>𝒟 = {(xᵢ, yᵢ)}</code>에서 함수 <code>f: X → Y</code>를 찾는다. 다른 건 단 하나, <strong>Y의 구조</strong>다. Y가 유한 집합이면 분류, Y가 ℝ이면 회귀.
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. 회귀의 NLL → MSE 유도 (가우시안 가정) <span class="timestamp">05:21</span></h2>
+
+<p>회귀에서 NLL이 어떻게 MSE(mean squared error)로 환원되는지가 이 섹션의 핵심이다. 출발점은 똑같이 <code>-Σ log P(yᵢ | xᵢ)</code>이지만, <code>P(y|x)</code>를 <strong>가우시안</strong>으로 가정하면 지수가 사라지고 제곱 오차가 남는다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[06:22]</span>
+  <div class="english">"So from the definition, let's start from the definition negative log-likelihood. Our 𝒟 was the set of pairs. So this is the negative summation from y₁ to n, log probability for this YI distribution. And then this can be conditional distribution plus some constant."</div>
+  <div class="korean">"정의부터 시작해볼게요. 우리 데이터 𝒟는 (x, y) 쌍의 집합이었죠. 그러면 NLL은 −Σ log P(yᵢ) 이렇게 되는데, 이걸 조건부 분포 log P(yᵢ | xᵢ) + 상수 형태로 쓸 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: NLL의 일반형은 <code>−Σ log P(yᵢ; θ)</code>지만, 회귀·분류에서는 입력 xᵢ가 주어졌을 때의 조건부 분포 <code>P(yᵢ | xᵢ; θ)</code>를 쓴다. P(xᵢ)에 해당하는 부분은 θ와 무관해서 상수로 빠진다.</span>
+</div>
+
+<div class="formula-block">
+  NLL(θ) = − Σᵢ₌₁ᴺ log P(yᵢ | xᵢ; θ) + const
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[07:15]</span>
+  <div class="english">"After that, for regression, we assume that this probability is normal distribution. So here yᵢ given xᵢ is normal distribution where the center, expected value is h(xᵢ) and variance is σ squared."</div>
+  <div class="korean">"그 다음, 회귀의 경우 이 확률이 정규분포(normal distribution)라고 가정해요. 그러니까 yᵢ | xᵢ가 정규분포를 따르는데, 중심값(평균)이 h(xᵢ)고 분산이 σ²인 분포죠."</div>
+  <span class="interpret">💬 풀어쓰면: 회귀의 핵심 모델 가정. "예측값 h(xᵢ) 주변에 σ만큼 노이즈가 끼어 실제 yᵢ가 관측된다"는 뜻. 이 가정 덕분에 NLL의 지수가 깔끔하게 풀린다.</span>
+</div>
+
+<div class="formula-block">
+  yᵢ | xᵢ &nbsp;~&nbsp; 𝒩( h(xᵢ), σ² )<br><br>
+  p(yᵢ | xᵢ) = (1 / √(2πσ²)) · exp( −(yᵢ − h(xᵢ))² / (2σ²) )
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (유도)</span>
+  <span class="timestamp-inline">[08:27]</span>
+  <div class="english">"If you're plugging in this one into here, you can obtain that the log a and constant, then this can be written as log a, n times — it's just a constant. So exponential, log — exponential and log are cancelled and this sign is cancelled out. So the answer is summation of (yᵢ − h(xᵢ)) squared divided by σ squared plus some constant."</div>
+  <div class="korean">"이 가우시안 PDF를 NLL에 그대로 대입하면, 1/√(2πσ²) 부분은 log를 씌우면 그냥 상수 N개가 되고, exp의 −(...)² 부분은 log를 만나서 그대로 풀려요. 그래서 결국 Σ(yᵢ − h(xᵢ))² / σ² + 상수만 남죠."</div>
+  <span class="interpret">💬 풀어쓰면: exp와 log가 서로를 지우고, NLL의 마이너스가 가우시안의 −(...)²의 마이너스를 지우면, 결국 <strong>제곱오차의 합</strong>만 남는다. σ²은 그냥 곱해진 상수.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: 가우시안 NLL → MSE 유도 흐름</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrFlow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- Step 1: NLL -->
+    <rect x="40" y="40" width="200" height="70" fill="#3498db" rx="8"/>
+    <text x="140" y="68" text-anchor="middle" fill="white" font-weight="bold" font-size="13">① NLL 일반형</text>
+    <text x="140" y="92" text-anchor="middle" fill="#eaf2f8" font-size="11">−Σ log P(yᵢ|xᵢ; θ)</text>
+
+    <line x1="245" y1="75" x2="285" y2="75" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow1)"/>
+
+    <!-- Step 2: Gaussian -->
+    <rect x="290" y="40" width="240" height="70" fill="#9b59b6" rx="8"/>
+    <text x="410" y="68" text-anchor="middle" fill="white" font-weight="bold" font-size="13">② P(y|x) = 𝒩(h(x), σ²)</text>
+    <text x="410" y="92" text-anchor="middle" fill="#f4ecf7" font-size="11">가우시안 가정 대입</text>
+
+    <line x1="535" y1="75" x2="575" y2="75" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow1)"/>
+
+    <!-- Step 3: exp/log cancel -->
+    <rect x="580" y="40" width="180" height="70" fill="#e67e22" rx="8"/>
+    <text x="670" y="68" text-anchor="middle" fill="white" font-weight="bold" font-size="13">③ exp ↔ log 상쇄</text>
+    <text x="670" y="92" text-anchor="middle" fill="#fdebd0" font-size="11">−(...)² 그대로 노출</text>
+
+    <line x1="400" y1="115" x2="400" y2="155" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow1)"/>
+
+    <!-- Step 4: Result -->
+    <rect x="200" y="160" width="400" height="80" fill="#27ae60" rx="8"/>
+    <text x="400" y="190" text-anchor="middle" fill="white" font-weight="bold" font-size="14">④ NLL = (1/(2σ²)) · Σ (yᵢ − h(xᵢ))² + C</text>
+    <text x="400" y="215" text-anchor="middle" fill="#d1f2eb" font-size="12">⇒ NLL 최소화 = MSE 최소화 (σ²는 상수)</text>
+    <text x="400" y="232" text-anchor="middle" fill="#d1f2eb" font-size="11">∴ 회귀에서 MSE를 쓰는 진짜 이유는 "가우시안 가정"</text>
+
+    <!-- 부연 -->
+    <rect x="40" y="270" width="720" height="70" fill="#fff8e1" stroke="#e67e22" stroke-dasharray="4,3" rx="6"/>
+    <text x="400" y="298" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">💡 핵심 통찰: MSE는 "당연한 선택"이 아니라 "가우시안 노이즈 가정에서 도출된 결과"다.</text>
+    <text x="400" y="320" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">→ 가우스 분포의 이름이 가우스에서 온 이유 (강의 후반 [53:02] 참조)</text>
+  </svg>
+  <div class="figure-caption">NLL의 일반형에서 가우시안 가정 하나만 더하면, exp와 log가 상쇄되며 깔끔하게 MSE가 튀어나온다.</div>
+</div>
+
+<div class="formula-block">
+  NLL(θ) = (1 / (2σ²)) · Σᵢ₌₁ᴺ (yᵢ − h(xᵢ))² + const<br><br>
+  ⇒ argmin<sub>θ</sub> NLL(θ) = argmin<sub>θ</sub> Σᵢ (yᵢ − h(xᵢ))² = argmin<sub>θ</sub> MSE
+</div>
+
+<div class="key">
+회귀에서 <strong>MLE = MSE 최소화</strong>는 우연이 아니다. 노이즈를 가우시안으로 모델링했기에 NLL이 제곱오차로 환원된 것. 다른 노이즈 분포(예: Laplace)를 가정하면 MAE(절대값 오차)가 나온다.
+</div>
+
+<div class="example">
+σ가 작아질수록 NLL의 절대값은 커지지만, <strong>argmin</strong>은 변하지 않는다. σ는 그냥 비례 상수일 뿐이므로 회귀 학습에서 σ를 명시적으로 다룰 필요가 없다.
+</div>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. 5분 문제 — 두 점 (0,0)·(1,1)의 최적 선형 회귀 <span class="timestamp">09:47</span></h2>
+
+<p>유도가 끝났으니 손으로 한 번 풀어보자. 데이터는 단 두 점 <code>(x₁, y₁) = (0, 0)</code>, <code>(x₂, y₂) = (1, 1)</code>. 가설 함수는 선형 모델 <code>h(x) = ax + b</code>. 최적의 a, b를 찾는 문제다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[10:58]</span>
+  <div class="english">"So for example, we are given some data — let's say our data is (0,0), (1,1). On the real plane we got two points. And then we want to find the best hypothesis. But let's think about linear classifier. Let's say our h is in this set that maps x into ax plus b."</div>
+  <div class="korean">"예를 들어 데이터 (0,0)과 (1,1) 두 점이 주어졌다고 해봐요. 평면에 두 점이 있는 거죠. 우리는 최적의 가설(hypothesis)을 찾고 싶은데, 일단 선형 함수만 생각해봅시다. 가설을 h(x) = ax + b 형태로 제한하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 가설 공간을 "모든 함수"로 두면 보간(interpolation)이 너무 쉽다. 의미 있는 문제로 만들기 위해 <strong>선형으로 가설 공간을 제한</strong>한다. 이게 모델 선택의 본질.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: 두 점 (0,0)·(1,1)을 지나는 최적 선형 모델</div>
+  <svg viewBox="0 0 700 360">
+    <defs>
+      <marker id="arrAx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 축 -->
+    <line x1="80" y1="290" x2="620" y2="290" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrAx)"/>
+    <line x1="80" y1="290" x2="80" y2="40" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrAx)"/>
+    <text x="630" y="295" font-size="13" fill="#2c3e50">x</text>
+    <text x="65" y="40" font-size="13" fill="#2c3e50">y</text>
+
+    <!-- 격자 -->
+    <line x1="200" y1="290" x2="200" y2="50" stroke="#ecf0f1" stroke-width="1"/>
+    <line x1="320" y1="290" x2="320" y2="50" stroke="#ecf0f1" stroke-width="1"/>
+    <line x1="440" y1="290" x2="440" y2="50" stroke="#ecf0f1" stroke-width="1"/>
+    <line x1="560" y1="290" x2="560" y2="50" stroke="#ecf0f1" stroke-width="1"/>
+    <line x1="80" y1="170" x2="620" y2="170" stroke="#ecf0f1" stroke-width="1"/>
+    <line x1="80" y1="290" x2="620" y2="290" stroke="#ecf0f1" stroke-width="1"/>
+
+    <!-- 눈금 -->
+    <text x="80" y="310" text-anchor="middle" font-size="11" fill="#7f8c8d">0</text>
+    <text x="200" y="310" text-anchor="middle" font-size="11" fill="#7f8c8d">0.5</text>
+    <text x="320" y="310" text-anchor="middle" font-size="11" fill="#7f8c8d">1</text>
+    <text x="440" y="310" text-anchor="middle" font-size="11" fill="#7f8c8d">1.5</text>
+    <text x="560" y="310" text-anchor="middle" font-size="11" fill="#7f8c8d">2</text>
+    <text x="70" y="294" text-anchor="end" font-size="11" fill="#7f8c8d">0</text>
+    <text x="70" y="174" text-anchor="end" font-size="11" fill="#7f8c8d">0.5</text>
+    <text x="70" y="54" text-anchor="end" font-size="11" fill="#7f8c8d">1</text>
+
+    <!-- 최적 선 y = x -->
+    <line x1="80" y1="290" x2="320" y2="50" stroke="#16a085" stroke-width="3"/>
+    <text x="335" y="82" font-size="13" fill="#16a085" font-weight="bold">최적해: y = x &nbsp; (a=1, b=0)</text>
+
+    <!-- 데이터 점 -->
+    <circle cx="80" cy="290" r="7" fill="#3498db" stroke="white" stroke-width="2"/>
+    <text x="62" y="285" font-size="12" fill="#3498db" font-weight="bold">(0,0)</text>
+    <circle cx="320" cy="50" r="7" fill="#3498db" stroke="white" stroke-width="2"/>
+    <text x="335" y="55" font-size="12" fill="#3498db" font-weight="bold">(1,1)</text>
+
+    <!-- 다른 후보 직선 (잘못된) -->
+    <line x1="80" y1="200" x2="560" y2="100" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>
+    <text x="500" y="100" font-size="10" fill="#e74c3c" opacity="0.7">×다른 직선들 (오차 큼)</text>
+
+    <!-- 박스: 풀이 -->
+    <rect x="80" y="335" width="540" height="20" fill="none"/>
+  </svg>
+  <div class="figure-caption">두 점을 정확히 지나는 직선은 단 하나 — y = x. 선형 모델이라 자유도가 두 점에 딱 맞다.</div>
+</div>
+
+<details class="toggle-section">
+  <summary>📐 [심화] a, b의 편미분으로 직접 푸는 과정 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>MSE를 두 점에 대해 명시적으로 쓰면:</p>
+    <div class="formula-block">
+      MSE(a, b) = (1/2) · [ (y₁ − ax₁ − b)² + (y₂ − ax₂ − b)² ]<br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (1/2) · [ (0 − 0 − b)² + (1 − a − b)² ]<br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (1/2) · [ b² + (1 − a − b)² ]
+    </div>
+
+    <p>이걸 a, b에 대해 편미분한 뒤 0으로 놓는다:</p>
+
+    <div class="formula-block">
+      ∂MSE/∂a = −(1 − a − b) = 0 &nbsp;&nbsp;⇒&nbsp;&nbsp; a + b = 1<br><br>
+      ∂MSE/∂b = b − (1 − a − b) = 0 &nbsp;&nbsp;⇒&nbsp;&nbsp; 2b + a = 1
+    </div>
+
+    <p>이 둘을 연립하면:</p>
+    <ul>
+      <li>두 식을 빼면 b = 0</li>
+      <li>다시 첫 식에 대입 → a = 1</li>
+    </ul>
+
+    <div class="formula-block">
+      ∴ 최적 선형 모델 y = x
+    </div>
+
+    <p>당연한 결과지만, "최적성"이 어떻게 정의되고(MSE 최소), 어떻게 계산되는지(편미분=0)를 손으로 확인해두는 게 중요하다.</p>
+
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[19:33]</span>
+  <div class="english">"If you're plugging in b=0 here, then a should be 1. In other words, our best linear model is y equals x. This is the best linear model. You can easily solve this problem too, but there is no unique solution for this second problem. There are many solutions."</div>
+  <div class="korean">"b=0을 대입하면 a=1이 나와요. 다시 말해 최적 선형 모델은 y = x. 이게 답이에요. 두 번째 문제도 풀어볼 수 있는데, 거긴 유일한 해가 없어요. 여러 해가 있죠."</div>
+  <span class="interpret">💬 풀어쓰면: 두 점만으로는 직선이 유일하게 결정되지만, 데이터가 한 점뿐이거나 더 자유로운 가설 공간을 쓰면 해가 무한히 많아진다. 이게 <strong>정규화(regularization)</strong>의 필요성으로 이어진다.</p>
+</div>
+
+<div class="warning">
+"유일한 해가 있다"는 건 데이터 수 = 파라미터 수일 때의 특수한 경우. 보통 머신러닝에서는 N >> p (데이터가 파라미터보다 훨씬 많음) 또는 N << p (overparameterized)라 정규화·prior가 필수다.
+</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. 분류의 NLL → 교차 엔트로피 유도 (카테고리컬 가정) <span class="timestamp">20:41</span></h2>
+
+<p>이제 분류 차례. 회귀의 P(y|x)는 가우시안이었지만, 분류의 P(y|x)는 <strong>카테고리컬 분포(categorical distribution)</strong>다. 같은 NLL을 대입하면 이번엔 MSE 대신 <strong>교차 엔트로피(cross-entropy)</strong>가 나온다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[20:41]</span>
+  <div class="english">"What is this conditional distribution for the classification? For the regression it was normal distribution... so it should be discrete. This region is categorical distribution with the h(xᵢ) here. So now this h(xᵢ) is three-dimensional vector. Actually it was all value — they are from 0 to 1. This is three-dimensional vector. Each represents the probability for each class."</div>
+  <div class="korean">"분류에서 조건부 분포는 뭘까요? 회귀에서는 정규분포였잖아요. 분류는 이산이니까 카테고리컬 분포(categorical distribution)인데, 파라미터가 h(xᵢ)예요. 그래서 h(xᵢ)가 3차원 벡터예요 (3-class 가정). 각 원소가 0~1 사이 값이고, 각 클래스의 확률을 나타내죠."</div>
+  <span class="interpret">💬 풀어쓰면: 분류 가설 h(x)는 <strong>스칼라가 아니라 확률 벡터</strong>다. 클래스가 C개면 h(x) ∈ ℝᶜ, 각 원소가 그 클래스에 속할 확률. 회귀의 h(x)는 스칼라(예측값)였지만, 분류의 h(x)는 <em>분포 자체</em>를 출력한다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: 카테고리컬 분포 — 분류 가설 h(x)의 형태</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrCat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- 입력 -->
+    <text x="80" y="80" font-size="13" fill="#2c3e50">입력 x</text>
+    <rect x="50" y="100" width="80" height="50" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1.5" rx="4"/>
+    <text x="90" y="130" text-anchor="middle" font-size="13" fill="#2c3e50">[1.5, 0.3]</text>
+
+    <line x1="135" y1="125" x2="175" y2="125" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCat)"/>
+
+    <!-- 함수 h -->
+    <rect x="180" y="100" width="100" height="50" fill="#3498db" rx="6"/>
+    <text x="230" y="130" text-anchor="middle" fill="white" font-weight="bold" font-size="14">h( · )</text>
+
+    <line x1="285" y1="125" x2="325" y2="125" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCat)"/>
+
+    <!-- 출력 벡터 -->
+    <rect x="335" y="100" width="120" height="50" fill="#27ae60" rx="4"/>
+    <text x="395" y="125" text-anchor="middle" fill="white" font-weight="bold" font-size="12">h(x) ∈ ℝ³</text>
+    <text x="395" y="142" text-anchor="middle" fill="#d1f2eb" font-size="11">[0.1, 0.2, 0.7]</text>
+
+    <line x1="460" y1="125" x2="500" y2="125" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCat)"/>
+
+    <!-- 히스토그램 -->
+    <rect x="540" y="50" width="40" height="20" fill="#3498db"/>
+    <text x="560" y="85" text-anchor="middle" font-size="11" fill="#2c3e50">0.1</text>
+    <text x="560" y="100" text-anchor="middle" font-size="11" fill="#2c3e50">class 1</text>
+    <rect x="600" y="40" width="40" height="40" fill="#9b59b6"/>
+    <text x="620" y="85" text-anchor="middle" font-size="11" fill="#2c3e50">0.2</text>
+    <text x="620" y="100" text-anchor="middle" font-size="11" fill="#2c3e50">class 2</text>
+    <rect x="660" y="-20" width="40" height="100" fill="#27ae60"/>
+    <text x="680" y="85" text-anchor="middle" font-size="11" fill="#2c3e50">0.7</text>
+    <text x="680" y="100" text-anchor="middle" font-size="11" fill="#2c3e50">class 3</text>
+    <line x1="540" y1="80" x2="700" y2="80" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="620" y="125" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">카테고리컬 분포</text>
+
+    <!-- 제약 조건 -->
+    <rect x="50" y="200" width="700" height="100" fill="#fff8e1" stroke="#e67e22" stroke-dasharray="3,2" rx="6"/>
+    <text x="400" y="225" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">📌 h(x) ∈ ℝ³의 제약</text>
+    <text x="400" y="250" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">∀k: 0 ≤ h(x)_k ≤ 1 &nbsp;&nbsp;그리고&nbsp;&nbsp; h(x)_1 + h(x)_2 + h(x)_3 = 1</text>
+    <text x="400" y="275" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">→ 즉 h(x)는 (C−1)-simplex 위의 확률 벡터</text>
+    <text x="400" y="292" text-anchor="middle" font-size="12" fill="#7f8c8d">P(y = k | x) = h(x)_k</text>
+  </svg>
+  <div class="figure-caption">분류의 가설 h(x)는 클래스 개수만큼의 확률을 한꺼번에 출력하는 함수. 모든 원소가 0~1이고 합이 1이다.</div>
+</div>
+
+<div class="formula-block">
+  P(yᵢ | xᵢ) = h(xᵢ)<sub>yᵢ</sub><br><br>
+  ⇒ NLL = − Σᵢ log h(xᵢ)<sub>yᵢ</sub> + const
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[24:11]</span>
+  <div class="english">"So this term is going to be a... so this is called cross-entropy. And let me introduce another expression for this. Do you remember what e₁ is? Which is a vector. What is e₁? e₂ is..."</div>
+  <div class="korean">"이 항은… 이게 바로 교차 엔트로피(cross-entropy)예요. 그리고 또 다른 표기법도 소개할게요. e₁ 기억나죠? 벡터예요. e₁이 뭐죠? e₂는…"</div>
+  <span class="interpret">💬 풀어쓰면: 회귀의 NLL → MSE처럼, 분류의 NLL → 교차 엔트로피. 회귀의 MSE가 "예측값과 정답 사이 거리"였다면, 분류의 교차 엔트로피는 "예측 분포와 정답 분포 사이 거리".</span>
+</div>
+
+<div class="key">
+회귀 NLL → MSE, 분류 NLL → 교차 엔트로피. 이름은 다르지만 <strong>같은 원리</strong>다 — 모델이 가정한 분포가 다를 뿐. 회귀는 가우시안, 분류는 카테고리컬.
+</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. 지시 벡터 e<sub>i</sub> 트릭 — 교차 엔트로피를 내적으로 <span class="timestamp">24:29</span></h2>
+
+<p>교차 엔트로피 <code>−Σ log h(xᵢ)<sub>yᵢ</sub></code>에서 "yᵢ번째 원소만 골라낸다"는 동작이 어색하다. 이걸 깔끔한 <strong>내적(inner product)</strong>으로 다시 쓰는 표기법이 있다 — <strong>표준 기저 벡터(one-hot vector)</strong> e<sub>i</sub>.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[25:05]</span>
+  <div class="english">"You've never known this one — y₁ is a vector. The first element is 1 and all the other elements are zero. We are going to use this notation e₁. So naturally e₂ is (0,1,0). So only the second element is 1. So we may introduce another notation for the cross-entropy loss."</div>
+  <div class="korean">"이 표기 처음 보죠. e₁은 첫 번째 원소만 1이고 나머지는 0인 벡터예요. 자연스럽게 e₂는 (0,1,0)이고, 두 번째 원소만 1. 이 표기로 교차 엔트로피를 다시 쓸 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: e<sub>k</sub>는 k번째 원소만 1인 one-hot 벡터. 이걸 다른 벡터 v와 내적하면 <code>e<sub>k</sub><sup>T</sup>v = v<sub>k</sub></code> — 즉 "v의 k번째 원소 골라내기"가 깔끔한 내적이 된다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: 지시 벡터 e<sub>k</sub>와 내적 트릭</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrEi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- 세 지시 벡터 -->
+    <text x="80" y="40" font-size="13" font-weight="bold" fill="#2c3e50">표준 기저 벡터 (one-hot)</text>
+
+    <rect x="40" y="55" width="200" height="50" fill="#3498db" stroke="#2c3e50" stroke-width="1.5" rx="4"/>
+    <text x="140" y="78" text-anchor="middle" fill="white" font-weight="bold" font-size="13">e₁ = (1, 0, 0)ᵀ</text>
+    <text x="140" y="98" text-anchor="middle" fill="#eaf2f8" font-size="11">→ class 1 선택</text>
+
+    <rect x="40" y="115" width="200" height="50" fill="#9b59b6" stroke="#2c3e50" stroke-width="1.5" rx="4"/>
+    <text x="140" y="138" text-anchor="middle" fill="white" font-weight="bold" font-size="13">e₂ = (0, 1, 0)ᵀ</text>
+    <text x="140" y="158" text-anchor="middle" fill="#f4ecf7" font-size="11">→ class 2 선택</text>
+
+    <rect x="40" y="175" width="200" height="50" fill="#27ae60" stroke="#2c3e50" stroke-width="1.5" rx="4"/>
+    <text x="140" y="198" text-anchor="middle" fill="white" font-weight="bold" font-size="13">e₃ = (0, 0, 1)ᵀ</text>
+    <text x="140" y="218" text-anchor="middle" fill="#d1f2eb" font-size="11">→ class 3 선택</text>
+
+    <!-- 내적 동작 -->
+    <text x="500" y="40" font-size="13" font-weight="bold" fill="#2c3e50">내적: "원소 골라내기"</text>
+
+    <rect x="320" y="55" width="180" height="80" fill="#fdfdfd" stroke="#e67e22" stroke-width="2" rx="6"/>
+    <text x="410" y="80" text-anchor="middle" font-size="12" fill="#2c3e50">임의의 벡터 v</text>
+    <text x="410" y="105" text-anchor="middle" font-size="13" font-family="SF Mono" fill="#2c3e50">v = (v₁, v₂, v₃)</text>
+    <text x="410" y="123" text-anchor="middle" font-size="11" fill="#7f8c8d">예: log h(x)</text>
+
+    <line x1="510" y1="95" x2="555" y2="95" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrEi)"/>
+    <text x="535" y="85" text-anchor="middle" font-size="10" fill="#2c3e50">e₂ 내적</text>
+
+    <rect x="560" y="55" width="200" height="80" fill="#fff3cd" stroke="#e67e22" stroke-width="2" rx="6"/>
+    <text x="660" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">e₂ᵀ · v = v₂</text>
+    <text x="660" y="110" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">"두 번째 원소만 남는다"</text>
+    <text x="660" y="125" text-anchor="middle" font-size="11" fill="#7f8c8d">→ 다른 원소는 ×0으로 사라짐</text>
+
+    <!-- 교차 엔트로피 적용 -->
+    <rect x="40" y="245" width="720" height="60" fill="#d1f2eb" stroke="#16a085" stroke-width="2" rx="6"/>
+    <text x="400" y="270" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">교차 엔트로피 재표기</text>
+    <text x="400" y="293" text-anchor="middle" font-size="14" font-family="SF Mono" fill="#2c3e50">−Σᵢ log h(xᵢ)<tspan baseline-shift="sub" font-size="10">yᵢ</tspan>&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;−Σᵢ e<tspan baseline-shift="sub" font-size="10">yᵢ</tspan><tspan baseline-shift="super" font-size="10">T</tspan> · log h(xᵢ)</text>
+  </svg>
+  <div class="figure-caption">"yᵢ번째 원소 골라내기"를 e<sub>yᵢ</sub>와의 내적으로 표기. 코드 짤 때 인덱싱 없이 행렬 곱으로 처리 가능 — 텐서 라이브러리 친화적.</div>
+</div>
+
+<div class="formula-block">
+  e<sub>k</sub><sup>T</sup> · v = v<sub>k</sub>&nbsp;&nbsp;&nbsp;(임의의 벡터 v ∈ ℝᶜ에 대해)<br><br>
+  ⇒ CE(h, y) = − (1/N) Σᵢ e<sub>yᵢ</sub><sup>T</sup> · log h(xᵢ)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[26:56]</span>
+  <div class="english">"To get the yᵢ-th element we need e_{yᵢ}. If the label is 2, then we need a second element. So we multiply the e₂ to get the second element. So this e₂ multiply with the vector b — and b is (v₁, v₂, v₃). Then e₂ transpose b is just v₂."</div>
+  <div class="korean">"yᵢ번째 원소를 얻으려면 e_yᵢ가 필요해요. 라벨이 2면 두 번째 원소가 필요하니까 e₂를 곱하는 거죠. e₂와 벡터 b = (v₁, v₂, v₃)를 내적하면 결과는 그냥 v₂예요."</div>
+  <span class="interpret">💬 풀어쓰면: 이 트릭이 단순해 보여도, 신경망 코딩(특히 PyTorch의 <code>cross_entropy</code> 구현)에서 정확히 이 형태로 작성된다. 정답 라벨을 one-hot으로 만들어 log 확률 벡터와 내적.</span>
+</div>
+
+<div class="example">
+라벨 yᵢ = 2이고 h(xᵢ) = (0.1, 0.2, 0.7)이면:<br>
+log h(xᵢ) = (log 0.1, log 0.2, log 0.7) ≈ (−2.30, −1.61, −0.36)<br>
+e₂ᵀ · log h(xᵢ) = log 0.2 ≈ −1.61<br>
+→ 이 샘플의 NLL = −(−1.61) = 1.61
+</div>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. 정보 이론 도입 — 엔트로피 H(P)의 정의 <span class="timestamp">28:18</span><small style="font-size: 0.5em; color: #7f8c8d; font-weight: 600; vertical-align: middle;">p196(p205)</small></h2>
+
+<p>여기서 강의가 한 단계 위로 올라간다. 교차 엔트로피라는 이름이 어디서 왔는지 — 정보 이론(information theory)의 두 핵심 개념, <strong>엔트로피</strong>와 <strong>KL 발산</strong>을 정의하면서 큰 그림을 잡는다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[28:18]</span>
+  <div class="english">"Okay, so let's go to the slides. So today we are going to talk about some concepts from information theory. As you can see here we have a cross-entropy here, and one more thing — KL divergence. These two concepts are very important. Let me introduce what they are, starting from the entropy H(P)."</div>
+  <div class="korean">"슬라이드로 가볼게요. 오늘은 정보 이론의 몇 가지 개념을 다룹니다. 보다시피 교차 엔트로피가 있고, 하나 더 KL 발산도 있어요. 이 두 개념이 아주 중요해요. 엔트로피 H(P)부터 시작할게요."</div>
+  <span class="interpret">💬 풀어쓰면: 정보 이론에서 엔트로피는 "분포의 무질서 정도"지만, ML 맥락에서는 "분포의 정보량(불확실성)"으로 이해하면 좋다. 균등분포일수록 엔트로피가 크고, 한 값에 몰릴수록 작다.</span>
+</div>
+
+<div class="formula-block">
+  H(P) = − 𝔼<sub>x ~ P</sub> [ log P(x) ] = − Σ<sub>i</sub> P(xᵢ) log P(xᵢ)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: 엔트로피 — 각 항이 −P(x)·log P(x)인 가중합</div>
+  <svg viewBox="0 0 800 360">
+    <defs>
+      <marker id="arrEnt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- 분포 P -->
+    <text x="200" y="40" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">① 카테고리컬 분포 P</text>
+    <rect x="80" y="60" width="80" height="80" fill="#3498db"/>
+    <text x="120" y="155" text-anchor="middle" font-size="12" fill="#2c3e50">P(x₁) = 0.1</text>
+    <rect x="180" y="100" width="80" height="40" fill="#3498db"/>
+    <text x="220" y="155" text-anchor="middle" font-size="12" fill="#2c3e50">P(x₂) = 0.2</text>
+    <rect x="280" y="20" width="80" height="120" fill="#3498db"/>
+    <text x="320" y="155" text-anchor="middle" font-size="12" fill="#2c3e50">P(x₃) = 0.7</text>
+    <line x1="80" y1="140" x2="360" y2="140" stroke="#2c3e50" stroke-width="1.5"/>
+
+    <!-- 계산 흐름 -->
+    <text x="600" y="40" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">② H(P) = −Σ P·log P</text>
+    <rect x="420" y="60" width="360" height="170" fill="#fdfdfd" stroke="#bdc3c7" rx="6"/>
+    <text x="600" y="85" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">−P(x₁) · log P(x₁) = −0.1 · log(0.1) ≈ 0.230</text>
+    <text x="600" y="115" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">−P(x₂) · log P(x₂) = −0.2 · log(0.2) ≈ 0.322</text>
+    <text x="600" y="145" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="SF Mono">−P(x₃) · log P(x₃) = −0.7 · log(0.7) ≈ 0.250</text>
+    <line x1="450" y1="160" x2="750" y2="160" stroke="#7f8c8d" stroke-width="1"/>
+    <text x="600" y="190" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">H(P) ≈ 0.802 (nat)</text>
+    <text x="600" y="215" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">한 값에 몰려있어서 엔트로피가 작다</text>
+
+    <!-- 비교 -->
+    <rect x="80" y="265" width="640" height="80" fill="#fff8e1" stroke="#e67e22" stroke-dasharray="3,2" rx="6"/>
+    <text x="400" y="290" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">💡 균등분포 vs 한쪽 집중 분포의 엔트로피</text>
+    <text x="400" y="313" text-anchor="middle" font-size="12" fill="#2c3e50">균등 (1/3, 1/3, 1/3): H = log 3 ≈ 1.099 (최대) &nbsp;&nbsp;|&nbsp;&nbsp; 델타 (0, 0, 1): H = 0 (최소)</text>
+    <text x="400" y="332" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">→ "불확실할수록 H 커지고, 확실할수록 H 작아진다"</text>
+  </svg>
+  <div class="figure-caption">엔트로피는 각 결과의 "놀라움(−log P)"을 그 결과가 일어날 확률 P로 가중평균한 값.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[29:24]</span>
+  <div class="english">"So H(P) is negation of some expected value log of P(x), and this x is sampled from the same P. For example, if your P is this categorical distribution, this is the expected value of log P(x), x sampled from this P. So the definition: by negation. Here this is the discrete distribution. So we have to sum all the values from i=1 to 3 — we got three elements."</div>
+  <div class="korean">"H(P)는 log P(x)의 기댓값에 마이너스를 씌운 거예요. 여기서 x는 같은 P에서 샘플링되죠. 예를 들어 P가 이 카테고리컬 분포라면, x ~ P 일 때 log P(x)의 기댓값이에요. 이산일 때는 i=1,2,3까지 합. 세 개니까."</div>
+  <span class="interpret">💬 풀어쓰면: "분포에서 뽑은 표본의 log 확률"의 음수 평균. 음수를 씌우는 이유는 log 확률이 음수라서 — 부호를 양수로 만들기 위함. 단위는 자연로그면 nat, log₂면 bit.</span>
+</div>
+
+<div class="example">
+P = (0.1, 0.2, 0.7) →&nbsp; H(P) ≈ 0.802<br>
+P = (0.33, 0.33, 0.34) → H(P) ≈ 1.099 (최대, 균등분포)<br>
+P = (0, 0, 1) → H(P) = 0 (최소, 한 값에 완전 집중)
+</div>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. 교차 엔트로피 H(P, Q)의 정의 <span class="timestamp">30:29</span></h2>
+
+<p>엔트로피는 분포 하나에서 정의된다. 이제 두 분포 P, Q를 함께 두고 정의하는 게 <strong>교차 엔트로피</strong>다. 핵심 차이: <em>기댓값은 P로 잡고, log는 Q에 씌운다</em>.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[31:11]</span>
+  <div class="english">"Cross entropy P, Q is defined as negation of expected value, x sampled from P, but we compute the log of Q(x). Let's say our Q is categorical distribution (0.1, 0.2, 0.7). But this P(x) is just a delta distribution. You know, this is, let's use this categorical decision but (0, 0, 1). Which means that our x is always 3."</div>
+  <div class="korean">"교차 엔트로피 H(P, Q)는 x ~ P (P에서 샘플링)하지만 log Q(x)를 계산해서 음수 기댓값을 잡은 거예요. 예를 들어 Q는 카테고리컬 (0.1, 0.2, 0.7)이고 P는 델타 분포 (0, 0, 1) — 즉 x가 항상 3인 분포라고 합시다."</div>
+  <span class="interpret">💬 풀어쓰면: 교차 엔트로피의 "교차(cross)"는 두 분포가 섞여 있다는 뜻. P는 "기대값을 잡을 분포", Q는 "log를 씌울 분포". ML에서는 P가 정답 분포, Q가 모델 예측 분포가 된다.</span>
+</div>
+
+<div class="formula-block">
+  H(P, Q) = − 𝔼<sub>x ~ P</sub> [ log Q(x) ] = − Σ<sub>i</sub> P(xᵢ) · log Q(xᵢ)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: 엔트로피 vs 교차 엔트로피 — 한 분포 vs 두 분포</div>
+  <svg viewBox="0 0 800 390">
+    <defs>
+      <marker id="arrFig7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#7f8c8d"/>
+      </marker>
+    </defs>
+
+    <!-- 공통 출발점: 실제 결과는 P에서 나온다 -->
+    <rect x="270" y="15" width="260" height="62" fill="#eaf2f8" stroke="#3498db" stroke-width="2" rx="8"/>
+    <text x="400" y="41" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">① 실제 결과 x는 P에서 나온다</text>
+    <text x="400" y="62" text-anchor="middle" font-size="11" fill="#3498db">P = 현실·정답 분포 (평균을 내는 기준)</text>
+
+    <!-- 공통 출발점에서 두 계산으로 분기 -->
+    <path d="M 365 77 C 330 100, 260 100, 205 122" fill="none" stroke="#7f8c8d" stroke-width="1.7" marker-end="url(#arrFig7)"/>
+    <path d="M 435 77 C 470 100, 540 100, 595 122" fill="none" stroke="#7f8c8d" stroke-width="1.7" marker-end="url(#arrFig7)"/>
+
+    <!-- 좌측: 엔트로피 -->
+    <rect x="35" y="120" width="340" height="225" fill="#f4f9fd" stroke="#3498db" stroke-width="2" rx="8"/>
+    <text x="205" y="150" text-anchor="middle" font-weight="bold" font-size="15" fill="#2c3e50">엔트로피 H(P)</text>
+    <text x="205" y="171" text-anchor="middle" font-size="11" fill="#7f8c8d">P가 자기 자신에게 매긴 평균 놀라움</text>
+
+    <rect x="65" y="195" width="125" height="57" fill="#d6eaf8" stroke="#3498db" rx="6"/>
+    <text x="127.5" y="217" text-anchor="middle" font-size="11" fill="#2c3e50">각 결과의 가중치</text>
+    <text x="127.5" y="239" text-anchor="middle" font-size="15" fill="#3498db" font-weight="bold">P(x)</text>
+    <text x="205" y="230" text-anchor="middle" font-size="18" fill="#7f8c8d">×</text>
+    <rect x="220" y="195" width="125" height="57" fill="#d6eaf8" stroke="#3498db" rx="6"/>
+    <text x="282.5" y="217" text-anchor="middle" font-size="11" fill="#2c3e50">놀라움 점수</text>
+    <text x="282.5" y="239" text-anchor="middle" font-size="15" fill="#3498db" font-weight="bold">−log P(x)</text>
+
+    <text x="205" y="282" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">H(P) = Σ P(x) [−log P(x)]</text>
+    <text x="205" y="310" text-anchor="middle" font-size="12" fill="#2c3e50">“P 자체가 얼마나 예측하기 어려운가?”</text>
+    <text x="205" y="331" text-anchor="middle" font-size="10.5" fill="#7f8c8d">가중치도 P, 점수도 P</text>
+
+    <!-- 우측: 교차 엔트로피 -->
+    <rect x="425" y="120" width="340" height="225" fill="#fff7e8" stroke="#e67e22" stroke-width="2" rx="8"/>
+    <text x="595" y="150" text-anchor="middle" font-weight="bold" font-size="15" fill="#2c3e50">교차 엔트로피 H(P, Q)</text>
+    <text x="595" y="171" text-anchor="middle" font-size="11" fill="#7f8c8d">모델 Q가 실제 분포 P에 매긴 평균 놀라움</text>
+
+    <rect x="455" y="195" width="125" height="57" fill="#d6eaf8" stroke="#3498db" rx="6"/>
+    <text x="517.5" y="217" text-anchor="middle" font-size="11" fill="#2c3e50">각 결과의 가중치</text>
+    <text x="517.5" y="239" text-anchor="middle" font-size="15" fill="#3498db" font-weight="bold">P(x)</text>
+    <text x="595" y="230" text-anchor="middle" font-size="18" fill="#7f8c8d">×</text>
+    <rect x="610" y="195" width="125" height="57" fill="#fdebd0" stroke="#e67e22" rx="6"/>
+    <text x="672.5" y="217" text-anchor="middle" font-size="11" fill="#2c3e50">모델의 놀라움 점수</text>
+    <text x="672.5" y="239" text-anchor="middle" font-size="15" fill="#e67e22" font-weight="bold">−log Q(x)</text>
+
+    <text x="595" y="282" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">H(P,Q) = Σ P(x) [−log Q(x)]</text>
+    <text x="595" y="310" text-anchor="middle" font-size="12" fill="#2c3e50">“Q가 실제 결과에 높은 확률을 줬는가?”</text>
+    <text x="595" y="331" text-anchor="middle" font-size="10.5" fill="#7f8c8d">가중치는 P, 점수는 Q</text>
+
+    <!-- 한 줄 기억법 -->
+    <rect x="170" y="360" width="460" height="25" fill="#f4f6f7" rx="12"/>
+    <text x="400" y="377" text-anchor="middle" font-size="11.5" fill="#2c3e50">
+      둘 다 P로 평균낸다. 차이는 놀라움을 P로 계산하느냐, Q로 계산하느냐뿐이다.
+    </text>
+  </svg>
+  <div class="figure-caption">엔트로피는 P가 자기 자신을 설명할 때의 평균 놀라움이고, 교차 엔트로피는 모델 Q가 실제 분포 P를 설명할 때의 평균 놀라움이다. Q가 실제 결과에 높은 확률을 줄수록 H(P,Q)는 작아진다.</div>
+</div>
+
+<details class="toggle-section">
+  <summary>🌤️ [간단 예시] 날씨 예측으로 엔트로피와 교차 엔트로피 비교 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>어떤 지역의 실제 날씨 비율과 기상 모델의 예측이 다음과 같다고 하자.</p>
+
+    <table>
+      <thead>
+        <tr><th>분포</th><th>맑음</th><th>비</th><th>역할</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>실제 분포 P</strong></td><td>80%</td><td>20%</td><td>실제로 날씨가 발생하는 비율</td></tr>
+        <tr><td><strong>모델 예측 Q</strong></td><td>60%</td><td>40%</td><td>모델이 각 날씨에 부여한 확률</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1. 엔트로피 H(P): 실제 날씨 자체는 얼마나 불확실한가?</h3>
+    <p>실제 발생 비율 <strong>P</strong>로 평균을 내고, 놀라움도 <strong>P</strong>의 확률로 계산한다.</p>
+    <div class="formula-block">
+      H(P) = 0.8 × (−log 0.8) + 0.2 × (−log 0.2) ≈ 0.500
+    </div>
+
+    <h3>2. 교차 엔트로피 H(P,Q): 모델 Q는 실제 날씨를 얼마나 잘 예측했는가?</h3>
+    <p>날씨는 여전히 실제 비율 <strong>P</strong>에 따라 발생하지만, 놀라움은 모델이 제시한 확률 <strong>Q</strong>로 계산한다.</p>
+    <div class="formula-block">
+      H(P,Q) = 0.8 × (−log 0.6) + 0.2 × (−log 0.4) ≈ 0.592
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>구분</th><th>무엇을 측정하나?</th><th>결과</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>H(P)</strong></td><td>날씨 자체의 원래 불확실성</td><td>0.500</td></tr>
+        <tr><td><strong>H(P,Q)</strong></td><td>모델의 부정확한 예측까지 포함한 평균 놀라움</td><td>0.592</td></tr>
+      </tbody>
+    </table>
+
+    <div class="key">
+      교차 엔트로피에는 <strong>원래 존재하는 불확실성</strong>과 <strong>모델이 실제 분포와 달라서 생긴 추가 벌점</strong>이 함께 들어 있다.<br><br>
+      H(P,Q) = H(P) + 추가 벌점 &nbsp; → &nbsp; 0.592 = 0.500 + 0.092
+    </div>
+
+    <p>만약 모델도 실제 비율과 똑같이 <code>Q = (맑음 80%, 비 20%)</code>라고 예측한다면 추가 벌점이 사라져 <strong>H(P,Q) = H(P) = 0.500</strong>이 된다.</p>
+
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="key">
+H(P, Q) ≥ H(P) (Gibbs inequality). 등호는 P = Q일 때만. 즉 <strong>교차 엔트로피의 하한이 엔트로피</strong>다. 모델은 이 하한에 다가가려고 학습한다.
+</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. 1분 문제 — δ 분포 vs 카테고리컬의 교차 엔트로피 <span class="timestamp">32:05</span></h2>
+
+<p>정의를 손으로 한 번 적용해보자. P가 델타 분포 (0, 0, 1), Q가 카테고리컬 (0.1, 0.2, 0.7)이라면 H(P, Q)는 얼마일까?</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[32:15]</span>
+  <div class="english">"Let me give you one minute to solve this problem. This is very simple. So again, we sample x from this distribution. x is always single value and for that x we compute this one. What is this?"</div>
+  <div class="korean">"1분 줄게요. 아주 간단해요. x를 P에서 샘플링하는데, x는 항상 하나의 값이고 그 x에 대해 log Q(x)를 계산. 그러면 답이 뭐죠?"</div>
+  <span class="interpret">💬 풀어쓰면: P가 한 점(x=3)에 100% 집중된 델타 분포라면, 기댓값은 그 한 점에서의 값으로 결정된다. 즉 H(P, Q) = −log Q(x=3) = −log 0.7.</span>
+</div>
+
+<div class="formula-block">
+  H(P, Q) = − Σᵢ P(xᵢ) · log Q(xᵢ)<br><br>
+  P = (0, 0, 1)이므로 i=1, 2 항은 P가 0이라 사라짐<br><br>
+  H(P, Q) = − 1 · log Q(x₃) = − log 0.7 ≈ 0.357
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[34:18]</span>
+  <div class="english">"So P(xᵢ) is one — non-zero only for the third. So the answer is delta of x₃ which is 1, Q(x₃). So the answer is negation of log Q(x₃). Okay so x₃ was 7. This is the answer. So here you can also write this one as follows. This can be written as negation of, let's say this vector is V_P and this vector is V_Q. This is V_Pᵀ · log V_Q. So CE is inner product of these two vectors."</div>
+  <div class="korean">"P(xᵢ)는 세 번째만 1이고 나머지는 0이에요. 그래서 답은 −log Q(x₃). Q(x₃) = 0.7이니까 −log 0.7이 답이에요. 이것도 벡터 표기로 쓸 수 있어요. V_P와 V_Q를 각각 벡터로 두면, 교차 엔트로피는 −V_Pᵀ · log V_Q — 두 벡터의 내적이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 분류 NLL이 결국 "정답의 one-hot 벡터 e_yᵢ와 log h(xᵢ) 사이 내적"이었던 이유. 정답 one-hot이 곧 델타 분포 P, 모델 예측 h(x)가 Q. 표기만 바뀐 같은 식.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: δ 분포 P × 카테고리컬 Q의 교차 엔트로피</div>
+  <svg viewBox="0 0 800 320">
+    <!-- P (delta) -->
+    <text x="150" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">P (델타 분포)</text>
+    <rect x="40" y="50" width="220" height="200" fill="#fdfdfd" stroke="#3498db" stroke-width="2" rx="6"/>
+    <line x1="60" y1="220" x2="240" y2="220" stroke="#2c3e50" stroke-width="1.5"/>
+    <rect x="75" y="218" width="40" height="2" fill="#bdc3c7"/>
+    <rect x="135" y="218" width="40" height="2" fill="#bdc3c7"/>
+    <rect x="195" y="65" width="40" height="155" fill="#3498db"/>
+    <text x="95" y="240" text-anchor="middle" font-size="11" fill="#2c3e50">x₁</text>
+    <text x="155" y="240" text-anchor="middle" font-size="11" fill="#2c3e50">x₂</text>
+    <text x="215" y="240" text-anchor="middle" font-size="11" fill="#2c3e50">x₃</text>
+    <text x="215" y="60" text-anchor="middle" font-size="11" fill="#3498db" font-weight="bold">1</text>
+    <text x="150" y="280" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">x = 3 에 100% 집중</text>
+
+    <!-- ×/곱 -->
+    <text x="295" y="160" text-anchor="middle" font-size="24" fill="#2c3e50">×</text>
+
+    <!-- Q (소프트 카테고리컬) -->
+    <text x="450" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">log Q (예측)</text>
+    <rect x="340" y="50" width="220" height="200" fill="#fdfdfd" stroke="#e67e22" stroke-width="2" rx="6"/>
+    <line x1="360" y1="220" x2="540" y2="220" stroke="#2c3e50" stroke-width="1.5"/>
+    <rect x="375" y="220" width="40" height="50" fill="#e67e22" opacity="0.7"/>
+    <text x="395" y="285" text-anchor="middle" font-size="11" fill="#2c3e50">log 0.1</text>
+    <text x="395" y="297" text-anchor="middle" font-size="11" fill="#7f8c8d">≈ −2.30</text>
+    <rect x="435" y="220" width="40" height="35" fill="#e67e22" opacity="0.7"/>
+    <text x="455" y="285" text-anchor="middle" font-size="11" fill="#2c3e50">log 0.2</text>
+    <text x="455" y="297" text-anchor="middle" font-size="11" fill="#7f8c8d">≈ −1.61</text>
+    <rect x="495" y="220" width="40" height="8" fill="#e67e22" opacity="0.7"/>
+    <text x="515" y="285" text-anchor="middle" font-size="11" fill="#2c3e50">log 0.7</text>
+    <text x="515" y="297" text-anchor="middle" font-size="11" fill="#7f8c8d">≈ −0.36</text>
+
+    <!-- = 결과 -->
+    <text x="595" y="160" text-anchor="middle" font-size="24" fill="#2c3e50">=</text>
+
+    <rect x="620" y="100" width="160" height="100" fill="#27ae60" rx="6"/>
+    <text x="700" y="130" text-anchor="middle" fill="white" font-weight="bold" font-size="13">H(P, Q)</text>
+    <text x="700" y="155" text-anchor="middle" fill="white" font-size="13">= −log 0.7</text>
+    <text x="700" y="180" text-anchor="middle" fill="white" font-weight="bold" font-size="16">≈ 0.357</text>
+  </svg>
+  <div class="figure-caption">P가 한 점에 100% 집중되면 다른 항들이 모두 사라지고, 그 한 점에서의 −log Q(x)만 남는다 — 분류 NLL이 정확히 이 형태다.</div>
+</div>
+
+<div class="example">
+이 예제는 <strong>분류 학습의 prototype</strong>이다:<br>
+- P (delta) = 정답 one-hot 라벨 (e_yᵢ)<br>
+- Q (카테고리컬) = 모델 예측 h(xᵢ)<br>
+- H(P, Q) = NLL of this sample = −log h(xᵢ)_yᵢ
+</div>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. KL 발산 D(P‖Q)의 정의와 핵심 분해 <span class="timestamp">36:43</span></h2>
+
+<p>정보 이론의 두 번째 핵심 — <strong>KL 발산(Kullback-Leibler divergence)</strong>. 두 분포 사이의 "거리(distance)"를 재는 양인데, 놀랍게도 <em>교차 엔트로피 − 엔트로피</em>로 깔끔히 분해된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[36:43]</span>
+  <div class="english">"The next one is called KL divergence. KL is some name of statistician. So definition is as follows. So also X is sampled from the P and then we take an expected value for this log P(x) over Q(x). Then you can usually show that — value x sample from P, log P(x) minus log Q(x). The first term is negation of the entropy. The second term is cross entropy P, Q. So the KL divergence is cross entropy minus just entropy."</div>
+  <div class="korean">"다음은 KL 발산이에요. KL은 통계학자 이름(Kullback-Leibler). 정의는: x ~ P에서 샘플링하고 log P(x)/Q(x)의 기댓값. 이걸 log P − log Q로 쪼개면, 첫 항은 −엔트로피(−H(P))이고 둘째 항이 교차 엔트로피 H(P, Q)예요. 그래서 KL 발산 = 교차 엔트로피 − 엔트로피."</div>
+  <span class="interpret">💬 풀어쓰면: KL 발산을 분해하면 우리가 이미 아는 두 양이 나온다. 이게 ML에서 교차 엔트로피를 손실로 쓰는 진짜 이유 — <strong>교차 엔트로피 최소화 = KL 최소화 (P가 고정일 때)</strong>.</span>
+</div>
+
+<div class="formula-block">
+  D(P ‖ Q) = 𝔼<sub>x ~ P</sub> [ log P(x) / Q(x) ]<br><br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = 𝔼<sub>x ~ P</sub> [ log P(x) ] − 𝔼<sub>x ~ P</sub> [ log Q(x) ]<br><br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = − H(P) + H(P, Q)<br><br>
+  ⇒ &nbsp; H(P, Q) = H(P) + D(P ‖ Q)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: KL 발산의 분해 — Cross-Entropy = Entropy + KL</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrKL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- 좌측: Cross-Entropy 전체 막대 -->
+    <text x="120" y="40" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">H(P, Q) 교차 엔트로피</text>
+    <rect x="50" y="60" width="140" height="200" fill="#e67e22" rx="6"/>
+    <text x="120" y="170" text-anchor="middle" fill="white" font-weight="bold" font-size="16">H(P, Q)</text>
+    <text x="120" y="280" text-anchor="middle" font-size="12" fill="#2c3e50" font-style="italic">"Q가 P를 얼마나 잘"</text>
+
+    <!-- = -->
+    <text x="220" y="170" text-anchor="middle" font-size="32" fill="#2c3e50">=</text>
+
+    <!-- 중앙: Entropy 부분 -->
+    <text x="350" y="40" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">H(P) 엔트로피</text>
+    <rect x="280" y="160" width="140" height="100" fill="#3498db" rx="6"/>
+    <text x="350" y="215" text-anchor="middle" fill="white" font-weight="bold" font-size="14">H(P)</text>
+    <text x="350" y="280" text-anchor="middle" font-size="12" fill="#2c3e50" font-style="italic">P 자체의 정보량 (상수)</text>
+
+    <!-- + -->
+    <text x="450" y="170" text-anchor="middle" font-size="32" fill="#2c3e50">+</text>
+
+    <!-- 우측: KL 부분 -->
+    <text x="580" y="40" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">D(P ‖ Q) KL 발산</text>
+    <rect x="510" y="60" width="140" height="200" fill="#9b59b6" rx="6"/>
+    <text x="580" y="170" text-anchor="middle" fill="white" font-weight="bold" font-size="14">D(P ‖ Q)</text>
+    <text x="580" y="280" text-anchor="middle" font-size="12" fill="#2c3e50" font-style="italic">P와 Q 사이의 거리</text>
+
+    <!-- 화살표: P 고정시 H(P) 상수 -->
+    <path d="M 350 290 Q 350 310 580 310" stroke="#16a085" stroke-width="2" stroke-dasharray="4,3" fill="none"/>
+    <text x="465" y="300" text-anchor="middle" font-size="10" fill="#16a085" font-style="italic">P 고정 → H(P) 무시 → H(P,Q) 최소화 ↔ KL 최소화</text>
+  </svg>
+  <div class="figure-caption">교차 엔트로피는 "엔트로피 + KL"로 분해된다. P가 고정된 학습 상황에서 H(P)는 상수, 그래서 CE 최소화 = KL 최소화.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[37:50]</span>
+  <div class="english">"Usually we are going to fix this P and then we want to find the best Q. So in this sense, which term is constant? H(P) is just a constant, so we are going to ignore this term. We are going to ignore this term because Q is a variable. So minimizing the cross-entropy is the same as minimizing the KL divergence."</div>
+  <div class="korean">"보통 우리는 P를 고정하고 최적의 Q를 찾아요. 이 경우 어느 항이 상수일까요? H(P)는 그냥 상수예요. Q가 변수니까 H(P)는 무시할 수 있죠. 그러니까 교차 엔트로피 최소화 = KL 발산 최소화."</div>
+  <span class="interpret">💬 풀어쓰면: 이 한 줄이 ML 손실 함수의 핵심 정당화. "왜 우리는 KL이 진짜로 보고 싶은데 교차 엔트로피를 손실로 쓰나?" → P가 데이터로 고정돼 H(P)가 상수이기 때문. argmin 결과는 같다.</span>
+</div>
+
+<div class="key">
+KL 발산 ≥ 0이고, KL = 0 ⇔ P = Q. 이게 <strong>Gibbs inequality</strong>. 즉 KL은 "둘이 다르면 양수, 같으면 0"인 양 — 거리의 자격을 (부분적으로) 갖춘다.
+</div>
+
+<div class="warning">
+KL은 대칭이 아니다: D(P ‖ Q) ≠ D(Q ‖ P) 일반적으로. 그래서 엄밀히 말해 "거리(metric)"는 아니고 "divergence"라고 부른다. ML에서는 P가 정답, Q가 모델일 때 D(P ‖ Q)를 쓴다.
+</div>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. 6분 문제 — 같은 분산 두 가우시안의 KL <span class="timestamp">39:14</span></h2>
+
+<p>이 섹션은 강의에서 가장 긴 손풀이. <strong>같은 분산 σ² = 1, 다른 평균 μ₁, μ₂를 가진 두 정규분포</strong> 사이의 KL 발산이 얼마나 깔끔하게 (μ₁ − μ₂)²/2로 떨어지는지 직접 유도한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[39:14]</span>
+  <div class="english">"σ² = 1 — just the unit variance normal distribution. We are given two normal distributions, they have a different expected value μ₁ and μ₂. For these two PDF functions, please compute the KL divergence. Let me again explain what KL is for p, q. This p is normal distribution with the μ₁ and σ²=1. q is also normal distribution with μ₂. So we got two normal distributions, they have the same variance but different expected value μ."</div>
+  <div class="korean">"분산 σ² = 1, 평균만 다른 두 정규분포 — μ₁와 μ₂. 이 둘에 대해 KL 발산을 계산해보세요. p는 𝒩(μ₁, 1), q는 𝒩(μ₂, 1). 두 정규분포가 같은 분산을 갖되 평균만 다른 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 가장 다루기 쉬운 두 가우시안 비교. 결과가 엄청 예쁘게 (μ₁ − μ₂)²/2로 떨어지는데, 이게 KL이 진짜로 "거리스러운 양"임을 강하게 시사한다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: 같은 분산, 다른 평균의 두 가우시안</div>
+  <svg viewBox="0 0 800 320">
+    <!-- 축 -->
+    <line x1="60" y1="240" x2="740" y2="240" stroke="#2c3e50" stroke-width="2"/>
+    <text x="750" y="245" font-size="12" fill="#7f8c8d">x</text>
+
+    <!-- p: 평균 μ₁ = 2 -->
+    <path d="M 100 240 Q 200 240 250 200 Q 300 100 320 100 Q 340 100 370 200 Q 420 240 460 240"
+          stroke="#3498db" stroke-width="2.5" fill="rgba(52,152,219,0.2)"/>
+    <line x1="320" y1="100" x2="320" y2="240" stroke="#3498db" stroke-width="1" stroke-dasharray="4,2"/>
+    <text x="320" y="260" text-anchor="middle" font-size="13" fill="#3498db" font-weight="bold">μ₁</text>
+    <text x="320" y="90" text-anchor="middle" font-size="13" fill="#3498db" font-weight="bold">P = 𝒩(μ₁, 1)</text>
+
+    <!-- q: 평균 μ₂ = 5 -->
+    <path d="M 380 240 Q 480 240 530 200 Q 580 100 600 100 Q 620 100 650 200 Q 700 240 740 240"
+          stroke="#e67e22" stroke-width="2.5" fill="rgba(230,126,34,0.2)"/>
+    <line x1="600" y1="100" x2="600" y2="240" stroke="#e67e22" stroke-width="1" stroke-dasharray="4,2"/>
+    <text x="600" y="260" text-anchor="middle" font-size="13" fill="#e67e22" font-weight="bold">μ₂</text>
+    <text x="600" y="90" text-anchor="middle" font-size="13" fill="#e67e22" font-weight="bold">Q = 𝒩(μ₂, 1)</text>
+
+    <!-- 거리 표시 -->
+    <line x1="320" y1="280" x2="600" y2="280" stroke="#c0392b" stroke-width="1.5" marker-start="url(#arr1)" marker-end="url(#arr1)"/>
+    <text x="460" y="298" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">μ₂ − μ₁</text>
+
+    <!-- 결과 박스 -->
+    <rect x="540" y="20" width="220" height="60" fill="#16a085" rx="6"/>
+    <text x="650" y="45" text-anchor="middle" fill="white" font-weight="bold" font-size="14">KL 결과</text>
+    <text x="650" y="68" text-anchor="middle" fill="white" font-size="16" font-family="SF Mono">D(P‖Q) = (μ₁−μ₂)²/2</text>
+  </svg>
+  <div class="figure-caption">두 가우시안의 평균 차이가 0이면 KL = 0, 멀어질수록 제곱으로 증가. "거리스러운" 양임이 분명히 드러난다.</div>
+</div>
+
+<details class="toggle-section">
+  <summary>📐 [심화] 두 가우시안 KL 유도 — 6분 풀이 전 과정 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>먼저 두 가우시안 PDF를 적어둔다:</p>
+
+    <div class="formula-block">
+      p(x) = (1/√(2π)) · exp( −(x − μ₁)² / 2 )<br><br>
+      q(x) = (1/√(2π)) · exp( −(x − μ₂)² / 2 )
+    </div>
+
+    <p>교수님 힌트: log p/q를 먼저 계산. 상수 (1/√(2π))가 분자·분모에서 상쇄된다.</p>
+
+    <div class="formula-block">
+      log p(x)/q(x) = log [exp( −(x−μ₁)² / 2 ) / exp( −(x−μ₂)² / 2 )]<br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = −(x−μ₁)²/2 + (x−μ₂)²/2<br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = (1/2) · [ (x − μ₂)² − (x − μ₁)² ]
+    </div>
+
+    <p>제곱을 전개하면 x²이 상쇄된다 (교수님의 "x cancer law"):</p>
+
+    <div class="formula-block">
+      (x − μ₂)² − (x − μ₁)²<br><br>
+      &nbsp;&nbsp;&nbsp; = (x² − 2μ₂x + μ₂²) − (x² − 2μ₁x + μ₁²)<br><br>
+      &nbsp;&nbsp;&nbsp; = 2(μ₁ − μ₂)x + μ₂² − μ₁²
+    </div>
+
+    <p>이제 기댓값 𝔼<sub>x~P</sub>[ log p/q ]를 계산. x ~ 𝒩(μ₁, 1)이므로 𝔼[x] = μ₁.</p>
+
+    <div class="formula-block">
+      D(P‖Q) = 𝔼<sub>x~P</sub> [ (1/2) · (2(μ₁−μ₂)x + μ₂² − μ₁²) ]<br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = (μ₁−μ₂) · 𝔼[x] + (1/2)(μ₂² − μ₁²)<br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = (μ₁−μ₂) · μ₁ + (1/2)(μ₂² − μ₁²)<br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = μ₁² − μ₁μ₂ + (1/2)μ₂² − (1/2)μ₁²<br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = (1/2)μ₁² − μ₁μ₂ + (1/2)μ₂²<br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = (1/2)(μ₁ − μ₂)²
+    </div>
+
+    <p>완전제곱 형태로 깔끔하게 정리됨. 결과:</p>
+
+    <div class="formula-block">
+      ∴ &nbsp; D(P ‖ Q) = (μ₁ − μ₂)² / 2
+    </div>
+
+    <p>일반화: σ가 같으면 D = (μ₁ − μ₂)²/(2σ²). 같은 분산 가정 덕에 σ²항이 분모로만 들어가고 다른 항은 모두 상쇄된다.</p>
+
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[48:24]</span>
+  <div class="english">"In other words, this is (μ₁ − μ₂) squared over 2. So this is the KL divergence between the two distributions. We have two distributions — same variance but different expected value. When this KL becomes zero? When they have the same expected value."</div>
+  <div class="korean">"결국 답은 (μ₁ − μ₂)²/2. 이게 두 분포 사이 KL 발산이에요. 같은 분산, 다른 평균. 이 값이 언제 0일까? 평균이 같을 때, 즉 두 분포가 일치할 때."</div>
+  <span class="interpret">💬 풀어쓰면: 두 정규분포가 완전히 일치(μ₁ = μ₂)할 때만 KL = 0. 살짝 다르면 양수 — 정확히 거리스러운 성질이다. 또 거리가 멀어지면 제곱으로 빠르게 커지므로 "차이가 클수록 패널티가 큼".</p>
+</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. KL 발산 = 분포 사이의 '거리' <span class="timestamp">49:19</span></h2>
+
+<p>유도가 끝났으니 의미를 정리. KL은 진짜 거리(metric)는 아니지만 <em>거리스러운 행동</em>을 한다 — 같으면 0, 다르면 양수, 멀어질수록 커진다. 이게 ML에서 두 분포 사이의 "차이"를 정량화하는 표준 도구가 된 이유.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[49:19]</span>
+  <div class="english">"μ₁ and μ₂ is the same. So if μ₁ and μ₂ they are far from each other, then the KL divergence increases. The KL divergence is in some sense — they measure the distance between the distribution. We use the KL divergence to measure the distance between the two distributions. And then we want to measure the distance between the two distributions by using the KL divergence."</div>
+  <div class="korean">"μ₁ = μ₂면 KL = 0. μ₁와 μ₂가 멀어지면 KL이 커지죠. KL 발산은 어떤 의미에서 분포 사이의 거리를 측정해요. 우리는 KL을 사용해서 두 분포 사이의 거리를 잰다 — 이렇게 이해하면 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: KL의 "거리스러움"이 ML에서 활용되는 핵심 이유. 어떤 모델 분포 Q가 데이터 분포 P에 얼마나 가까운가를 한 숫자로 표현 가능 → 이걸 최소화하면 학습.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: KL과 평균 차이의 관계 (가우시안)</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrPlot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 축 -->
+    <line x1="80" y1="270" x2="740" y2="270" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrPlot)"/>
+    <line x1="80" y1="270" x2="80" y2="40" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrPlot)"/>
+    <text x="750" y="275" font-size="12" fill="#2c3e50">|μ₁ − μ₂|</text>
+    <text x="65" y="40" font-size="12" fill="#2c3e50">KL</text>
+
+    <!-- 격자 -->
+    <line x1="80" y1="220" x2="740" y2="220" stroke="#ecf0f1" stroke-width="1"/>
+    <line x1="80" y1="170" x2="740" y2="170" stroke="#ecf0f1" stroke-width="1"/>
+    <line x1="80" y1="120" x2="740" y2="120" stroke="#ecf0f1" stroke-width="1"/>
+    <line x1="80" y1="70" x2="740" y2="70" stroke="#ecf0f1" stroke-width="1"/>
+
+    <!-- 포물선 -->
+    <path d="M 80 270 Q 200 268 280 230 Q 360 180 440 130 Q 520 80 600 60" stroke="#9b59b6" stroke-width="3" fill="none"/>
+
+    <!-- 식 라벨 -->
+    <text x="450" y="160" font-size="14" fill="#9b59b6" font-weight="bold">KL = (μ₁ − μ₂)² / 2</text>
+
+    <!-- 키 포인트 -->
+    <circle cx="80" cy="270" r="6" fill="#16a085"/>
+    <text x="80" y="295" text-anchor="middle" font-size="11" fill="#16a085" font-weight="bold">μ₁=μ₂ ⇒ KL=0</text>
+
+    <circle cx="280" cy="230" r="5" fill="#3498db"/>
+    <text x="280" y="255" text-anchor="middle" font-size="11" fill="#3498db">멀어질수록</text>
+
+    <circle cx="600" cy="60" r="6" fill="#c0392b"/>
+    <text x="640" y="55" font-size="11" fill="#c0392b" font-weight="bold">→ 제곱으로 폭발</text>
+  </svg>
+  <div class="figure-caption">μ 차이가 작을 때는 천천히, 멀어질수록 제곱 속도로 KL이 증가. 모델이 정답에서 멀어지면 큰 패널티를 받는 구조.</div>
+</div>
+
+<table>
+  <tr><th>속성</th><th>KL 발산 D(P‖Q)</th><th>일반 거리 (metric)</th></tr>
+  <tr><td>비음수: ≥ 0</td><td>✓</td><td>✓</td></tr>
+  <tr><td>0 ⇔ P = Q</td><td>✓</td><td>✓</td></tr>
+  <tr><td>대칭: D(P‖Q) = D(Q‖P)</td><td>✗ (일반적으로 ✗)</td><td>✓</td></tr>
+  <tr><td>삼각 부등식</td><td>✗</td><td>✓</td></tr>
+</table>
+
+<div class="warning">
+KL은 두 속성만 만족하므로 엄밀한 거리(metric)는 아니다 — 그래서 "divergence"라 부른다. 대칭성이 깨진다는 건 D(P‖Q)와 D(Q‖P)의 의미가 다르다는 뜻 (어느 분포가 "정답" 역할인지에 따라 다름).
+</div>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. 데이터 피팅의 일반 원리 — 경험적 분포 P<sub>S</sub> <span class="timestamp">50:04</span></h2>
+
+<p>이제 KL을 실제 데이터 피팅에 적용한다. 데이터 자체를 "분포"로 보는 새로운 관점 — <strong>경험적 분포(empirical distribution)</strong> P<sub>S</sub>. 우리가 가진 N개의 데이터 점에 각각 1/N씩 확률 질량을 둔 델타 분포의 합.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[50:04]</span>
+  <div class="english">"So do you remember the Gaussian fitting? So do you remember the data fitting with Gaussian? So let's say we are given the data. Let's say this orange points are the data — we are given this five points. S is our data. Then we consider the P_S here. P_S is an empirical distribution. This is the empirical distribution: (1/N) summation delta distribution."</div>
+  <div class="korean">"가우시안 데이터 피팅 기억나죠? 데이터가 주어졌다고 합시다. 주황색 점 5개가 데이터예요. S는 우리 데이터. P_S는 경험적 분포예요. (1/N)·Σ δ(x − xᵢ). 각 데이터 점에 1/N씩 질량을 둔 분포."</div>
+  <span class="interpret">💬 풀어쓰면: 데이터를 "분포"로 보는 트릭. 데이터 점이 5개면 P_S는 각 점에 1/5씩 확률을 둔 이산 분포가 된다. 이렇게 하면 데이터와 모델 분포 사이의 거리(KL)를 일관되게 잴 수 있다.</span>
+</div>
+
+<div class="formula-block">
+  P<sub>S</sub>(x) = (1/N) · Σᵢ₌₁ᴺ δ(x − xᵢ)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: 경험적 분포 P<sub>S</sub> — 5개 데이터를 5개의 1/5짜리 δ로 표현</div>
+  <svg viewBox="0 0 800 360">
+    <!-- 축 -->
+    <line x1="80" y1="240" x2="720" y2="240" stroke="#2c3e50" stroke-width="2"/>
+    <text x="730" y="245" font-size="12" fill="#7f8c8d">x</text>
+
+    <!-- 데이터 점들 (오렌지) -->
+    <circle cx="180" cy="240" r="6" fill="#e67e22" stroke="white" stroke-width="2"/>
+    <line x1="180" y1="240" x2="180" y2="120" stroke="#e67e22" stroke-width="3"/>
+    <polygon points="174,125 180,115 186,125" fill="#e67e22"/>
+    <text x="180" y="260" text-anchor="middle" font-size="11" fill="#2c3e50">x₁</text>
+    <text x="180" y="105" text-anchor="middle" font-size="10" fill="#e67e22" font-weight="bold">1/5</text>
+
+    <circle cx="280" cy="240" r="6" fill="#e67e22" stroke="white" stroke-width="2"/>
+    <line x1="280" y1="240" x2="280" y2="120" stroke="#e67e22" stroke-width="3"/>
+    <polygon points="274,125 280,115 286,125" fill="#e67e22"/>
+    <text x="280" y="260" text-anchor="middle" font-size="11" fill="#2c3e50">x₂</text>
+    <text x="280" y="105" text-anchor="middle" font-size="10" fill="#e67e22" font-weight="bold">1/5</text>
+
+    <circle cx="380" cy="240" r="6" fill="#e67e22" stroke="white" stroke-width="2"/>
+    <line x1="380" y1="240" x2="380" y2="120" stroke="#e67e22" stroke-width="3"/>
+    <polygon points="374,125 380,115 386,125" fill="#e67e22"/>
+    <text x="380" y="260" text-anchor="middle" font-size="11" fill="#2c3e50">x₃</text>
+    <text x="380" y="105" text-anchor="middle" font-size="10" fill="#e67e22" font-weight="bold">1/5</text>
+
+    <circle cx="500" cy="240" r="6" fill="#e67e22" stroke="white" stroke-width="2"/>
+    <line x1="500" y1="240" x2="500" y2="120" stroke="#e67e22" stroke-width="3"/>
+    <polygon points="494,125 500,115 506,125" fill="#e67e22"/>
+    <text x="500" y="260" text-anchor="middle" font-size="11" fill="#2c3e50">x₄</text>
+    <text x="500" y="105" text-anchor="middle" font-size="10" fill="#e67e22" font-weight="bold">1/5</text>
+
+    <circle cx="620" cy="240" r="6" fill="#e67e22" stroke="white" stroke-width="2"/>
+    <line x1="620" y1="240" x2="620" y2="120" stroke="#e67e22" stroke-width="3"/>
+    <polygon points="614,125 620,115 626,125" fill="#e67e22"/>
+    <text x="620" y="260" text-anchor="middle" font-size="11" fill="#2c3e50">x₅</text>
+    <text x="620" y="105" text-anchor="middle" font-size="10" fill="#e67e22" font-weight="bold">1/5</text>
+
+    <!-- 가우시안 후보 Q (보라 점선) -->
+    <path d="M 80 240 Q 200 240 280 200 Q 360 130 400 130 Q 440 130 520 200 Q 600 240 720 240"
+          stroke="#9b59b6" stroke-width="2.5" stroke-dasharray="5,3" fill="rgba(155,89,182,0.1)"/>
+    <text x="450" y="160" font-size="12" fill="#9b59b6" font-weight="bold">후보 모델 Q (가우시안)</text>
+
+    <!-- 라벨 -->
+    <text x="400" y="40" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">데이터 = 경험적 분포 P_S vs 모델 분포 Q</text>
+    <text x="400" y="60" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">"데이터를 분포로 보면 모델과의 KL을 잴 수 있다"</text>
+
+    <!-- 식 -->
+    <rect x="200" y="290" width="400" height="50" fill="#fdfdfd" stroke="#e67e22" stroke-dasharray="3,2" rx="6"/>
+    <text x="400" y="320" text-anchor="middle" font-size="13" font-family="SF Mono" fill="#2c3e50">P_S(x) = (1/5) · [ δ(x−x₁) + δ(x−x₂) + … + δ(x−x₅) ]</text>
+  </svg>
+  <div class="figure-caption">데이터 자체를 "각 점에 1/N씩 질량을 둔 이산 분포"로 본다. 그러면 데이터와 모델 사이의 차이를 KL로 측정할 수 있다.</div>
+</div>
+
+<details class="toggle-section">
+  <summary>📌 [개념 설명] 디랙 델타 함수 δ(x−a)란? <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p><strong>디랙 델타(Dirac delta)</strong> δ(x−a)는 확률 질량 전체를 오직 한 점 <code>x=a</code>에 모아 놓은 대상을 표현한다. 이름에는 ‘함수’가 붙지만, 엄밀하게는 보통 함수가 아니라 적분 안에서 작용하는 <strong>일반화 함수(distribution)</strong>다.</p>
+
+    <div class="formula-block">
+      x ≠ a에서는 δ(x−a) = 0<br><br>
+      ∫<sub>−∞</sub><sup>∞</sup> δ(x−a) dx = 1
+    </div>
+
+    <p>그림으로는 <code>x=a</code>에서 매우 높고 폭이 0인 화살표처럼 그린다. 중요한 것은 화살표의 높이가 아니라 <strong>전체 넓이(확률 질량)가 1</strong>이라는 점이다.</p>
+
+    <h3>선별 성질: 원하는 한 점의 값만 꺼낸다</h3>
+    <div class="formula-block">
+      ∫ f(x) δ(x−a) dx = f(a)
+    </div>
+    <p>δ(x−a)를 곱해 적분하면 다른 위치는 모두 사라지고 <code>x=a</code>에서의 값만 남는다. 그래서 디랙 델타는 연속적인 적분식 안에서 특정 데이터 점 하나를 선택하는 장치처럼 사용할 수 있다.</p>
+
+    <h3>그림 12에서 1/5 · δ(x−xᵢ)의 의미</h3>
+    <p><code>δ(x−xᵢ)</code> 하나는 데이터 점 <code>xᵢ</code>에 질량 1을 모은다. 여기에 <code>1/5</code>을 곱하면 그 점에 놓인 확률 질량이 1/5로 줄어든다.</p>
+
+    <div class="formula-block">
+      P<sub>S</sub>(x) = (1/5)[δ(x−x₁) + ··· + δ(x−x₅)]<br><br>
+      각 데이터 점의 확률 질량 = 1/5<br>
+      전체 질량 = 5 × (1/5) = 1
+    </div>
+
+    <div class="key">
+      그림의 주황색 화살표는 확률밀도의 실제 높이가 1/5이라는 뜻이 아니다. 각 화살표 아래에 모인 <strong>확률 질량, 즉 넓이가 1/5</strong>이라는 뜻이다.
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>표현</th><th>의미</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>δ(x−a)</td><td>한 점 a에 전체 질량 1을 집중</td></tr>
+        <tr><td>(1/5)δ(x−xᵢ)</td><td>데이터 점 xᵢ에 질량 1/5을 부여</td></tr>
+        <tr><td>P<sub>S</sub></td><td>관측된 5개 데이터에 동일한 확률을 준 경험적 분포</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>참고:</strong> 연속 공간에서는 디랙 델타 <code>δ(x−a)</code>를 사용한다. 이산적인 인덱스에서 두 값이 같은지를 나타낼 때는 보통 <strong>크로네커 델타</strong> <code>δᵢⱼ</code>를 사용하며, 둘은 역할은 비슷하지만 서로 다른 개념이다.</p>
+
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[50:45]</span>
+  <div class="english">"This is our distribution for the data. So this P_S is given. We fix this data distribution — empirical distribution — and then we want to find the best type, that is Q. We want to find the Q to be as close as possible to the empirical distribution using the KL divergence. In other words, we want to minimize the KL divergence with respect to Q. We want to find the best Q to minimize the KL divergence."</div>
+  <div class="korean">"이게 데이터의 분포예요. P_S가 주어진 거죠. 이 경험적 분포를 고정하고, 최적의 모델 Q를 찾고 싶어요. KL 발산을 써서 Q를 P_S에 최대한 가깝게. 즉 Q에 대해 KL 발산을 최소화하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 데이터 피팅의 통일된 표현 — "모델 분포 Q를 데이터의 경험적 분포 P_S에 가깝게 만든다". 회귀든 분류든 가우시안 피팅이든, 이 한 줄로 통합된다.</span>
+</div>
+
+<div class="key">
+ML 학습의 일반 원리:&nbsp; <code>argmin<sub>Q</sub> D( P<sub>S</sub> ‖ Q )</code>.&nbsp; 데이터 분포를 모델 분포에 맞춘다(아니, 그 반대) — 모델 Q를 데이터 P_S에 가깝게 만든다.
+</div>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. KL 최소화 ↔ 교차 엔트로피 최소화 <span class="timestamp">51:21</span></h2>
+
+<p>여기서 마지막 한 조각이 맞춰진다. 우리가 진짜 보고 싶은 양은 KL이지만, P_S가 고정되어 H(P_S)가 상수이므로 <strong>교차 엔트로피만 최소화하면 충분</strong>. 그리고 이 교차 엔트로피가 정확히 NLL의 평균 형태가 된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[51:21]</span>
+  <div class="english">"Minimize the distance between the data and the hypothesis. We want to move this hypothesis as close as possible to the empirical distribution, but we know that KL divergence is the summation of the cross-entropy loss minus the entropy. This is cross-entropy P_S, Q minus H(P_S). And then we want to minimize this over q. In this sense, this term is just a constant — there is no Q here. So minimizing the KL divergence is same as minimizing the cross-entropy."</div>
+  <div class="korean">"데이터와 가설 사이 거리를 최소화. 가설(모델)을 경험적 분포에 가깝게 옮기는 거예요. KL = 교차 엔트로피 − 엔트로피였죠. H(P_S, Q) − H(P_S). Q에 대해 최소화할 때 H(P_S)는 상수예요 — Q가 없으니까. 그래서 KL 최소화 = 교차 엔트로피 최소화."</div>
+  <span class="interpret">💬 풀어쓰면: ML 학습 알고리즘의 정당화. "왜 cross-entropy loss?" → "진짜로는 KL을 최소화하고 싶은데, H(P_S)가 상수라 무시 가능, 결국 cross-entropy만 신경쓰면 된다."</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (앞 슬라이드와 연결)</span>
+  <span class="timestamp-inline">[52:07 ~ 53:51]</span>
+  <span style="margin-left: 8px; background: #ecf0f1; color: #7f8c8d; padding: 1px 7px; border-radius: 3px; font-size: 0.75em; font-weight: 600; font-style: normal; vertical-align: middle;">p230(p239)</span>
+  <div class="english">"Minimizing the KL divergence means that we want to find the best hypothesis Q, the distribution nearest to the empirical distribution P_S. This is what we want to do, so we have to minimize this cross-entropy. So let's go back to the slides before that. We already know that, for regression, the maximum likelihood estimator under the Gaussian assumption — y = h(x) + ε, where ε follows a normal distribution — is the same as minimizing the MSE. In other words, it is the same as minimizing the residual sum of squares. So minimizing the negative log-likelihood is the same as minimizing the MSE. For classification or regression, we can link the negative log-likelihood to cross-entropy or MSE, and we can also link this NLL to the loss through the empirical distribution P_S."</div>
+  <div class="korean">"KL 발산을 최소화한다는 것은 경험적 분포 P_S와 가장 가까운 최적의 가설 분포 Q를 찾는다는 뜻이에요. 그러려면 교차 엔트로피를 최소화하면 됩니다. 이제 앞에서 보았던 슬라이드로 돌아가 봅시다. 회귀에서는 y = h(x) + ε이고 잡음 ε가 정규분포를 따른다고 가정했을 때, 최대우도추정이 MSE를 최소화하는 것과 같다는 사실을 이미 확인했죠. 다시 말해 잔차제곱합을 최소화하는 것입니다. 따라서 NLL 최소화는 MSE 최소화와 같습니다. 분류든 회귀든 NLL은 각각 교차 엔트로피나 MSE로 연결되고, 경험적 분포 P_S를 이용하면 이것을 일반적인 손실 함수의 평균으로도 연결할 수 있습니다."</div>
+  <span class="interpret">💬 풀어쓰면: 교수님은 여기서 새 개념을 하나 더 만드는 것이 아니라, 앞서 따로 배운 결과들을 한 줄로 이어 붙인다. <strong>가우시안 회귀의 NLL은 MSE</strong>, <strong>분류의 NLL은 교차 엔트로피</strong>이고, 둘 다 데이터별 손실을 평균 내어 최소화한다는 점에서 <strong>ERM</strong>의 같은 구조다.</span>
+</div>
+
+<div class="formula-block">
+  <strong>회귀 (Gaussian 가정)</strong><br>
+  −log Q(yᵢ|xᵢ) ∝ (yᵢ − h(xᵢ))²
+  &nbsp;→&nbsp; NLL 최소화 = MSE 최소화<br><br>
+  <strong>경험적 분포로 일반화</strong><br>
+  argmin<sub>Q</sub> D(P<sub>S</sub> ‖ Q)
+  = argmin<sub>Q</sub> H(P<sub>S</sub>,Q)
+  = argmin<sub>Q</sub> (1/N)Σᵢ[−log Q(xᵢ)]
+  = ERM
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: 학습 과정 — Q를 P_S로 끌어당기는 KL 최소화</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrPull" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#c0392b"/>
+      </marker>
+    </defs>
+
+    <!-- 단계 1: 초기 -->
+    <text x="150" y="40" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">초기 (큰 KL)</text>
+    <rect x="40" y="60" width="220" height="200" fill="#fdfdfd" stroke="#bdc3c7" rx="6"/>
+    <!-- 데이터 (P_S) -->
+    <circle cx="100" cy="220" r="4" fill="#e67e22"/>
+    <circle cx="130" cy="220" r="4" fill="#e67e22"/>
+    <circle cx="160" cy="220" r="4" fill="#e67e22"/>
+    <circle cx="190" cy="220" r="4" fill="#e67e22"/>
+    <circle cx="220" cy="220" r="4" fill="#e67e22"/>
+    <!-- Q (멀리 있음) -->
+    <path d="M 50 200 Q 80 200 100 180 Q 130 130 145 130 Q 160 130 190 180 Q 210 200 240 200"
+          stroke="#9b59b6" stroke-width="2" stroke-dasharray="3,2" fill="rgba(155,89,182,0.15)"/>
+    <text x="150" y="100" text-anchor="middle" font-size="11" fill="#9b59b6">Q</text>
+    <text x="150" y="245" text-anchor="middle" font-size="10" fill="#e67e22">데이터 P_S</text>
+    <text x="150" y="280" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">KL 큼</text>
+
+    <!-- 화살표 -->
+    <line x1="275" y1="160" x2="305" y2="160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrPull)"/>
+    <text x="290" y="150" text-anchor="middle" font-size="10" fill="#2c3e50">학습</text>
+
+    <!-- 단계 2: 중간 -->
+    <text x="425" y="40" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">학습 중</text>
+    <rect x="315" y="60" width="220" height="200" fill="#fdfdfd" stroke="#bdc3c7" rx="6"/>
+    <circle cx="375" cy="220" r="4" fill="#e67e22"/>
+    <circle cx="405" cy="220" r="4" fill="#e67e22"/>
+    <circle cx="435" cy="220" r="4" fill="#e67e22"/>
+    <circle cx="465" cy="220" r="4" fill="#e67e22"/>
+    <circle cx="495" cy="220" r="4" fill="#e67e22"/>
+    <path d="M 325 215 Q 360 215 390 190 Q 420 150 435 150 Q 450 150 480 190 Q 510 215 525 215"
+          stroke="#9b59b6" stroke-width="2" stroke-dasharray="3,2" fill="rgba(155,89,182,0.15)"/>
+    <text x="425" y="280" text-anchor="middle" font-size="11" fill="#e67e22" font-weight="bold">KL 줄어듬</text>
+
+    <line x1="550" y1="160" x2="580" y2="160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrPull)"/>
+
+    <!-- 단계 3: 수렴 -->
+    <text x="690" y="40" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">수렴 (KL 최소)</text>
+    <rect x="585" y="60" width="180" height="200" fill="#fdfdfd" stroke="#16a085" stroke-width="2" rx="6"/>
+    <circle cx="635" cy="218" r="4" fill="#e67e22"/>
+    <circle cx="660" cy="218" r="4" fill="#e67e22"/>
+    <circle cx="685" cy="218" r="4" fill="#e67e22"/>
+    <circle cx="710" cy="218" r="4" fill="#e67e22"/>
+    <circle cx="735" cy="218" r="4" fill="#e67e22"/>
+    <path d="M 595 215 Q 630 215 660 195 Q 685 175 685 175 Q 685 175 710 195 Q 740 215 755 215"
+          stroke="#16a085" stroke-width="2.5" fill="rgba(22,160,133,0.2)"/>
+    <text x="675" y="280" text-anchor="middle" font-size="11" fill="#16a085" font-weight="bold">Q ≈ P_S</text>
+  </svg>
+  <div class="figure-caption">학습은 모델 분포 Q를 데이터의 경험적 분포 P_S 쪽으로 끌어당기는 과정. KL은 그 "끌어당기는 양"을 측정한다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (유도)</span>
+  <span class="timestamp-inline">[53:51]</span>
+  <div class="english">"And then we plugging in P_S — this empirical distribution — here. Then the scale is some constant times the negative log likelihood. So I think this is the cross-entropy loss. Let me write down the cross-entropy loss P_S and Q is, by definition, the expected value, x sampled from empirical distribution, and we want to compute the log Q(x)."</div>
+  <div class="korean">"P_S를 대입하면 NLL의 상수배가 나와요. 이게 바로 교차 엔트로피 손실. 교차 엔트로피 H(P_S, Q)는 정의상 x ~ P_S에서 log Q(x)의 음수 기댓값. 그런데 P_S가 (1/N)·Σ δ이니까…"</div>
+  <span class="interpret">💬 풀어쓰면: 교차 엔트로피의 정의에 P_S를 대입하면 자연스럽게 (1/N)·Σ −log Q(xᵢ) — <strong>NLL의 평균</strong>이 나온다. 이게 ML 손실 함수의 정체.</span>
+</div>
+
+<div class="formula-block">
+  H(P<sub>S</sub>, Q) = − 𝔼<sub>x ~ P<sub>S</sub></sub> [ log Q(x) ]<br><br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = − (1/N) · Σᵢ₌₁ᴺ log Q(xᵢ)<br><br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = (1/N) · NLL(θ)
+</div>
+
+<div class="key">
+교차 엔트로피 손실 = NLL의 평균. 그리고 NLL 최소화 = MLE. 그래서 결국 <strong>MLE = CE 최소화 = KL 최소화 (P_S 고정)</strong>. 같은 동작의 세 가지 다른 이름.
+</div>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. Loss → Empirical Risk → ERM <span class="timestamp">54:38</span><small style="font-size: 0.5em; color: #7f8c8d; font-weight: 600; vertical-align: middle;">p230(p239)</small></h2>
+
+<p>마지막 일반화. 한 데이터 점의 손실을 <strong>loss function</strong>이라 부르고, 그것의 평균을 <strong>경험적 위험(empirical risk)</strong>, 그리고 그걸 최소화하는 학습 방법론을 <strong>경험적 위험 최소화(ERM, Empirical Risk Minimization)</strong>이라 한다. ML 전체를 관통하는 프레임.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[54:38]</span>
+  <div class="english">"So if you move this negation into here, this is just the mean value of this negative log Q(x). And here Q is our hypothesis. So we want to find the Q with this value, then we want to minimize this value for the data xᵢ. This is what we want to do. So sometimes this term is called the loss. This is called the loss and then you take the average of the loss, then we want to minimize the loss. This is for the empirical distribution. This is also called the empirical risk."</div>
+  <div class="korean">"마이너스를 안으로 넣으면 그냥 −log Q(xᵢ)의 평균이에요. Q가 우리 가설(모델). 그래서 데이터 xᵢ에 대해 이 값을 최소화하는 Q를 찾는 거죠. −log Q(xᵢ)를 <strong>loss</strong>라고 부르고, loss의 평균을 <strong>empirical risk</strong>라고 해요."</div>
+  <span class="interpret">💬 풀어쓰면: 용어 정리. loss는 "한 샘플당 손실", risk는 "전체 평균 손실". 'empirical'이 붙는 이유는 진짜 데이터 분포의 위험이 아니라 <em>관측된 데이터로 추정한</em> 위험이기 때문.</span>
+</div>
+
+<div class="formula-block">
+  ℓ(xᵢ) = − log Q(xᵢ; θ) &nbsp;&nbsp; ← &nbsp; 한 샘플의 loss<br><br>
+  R̂<sub>S</sub>(θ) = (1/N) · Σᵢ ℓ(xᵢ) &nbsp;&nbsp; ← &nbsp; empirical risk<br><br>
+  θ̂ = argmin<sub>θ</sub> R̂<sub>S</sub>(θ) &nbsp;&nbsp; ← &nbsp; ERM
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: ERM 흐름도 — Data → Loss → Risk → Minimize</div>
+  <svg viewBox="0 0 800 260">
+    <defs>
+      <marker id="arrERM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- ① Data -->
+    <rect x="30" y="80" width="140" height="100" fill="#3498db" rx="8"/>
+    <text x="100" y="115" text-anchor="middle" fill="white" font-weight="bold" font-size="14">① Data</text>
+    <text x="100" y="140" text-anchor="middle" fill="#eaf2f8" font-size="12">𝒟 = {x₁, …, xₙ}</text>
+    <text x="100" y="160" text-anchor="middle" fill="#eaf2f8" font-size="11">i.i.d. from P</text>
+
+    <line x1="175" y1="130" x2="210" y2="130" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrERM)"/>
+
+    <!-- ② Loss -->
+    <rect x="215" y="80" width="160" height="100" fill="#9b59b6" rx="8"/>
+    <text x="295" y="115" text-anchor="middle" fill="white" font-weight="bold" font-size="14">② Loss</text>
+    <text x="295" y="140" text-anchor="middle" fill="#f4ecf7" font-size="12">ℓ(xᵢ) = −log Q(xᵢ; θ)</text>
+    <text x="295" y="160" text-anchor="middle" fill="#f4ecf7" font-size="11">샘플당 손실</text>
+
+    <line x1="380" y1="130" x2="415" y2="130" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrERM)"/>
+
+    <!-- ③ Empirical Risk -->
+    <rect x="420" y="80" width="170" height="100" fill="#e67e22" rx="8"/>
+    <text x="505" y="115" text-anchor="middle" fill="white" font-weight="bold" font-size="14">③ Empirical Risk</text>
+    <text x="505" y="140" text-anchor="middle" fill="#fdebd0" font-size="12">R̂(θ) = (1/N)·Σ ℓ(xᵢ)</text>
+    <text x="505" y="160" text-anchor="middle" fill="#fdebd0" font-size="11">평균 손실</text>
+
+    <line x1="595" y1="130" x2="630" y2="130" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrERM)"/>
+
+    <!-- ④ Minimize -->
+    <rect x="635" y="80" width="140" height="100" fill="#27ae60" rx="8"/>
+    <text x="705" y="115" text-anchor="middle" fill="white" font-weight="bold" font-size="14">④ Minimize</text>
+    <text x="705" y="140" text-anchor="middle" fill="#d1f2eb" font-size="12">θ̂ = argmin R̂(θ)</text>
+    <text x="705" y="160" text-anchor="middle" fill="#d1f2eb" font-size="11">ERM</text>
+
+    <!-- 상단: 통합 라벨 -->
+    <text x="400" y="40" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">ERM — Empirical Risk Minimization</text>
+    <text x="400" y="60" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">머신러닝 학습의 통일된 프레임</text>
+
+    <!-- 하단: 예시 -->
+    <rect x="80" y="210" width="640" height="40" fill="#fff3cd" stroke="#ffc107" rx="6"/>
+    <text x="400" y="232" text-anchor="middle" font-size="12" fill="#2c3e50">예시:&nbsp;&nbsp; 회귀 → ℓ = (yᵢ − h(xᵢ))² &nbsp;|&nbsp; 분류 → ℓ = −log h(xᵢ)<tspan baseline-shift="sub" font-size="9">yᵢ</tspan> &nbsp;|&nbsp; 일반 → ℓ = −log Q(xᵢ)</text>
+  </svg>
+  <div class="figure-caption">데이터 → 손실 → 위험 → 최소화. 회귀·분류·동전 던지기·가우시안 피팅 모두 이 한 프레임의 인스턴스다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[55:42]</span>
+  <div class="english">"Minimizing this empirical risk is also called empirical risk minimization. This is the basis of the machine learning. We want to minimize the empirical risk which is the expected value of the loss, average of the loss, and loss is just a negative log Q(xᵢ). So we link all the things here."</div>
+  <div class="korean">"이 경험적 위험을 최소화하는 걸 ERM(empirical risk minimization)이라 부르고, 머신러닝의 기초예요. loss는 −log Q(xᵢ), 그 평균이 risk, 그걸 최소화하는 게 ERM. 모든 게 여기서 연결돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 이 한 문장이 강의의 클라이맥스. NLL, MSE, CE, KL, MLE — 이 모든 개념이 ERM이라는 하나의 프레임에 정확히 맞물린다. ML 알고리즘 설계의 출발점.</span>
+</div>
+
+<h3>📎 한 번 더 정리 — 일반 손실 함수 ℓ 표기 도입 <span class="timestamp">59:41</span></h3>
+
+<p>교수님은 같은 결론을 강의 막바지에 <strong>한 번 더</strong> 짚는다. 이번엔 NLL을 한 항씩 떼어내 일반 손실 함수 <strong>ℓ(loss function)</strong> 기호로 다시 쓰는데, 여기서 비로소 추상적이던 <code>−log Q(xᵢ)</code>가 <strong>과제별로 어떤 구체적 손실</strong>이 되는지가 못박힌다. 앞 섹션들(2번 회귀→MSE, 4번 분류→CE)에서 따로따로 유도했던 손실들이 'ℓ'이라는 한 기호 아래 통합되는 장면이다.</p>
+
+<details class="toggle-section">
+  <summary>🧭 [전체 흐름] 한 장으로 보는 NLL → ML → MSE·CE → KL → ERM (교수님 칠판 정리) <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>강의 막바지(55:42~58:49)에 교수님은 <em>"Let me summarize this again"</em> 하면서 칠판에 <strong>지금까지 배운 모든 개념을 잇는 지도</strong>를 그린다. 따로 배운 NLL·MLE·MSE·CE·KL·ERM이 사실 <strong>같은 한 줄</strong>이라는 걸 화살표로 보여주는 그림이다. <strong>왼쪽 위 → 오른쪽/아래</strong>로 따라 읽으면 된다.</p>
+
+    <p style="background:#f8f9fa; border:1px dashed #bdc3c7; border-radius:6px; padding:10px 14px;">🎨 <strong>필기 색 의미:</strong> <span style="background:#fff59d; padding:0 5px; border-radius:3px;">노랑</span> = 데이터 한 개당 항(−log) · <span style="background:#fad7b0; padding:0 5px; border-radius:3px;">주황</span> = 손실 함수 ℓ(zᵢ) · <span style="color:#c0392b; font-weight:bold;">빨강 P<sub>S</sub></span> = data(경험분포) · <span style="color:#8e44ad; font-weight:bold;">보라 q</span> = hypothesis(가설)</p>
+
+    <h3>① 출발 — NLL을 "한 샘플씩" 쪼갠다 (좌상단, <span style="background:#fff59d; padding:0 4px; border-radius:3px;">노란 강조</span>)</h3>
+    <div class="formula-block">
+      zᵢ = (xᵢ, yᵢ)&nbsp;&nbsp;←&nbsp; 데이터 한 개<br><br>
+      − log P(E | H) = Σᵢ₌₁ⁿ [ − log P(zᵢ | H) ]
+    </div>
+    <p>데이터 전체 E의 음의 로그가능도를, i.i.d. 가정으로 <strong>샘플 하나하나의 −log P(zᵢ|H)의 합</strong>으로 분해한다. 노란 강조 친 <code>−log P(zᵢ|H)</code>가 "샘플당 한 항" — 이게 뒤에서 손실 ℓ의 원형이 된다.</p>
+
+    <h3>② 그 최소화 = 최대우도(ML)</h3>
+    <div class="formula-block">
+      min<sub>h</sub> NLL(h) = max<sub>h</sub> Lik(h)&nbsp;&nbsp;(= Maximum Likelihood, ML)
+    </div>
+    <div class="prof-quote">
+      <span class="label">교수님 말씀</span>
+      <span class="timestamp-inline">[56:28]</span>
+      <div class="english">"Minimizing the negative log-likelihood is the same as maximizing the likelihood."</div>
+      <div class="korean">"음의 로그가능도를 최소화하는 건 가능도를 최대화하는 것과 같아요."</div>
+    </div>
+
+    <h3>③ 두 갈래로 갈라짐 — 회귀=MSE / 분류=CE (우상단, <span style="background:#fad7b0; padding:0 4px; border-radius:3px;">주황 강조</span>)</h3>
+    <div class="formula-block">
+      <strong>회귀 (regression)</strong>:&nbsp; min<sub>h</sub> MSE(h),&nbsp;&nbsp; ℓ(zᵢ) = (yᵢ − h(xᵢ))²<br><br>
+      <strong>분류 (classification)</strong>:&nbsp; min<sub>h</sub> CE(h),&nbsp;&nbsp; ℓ(zᵢ) = − log [h(xᵢ)]<sub>yᵢ</sub>
+    </div>
+    <div class="prof-quote">
+      <span class="label">교수님 말씀</span>
+      <span class="timestamp-inline">[56:48]</span>
+      <div class="english">"This is minimizing MSE for the regression. This is minimizing cross-entropy for the classification."</div>
+      <div class="korean">"회귀에서는 MSE 최소화, 분류에서는 교차 엔트로피 최소화예요."</div>
+    </div>
+    <p>같은 NLL이 <strong>분포 가정에 따라</strong> 회귀=MSE, 분류=CE로 갈라진다. 주황으로 친 두 박스가 각 과제의 손실 함수 ℓ(zᵢ). 특히 분류의 <code>[h(xᵢ)]<sub>yᵢ</sub></code>는 모델이 낸 확률벡터에서 <strong>정답 클래스 yᵢ 자리의 값만</strong> 꺼낸 것(5번 섹션의 지시 벡터 eᵢ 트릭).</p>
+
+    <h3>④ 같은 이야기를 "분포 사이 거리"로 — KL (좌하단)</h3>
+    <div class="formula-block">
+      min<sub>q</sub> KL(<span style="color:#c0392b; font-weight:bold;">P<sub>S</sub></span> ‖ <span style="color:#8e44ad; font-weight:bold;">q</span>)&nbsp;&nbsp;[ <span style="color:#c0392b;">P<sub>S</sub> = data</span>, &nbsp;<span style="color:#8e44ad;">q = hypothesis</span> ]<br><br>
+      = min<sub>q</sub> CE(P<sub>S</sub>, q)<br><br>
+      = min<sub>q</sub> 𝔼<sub>z ~ P<sub>S</sub></sub>[ − log q(z) ]<br><br>
+      = min<sub>q</sub> (1/n) Σᵢ₌₁ⁿ [ − log q(zᵢ) ]
+    </div>
+    <div class="prof-quote">
+      <span class="label">교수님 말씀</span>
+      <span class="timestamp-inline">[57:44]</span>
+      <div class="english">"It's the same as minimizing the cross-entropy CE(P_S, q) — the same as minimizing, over q, the expectation of −log q(z), where z is sampled from P_S."</div>
+      <div class="korean">"이건 교차 엔트로피 CE(P_S, q) 최소화와 같고, z를 P_S에서 뽑았을 때 −log q(z)의 기댓값을 q에 대해 최소화하는 것과 같아요."</div>
+    </div>
+    <p>빨강 동그라미 <code>P<sub>S</sub></code>는 <strong>데이터(경험분포)</strong>, 보라 동그라미 <code>q</code>는 <strong>가설(모델)</strong>. KL 최소화 = CE 최소화 = 기댓값 형태 = (1/n)·합. 여기서도 노란 강조 <code>−log q(zᵢ)</code>가 다시 "샘플당 한 항"으로 등장 — ①의 −log P(zᵢ|H)와 정확히 같은 것이다.</p>
+
+    <h3>⑤ 일반화 — ℓ(zᵢ)와 경험적 위험 최소화(ERM) (우하단, <span style="background:#fad7b0; padding:0 4px; border-radius:3px;">주황</span>)</h3>
+    <div class="formula-block">
+      ℓ(zᵢ) = − log q(zᵢ)&nbsp;&nbsp;←&nbsp; loss function (손실 함수)<br><br>
+      (1/n) Σᵢ ℓ(zᵢ)&nbsp;&nbsp;←&nbsp; Empirical Risk (경험적 위험)<br><br>
+      min<sub>q</sub> (1/n) Σᵢ ℓ(zᵢ)&nbsp;&nbsp;←&nbsp; <strong>Empirical Risk Minimization (ERM)</strong>
+    </div>
+    <p>샘플당 항 <code>−log q(zᵢ)</code>를 일반 기호 <strong>ℓ(zᵢ)</strong>로 추상화하면, 그 평균이 경험적 위험, 그걸 최소화하는 게 ERM. ③에서 본 <code>(yᵢ−h(xᵢ))²</code>(회귀)와 <code>−log[h(xᵢ)]<sub>yᵢ</sub></code>(분류)가 바로 ℓ의 두 구체 사례다. <em>(ℓ·ERM의 자세한 정의는 아래 [59:41]·[01:00:53] 인용 참고.)</em></p>
+
+    <div class="key">
+      <strong>한 줄 요약:</strong>&nbsp; NLL 최소화 = 우도 최대화(ML) = (회귀 MSE / 분류 CE) 최소화 = CE(P<sub>S</sub>, q) 최소화 = KL(P<sub>S</sub> ‖ q) 최소화 = (1/n)Σ ℓ(zᵢ) 최소화 = <strong>ERM</strong>.&nbsp; 칠판의 화살표가 가리키는 건 전부 <strong>같은 동작의 다른 이름</strong>이다.
+    </div>
+
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (두 번째 정리)</span>
+  <span class="timestamp-inline">[59:41]</span>
+  <div class="english">"So we are going to use another notation for this — we use ℓ(yᵢ), and this is called the loss function. We take the average of the loss function; this is called the empirical risk. We want to minimize it, so it is called empirical risk minimization — ERM. So for the regression, this loss function was the squared error, (yᵢ − h(xᵢ))². And for the classification, ℓ was minus log Q of the yᵢ-th class."</div>
+  <div class="korean">"이번엔 다른 표기를 쓸게요 — ℓ(yᵢ), 이걸 <strong>손실 함수(loss function)</strong>라고 불러요. 손실 함수의 평균이 <strong>경험적 위험(empirical risk)</strong>, 그걸 최소화하는 게 <strong>ERM</strong>. 회귀에서 이 손실 함수는 제곱오차 (yᵢ − h(xᵢ))²였고, 분류에서는 ℓ이 −log Q (참 클래스 yᵢ의 예측 확률에 −log)였죠."</div>
+  <span class="interpret">💬 풀어쓰면: 13~14번에서 일반형 ℓ(xᵢ) = −log Q(xᵢ)로 적었던 손실이, 과제에 따라 <strong>회귀 = 제곱오차</strong>, <strong>분류 = 교차엔트로피</strong>로 구체화된다. 즉 "분포 가정 → NLL → ℓ"의 마지막 단계에서 손실의 실제 모습이 결정된다.</span>
+</div>
+
+<div class="formula-block">
+  <strong>회귀</strong>&nbsp; ℓ(xᵢ) = (yᵢ − h(xᵢ))²&nbsp;&nbsp;→&nbsp;&nbsp; R̂(θ) = (1/N)·Σᵢ (yᵢ − h(xᵢ))²&nbsp; = &nbsp;<strong>MSE</strong><br><br>
+  <strong>분류</strong>&nbsp; ℓ(xᵢ) = − log Q<sub>yᵢ</sub>(xᵢ)&nbsp;&nbsp;→&nbsp;&nbsp; R̂(θ) = (1/N)·Σᵢ [− log Q<sub>yᵢ</sub>(xᵢ)]&nbsp; = &nbsp;<strong>Cross-Entropy</strong><br><br>
+  <strong>일반</strong>&nbsp; ℓ(xᵢ) = 임의의 손실&nbsp;&nbsp;→&nbsp;&nbsp; R̂(θ) = (1/N)·Σᵢ ℓ(xᵢ)&nbsp;&nbsp;→&nbsp; argmin<sub>θ</sub> R̂(θ) = <strong>ERM</strong>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (ERM의 일반성)</span>
+  <span class="timestamp-inline">[01:00:53]</span>
+  <div class="english">"And you can pick any loss function and then you minimize it to find the best hypothesis. But for the regression, we use the squared. For the classification, we use this so-called cross-entropy loss. We link all these concepts."</div>
+  <div class="korean">"사실 손실 함수는 <strong>아무거나 골라서 최소화</strong>해도 돼요 — 그렇게 최적 가설을 찾는 거죠. 다만 회귀에는 제곱오차를, 분류에는 이른바 교차엔트로피 손실을 쓸 뿐. 이 개념들을 전부 하나로 연결한 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: ERM의 진짜 힘. 손실 함수는 NLL에서 '유도'되지만, 일단 ERM 틀에 들어오면 ℓ을 <strong>자유롭게 설계</strong>할 수 있는 일반 프레임이 된다. 제곱오차·교차엔트로피는 그중 NLL에서 자연히 떨어진 두 특수 사례일 뿐.</span>
+</div>
+
+<div class="example">
+ℓ을 NLL에서 유도하면 회귀=제곱오차·분류=교차엔트로피가 나오지만, ERM 자체는 <strong>ℓ을 자유롭게 고를 수 있는 일반 틀</strong>이다. 예컨대 이상치에 둔감한 <strong>MAE</strong>(|yᵢ − h(xᵢ)|)나 SVM의 <strong>hinge loss</strong>도 "ℓ을 정하고 → 평균을 최소화"하는 같은 ERM 프레임의 인스턴스다. 손실을 무엇으로 두느냐가 곧 "어떤 학습을 할 것인가"를 결정한다.
+</div>
+
+<div class="key">
+ERM은 머신러닝 학습 알고리즘 거의 전부를 포괄하는 메타 프레임. <strong>"손실 함수를 정하고 → 평균을 최소화"</strong>가 모든 학습의 기본 골격이다.
+</div>
+
+<div class="warning">
+ERM은 "관측 데이터에서의 risk"를 최소화하므로 과적합(overfitting)에 취약. 진짜로 최소화하고 싶은 건 <em>true risk</em> 𝔼<sub>x~P</sub>[ℓ(x)]지만, 관측되지 않는 분포 P를 직접 알 수 없으니 P_S로 근사할 뿐. 정규화·검증은 이 갭을 보정하기 위함이다.
+</div>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="sec15">15. 전체 흐름 정리 — 동전·가우시안·회귀·분류 <span class="timestamp">56:28</span></h2>
+
+<p>강의 후반 10분은 이번 학기 중간고사 이후 다룬 4가지 문제를 ERM 관점에서 통일적으로 정리한다. 모든 문제가 <strong>NLL → MLE → 적절한 손실 함수 → ERM</strong>의 같은 구조를 따른다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[01:00:53]</span>
+  <div class="english">"For the remaining 10 minutes, I'd like to summarize all the topics we've learned after the literal exam. First we learned about these two — these two: we want to find the best hypothesis. The hypothesis was a scalar or vectors, and for these two, the hypothesis was function. Start from the coin tossing problem."</div>
+  <div class="korean">"남은 10분간 중간고사 이후 배운 모든 주제를 정리할게요. 먼저 두 가지 — 가설이 스칼라/벡터인 경우와 가설이 함수인 경우. 동전 던지기 문제부터 시작."</div>
+  <span class="interpret">💬 풀어쓰면: 이번 학기 후반 4가지 문제(동전, 가우시안 피팅, 회귀, 분류)를 한 자리에 놓고 비교. 각각의 데이터 타입, 분포 가정, NLL이 어떻게 다른 손실 함수로 환원되는지를 표로 정리해보면 좋다.</span>
+</div>
+
+<table>
+  <tr>
+    <th>문제</th>
+    <th>데이터 타입</th>
+    <th>가설 종류</th>
+    <th>분포 가정</th>
+    <th>NLL의 정체</th>
+    <th>MLE 해</th>
+  </tr>
+  <tr>
+    <td><strong>① 동전 던지기</strong></td>
+    <td>이산 (H/T)</td>
+    <td>스칼라 θ ∈ [0,1]</td>
+    <td>Bernoulli (Categorical)</td>
+    <td>Cross-entropy</td>
+    <td>θ̂ = k/N</td>
+  </tr>
+  <tr>
+    <td><strong>② Gaussian 피팅</strong></td>
+    <td>연속 (ℝ)</td>
+    <td>벡터 (μ, σ²)</td>
+    <td>Gaussian</td>
+    <td>MSE</td>
+    <td>μ̂ = ȳ</td>
+  </tr>
+  <tr>
+    <td><strong>③ 회귀</strong></td>
+    <td>(x, y), y ∈ ℝ</td>
+    <td>함수 h: ℝᴰ → ℝ</td>
+    <td>y|x ~ 𝒩(h(x), σ²)</td>
+    <td>MSE</td>
+    <td>편미분=0 풀이</td>
+  </tr>
+  <tr>
+    <td><strong>④ 분류</strong></td>
+    <td>(x, y), y ∈ {1,…,C}</td>
+    <td>함수 h: ℝᴰ → [0,1]ᶜ</td>
+    <td>y|x ~ Categorical(h(x))</td>
+    <td>Cross-entropy</td>
+    <td>편미분=0 풀이</td>
+  </tr>
+</table>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 15: 4가지 문제의 통합 관계도 — NLL → MLE → ERM</div>
+  <svg viewBox="0 0 800 460">
+    <defs>
+      <marker id="arrUni" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- 중앙 NLL -->
+    <rect x="320" y="200" width="160" height="60" fill="#2c3e50" rx="8"/>
+    <text x="400" y="225" text-anchor="middle" fill="white" font-weight="bold" font-size="14">NLL</text>
+    <text x="400" y="248" text-anchor="middle" fill="#ecf0f1" font-size="11">−Σ log P(yᵢ|xᵢ; θ)</text>
+
+    <!-- 4가지 문제 (4코너) -->
+
+    <!-- ① 동전 (좌상) -->
+    <rect x="40" y="40" width="180" height="100" fill="#3498db" rx="8"/>
+    <text x="130" y="65" text-anchor="middle" fill="white" font-weight="bold" font-size="13">① 동전 던지기</text>
+    <text x="130" y="88" text-anchor="middle" fill="#eaf2f8" font-size="11">y ∈ {H, T}</text>
+    <text x="130" y="105" text-anchor="middle" fill="#eaf2f8" font-size="11">Bernoulli(θ)</text>
+    <text x="130" y="125" text-anchor="middle" fill="white" font-weight="bold" font-size="11">→ Cross-entropy</text>
+
+    <!-- ② Gauss 피팅 (우상) -->
+    <rect x="580" y="40" width="180" height="100" fill="#9b59b6" rx="8"/>
+    <text x="670" y="65" text-anchor="middle" fill="white" font-weight="bold" font-size="13">② Gauss 피팅</text>
+    <text x="670" y="88" text-anchor="middle" fill="#f4ecf7" font-size="11">y ∈ ℝ</text>
+    <text x="670" y="105" text-anchor="middle" fill="#f4ecf7" font-size="11">𝒩(μ, σ²)</text>
+    <text x="670" y="125" text-anchor="middle" fill="white" font-weight="bold" font-size="11">→ MSE</text>
+
+    <!-- ③ 회귀 (좌하) -->
+    <rect x="40" y="320" width="180" height="100" fill="#e67e22" rx="8"/>
+    <text x="130" y="345" text-anchor="middle" fill="white" font-weight="bold" font-size="13">③ 회귀</text>
+    <text x="130" y="368" text-anchor="middle" fill="#fdebd0" font-size="11">(x, y), y ∈ ℝ</text>
+    <text x="130" y="385" text-anchor="middle" fill="#fdebd0" font-size="11">y|x ~ 𝒩(h(x), σ²)</text>
+    <text x="130" y="405" text-anchor="middle" fill="white" font-weight="bold" font-size="11">→ MSE</text>
+
+    <!-- ④ 분류 (우하) -->
+    <rect x="580" y="320" width="180" height="100" fill="#27ae60" rx="8"/>
+    <text x="670" y="345" text-anchor="middle" fill="white" font-weight="bold" font-size="13">④ 분류</text>
+    <text x="670" y="368" text-anchor="middle" fill="#d1f2eb" font-size="11">(x, y), y ∈ {1,…,C}</text>
+    <text x="670" y="385" text-anchor="middle" fill="#d1f2eb" font-size="11">y|x ~ Cat(h(x))</text>
+    <text x="670" y="405" text-anchor="middle" fill="white" font-weight="bold" font-size="11">→ Cross-entropy</text>
+
+    <!-- 화살표들 모두 중앙으로 -->
+    <line x1="220" y1="120" x2="320" y2="210" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrUni)"/>
+    <line x1="580" y1="120" x2="480" y2="210" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrUni)"/>
+    <line x1="220" y1="340" x2="320" y2="250" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrUni)"/>
+    <line x1="580" y1="340" x2="480" y2="250" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrUni)"/>
+
+    <!-- 중앙 아래로: ERM -->
+    <line x1="400" y1="265" x2="400" y2="300" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrUni)"/>
+    <text x="430" y="285" font-size="11" fill="#2c3e50">argmin</text>
+    <!-- (지워서 ERM 박스를 안 그리도록 — 아래 텍스트로 표시)  -->
+  </svg>
+  <div class="figure-caption">4가지 문제 모두 똑같이 NLL로 시작 → 분포 가정에 따라 손실 함수가 갈라짐 → 최종적으로 ERM 하나의 프레임에 통합.</div>
+</div>
+
+<h3>📜 네 문제를 하나씩 — 교수님 정리 전문 (01:01:55 ~ 01:06:40)</h3>
+<p>위 표를 교수님이 말로 풀어 설명한 부분이다. <strong>동전 → 가우시안 피팅 → 회귀 → 분류</strong> 순서로 각 문제의 데이터·가설·분포 가정·NLL을 짚는다. 아래는 녹취 전문(영어 원문 + 한국어 + 풀이)을 시간 순서대로 옮긴 것.</p>
+
+<div class="prof-quote">
+  <span class="label">① 동전 던지기</span>
+  <span class="timestamp-inline">[01:01:55]</span>
+  <div class="english">"Let's start from the coin tossing problem. Our data was just head-or-tail data, which was discrete. Then our hypothesis was that each sample yᵢ follows the Bernoulli distribution with the parameter θ, i.i.d. So we want to find the best θ in the interval from 0 to 1. And actually, in this case, the negative log-likelihood was also cross-entropy — I didn't emphasize this before, but it is the same as cross-entropy. Do you remember the log-likelihood equation? It was this one."</div>
+  <div class="korean">"동전 던지기 문제부터 시작합시다. 데이터는 그냥 앞/뒤(head/tail), 이산이었죠. 가설은 각 표본 yᵢ가 모수 θ를 갖는 베르누이 분포를 i.i.d.로 따른다는 것. 그래서 0~1 구간에서 최적의 θ를 찾으려 했어요. 사실 이 경우에도 NLL이 교차 엔트로피였어요 — 강조 안 했지만 cross-entropy와 같습니다. 로그가능도 식 기억나죠? 이거였어요."</div>
+  <span class="interpret">💬 풀어쓰면: 동전 = 가장 단순한 분류(이산, 클래스 2개). 베르누이는 클래스가 2개인 카테고리컬의 특수형이라, 동전의 NLL도 결국 <strong>교차 엔트로피</strong>다(4번 섹션 CE의 2-클래스 버전).</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">① 동전 — 식·prior·MLE</span>
+  <span class="timestamp-inline">[01:02:42]</span>
+  <div class="english">"...minus [ k log θ + (n − k) log(1 − θ) ]. Do you remember this? This is the same as cross-entropy. And you may consider some prior distribution — like this, or like this. This is a soft prior; this is a hard prior. With this hard prior, you cannot have the best hypothesis outside of the interval — say, from 0.4 to 0.6. If you use maximum likelihood estimation, your θ̂ is k over n."</div>
+  <div class="korean">"…−[ k log θ + (n − k) log(1 − θ) ]. 기억나죠? 이게 교차 엔트로피와 같아요. 그리고 사전분포(prior)를 둘 수 있는데 — 이렇게(소프트) 또는 이렇게(하드). 하드 프라이어를 쓰면 예컨대 0.4~0.6 구간 밖에서는 최적 가설을 가질 수 없게 돼요. 최대우도추정(MLE)을 쓰면 θ̂ = k/n."</div>
+  <span class="interpret">💬 풀어쓰면: prior는 답의 범위를 제한하는 장치 — <strong>soft</strong>(완만한 선호) vs <strong>hard</strong>(범위 밖 금지). MLE는 prior가 없는(또는 평평한) 경우로, 답이 그냥 관측된 앞면 비율 k/n이 된다.</span>
+</div>
+
+<div class="formula-block">
+  로그가능도:&nbsp; log L(θ) = k · log θ + (n − k) · log(1 − θ)<br><br>
+  MLE:&nbsp; θ̂ = k / n&nbsp;&nbsp;(관측된 앞면 비율)
+</div>
+
+<div class="prof-quote">
+  <span class="label">② 가우시안 피팅 — 전환</span>
+  <span class="timestamp-inline">[01:03:31]</span>
+  <div class="english">"This is for the coin tossing problem. And for the Gaussian data fitting, our data yᵢ is just the real numbers — they are real numbers, so they are continuous. And our hypothesis was that our data are all from the normal distribution and they are i.i.d., and we want to find the best μ and σ². Actually the negative log likelihood was MSE here."</div>
+  <div class="korean">"이게 동전 던지기 문제고, 가우시안 데이터 피팅에서는 yᵢ가 실수예요 — 연속이죠. 가설은 데이터가 정규분포에서 i.i.d.로 왔다는 것, 최적 μ와 σ²를 찾는 거. NLL은 결국 MSE였어요."</div>
+  <span class="interpret">💬 풀어쓰면: 동전(이산 → CE), 가우시안 피팅(연속 → MSE), 회귀(함수 + 연속 → MSE), 분류(함수 + 이산 → CE). <strong>"연속이면 MSE, 이산이면 CE"</strong>가 핵심 규칙.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">② 가우시안 — NLL이 MSE가 되는 이유</span>
+  <span class="timestamp-inline">[01:04:06]</span>
+  <div class="english">"...the [negative] log-likelihood is cross-entropy for the discrete case, and this is the same as the function case. So to find the best μ — only μ — you want to find μ. Our equation was as follows. This is because of the property of the normal distribution: there are three pieces — the exponential, the negation (from the negative log), and the square. Because of the negative log, the negation and the exponential cancel out, and we only have the square here. So it is mean squared error. And you may consider something like a prior."</div>
+  <div class="korean">"…이산일 때는 NLL이 교차 엔트로피, 연속(함수)일 때도 같은 흐름이에요. 그래서 최적 μ만 찾으면 됩니다. 식은 다음과 같았죠. 이건 정규분포의 성질 덕분인데 — 세 조각이 있어요: 지수함수(exp), (음의 로그에서 오는) 음수화, 제곱. 음의 로그를 취하면 음수화와 지수가 상쇄되고 제곱만 남아요. 그래서 평균제곱오차(MSE)가 됩니다. 여기에도 prior를 둘 수 있고요."</div>
+  <span class="interpret">💬 풀어쓰면: 가우시안 NLL이 MSE가 되는 핵심 메커니즘. 정규분포 pdf ∝ exp(−(y−μ)²/2σ²)에 −log를 씌우면 <strong>exp ↔ log가 상쇄</strong>되고 제곱항 (y−μ)²만 남는다 → MSE.</span>
+</div>
+
+<div class="formula-block">
+  − log 𝒩(y; μ, σ²) = (y − μ)² / (2σ²) + const<br><br>
+  ⇒ NLL = (1 / 2σ²) · Σᵢ (yᵢ − μ)² + const&nbsp;&nbsp;∝&nbsp;&nbsp;MSE<br><br>
+  μ̂ = ȳ&nbsp;&nbsp;(표본평균)
+</div>
+
+<div class="prof-quote">
+  <span class="label">②→③ MLE=표본평균, 회귀 도입</span>
+  <span class="timestamp-inline">[01:04:56]</span>
+  <div class="english">"And the maximum likelihood estimator was just the sample mean of y. This is for the Gaussian data fitting. And for the regression, the example was house-pricing data. We are given (xᵢ, yᵢ), a set of pairs, and yᵢ is on the real line — same as the Gaussian case. So it's continuous, and yᵢ given xᵢ follows the Gaussian distribution. Then we want to find the best h. Here the hypothesis is a function — not a scalar value or a vector — and it's the continuous case."</div>
+  <div class="korean">"가우시안 피팅에서 MLE는 그냥 y의 표본평균이었어요(μ̂ = ȳ). 회귀에서는 예시가 집값 데이터였죠. (xᵢ, yᵢ) 쌍이 주어지고 yᵢ는 실수 — 가우시안과 같아요. 연속이고 yᵢ|xᵢ가 정규분포를 따른다고 봐요. 그래서 최적 h를 찾는데, 여기서 가설은 스칼라/벡터가 아니라 함수예요(연속)."</div>
+  <span class="interpret">💬 풀어쓰면: 회귀는 가우시안 피팅의 확장 — 평균 μ를 <strong>상수가 아니라 입력 x의 함수 h(x)</strong>로 둔 것. 그래서 가설이 "함수"가 된다. 데이터는 여전히 연속 → NLL = MSE.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">③ 회귀 — 선형 함수라는 하드 prior</span>
+  <span class="timestamp-inline">[01:05:47]</span>
+  <div class="english">"Our negative log-likelihood is MSE. So the equation is the same, up to some constant. Then we may consider some prior here — what kind of prior can we consider? We may consider a hard prior; for example, we may only consider linear functions. In that case it is somewhat similar to the hard prior in the previous case. So h is any function in general, but we consider the constrained set of linear functions."</div>
+  <div class="korean">"회귀의 NLL은 MSE예요. 식은 상수배 차이로 동일하죠. 여기서도 prior를 둘 수 있는데, 어떤 prior가 가능할까요? 하드 프라이어 — 예를 들어 '오직 선형 함수만' 고려하는 것. 그러면 앞(동전) 사례의 하드 프라이어와 비슷해져요. h는 원래 임의의 함수지만, 우리는 선형 함수라는 제약된 집합만 고려하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: "선형 함수만 쓴다"는 가정 = 가설 공간에 대한 <strong>하드 prior</strong>. h를 ax+b 꼴로 제한하는 것은 "그 밖은 확률 0"인 하드 prior와 같은 역할(첫 이미지의 h<sub>a,b</sub>: x ↦ ax+b가 바로 이 제약).</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">④ 분류 — Iris, 카테고리컬, CE</span>
+  <span class="timestamp-inline">[01:06:40]</span>
+  <div class="english">"Lastly, for the classification, we have an example of Iris data. There are three classes, so yᵢ is a label — this is just a notation, from 1, 2, ... to C. So our y is discrete, so the conditional distribution is the categorical distribution. So our h is from x to [0,1]ᶜ. So our negative log-likelihood is cross-entropy. And then we can write it as follows."</div>
+  <div class="korean">"마지막으로 분류는 붓꽃(Iris) 데이터가 예시였어요. 클래스가 셋이라 yᵢ는 라벨 — 표기로는 1, 2, …, C. y가 이산이니 조건부 분포는 카테고리컬 분포. 그래서 h는 x에서 [0,1]ᶜ로 가는 함수예요. NLL은 교차 엔트로피고, 다음처럼 쓸 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 분류 = 함수 가설 + 이산 출력. y|x ~ Categorical(h(x)), h: ℝᴰ → [0,1]ᶜ(확률벡터). 이산이므로 NLL = 교차 엔트로피 — 회귀(연속 → MSE)와 정확히 대칭이다.</span>
+</div>
+
+<div class="key">
+이산 데이터 → NLL = Cross-Entropy.&nbsp; 연속 데이터(가우시안 가정) → NLL = MSE.&nbsp; 이 두 줄이 학기 후반의 핵심.
+</div>
+
+<!-- ============ SECTION 16 ============ -->
+<h2 id="sec16">16. 분류 출력의 내부 구성 — Softmax와 Argmax <span class="timestamp">01:07:22</span></h2>
+
+<p>마지막 섹션 — 분류 가설 <code>h: ℝᴰ → [0,1]ᶜ</code>를 실제로 어떻게 만드나? 답은 두 단계 — <strong>g: ℝᴰ → ℝᶜ</strong> (자유로운 실수 벡터) 다음에 <strong>Softmax</strong>로 확률화. 예측이 필요하면 마지막에 <strong>Argmax</strong>로 라벨 선택.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[01:07:22]</span>
+  <div class="english">"There's one more thing I'd like to talk to you. So I told you h is from x to y. For the regression task, this y was just ℝ, but for the classification, it is this space — not this ℝ. So let me talk about this. So there is something — x from ℝᴰ to ℝᶜ. With the input x, this x is mapped to C-dimensional vector g — it's just a vector, it can be negative, it can be positive, it doesn't matter. And then this one is mapped into probability — let's say P. Here we use the function called Softmax."</div>
+  <div class="korean">"하나 더 얘기할게요. h를 x에서 y로 가는 함수라고 했는데, 회귀에서는 y가 ℝ였지만 분류에서는 확률 공간이에요. 그래서 x ∈ ℝᴰ에서 일단 g: ℝᴰ → ℝᶜ로 매핑 — g는 그냥 벡터, 양수든 음수든 상관없어요. 그 다음에 P로 매핑되는데, 이때 Softmax를 써요."</div>
+  <span class="interpret">💬 풀어쓰면: 분류기 내부는 두 단계. (1) g: 입력을 <strong>logits</strong>이라 부르는 자유 실수 벡터로 보냄. (2) Softmax: logits를 확률 벡터로 변환. 마지막에 라벨이 필요하면 argmax로 가장 큰 확률의 인덱스 선택.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (Softmax 동작)</span>
+  <span class="timestamp-inline">[01:08:09]</span>
+  <div class="english">"So again, g is one, two, ... up to C. We take the exponential of each element, and then we normalize this by the sum of the exponentials of g. Then this p satisfies that p₁ + p₂ + ... + p_C = 1, and they are all positive — non-negative — because we take the exponential function."</div>
+  <div class="korean">"다시, g는 1, 2, …, C 성분짜리예요. 각 성분에 지수함수(exp)를 취하고, 그걸 g의 지수합으로 나눠 정규화해요. 그러면 p는 p₁ + p₂ + … + p_C = 1을 만족하고, 지수함수를 썼으니 전부 양수(비음수)예요."</div>
+  <span class="interpret">💬 풀어쓰면: Softmax의 두 동작 — (1) exp로 모두 양수화, (2) 합으로 나눠 총합을 1로. 그래서 결과가 정당한 <strong>확률 벡터</strong>가 된다. logits의 대소 순서는 보존되면서 확률로 바뀌는 게 핵심.</span>
+</div>
+
+<div class="formula-block">
+  Softmax(g)<sub>k</sub> = exp(g<sub>k</sub>) / Σ<sub>j</sub> exp(g<sub>j</sub>)<br><br>
+  ⇒ p<sub>k</sub> ≥ 0 &nbsp;그리고&nbsp; Σ<sub>k</sub> p<sub>k</sub> = 1<br><br>
+  ŷ = argmax<sub>k</sub> p<sub>k</sub>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 16: 분류기 내부 — x → g (logits) → Softmax → p → Argmax → ŷ</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrCls" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- 입력 x -->
+    <rect x="20" y="120" width="80" height="50" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1.5" rx="4"/>
+    <text x="60" y="145" text-anchor="middle" font-size="12" fill="#2c3e50">입력 x</text>
+    <text x="60" y="160" text-anchor="middle" font-size="11" fill="#7f8c8d">∈ ℝᴰ</text>
+
+    <line x1="105" y1="145" x2="135" y2="145" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCls)"/>
+
+    <!-- g 박스 -->
+    <rect x="140" y="100" width="120" height="90" fill="#3498db" rx="8"/>
+    <text x="200" y="125" text-anchor="middle" fill="white" font-weight="bold" font-size="13">g: ℝᴰ → ℝᶜ</text>
+    <text x="200" y="150" text-anchor="middle" fill="#eaf2f8" font-size="11">선형 / NN / SVM</text>
+    <text x="200" y="170" text-anchor="middle" fill="#eaf2f8" font-size="11">"logits 추출"</text>
+
+    <line x1="265" y1="145" x2="295" y2="145" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCls)"/>
+
+    <!-- g (logits) -->
+    <rect x="300" y="120" width="80" height="50" fill="#fff8e1" stroke="#e67e22" stroke-width="1.5" rx="4"/>
+    <text x="340" y="140" text-anchor="middle" font-size="11" fill="#2c3e50">g(x)</text>
+    <text x="340" y="158" text-anchor="middle" font-size="10" fill="#2c3e50" font-family="SF Mono">(2.1, -0.3, 1.5)</text>
+
+    <line x1="385" y1="145" x2="415" y2="145" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCls)"/>
+
+    <!-- Softmax 박스 -->
+    <rect x="420" y="100" width="120" height="90" fill="#e67e22" rx="8"/>
+    <text x="480" y="125" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Softmax</text>
+    <text x="480" y="150" text-anchor="middle" fill="#fdebd0" font-size="11">exp + normalize</text>
+    <text x="480" y="170" text-anchor="middle" fill="#fdebd0" font-size="11">"확률 변환"</text>
+
+    <line x1="545" y1="145" x2="575" y2="145" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCls)"/>
+
+    <!-- p (확률) -->
+    <rect x="580" y="120" width="80" height="50" fill="#27ae60" rx="4"/>
+    <text x="620" y="140" text-anchor="middle" fill="white" font-size="11">p ∈ Δ³</text>
+    <text x="620" y="158" text-anchor="middle" fill="#d1f2eb" font-size="10" font-family="SF Mono">(0.62, 0.06, 0.32)</text>
+
+    <line x1="665" y1="145" x2="695" y2="145" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrCls)"/>
+
+    <!-- argmax → ŷ -->
+    <rect x="700" y="120" width="80" height="50" fill="#c0392b" rx="4"/>
+    <text x="740" y="140" text-anchor="middle" fill="white" font-weight="bold" font-size="13">ŷ = 1</text>
+    <text x="740" y="158" text-anchor="middle" fill="#fadbd8" font-size="10">argmax</text>
+
+    <!-- 학습 vs 추론 분리 -->
+    <line x1="300" y1="220" x2="660" y2="220" stroke="#7f8c8d" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="190" y="225" text-anchor="end" font-size="11" fill="#7f8c8d" font-style="italic">학습/추론 공통</text>
+    <text x="480" y="245" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">학습 시: p와 정답 라벨로 Cross-Entropy 계산</text>
+    <text x="720" y="245" text-anchor="end" font-size="11" fill="#c0392b" font-style="italic">추론 시: argmax</text>
+
+    <text x="400" y="280" text-anchor="middle" font-size="12" fill="#2c3e50" font-style="italic">학습 단계에서는 argmax를 쓰지 않음 — Softmax의 출력 그대로 CE 손실로 들어감</text>
+    <text x="400" y="300" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">(argmax는 미분 불가능 → 학습 시그널이 안 흐름)</text>
+  </svg>
+  <div class="figure-caption">분류기 내부는 두 단계. g가 자유로운 logits를 뽑고, Softmax가 그걸 확률로 정규화. 추론 시에는 argmax로 라벨 선택.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:08:51]</span>
+  <div class="english">"Then with this p, we pick the y label y. This is, for example, if our p is (0.1, 0.2, 0.7), then our y is 3 because it is the index for the largest element. So here we use the Softmax. Here is the argmax. Anyway, we know these two functions. So all you have to do is to find the best function from x to ℝᶜ. So we use some linear model or neural network or whatever to find this function. This is what we do for the classification."</div>
+  <div class="korean">"p에서 라벨 y를 뽑아요. 예를 들어 p = (0.1, 0.2, 0.7)이면 y = 3 — 가장 큰 원소의 인덱스. Softmax 다음에 argmax. 어쨌든 이 두 함수는 정해진 거고, 우리가 찾아야 하는 건 x → ℝᶜ 함수예요. 선형 모델이든 신경망이든 뭐든 써서 이 g를 찾아요. 이게 분류의 전부예요."</div>
+  <span class="interpret">💬 풀어쓰면: ML 엔지니어가 실제로 설계하는 부분은 <strong>g (logits 함수)</strong>뿐. Softmax와 argmax는 표준 구성요소로 고정. 즉 모델 설계 = "g를 어떻게 만들지" 결정.</span>
+</div>
+
+<div class="key">
+분류기는 두 단계: <strong>g: ℝᴰ → ℝᶜ</strong> (학습 대상) + <strong>Softmax</strong> (고정 함수). 추론 시 마지막에 <strong>argmax</strong>로 단일 라벨 선택. 학습 손실(CE)은 Softmax 출력에 바로 적용.
+</div>
+
+<div class="warning">
+Softmax 후 argmax를 손실에 직접 쓰면 안 된다 — argmax는 미분 불가능이라 gradient가 흐르지 않는다. 학습 시에는 항상 <em>확률 벡터 그대로</em>를 CE 손실로 넘겨야 한다.
+</div>
+
+<!-- ============ FINAL SUMMARY ============ -->
+<h2 id="summary">📝 최종 요약 <span class="timestamp">01:10:35</span></h2>
+
+<p>오늘 강의는 이번 학기 후반의 큰 주제를 하나의 그림으로 통합한 자리였다. <strong>NLL → MSE/CE → KL → ERM</strong>의 흐름이 핵심.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 마무리 인사</span>
+  <span class="timestamp-inline">[01:10:35]</span>
+  <div class="english">"We are almost done. So please check these slides too, and also these slides — I don't have enough time to explain this. See you next week."</div>
+  <div class="korean">"거의 다 했어요. 이 슬라이드들도 꼭 확인하세요. 그리고 이 슬라이드는 설명할 시간이 부족하네요. 다음 주에 봐요."</div>
+  <span class="interpret">💬 풀어쓰면: 시간 부족으로 교수님이 직접 설명하지 못하고 넘어간 슬라이드가 있으니, 그 부분은 PPT/교재로 보충해 두는 게 좋다. (강의 자체는 NLL → ERM 통합으로 마무리.)</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 16: 오늘 강의 한 페이지 통합도</div>
+  <svg viewBox="0 0 800 540">
+    <defs>
+      <marker id="arrSum" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- 출발: 데이터 -->
+    <rect x="280" y="20" width="240" height="60" fill="#2c3e50" rx="8"/>
+    <text x="400" y="48" text-anchor="middle" fill="white" font-weight="bold" font-size="14">출발: 데이터 𝒟 = {(xᵢ, yᵢ)}</text>
+    <text x="400" y="68" text-anchor="middle" fill="#ecf0f1" font-size="11">i.i.d. 가정 + 조건부 분포 모델링</text>
+
+    <line x1="400" y1="85" x2="400" y2="115" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+
+    <!-- MLE -->
+    <rect x="280" y="120" width="240" height="50" fill="#3498db" rx="8"/>
+    <text x="400" y="148" text-anchor="middle" fill="white" font-weight="bold" font-size="13">① MLE: argmax<tspan baseline-shift="sub" font-size="10">θ</tspan> Π P(yᵢ|xᵢ; θ)</text>
+
+    <line x1="400" y1="175" x2="400" y2="205" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+
+    <!-- NLL -->
+    <rect x="280" y="210" width="240" height="50" fill="#9b59b6" rx="8"/>
+    <text x="400" y="238" text-anchor="middle" fill="white" font-weight="bold" font-size="13">② NLL: −Σ log P(yᵢ|xᵢ; θ)</text>
+
+    <!-- 갈래: 회귀 vs 분류 -->
+    <line x1="400" y1="265" x2="160" y2="300" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+    <line x1="400" y1="265" x2="640" y2="300" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+
+    <!-- 회귀 -->
+    <rect x="40" y="305" width="240" height="80" fill="#e67e22" rx="8"/>
+    <text x="160" y="330" text-anchor="middle" fill="white" font-weight="bold" font-size="13">③ 회귀 (Gaussian 가정)</text>
+    <text x="160" y="355" text-anchor="middle" fill="#fdebd0" font-size="11">→ Σ(yᵢ − h(xᵢ))² = MSE</text>
+    <text x="160" y="372" text-anchor="middle" fill="#fdebd0" font-size="11">→ 선형/NN 모델 학습</text>
+
+    <!-- 분류 -->
+    <rect x="520" y="305" width="240" height="80" fill="#27ae60" rx="8"/>
+    <text x="640" y="330" text-anchor="middle" fill="white" font-weight="bold" font-size="13">③ 분류 (Categorical 가정)</text>
+    <text x="640" y="355" text-anchor="middle" fill="#d1f2eb" font-size="11">→ −Σ log h(xᵢ)<tspan baseline-shift="sub" font-size="9">yᵢ</tspan> = CE</text>
+    <text x="640" y="372" text-anchor="middle" fill="#d1f2eb" font-size="11">→ Softmax + argmax</text>
+
+    <!-- 통합: ERM -->
+    <line x1="160" y1="390" x2="380" y2="425" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+    <line x1="640" y1="390" x2="420" y2="425" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+
+    <rect x="240" y="430" width="320" height="60" fill="#c0392b" rx="8"/>
+    <text x="400" y="455" text-anchor="middle" fill="white" font-weight="bold" font-size="14">④ ERM: argmin<tspan baseline-shift="sub" font-size="10">θ</tspan> (1/N) Σ ℓ(xᵢ)</text>
+    <text x="400" y="478" text-anchor="middle" fill="#fadbd8" font-size="11">= argmin<tspan baseline-shift="sub" font-size="9">θ</tspan> H(P_S, Q_θ) = argmin<tspan baseline-shift="sub" font-size="9">θ</tspan> D(P_S ‖ Q_θ)</text>
+
+    <!-- 보너스: 정보이론 연결 -->
+    <text x="400" y="515" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">💡 보너스: 정보이론 관점에서 CE = H(P_S) + D(P_S‖Q), H(P_S) 상수 → CE 최소화 = KL 최소화</text>
+  </svg>
+  <div class="figure-caption">오늘 강의의 핵심 한 페이지. 회귀와 분류는 NLL이라는 같은 출발점에서 다른 분포 가정으로 갈라졌다가, ERM이라는 같은 종착점에서 다시 만난다.</div>
+</div>
+
+<div class="summary-box">
+  <h3>🎯 5_13 확률통계론 핵심 정리</h3>
+
+  <h4>1. 회귀의 NLL → MSE (Gaussian 가정)</h4>
+  <ul>
+    <li>모델 가정: yᵢ | xᵢ ~ 𝒩(h(xᵢ), σ²)</li>
+    <li>NLL을 전개하면 exp와 log가 상쇄 → −(yᵢ − h(xᵢ))² 항만 남음</li>
+    <li>최종: NLL = (1/(2σ²)) · Σ(yᵢ − h(xᵢ))² + const → MSE 최소화와 동치</li>
+    <li>실습 예제 (0,0), (1,1): 편미분=0 풀면 y = x</li>
+  </ul>
+
+  <h4>2. 분류의 NLL → Cross-Entropy (Categorical 가정)</h4>
+  <ul>
+    <li>모델 가정: yᵢ | xᵢ ~ Categorical(h(xᵢ)), h(x) ∈ [0,1]ᶜ, Σ = 1</li>
+    <li>NLL = −Σ log h(xᵢ)_yᵢ = "yᵢ번째 원소만 골라 log"</li>
+    <li>one-hot 벡터 e_yᵢ 트릭: NLL = −Σ e_yᵢᵀ · log h(xᵢ) → 깔끔한 내적</li>
+  </ul>
+
+  <h4>3. 정보 이론 — 엔트로피·교차 엔트로피·KL 발산</h4>
+  <ul>
+    <li><strong>엔트로피</strong> H(P) = −𝔼<sub>x~P</sub>[log P(x)] — 한 분포의 무질서/불확실성</li>
+    <li><strong>교차 엔트로피</strong> H(P, Q) = −𝔼<sub>x~P</sub>[log Q(x)] — 두 분포의 "정합도"</li>
+    <li><strong>KL 발산</strong> D(P ‖ Q) = H(P, Q) − H(P) — 두 분포 사이의 "거리"</li>
+    <li>같은 분산 두 가우시안: D = (μ₁ − μ₂)² / 2 — 거리스럽게 깔끔히 떨어짐</li>
+  </ul>
+
+  <h4>4. 통합 — KL = CE − H, ERM</h4>
+  <ul>
+    <li>경험적 분포 P_S = (1/N) Σ δ(x − xᵢ)로 데이터를 분포로 봄</li>
+    <li>학습 목표: argmin<sub>Q</sub> D(P_S ‖ Q). H(P_S) 상수라 = argmin<sub>Q</sub> H(P_S, Q)</li>
+    <li>H(P_S, Q) = (1/N) NLL → 결국 CE 손실 = NLL 평균</li>
+    <li><strong>ERM (Empirical Risk Minimization)</strong>: ML 학습의 통일된 프레임</li>
+  </ul>
+
+  <h4>5. 4가지 문제의 통합표</h4>
+  <ul>
+    <li>① 동전: Bernoulli → CE → θ̂ = k/N</li>
+    <li>② Gaussian 피팅: 𝒩(μ,σ²) → MSE → μ̂ = ȳ</li>
+    <li>③ 회귀: y|x ~ 𝒩(h(x), σ²) → MSE → 편미분 풀이</li>
+    <li>④ 분류: y|x ~ Cat(h(x)) → CE → Softmax + argmax</li>
+  </ul>
+
+  <h4>6. 분류 내부 구성</h4>
+  <ul>
+    <li>g: ℝᴰ → ℝᶜ (logits, 자유 실수 벡터) — <strong>학습 대상</strong></li>
+    <li>Softmax: exp + normalize → 확률 벡터</li>
+    <li>argmax: 추론 시 라벨 선택 (학습 시에는 쓰지 않음 — 미분 불가)</li>
+  </ul>
+</div>
+
+<div class="quote">
+다음 강의(다음 주)에는 이번 주에 다 못 본 슬라이드를 마저 본 뒤 새로운 주제로 넘어간다. 오늘 정리한 ERM 프레임이 모든 머신러닝 알고리즘의 기본 뼈대가 되니, 노트를 다시 한 번 훑어보고 (μ₁−μ₂)²/2 유도와 두 점 (0,0)·(1,1) 선형 회귀를 손으로 다시 풀어볼 것.
+</div>
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+  <p>📚 강의 정리: 5_13 확률통계론 | 강의자: 이성윤 교수님 | 학생: 조지훈 | 강의일: 2026.05.13</p>
+  <p>📜 자료 출처: 강의 녹음 transcript (영어 강의, 약 67분)</p>
+  <p>💡 강의 녹음 transcript 기반 자동 정리 노트. 교수님 직접 발언 인용 박스 25개 + 인라인 SVG 다이어그램 16개 + 수식 블록 14개 + 심화 토글 2개 포함.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,555 @@
+
+참석자 1 01:21
+last time we learn about random variable,
+
+참석자 1 02:01
+we did some experiments like then the sample space contains something like Hh.
+Now random variable variable number S map this XS t into 2.
+Sure this is a random variable so we usually think of in this we do some experiments like a three pointer thing then we directly consider the number of paths okay so the output of these two process is either 0, 1, 2, 3.
+We usually think of it this way but random variable is a function from the sample space
+
+참석자 1 03:29
+subset of the set of layer neighbors O an interval a b also a subset in the set of bar number or aping number.
+This is also a subset of the set of Rar.
+
+참석자 1 03:56
+Then we consider the corresponding events
+
+참석자 1 04:07
+corresponding events x equals x x given set a is greater than or equal to a, less than or equal to that's set or equal to x.
+So these four are events they are subset of sample space.
+So we can measure how likely this event is to occur.
+For example, you can measure something like t s is equal to p x is in the set a p x is less than or equal to p greater than or equal to a he exist res.
+Today we are going to focus on these two.
+
+참석자 1 05:18
+For example, if you did a 3 point to thing let's say our x is 2, then the probability probability of x is equal to 2 is probability of x inverse
+
+참석자 1 05:57
+some outcomes there are some outcomes ssa s we have three outcomes in this event.
+By definition, this is sum over all outcomes in that event
+
+참석자 1 06:29
+this is PHHT plus p HTH plus.
+
+참석자 1 06:45
+However, all the probability for these outcomes are the same which of them are squared okay so the answer is 3 times p squared minus p.
+This is an example of binomial distribution.
+And one more thing, x is smaller than or equal to 2..
+Similarly, you can compute the probability of x inverse what should go
+
+참석자 1 07:50
+012., 012. Okay 012. Or equivalently that infinity to 2.
+They are the same thing. So this one,
+
+참석자 1 08:17
+we just compute this value and we also compute these two values.
+For example, this one is c 3 chose 1 k1 1 minus 3 minus 1..
+For this there are three chose zero element.
+All accounts have the same probability p0 p.
+
+참석자 1 08:58
+This is how you compute the probability for discrete random variable.
+Actually this will be the definition of the probability distribution.
+Here we are going to use this notation.
+This is same as this notation.
+This p sub x p sub capital x denotes the probability distribution for the random variable x probability distribution or random variable x.
+But here especially we first consider discrete random variable
+
+참석자 1 10:00
+which means that the image of the random variable is discrete so discrete means that finite.
+
+참석자 1 10:20
+So for discrete random variable, we call this probability distribution function PM.
+In other words, probability mass function probability mass function.
+This is defined as the probability of this event x is equal to a.
+This event is an inverse image or single element set a
+
+참석자 1 11:10
+r so the image is 0 1, 2, 3.
+
+참석자 1 11:28
+Discrete random variable.
+So for this x, we define the probability distribution or what's called PMX a.
+We want to define this for all a in this set if a is 0 1, 2.
+
+참석자 1 12:02
+First one
+
+참석자 1 12:10
+equivalently two are the same notation, the same notation.
+So the first one x equals 2 3 choose 0.
+As I said, p0 1 minus p q 3 chose 1 p1 minus b q hs2 q minus b hs3 q3.
+
+참석자 1 13:09
+We know this function for all the value a
+
+참석자 1 13:19
+otherwise this is the probability mass function.
+
+참석자 1 13:31
+However, as you can see in here, for a continuous random variable, the definition looks quite different from the discrete case.
+Before moving into this, we first consider a continuous random variable.
+One example is
+
+참석자 1 13:57
+here we already consider a continuous I don't know.
+For example, we did an experiment dropping a little on to the floor made of por.
+Anyway we dropping a little then calculate the angles between the leaders and the strip of woods.
+So actually this is not the sample space actually xos is this calculating the angle between the needles and the strip of woods.
+This is our random variable x.
+This is an outcome small s in the
+
+참석자 1 14:48
+sample space s and then we compute this real number which is the output for the random variable x.
+So here as you can see, we have a continuous output.
+Thus this angle setta can be any values between 0 and 90..
+So this is a continuous random variable.
+So in this case, what if we want to consider something like this probability?
+
+참석자 1 15:35
+What if we want to consider this has a priority of
+
+참석자 1 15:52
+this event.
+
+참석자 1 16:20
+So how likely this event is to occur?
+How likely the angle is exactly 45 degrees
+
+참석자 1 16:45
+Yes, this is a zero okay so you can plug in any numbers, any numbers here this probability of this event is zero.
+It is very unlikely to have a certain angle when you're dropping another.
+So we do not define in this way for a continuous random variable.
+For a continuous random variable, we take a different definition but actually we will see that the definition two definitions for discrete random variable and continuous random variable they actually have the similar meaning.
+
+참석자 1 17:36
+Let's see the definition first as you can see here for a discrete random variable, it is very simple.
+We already talked about this but for continuous random variable, we consider this probability of this event okay and then we take the derivative with respect to the value a.
+In other words, we first define this function.
+This is a function with respect to the real number A.
+If we change this number a, then this probability changes.
+So this is defined as follows.
+This is called
+
+참석자 1 18:30
+cumulative.
+
+참석자 1 19:04
+So this is a CDF function.
+We first compute this function and then take a derivative with respect to a and this is also a function with respect to a and then we name it PX of a for continuous random variable, this is called probability density function or PD.
+So here the PMF, he PPF
+
+참석자 1 19:59
+first consider this.
+
+참석자 1 20:06
+This is by definition probability the number is smaller than or equal to a.
+We want to show that
+
+참석자 1 20:25
+function with respect to a real number is one of increasing.
+
+참석자 1 20:43
+In other words, b is greater than or equal to a.
+This implies that s6a is less than or equal to 6b.
+
+참석자 1 21:02
+Let me give you five minutes
+
+참석자 1 22:57
+so I just want you to start from something like this c A the definition is p x is less than or equal to a.
+In other word, P the inverse image of this set.
+
+참석자 1 23:24
+We want to compare this with another inverse image.
+Which one is bigger which one is bigger
+
+참석자 1 25:11
+so these two are events these two are events.
+Which event is bigger?
+
+참석자 1 25:22
+One event is a superset of the other event which event is bigger
+
+참석자 1 25:47
+so A is less than b. So
+
+참석자 1 26:05
+whi is right one okay so this value to B is larger.
+How about this the inverse image, the inverse image
+
+참석자 1 26:29
+which one is bigger? Which one is supersell of the other?
+
+참석자 1 26:46
+So it's much easier when you write down the definition.
+This is a set satisfied x overs is smaller than or equal to a.
+This is a set satisfy x of s is smaller than or equal to b.
+Which condition is harder to satisfy?
+
+참석자 1 27:14
+Is it? So this value is less than or equal to a or less than or equal to B which condition is harder to satisfy?
+
+참석자 1 27:36
+If you satisfy one condition then the other naturally holes which one is?
+
+참석자 1 27:52
+Okay? My question is
+
+참석자 1 28:01
+this implies this or the right one implies the left one we have this condition right implies n 1 and 100.
+Okay if this value is smaller than or equal to 100, then this implies the value is smaller than or equal to 1.
+Or if this value is smaller than or equal to 1, this implies that this is smaller than or equal to 100.
+
+참석자 1 28:53
+Obviously because is less than or equal to a and a is less than or equal to b.
+So x of s is less than or equal to B.
+
+참석자 1 29:16
+This set is subset of this set.
+So this set and this set. If you compare these two events, this event is a superset of this set
+
+참석자 1 29:54
+because this set is a superset of this.
+So the probability of the superset is larger than or equal to.
+
+참석자 1 30:15
+We know that let's say set a b a is a subset of b then PA is
+
+참석자 1 30:39
+which one satisf My question is for general set a b a is a subset of b.
+This implies that probability of A is less than or equal to the probability of b y.
+
+참석자 1 31:08
+But why the probability of this is smaller than this?
+It's not about the so this is from the definition from the definition from the Chmog definitions we have three properties.
+
+참석자 1 31:46
+Do you remember any of the property?
+No
+
+참석자 1 32:13
+and rplus is the first definition and chromogp is the Boden definition axiometic definition.
+
+참석자 1 32:32
+Do you remember any props?
+
+참석자 1 33:03
+Did you find the properties?
+Can you name one? If you don't know the answer, please try to look at the lecture note.
+Do you know any properties?
+If you don't know, please normalization the property of the whole sample space is 1..
+This is one property
+
+참석자 1 33:50
+non-negativity What is no negativity?
+
+참석자 1 34:06
+So p is non-negative for any
+
+참석자 1 34:18
+and the third one is additivity.
+
+참석자 1 34:39
+So this third one implies that t e and f is t plus TF.
+And if we consider this f as a complement of e, then this one becomes the probability of the whole sample space which becomes one.
+In other words, pec is 1 minus PE.
+
+참석자 1 35:18
+Or if you plug in here another thing f minus e and f minus e e disjoint union is f minus e.
+What is this? What is the disjoint union with the set EN f2 minus e
+
+참석자 1 36:19
+e disjoint union is fle minus e.
+
+참석자 1 36:27
+So you draw a ef this will be the union of these two sets e and f minus e.
+
+참석자 1 36:42
+Let's consider this one in set F.
+Let's say e is a subset. What is the distant um of these two sets?
+F e is here this f minus e is here so distort union becomes f Okay so this distort union becomes p of f.
+Okay so in other words, p of f is p of e plus p f minus e if e is a subset of F In other words, we got PE and PF.
+If e is smaller than f, PF is this term is non-negative.
+So this PF is always greater than or equal to p.
+So here a is
+
+참석자 1 37:48
+subset of b then PA is always less than or equal to PB.
+This is from the definition.
+Let me just that this CDF function is increasing intuitively the probability of x is less than or equal to a increase as we increase the number a which makes sense You can prove this by using the definitions Anyway, this function is increasing function for a continuous random variable this is an increasing function.
+So if you take a derivative, this is always non-negative
+
+참석자 1 38:34
+because this is an increasing function.
+So here is some drawing I'm not sure here we draw the I think this should be r.
+
+참석자 1 39:06
+This is a function defined in r.
+We draw this green curve green curve which is c of x.
+We also use the is sub x of x.
+This is our CDF function CDF function the probability of this event, this event.
+So the CDF function is
+
+참석자 1 39:45
+in this range okay so CF function lies between 0 and 1..
+So we draw a function like this because we just showed that the CDF function is increasing function.
+We draw a CDF function like this okay and then the PDF probability
+
+참석자 1 40:11
+density function is slope.
+In other words, the derivative of this with respect to this,
+
+참석자 1 40:30
+this is a definition for the PDF.
+This is the definition.
+
+참석자 1 40:56
+Similarly, you can think of a PMF in this way.
+We first consider similar CDF for the discrete random variable.
+So here we consider the discrete case.
+Here we consider continuous case discrete random variable.
+We can also consider this CDF function here discrete case so there are only discrete x of s is discrete.
+At the point the CDF function shows some gap.
+
+참석자 1 41:45
+For example, let's say let's consider the fair ty then probability of getting x is equal to 1, 2 probability of getting 6.
+They are all 1 over 6.. Then what is the probability of x?
+It's less than or equal to 3.
+
+참석자 1 42:17
+Okay this is 1 over 6, 1 over 6, 1 over 6.
+Okay we add this 3 times x is 1 x is2 and x is3.
+How about this? So this is one or two p x is less than or equal to 3.1.
+
+참석자 1 42:43
+This is also number two p is less than equal to 2.9..
+This is 1 over 6 plus 1 over 6 which is 1 over 2..
+So let's say this is 3.. So at the point three, our CDF function this is our CDF function S3.
+Our function takes the value 1 over 2..
+So if our value is slightly larger than three, then our value like 3.1.
+Stays one over two but our x is slightly less than three and our value is 1 over 3.
+Okay so we compute this gap between these two on over two this is over 6.
+Actually this two value is 6.
+
+참석자 1 44:01
+Plus this value is 1 6 plus 1 6..
+So we can observe this gap 1 over 6.
+
+참석자 1 44:34
+For x less than or equal to 1, okay is zero okay because there is no outcomes to satisfy.
+x is less than or equal to x okay so zero x is 1 then this becomes one over six
+
+참석자 1 45:12
+from 1 to 2.
+
+참석자 1 45:19
+This is number 6. Okay and so on
+
+참석자 1 45:48
+this is 1 this is 0, 1 over 6, 2 over 6, 0 over 6, 4 over 6, five over 6..
+
+참석자 1 46:10
+This is our function CDF function.
+Again, the CDF function is an increasing function, increasing function and this gap indicates the PMF function.
+
+참석자 1 46:30
+This at the point x delta c x actually this delta x is 1..
+
+참석자 1 46:49
+So this gap is our probability mass function.
+
+참석자 1 47:04
+So I think it is easier to consider this discrete random variable.
+For continuous random variable, it is quite hard.
+So let me give you some examples for the continuous random variable
+
+참석자 1 47:28
+uniform variable. Let's say from zero to a this is our PDF.
+
+참석자 1 47:54
+Let's say this is our PDF.
+Then what is the value? What is the height of this?
+
+참석자 1 48:07
+This is one already because we said that this is the derivative of CDF.
+In other words, if you take the integral over all real numbers, this should be probability of or center space.
+
+참석자 1 48:39
+If you use this vector here, the area under this should be one height of this curve 1 over 8..
+Second, what if we have something like 0 to a what if we have something like this?
+
+참석자 1 49:14
+What is the height of this one?
+
+참석자 1 49:20
+Again, the area under this curve should be 1.
+So the height should be 2 over.
+Similarly shows
+
+참석자 1 49:48
+what is the height of this thing sing Okay okay for these three these are some probability density function for the random variable.
+We want to do something like this for this random variable
+
+참석자 1 50:18
+for an event for an event if we want to compute the probability for an event, we take the integral on that event.
+For example, we want to compute the probability so we want to compute the probability of e where this e is a 2 over 8, 2 over 2.
+Okay let me give you five minutes to compute the priority of this event for three probability density functions.
+
+참석자 1 51:09
+Again, the key of e is integration of this PDF over the set b.
+In other words, you have to take integral from a over 3 to saver.
+
+참석자 1 55:15
+What is the answer for the first one one or three?
+Okay how about the second one?
+One over three? Okay actually this area take one third of the whole area Okay how about this?
+The third one
+
+참석자 1 55:45
+not HF area not half of the area it looks like it looks like more than a scare.
+
+참석자 1 56:06
+The whole area area of this triangle is 1..
+What is the area relative area of this?
+Okay a-a-a-a-a-a we got 1, 2, 3, 4, 5, 6, 7, 88a and over that 8, one, two, three, four, five, six, 6 a.
+Take the volume fro a over 3 to 2, a over 3..
+So the answer is 3 over four okay but actually if your PDF becomes more complex, then you have to take the integral.
+So for that we first compute the PDF function.
+First for the first one our PDF function is 1 over a for the INT interval
+
+참석자 1 57:18
+and otherwise they are all zero as you can see here.
+If x is in the interval from 0 to a, the value is 1 over a otherwise the value is zero.
+If you take the integral integral from one from a over 3 to a over 3.
+1 over 3 x this is obviously 1 over 3, 0, 3 minus 0.
+Which is sorry, I forgot the 1 over a here which is a PDF function.
+So we got the 1 over a here.
+So the answer is 10. Similarly for the second one, we take the integral
+
+참석자 1 58:20
+from a over 3 to a over 3.. Our function is this this PDF 2 over a squared x DX this is a square over x squared from
+
+참석자 1 58:40
+okay this becomes
+
+참석자 1 59:20
+a over 3, 2 over three but actually this is the same as twice.
+
+참석자 1 59:38
+Let's square from a over 3, a over 2.
+This becomes 2 times a square of 2 4 squared minus 9 over a squared which is 4 times t6 times.
+I think I
+
+참석자 1 01:01:03
+anyway they are one, two, 3, 4, 5, 6.
+3 over 4.
+
+참석자 1 01:01:13
+I messed up here all right so there are, should be something like this.
+
+참석자 1 01:02:13
+Okay so we've got,
+
+참석자 1 01:02:18
+you've got to 108 2, 3, 4., 188.
+So then if you compute this value 36 over minus 4 and this becomes okay, 5 over 9 so I think you should be careful and I think it is better to take an integral okay and you compute the probability anyway, this is the concept of the probability density function for the continuous random variable Okay and you have to remember that this one is very important uniform random variable.
+This is the case when our interval is from 0 to 8.
+
+참석자 1 01:03:16
+But if we replace these two into a to b, the height is 1 over b minus.
+This is one important random variable which takes the value from a to b and all the values are uniformly distributed.
+
+참석자 1 01:03:42
+Let's move on to the next topic.
+Before that, one more thing you have to review what does it mean that two events are independent?
+
+참석자 1 01:04:06
+One more product product Okay let me say two events are independent.
+It means that this product probability of these two events is product for each event I mean the product of the probability of each event.
+So in other words, this is the same for this notation anyway, the important thing is this product.
+So now we are going to expand this to the independence between the random variable x and y.
+We are going to define what it means two random variables are independent.
+
+참석자 1 01:05:06
+Actually the definition is x is smaller than or equal to x and y is smaller than or equal to y.
+These two
+
+참석자 1 01:05:23
+are they sets or functions or elements
+
+참석자 1 01:05:36
+so we use this notation for what kind of concept
+
+참석자 1 01:05:48
+they are sets and more importantly, they are also called they are subset of some sets they are subset of a central space.
+So they are also called events.
+These two are events. So for the random variable, just like the independence of events, we say two random variable is independent when these two events are independent for any small x and small y.
+So the probability of this is equal to the probability of I can't hear any more.
+
+참석자 1 01:06:42
+So we have a notation for this cx of x also notation for this c, y of y, r.
+We also have a notation for this c x, y, small x, small.
+We are going to talk about this kind of a random variable.
+We define a random variable x, y, x, y or sometimes we use the notation x cross y.
+This is also a random variable.
+This is also a random variable so there are some sample space for x, sample space for y.
+We define real variance.
+
+참석자 1 01:07:39
+This is a random variable.
+So this probability distribution function and probability PMF for discrete random variable is defined as follows same as similar to p x of x is is equal to x to this for the continuous random variable, we take the derivative with respect to x and y similar to PX of as we derivative
+
+참석자 1 01:08:28
+this is how we define some joint distribution.
+We are given two random variables.
+This is called a joint distribution.
+So as I said before, when you say two random variables are independent when these two events x is less than or equal to x, y is less than or equal to y these two events are independent.
+In other words, this probability can be factorized into these two the product of these two probability in other words, the CDA function
+
+참석자 1 01:09:04
+can be vectorized into this two.
+However, we are going to use this one.
+The PD PMF or P PDF function can be factorized into these two.
+This is the definition for the independence of two random variables.
+We are going to extend this real to more than two random variables.
+If there are many random variables, the independence is nothing but this probability becomes the product of all probability.
+So here there are many events here
+
+참석자 1 01:09:52
+events they are all independent so we can write the product of all CDFS.
+So in other words, we can like the joint distribution into the product of all distribution.
+So I want you to remember this product here.
+So when I say something is independent, the remember the product
+
+참석자 1 01:10:33
+you're almost done.
+
+참석자 1 01:10:38
+So let's say we have a random variable n random variables x1, x2 and order up to xn.
+We say that this collection of random variable is IID, IID.
+The first I indicate that they are independent they are independent and the second eye is not the independent.
+This ID means that they are identically distributed which means that they have the same distribution.
+For example, if you click a coin n times, so one coin n times.
+So each experiment
+
+참석자 1 01:11:20
+follows the same Baterinary derision.
+So the first time, second time, first second time this one follows boundary distribution.
+This one PH is let's say za and the second one also PH is setup because we one coin n times so they are identically distributed they are from the same distribution.
+And one more thing, we also assume that they are independent.
+Similarly, if you roll dice n times, the probability distribution does not change.
+One more thing, this is somewhat different.
+
+참석자 1 01:12:13
+So if you choose a card from the back of cards and then we place the cards back in the back of cars, we randomly choose one cars from here and then after that we place the card back in the back and then repeat this n times then this is IID.
+If you did not place the card back in the deck, then this cannot be independent because the first outcome affect the radar process.
+So these are some examples of IID process and we usually in the, in the machine learning we usually assume that data.
+
+참석자 1 01:13:09
+So IID distribution all data they are from the same distribution and they are all independent.
+This concept is very important anyway this first I means independent the second I means that they are identical.
+
+참석자 1 01:13:33
+That's it for today. See you next.

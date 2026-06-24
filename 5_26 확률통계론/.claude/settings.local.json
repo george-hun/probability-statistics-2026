@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/george_hun/.codex/skills/record_report/**)",
+      "Read(//Users/george_hun/.codex/skills/record_report/references/**)",
+      "Read(//Users/george_hun/.codex/skills/record_report/assets/**)"
+    ]
+  }
+}

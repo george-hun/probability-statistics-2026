@@ -1,0 +1,544 @@
+참석자 1 02:16
+Okay so actually I slightly changed the schedule today we are going to talk about
+
+참석자 1 03:41
+let's go back to the first few li
+
+참석자 1 03:50
+in the first lecture, we talked about this one Why do you run priority and statistics in the era of AI?
+So this is our goal and after the meta exam.
+So from now on we are going to talk about some something called Bayesian probability which is very important to understand how AI works.
+So do you remember this S?
+So there are two kinds of reasoning process.
+One is deductive reasoning the other is inductive reasoning.
+Do you remember which one is which?
+
+참석자 1 04:35
+So one do you remember so what is the deductive reasoning?
+
+참석자 1 04:57
+All you have to remember is the order of hypothesis and the observation deduction is hypothesis first and then observation induction observation first and then hypothesis.
+So for example, let's say, let's think of this case let's say in this case so we want to say something like this this is our hypothesis.
+We made this hypothesis because and square plus 1 plus 41 is time 4 times 1, 2, 3, 4.
+
+참석자 1 05:46
+Let's say we checked the first 10 examples for the n squared plus n plus 41.
+They are all prime. This is our observation.
+So we observed first and then we made a tentative hypothesis which is I think n squared plus n plus 41 is prime for all natural number.
+This is our tentative hypothesis.
+This is observation first and then we made some tentative hypothesis.
+This is inductive reasoning based on some data we make tentative hypothesis.
+However, what is the problem of the inductive reason?
+
+참석자 1 06:40
+So to, for example, in this case, to confirm this hypothesis, we actually need to check all the natural numbers which is impossible only using data.
+So for example, this is a wrong statement because if you plug in 41 for example, it's not a prime it becomes a multiples of time.
+The problem of inductive reasoning is something like this induction, inductive reasoning data first and then we made some tendive hypothesis.
+Deductive reasoning is on the other hand
+
+참석자 1 07:29
+we first start from the hypothesis and then we confirm that with the observation.
+So there are two different kinds of reasoning process.
+And in the history of AI, we learn that inductive reasoning WINS over the deductive reason.
+Talk about this one in 1956, the Dotments Summer research project here the term artificial intelligence was introduced.
+Here there are many talks about the artificial intelligence.
+Most of the talk
+
+참석자 1 08:25
+focus on the deductive reasoning, not the inductive reasoning.
+But now we know that inductive reasoning is much more important than the deductive reasoning.
+At that time, only one person talked about the inductive reasoning.
+So here there are some terminologists regarding the inductive reasoning especially inductive reasoning.
+Data is important because inductive reasoning is based on data so data is important.
+On the other hand, deductive reasoning.
+So here are some pnologies.
+
+참석자 1 09:09
+An important terminology is knowledge, human knowledge.
+So deduction is based on some human knowledge or prior knowledge but inductive reasoning is mostly based on the data.
+So there are two one is data the other is let's say human.
+So induction focused on the data and deduction focused on the human knowledge.
+There are two different there are two different approaches.
+You may know, AlphaGo AlphaGo is an AIG program and there are similar.
+I think this one is from 20.
+
+참석자 1 09:57
+16 and there are, have you ever heard about A for there are one to three alpha for two actually it is about.
+So you are given some strings of amino X sequence we are given some sequence and then you want to predict the structure of the 3D protein.
+So if this is A, B, B, C, t, A and so on then this one becomes some structure.
+This structure is very important because some structure may be used for a drug some structure may be used for some
+
+참석자 1 10:46
+important applications.
+Anyway, many chemists and biologists try to understand this function this function you are given sequence and then you want to predict the 3D structure.
+So this is about the human human.
+Try to understand this phenomenon based on the human knowledge however, Abcold 2.
+They use the data they use based on the data they use the AI to build this function.
+Actually that's a very important.
+
+참석자 1 11:27
+So now people say that we fully understand how this function works for some class of the proteins.
+Anyway, we know that induction WINS over the deduction.
+So today we are going to talk about how this reasoning works using the terminology of the probability.
+Do you remember three definitions of the probability?
+Let me ask this question.
+
+참석자 1 12:21
+Some persons
+
+참석자 1 12:31
+Plason's definition is defined as probability of some event is defined as the sum of all probability for the outcome in that event.
+This is the defin definition of the I think this is about 1837 I guess and before that plus
+
+참석자 1 13:02
+use the definition
+
+참석자 1 13:20
+definition is from kolon B.
+There are three actionomative definition and this is about 1 33.3 definitions.
+S is one p is non-negative.
+I think the order doesn't matter.
+PF this joint union of the event submission of all probability.
+There are three actions this P function which is defined in the power set of s to real number.
+If any function satisfies these three properties, then we can call it a probability.
+Okay so these three properties I mean these three definitions are
+
+참석자 1 14:27
+some definitions that we've learned so far.
+Today we are going to introduce one more definition and actually this new definition it's very much different from the previous ones.
+It is very important to understand how human reasoning works.
+So we are going to talk about this.
+So let's go to the slide,
+
+참석자 1 15:14
+the point pushing program.
+Let's say I show you a coin and you want to predict the probability of getting a head.
+So you want to predict what is the probability of getting head I show you a coin okay so what do you think if I show you a coin?
+So there are some, many possibilities.
+So let's say PH is 0.5. You have some opinion on this hypothesis this is a hypothesis you may have some opinion on this hypothesis.
+There are some other hypotheses you may have some opinion on this one and maybe
+
+참석자 1 16:15
+one You may have some belief degree of belief on this hypothesis and so on.
+So now we are going to do something like this.
+So this is a quiz. So x x is from 0 to 1..
+I want you to draw the degree of delay delay on the probability of is setty.
+So if you think something is high, then draw it higher.
+If you think something is wrong, your debility is wrong, then throw it.
+So for example, let's say I think dig for this
+
+참석자 1 17:15
+setai equals 0.5 is somewhere around here and I think setta equals 0.75 is somewhere around here and so on.
+So draw some graph between 0 and 1.
+This is very, there is no answer please draw a graph.
+Any terms would be fine.
+
+참석자 1 18:14
+Let me give you one more minute.
+Then I want, I want Jinkyu to draw one graph
+
+참석자 1 18:38
+Jing can you come up here and
+
+참석자 1 19:09
+I think there is no answer there is no answer.
+This is just your thing
+
+참석자 1 20:15
+the okay let's say this is Jinju s graph.
+So I just show you a coin and then Jing think the probability here of getting ahead is about 0.5 is this side and the probability of getting the he is about let's say 0.25 is I this is some graph your degree of then let's say okay you are going to draw one more.
+So let's say I show you I toss the coin three times, three times and let's say the outcome is headhehe.
+Okay
+
+참석자 1 21:17
+you may have different opinions you may have different belief after the observation jinq can you call and go the new
+
+참석자 1 22:37
+okay on your own so there are many possible graphs.
+So before the observation, Jink draw this blue graph after the observation of these three heads okay slightly modify the graph okay so the degree of relief for the probability of hat is about let's say 0.9 increases and the degree of relief for, let's say 0.2 decreases after this observation it makes sense as some of you may think this is too much okay maybe sorry one more time let's say we observe he like 100 times what is your graph?
+
+참석자 1 24:03
+Jinky still has some degree of belief for 0.8.
+I think some of you may draw is something like a very extreme distribution highly believe that the probability is almost 1..
+Anyway, your degree of belief changes after the observations.
+This is a reasoning process I mean a learning process.
+So based on data, your hypothesis changes.
+So we are going to talk about this.
+So we are gonna do the inductive reasoning here.
+First there
+
+참석자 1 24:57
+we start with the new observation.
+There is no observation but we made a hypothesis.
+The first hypothesis is this blue one.
+Why did you throw something like this?
+I think many students throw something like this or something like this whatever why did you draw something like that?
+Why did you believe that the property of getting head is about 0.5.
+Sorry assumeercoin, vercoin Okay because you actually have some observations for other coins you know how coin works
+
+참석자 1 25:46
+so that's why you draw a graph, something like this but you don't know how this coin, this specific coin works.
+So I show you this observation.
+So let's move to here. So back to here I show you some observation.
+After this observation, you update your hypothesis.
+It is called belief update.
+You update your belief. So starting from this blue belief, you update your belief to the red one and then if I give you more observations, then you keep updating your belief.
+
+참석자 1 26:40
+This is how inductive reasoning works and how learning works.
+So this is the graph for the belief updates.
+So we start from here prior belief.
+So use we start with the blue curve something like this okay and then this is the first one and then we observe that and then you update your bleeds and draw a new it is slightly
+
+참석자 1 27:30
+slightly move toward one okay this is our duke third one and then you update a new belief for this red curve the new data, let's say or new data one we observe 100 has then we update our beliefs something like this.
+So based on data, you update your beliefs.
+This is called a belief update.
+So so let's think about something like this.
+So first if I gave you no information about the coin, then let's say this blue graph
+
+참석자 1 28:28
+is the graph for the belief.
+Then what is the most probable hypothesis?
+What is the best hypothesis among this probability have is set there are many setups here.
+What is the best hypothesis among zero between zero to 1.
+What is the best hypothesis?
+
+참석자 1 28:55
+This is your belief degree of what is the best basis?
+The best hypothesis is the one that maximized the degree of belief because this hypothesis has the highest degree of belief which means that you believe that hypothesis is the best hypothesis.
+Before observing some data this is the best hypothesis let's say this is just a 0.5.
+So after observing 3 has what is so this is our new degree of grave.
+This is our new graph. Then what is the best hypothesis
+
+참석자 1 29:54
+for this curve?
+
+참석자 1 30:03
+Also here the one that maximizes the degree of belief.
+So this is our new best hypothesis and what happened after the 100 heads this is our new Okay maybe let me draw it.
+So let's say we draw something like this then this is the best hypothesis after observing 100 Why this one is so important?
+Why do we pick the best hypothesis?
+What is the purpose of the best hypothesis?
+What do you want to do with the best hypothesis?
+
+참석자 1 31:13
+So we want to find za and then why do we want to find zatta
+
+참석자 1 31:23
+W to mimic the properties of the coin as best as possible.
+You want to mimic it for W so to mimic it from the observation and then you want to do yes you want to predict the future.
+That is the reason for all human reasoning processes.
+You want to predict the future you want to predict the.
+So let's say we do some kind of gambit or want to do then you want to predict the probability of getting ahead.
+So that is why we do we want to find the best hypothesis.
+So let's say,
+
+참석자 1 32:12
+let's say probability of is equal 1 is my best hypothesis then which means that I think this coin always end up with the HA.
+So I predict that this coin will always be half.
+So it is important to pick the best hypothesis.
+So later we are going to use another terminology for the hypothesis.
+Now we use this terminology hypothesis.
+Later we are going to use another hypothesis Model.
+So there are many let's say AI MOS and then we want to pick the best AI Model.
+
+참석자 1 33:11
+We want to build some chat one and there are many possible AI models and we want to build the best one.
+Actually let's say CGPT for example, is based on this learning process.
+You can build something like a CGPT.
+We want to find the best Model among many models.
+This is what we want to do so to find best hypothesis, we first need to measure what does it mean that?
+What is the meaning of the
+
+참석자 1 33:51
+best hypothesis? We want to measure the performance how can you measure the performance here how did you measure the performance?
+Here?
+
+참석자 1 34:06
+Here we use the terminology degree of belief of belief we are going to talk about what degree of belief is and then this concept will be transformed into some other terminologies anyway here now it is a degree of belief.
+Let's move on to this slide.
+I'm going to introduce one more definition of the probability.
+From now on we talked about the pre-quntist view of the property.
+Now we introduce a new one
+
+참석자 1 34:47
+which is called the Bayesian probability.
+This is based on the statistician base Thomas base Bayesian interprets the concept of probability as quantification of subjective belief in a hypothesis.
+This is a new definition of the hypothamine probability which is very different from the previous ones.
+So actually in this graph the y-axis is new definitions of the probability.
+This is our new definition of the probability.
+We give some number to hypothesis.
+Previously we gave some number to a event
+
+참석자 1 35:44
+event but now we are going to give some number to a hypothesis.
+Okay so there are many hypothesis here.
+We just give some number to each hypothesis which is now we call the hypothesis a probability sorry probability which is very different from the previous frequentist probability which is the limit of the relative frequency of an event.
+So this is very similar to this definitions plus definition relative relative frequency, relative frequency of an event.
+For example, let's think of a dice
+
+참석자 1 36:38
+let's say number one is like a 100.
+And then we did like 500 dicebory in this case, we think the probability of 1 is 100 over 500.
+Increase this number the limit of the relative frequency and we can compute the probability as a pist property.
+However, today we are going to focus on the Bayesian probability, which we want to measure the degree of belief in a hypothesis.
+So it is important to note that
+
+참석자 1 37:31
+Bayesian probability, we focus on the hypothesis frequentist probability focused on the event.
+So hypothesis event Bayesian measure the belief in a hypothesis.
+Frequencies measure relative frequency of event.
+So there are very different concepts.
+Actually there is no statistic department in Hanyang University but when you go to Statistic department, there are two, two statisticians Beijian statistician and frequentist and they fight each other every time because they have different opinion
+
+참석자 1 38:18
+at the beginning of the definition of the probability they have different definitions they totally have different opinion on the probability.
+So anyway, we are going to think of a Bayesian probability okay so let's read this one.
+So here let me give you a three minutes to read this one.
+
+참석자 1 40:01
+So there are two definitions in here shown in red, orange and the blue one.
+What is the property shown in the red one?
+Is it frequentist or the patient?
+Frequentist definition of the probability here out of 100 patients Okay you are treated under the similar condition how many times would you expect to work?
+So this is based on the frequencies definition but in the blue one.
+
+참석자 1 40:41
+So if you have to bet whether it will work or not, which side the bet would you take?
+This is about the belief degree of belief.
+So this is the definition by the Bajia.
+We're going to talk about hypothesis here we're going to talk about the BN here.
+So in the mid-term exam, I think there is one problem about the basic theorem, right?
+But let's solve it together.
+The base theorem is start with this one okay so we use these two notations h and E.
+So this h stands for hypothesis
+
+참석자 1 41:33
+and this E is a experience.
+You can think of it as data or you can think of it as observation.
+We always think probability of hypothesis.
+So we are going to start with this one probability of hypothesis when some data is given this is what you want to do compute okay so by definition,
+
+참석자 1 42:21
+write it as follows and then the probability of E given H from the Bayesian perspective, this notation does not make sense.
+Bayesian only measures the probability for a hypothesis but this is not a hypothesis does not make sense.
+Now only this one makes sense for the Basian because this one measures the probability for the hypothesis H.
+So this one makes sense but this one does not.
+So anyway, you can write it as a probability of H and the joint probability divided by PH.
+So here
+
+참석자 1 43:06
+you can plug in phe, pe-hph divided by p e okay and we highlight the hypothesis here.
+Okay this one is an important one.
+We are going to think of this one as a measure of a degree of belief.
+We want to find the hypothesis the best hypothesis.
+What is the best hypothesis again?
+So this one this one is here in here this red graph or the green graph after the observation, we draw the graph this is probability it's given data so we are given data.
+We want to, we just measure
+
+참석자 1 44:17
+the degree of belief in the hypothesis H and then after that, what is the best hypothesis?
+Best hypothesis is the hypothesis that maximize this one.
+We want to find the hh that maximize this value.
+So here so if we know this function, then we want to maximize this function with respect to.
+So it is important to note that e is given e is given so e is fixed and then h changes.
+There are many hs from zero to one there are many ages.
+We want to find the best hypothesis.
+So we want to find the
+
+참석자 1 45:10
+h that maximize this one.
+So there are three terms in here this one, this one, this one and there is one term that does not depend on the hypothesis which is the one among these three.
+Which one is not important PE this one is fixed just a constant.
+If you change the h, this one is a fixed number okay so this one doesn't matter if you want to compute which hypothesis make this value the list.
+So this one proportional to PE given h times PH.
+So we have the, we have two values here PH and PVH
+
+참석자 1 46:09
+and we want to find the hypothesis that maximize this value.
+We don't have to worry about this one.
+So we give a number I mean name for each three terms first one PH this is called the prior because this is the probability or the degree of belief in a hypothesis h before observing data, you don't know you have no information about the data.
+This is your prior belief.
+So in a previous case, the blue one is the p of h.
+This is a prior,
+
+참석자 1 46:59
+your prior belief. The red one is called post.
+After observing data e, you have a new
+
+참석자 1 47:17
+so this one is called the post.
+And lastly, this one is called the likelihood.
+
+참석자 1 47:34
+So this is called the right lude because if you assume this hypothesis is true, then how likely this event is to occur this is called the micro.
+So again, let's so this is called the base theor.
+So we write down the base theorem as follows the probability of hypothesis when E is given left hand side, you should write down as follows okay and then on the right hand side, the denominator actually not that important here numerator is likelihood times prior.
+So this is posterior
+
+참석자 1 48:29
+this is bcling this is fire.
+So here th given me is a posterior belief in a hypothesis H given e after observing the later e.
+So from PH to PH given e, we update our de from this one to this one by multiplying some number multiplying this number, we update our belief by multiplying this number.
+Okay so we update our belief in response to observing data.
+So from the prior belief to posterior belief, this is called a belief update.
+This is a basic. So we are going to talk about here.
+
+참석자 1 49:41
+So these three among these three which one is the most important thing?
+You think posterior? Likelihood prior
+
+참석자 1 50:02
+no not likely. The most important thing is always, always posterior, always posterior because what we want to do is to predict the future, predict the future to predict the future we want to find the best hypothesis based on the data to find the best hypothesis based on the data we want to maximize the posterior.
+That is our goal Okay I think it is time to go to the, this slide.
+So I think it is too early for you to understand this graph.
+But anyway, the learning our goal is to maximize, the
+
+참석자 1 50:50
+maximize this one posterior.
+Our goal is always this to maximize the posterior with respect to hypothesis which hypothesis maximize the posterior we want to find the best hypothesis.
+The most important concept among the three is posterior.
+However,
+
+참석자 1 51:23
+as you draw in the previous example, it is hard to understand this posterior.
+So we are going to first talk about this likeclude, so-called liclude.
+So we are going to consider the following example.
+We are given this two. First, our data is something like this.
+Okay so let's say we did a
+
+참석자 1 52:02
+I veterinary trials we did any IID veterinary trials and then we observe data we observe data x1, x2 or 2 xn and we observe N data.
+Each XI is either head or TA.
+So now we are going to use another notation he and
+
+참석자 1 52:33
+so let's say we have khet so we did N point thing and we observed k hat minus k takes.
+This is our observation then this is our observation and let's say our hypothesis is written with the is a hypothesis that our data are drawn independently from the same variinary distribution which makes sense because we use one coin then the, this binary distribution has probability of head is equal setup.
+This is our hypothesis this is our hypothesis
+
+참석자 1 53:21
+and in short, we just write it down with the center.
+So h equals 0.5 means that our data are drawn independently from the same variable distribution with p hat is equal to 0.5.
+This is our hypothesis which is too wrong.
+So we use the setup to represent this hypothesis which is the same as the previous example
+
+참석자 1 54:02
+e given h. So this is the likelihood.
+So if this hypothesis is true, how likely this event is to occur?
+Okay so here key our e is x1, x2.
+So let's use this. So this is our e to when the hypothesis h if you want, you may use a center instead of reach let's use it doesn't matter h or zta.
+So we know the hypothesis there are many hypothesis, many concept in the hypothesis.
+So our data is independently sampled from the same variable distribution with the probability of head is setta.
+
+참석자 1 55:05
+So here first we can write down this one we can express this one with another equation.
+How can you write from this one into another one
+
+참석자 1 55:32
+things first, this is independent second, I think properly disputed.
+Third, this is probability of head.
+This hypothesis contains three things.
+First, we use the independence here by using independence how can we write this one product?
+So you can write down this one as x1 when sentx given px2, when syntax given and so on.
+P x and when sentx given okay so there are probabilities and our observation E is that our k has
+
+참석자 1 56:28
+and there are m minus k tails based on this observation what is this probability?
+How can you compute this value?
+So there are ks and mis TAs value for this one.
+So we have to multiply the probability of he, how many times probably how many times
+
+참석자 1 57:48
+so there are k hats so we have to multiply this probability of head k times.
+Again, what is the number?
+
+참석자 1 58:33
+Our data we have k has and m minus k cases.
+So we have k m minus k. What is the p?
+What is this value?
+
+참석자 1 59:00
+This one is set up this one is ota You can write it down as setup to the power of k o my setup to the power of mis k.
+This is reclude. Let's say we want to first maximize this reclude.
+What is the best hypothesis then?
+
+참석자 1 59:28
+So do you understand what I want to do?
+We want to maximize this value How can you maximize this value?
+So let's go back to the graph here.
+Actually we have to maximize the posterior but before that, let's say we have a graph for the likelihood.
+Let's say this red graph is just a right lobe the we want to find a set of star that maximizes the right lude.
+How can you find this point?
+
+참석자 1 01:00:10
+We compute the derivative with respect to seta.
+So for the previous example, this is a function with respect to zta.
+We want to find setta that maximize this.
+However, I don't know how to compute the derivative of this function.
+I forgot the equation. So let's think of the log of likely
+
+참석자 1 01:00:55
+which is probability of e given h the log of this because log function is monotonically increasing.
+If we maximize this one then it naturally maximize the likelihood together.
+Okay so we compute the log right then this one is k log setta plus n minus k log 1 set.
+This is our function log like function and then we want to maximize this localized function.
+So we compute the derivative of this.
+Okay let's write over a queue so this one becomes
+
+참석자 1 01:01:47
+okay Let me give you three minutes to solve this problem.
+So please write down from here from here This is our starting from here compute the setup and maximize the reclude.
+
+참석자 1 01:02:42
+I'm gonna ask you the answer for this one.
+Please compute the setup and maximize the break
+
+참석자 1 01:04:20
+ever.
+
+참석자 1 01:05:53
+So let's do this together.
+So if you take a derivative of the load function which is 1 over theta, k plus MI here if you take the derivative of this on my sta over negative 1 kk over zta minus m minus k over 1 zta okay compute this one k1 miceta minus m minus kta Okay this theta or ceta times k minus n sta Okay you got the, this one Why did you compute this one?
+We want to find the set TA that make this zero.
+We know that
+
+참석자 1 01:06:48
+so this denominator is always positive because setta stay between 0 and 1.
+For this value can be a negative or positive or zero.
+So if the set is less than kk over n, this one becomes positive which means that the log likelihood increases and if theta equals k over then it reaches the maximum is larger than k then this derivative is negative so it decreases okay so the rejection point is theta equals n k over n.
+
+참석자 1 01:07:36
+And let's think of a specific example that we did three coin tossing and observed three paths.
+This is the observation in the previous example What is our best prediction in this example?
+Okay? Seta star is 3 over 3 which is 1..
+So based on this observation and the likelihood, we can say that in the future this coin will be always one I mean he So do you think it is okay in this approach?
+What is the problem in this?
+
+참석자 1 01:08:28
+So we did three coin posing and observed 3 hats then the conclusion is that this coin is always half okay is it okay?
+Do you think
+
+참석자 1 01:08:44
+or not this one? Let's say we only did one pointing and observed one.
+And in this case also our conclusion is that our coin is always he.
+What is the problem with this approach?
+What is the issue? So why?
+What is the problem? What is the problem in these two cases?
+So let's say one more thing.
+Let's say our n is 1000 and k is 1000.
+The is it okay or let's say one million and one million is it okay?
+I think it is fair to say
+
+참석자 1 01:09:46
+the set s is 1 in this case, right?
+If we did 1 million coin touching and the all observation is head, then it is plausible that the coin, the outcome is always one, always he.
+But what is the problem of these two?
+We don't have enough data in this case the problem of this approach when you have not enough data, then this approach has a problem.
+So actually we did a maximum light yield, so-called maximum light yield which is not our goal.
+
+참석자 1 01:10:29
+This is not our goal. We want to maximize the posterior, not the likelier.
+So tomorrow we are going to talk about the maximum posterior to address this problem.
+Okay so see which one.

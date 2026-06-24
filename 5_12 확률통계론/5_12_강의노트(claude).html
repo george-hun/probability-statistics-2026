@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23fbeae6' stroke='%23823e2b' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23e06b4a'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>5</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23823e2b' text-anchor='middle'>12</text></svg>">
+<title>강의 노트 - 5/12 (가설 함수로의 확장: Classification & Regression)</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+.inner-toggle { margin: 14px 0 18px; border: 1px solid #d7bde2; border-left: 4px solid #9b59b6; border-radius: 8px; background: #fdfbff; overflow: hidden; }
+.inner-toggle > summary { cursor: pointer; list-style: none; padding: 11px 15px; background: #f4ecf7; color: #5b2c6f; font-weight: 700; user-select: none; }
+.inner-toggle > summary::-webkit-details-marker { display: none; }
+.inner-toggle > summary::before { content: "▶"; display: inline-block; margin-right: 8px; color: #9b59b6; transition: transform 0.2s ease; }
+.inner-toggle[open] > summary::before { transform: rotate(90deg); }
+.inner-toggle-content { padding: 14px 18px 18px; background: #fff; }
+.inner-toggle-content .mini-title { margin: 14px 0 5px; color: #6c3483; font-weight: 700; }
+.constant-demo { background: #2c3e50; color: #ecf0f1; padding: 12px 14px; border-radius: 6px; font-family: "SF Mono", Consolas, monospace; line-height: 1.75; margin: 10px 0; }
+.two-col-note { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+.two-col-note > div { border: 1px solid #d5dbdb; border-radius: 6px; padding: 12px 14px; background: #fbfcfc; }
+.handwriting-figure { margin: 14px 0; padding: 14px; border: 1px solid #e2d3ea; border-radius: 8px; background: #fffdf8; text-align: center; }
+.handwriting-figure svg { max-width: 100%; height: auto; }
+.handwriting-caption { margin-top: 8px; color: #5b2c6f; font-size: 0.92em; font-style: italic; }
+@media (max-width: 720px) { .two-col-note { grid-template-columns: 1fr; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.toggle-close-wrap { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #d5dbdb; }
+.toggle-close-btn { background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); border: 1px solid #d5dbdb; color: #6c3483; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: bold; transition: all 0.2s ease; font-family: inherit; user-select: none; }
+.toggle-close-btn:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.toggle-close-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.rec-card { margin:14px 0; padding:12px 16px; background:#f8f9fb; border:1px solid #e5e8ec; border-left:3px solid #5dade2; border-radius:5px; }
+.rec-card .t { display:inline-block; background:#d35400; color:#fff; padding:1px 8px; border-radius:3px; font-size:0.8em; font-weight:bold; margin-bottom:7px; }
+.rec-card .en { color:#1f4e79; font-style:italic; font-family:Georgia,"Times New Roman",serif; font-size:0.95em; line-height:1.6; margin:0 0 8px 0; }
+.rec-card .kr { color:#2c3e50; line-height:1.7; }
+.rec-intro { color:#555; margin-top:0; }
+.rec-supp { margin-top:16px; padding:13px 16px; background:#eafaf1; border:1px solid #abebc6; border-left:4px solid #27ae60; border-radius:5px; }
+.rec-supp .h { font-weight:bold; color:#1e8449; margin-bottom:8px; }
+.rec-supp ul { margin:0; padding-left:20px; }
+.rec-supp li { margin:5px 0; color:#2c3e50; }
+.pq-mini { margin:8px 0 4px; padding:9px 13px; background:#fff8ec; border:1px solid #f5cba7; border-left:3px solid #e67e22; border-radius:5px; font-size:0.93em; }
+.pq-mini .tm { display:inline-block; background:#e67e22; color:#fff; font-size:0.78em; font-weight:bold; padding:1px 7px; border-radius:3px; margin-right:7px; }
+.pq-mini .en { color:#1f4e79; font-style:italic; font-family:Georgia,"Times New Roman",serif; }
+.pq-mini .kr { display:block; color:#8a5418; margin-top:4px; }
+.src-ppt { display: inline-block; font-size: 0.72em; font-weight: bold; color: #5b4b8a; background: #ece9f7; border: 1px solid #c9bce8; padding: 1px 7px; border-radius: 4px; vertical-align: middle; margin-left: 6px; letter-spacing: 0.2px; white-space: nowrap; cursor: help; }
+details.inner-toggle { background:#fbf8fe; border:1px solid #e2d6f0; border-radius:8px; margin:10px 0; overflow:hidden; }
+details.inner-toggle > summary { cursor:pointer; padding:9px 15px; background:#f1e9f9; font-weight:bold; color:#6c3483; list-style:none; font-size:0.95em; user-select:none; }
+details.inner-toggle > summary::-webkit-details-marker { display:none; }
+details.inner-toggle > summary::before { content:"▸ "; color:#9b59b6; }
+details.inner-toggle[open] > summary::before { content:"▾ "; }
+details.inner-toggle .inner-toggle-content { padding:8px 16px 12px; }
+</style>
+<script>
+function closeToggle(btn) {
+  const details = btn.closest('details');
+  if (!details) return;
+  const anchor = details.nextElementSibling;
+  if (!anchor) { details.open = false; return; }
+  const before = anchor.getBoundingClientRect().top;
+  details.open = false;
+  const after = anchor.getBoundingClientRect().top;
+  window.scrollBy({top: after - before, left: 0, behavior: 'instant'});
+}
+</script>
+</head>
+<body>
+  <header>
+    <h1>📚 확률통계론 강의 노트 — 5/12</h1>
+    <div class="meta">
+      <strong>강의일:</strong> 2026-05-12 | <strong>교수:</strong> 이성윤 교수님 | <strong>강의 시간:</strong> 약 1시간 12분 (03:01 ~ 01:12:12)<br>
+      <strong>주제:</strong> 가설(Hypothesis)을 함수로 확장 — Machine Learning, Supervised Learning(E/T/P), Population Risk, Classification, Regression, MLE → MSE/Cross-Entropy 유도, Softmax &amp; Sigmoid<br>
+      <strong>📊 다이어그램 13종 포함</strong> (가설 진화 / ML 정의(TEP) / 데이터 종류 / N×D 행렬 / Classification vs Regression / 지도학습 / 정규분포 가설 / MLE→MSE 흐름도 / CLT 직관 / h(x) 출력 벡터 / Softmax 변환 / Sigmoid 그래프 / Loss 통합 정리)<br>
+      <strong>📎 보강 자료:</strong> 교수님 PPT 필기 (22페이지) 내용 통합 — Population Risk L_𝒫(h), Zero-one/Cross-entropy/Squared loss 형식화, Omniglot, Object detection/Machine translation 모호 케이스 등<br>
+      <strong>📑 PPT only (강의 미언급) 배지:</strong> 교수님이 강의에서 말로 언급하지 않고 PPT/PDF에만 있던 부분에 표시 (녹음에서 설명한 내용은 무표시).<br>
+      <strong>🔽 접이식 토글 17개</strong> — 각 섹션마다 <strong>🎙️ "교수님 녹음 원문만 보기"</strong>(§1~§13)를 넣어 PPT 보강분 없이 <strong>녹음 내용만</strong> 따로 공부할 수 있고, §8엔 <strong>✍️ "교수님 판서 따라 읽기"</strong>(손글씨 두 장 한 줄씩 해설)도 추가했습니다. 무거운 유도 3개(6-4 Unsupervised · 8-2 NLL→MSE · 11-2 NLL→CE)도 접어 두었습니다. 보라색 제목 줄(▶)을 클릭하면 펼쳐집니다.
+    </div>
+  </header>
+
+  <div class="toc">
+    <h3>📖 목차</h3>
+    <ol>
+      <li><a href="#sec1">강의 개요 &amp; 지난 시간 복습</a></li>
+      <li><a href="#sec2">가설을 함수로 확장하기</a></li>
+      <li><a href="#sec3">머신러닝의 정의 (Mitchell의 T, E, P)</a></li>
+      <li><a href="#sec4">데이터의 종류</a></li>
+      <li><a href="#sec5">학습의 목표: Classification vs Regression</a></li>
+      <li><a href="#sec6">지도학습 (Supervised Learning) 설정</a></li>
+      <li><a href="#sec7">Regression: 정규분포 가설</a></li>
+      <li><a href="#sec8">Maximum Likelihood → MSE 유도</a></li>
+      <li><a href="#sec9">왜 정규분포인가? (Central Limit Theorem)</a></li>
+      <li><a href="#sec10">Classification: Categorical 분포 가설</a></li>
+      <li><a href="#sec11">Cross-Entropy Loss 유도</a></li>
+      <li><a href="#sec12">Softmax 함수</a></li>
+      <li><a href="#sec13">Sigmoid: Binary Classification의 특수 경우</a></li>
+      <li><a href="#summary">최종 요약</a></li>
+    </ol>
+  </div>
+
+  <!-- ============================================================== -->
+  <h2 id="sec1">1. 강의 개요 &amp; 지난 시간 복습 <span class="timestamp">03:01</span></h2>
+
+  <details class="toggle-section">
+    <summary>🎙️ 교수님 녹음 원문만 보기 — §1 전체 발언 (03:01 ~ 05:16) <span class="toggle-hint">음성인식 오류 보정 + 한국어 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p class="rec-intro">이 구간에서 교수님이 실제로 말씀하신 내용만 시간순으로 정리 (PPT 보강분 제외).</p>
+      <div class="rec-card"><div class="t">⏱ 03:01</div><div class="en">"Today we are going to move on to the next topic."</div><div class="kr">오늘은 다음 주제로 넘어갈 거예요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 03:14</div><div class="en">"We talked about Bayesian probability. So there is a hypothesis space, and in it there is an element h, called a hypothesis. So our goal is to find the best hypothesis in the hypothesis space."</div><div class="kr">지난 시간에 베이지안 확률을 다뤘죠. 가설 공간(hypothesis space)이 있고, 그 안에 h라는 원소 — 가설(hypothesis) — 가 있어요. 우리 목표는 그 가설 공간에서 가장 좋은 가설을 찾는 거예요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 03:48</div><div class="en">"...and then we find the best hypothesis in the hypothesis space. This is our goal. So we consider two setups. First, the coin-tossing problem: our hypothesis space is the interval from 0 to 1, and the hypothesis is just a scalar value. So we want to find the best one in the interval. What's the second setting? We consider two scalar values that we want to find."</div><div class="kr">…그리고 가설 공간에서 가장 좋은 가설을 찾죠. 이게 목표예요. 두 가지 세팅을 생각해봐요. 첫째, 동전 던지기(coin tossing): 가설 공간은 0~1 구간이고, 가설은 그냥 스칼라 값 하나예요. 그 구간에서 최선의 값을 찾는 거죠. 두 번째 세팅은? 우리가 찾고 싶은 두 개의 스칼라 값을 생각해요.</div></div>
+      <div class="rec-supp"><div class="h">💬 보충 설명 — 교수님 말씀 이해 돕기</div><ul><li><strong>가설 공간(hypothesis space)</strong> = 가능한 모델 후보 전체의 집합. "학습"이란 이 집합에서 데이터를 가장 잘 맞히는 best 하나를 고르는 일이에요.</li><li>동전 던지기 → 가설은 <strong>스칼라</strong>(앞면 확률 하나라서 [0,1] 구간). 정규분포 추정 → 가설은 <strong>벡터</strong> (μ, σ²). 가설의 '크기'가 점점 커지는 흐름이에요.</li><li>오늘의 도약: 가설이 숫자/벡터가 아니라 <strong>함수</strong>(입력마다 다른 출력을 주는 것)가 됩니다.</li></ul></div>
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <p>오늘 강의의 주제는 <strong>"가설(hypothesis)을 함수로 확장"</strong>하는 것이다. 지난 시간까지는 가설이 <em>스칼라 값</em>(동전 던지기) 또는 <em>벡터</em>(평균과 분산)였지만, 오늘부터는 가설을 <strong>함수</strong>로 다루는 새로운 세팅으로 넘어간다.</p>
+
+  <div class="prof-quote">
+    <span class="label">교수님 도입</span>
+    <span class="timestamp-inline">[03:01]</span>
+    <div class="english">"Today we are going to talk about the motion. We talked about Bayesian probability. So there is a hypothesis space and in that there is an element H which is called hypothesis. So our goal is to find the best hypothesis in the hypothesis space."</div>
+    <div class="korean">"오늘은 다음 단계로 넘어가는 얘기를 할 거예요. 지난 시간에 Bayesian probability를 다뤘죠. 가설 공간(hypothesis space)이 있고, 그 안에 H라는 원소 — 즉 가설(hypothesis) — 가 들어있어요. 우리의 목표는 그 가설 공간 안에서 가장 좋은 가설을 찾는 거예요."</div>
+    <span class="interpret">💬 풀어쓰면: 지난 강의에서 다뤘던 "가설 공간에서 best hypothesis 찾기"의 큰 틀은 그대로 유지되지만, 가설의 형태(스칼라 → 함수)가 바뀐다는 신호.</span>
+  </div>
+
+  <div class="key">
+    지난 시간까지의 두 가지 세팅
+    <ol>
+      <li><strong>Coin tossing 문제</strong>: 가설 공간 = 구간 [0, 1]. 가설 = 그 안의 <em>스칼라 값</em>(앞면 나올 확률).</li>
+      <li><strong>정규분포 추정</strong>: 가설 = <em>(μ, σ²) 2차원 벡터</em>. "데이터를 가장 잘 설명하는 μ, σ²"을 찾기.</li>
+    </ol>
+    오늘부터는 가설이 <strong>"함수"</strong> 자체가 된다.
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 1: 가설의 진화 — 스칼라 → 벡터 → 함수</div>
+    <svg viewBox="0 0 800 240">
+      <defs>
+        <marker id="arr1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#2c3e50"/>
+        </marker>
+      </defs>
+      <!-- Box 1: Scalar -->
+      <rect x="20" y="50" width="200" height="140" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="8"/>
+      <text x="120" y="80" text-anchor="middle" font-size="15" font-weight="bold" fill="#b8860b">① 스칼라 (Scalar)</text>
+      <text x="120" y="110" text-anchor="middle" font-size="13" fill="#2c3e50">동전 던지기</text>
+      <text x="120" y="135" text-anchor="middle" font-size="14" fill="#2c3e50" font-family="monospace">h ∈ [0, 1]</text>
+      <text x="120" y="165" text-anchor="middle" font-size="11" fill="#7f8c8d">앞면 확률 하나</text>
+      <!-- Arrow -->
+      <path d="M 230 120 L 285 120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr1)"/>
+      <!-- Box 2: Vector -->
+      <rect x="295" y="50" width="200" height="140" fill="#d1ecf1" stroke="#0c5460" stroke-width="2" rx="8"/>
+      <text x="395" y="80" text-anchor="middle" font-size="15" font-weight="bold" fill="#0c5460">② 벡터 (Vector)</text>
+      <text x="395" y="110" text-anchor="middle" font-size="13" fill="#2c3e50">정규분포 추정</text>
+      <text x="395" y="135" text-anchor="middle" font-size="14" fill="#2c3e50" font-family="monospace">h = (μ, σ²)</text>
+      <text x="395" y="165" text-anchor="middle" font-size="11" fill="#7f8c8d">두 개의 값</text>
+      <!-- Arrow -->
+      <path d="M 505 120 L 560 120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr1)"/>
+      <!-- Box 3: Function -->
+      <rect x="570" y="50" width="210" height="140" fill="#fadbd8" stroke="#e74c3c" stroke-width="3" rx="8"/>
+      <text x="675" y="80" text-anchor="middle" font-size="15" font-weight="bold" fill="#c0392b">③ 함수 (Function) ⭐</text>
+      <text x="675" y="110" text-anchor="middle" font-size="13" fill="#2c3e50">머신러닝</text>
+      <text x="675" y="135" text-anchor="middle" font-size="14" fill="#2c3e50" font-family="monospace">h: 𝒳 → 𝒴</text>
+      <text x="675" y="165" text-anchor="middle" font-size="11" fill="#7f8c8d">x를 y로 매핑하는 함수</text>
+      <!-- Caption underneath -->
+      <text x="400" y="225" text-anchor="middle" font-size="13" fill="#555" font-style="italic">오늘부터의 새로운 세팅</text>
+    </svg>
+    <div class="figure-caption">가설의 형태가 점점 풍부해지는 흐름. 오늘 다루는 "함수로서의 가설"이 본격적인 머신러닝의 핵심.</div>
+  </div>
+
+  <!-- ============================================================== -->
+  <h2 id="sec2">2. 가설을 함수로 확장하기 <span class="timestamp">05:16</span></h2>
+
+  <details class="toggle-section">
+    <summary>🎙️ 교수님 녹음 원문만 보기 — §2 전체 발언 (05:16 ~ 06:04) <span class="toggle-hint">음성인식 오류 보정 + 한국어 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p class="rec-intro">이 구간에서 교수님이 실제로 말씀하신 내용만 시간순으로 정리 (PPT 보강분 제외).</p>
+      <div class="rec-card"><div class="t">⏱ 05:16</div><div class="en">"So we want to find the best μ and σ² that explain the data. So far our hypotheses are scalar values or vectors. But our goal actually is to consider the hypothesis as a function. We want to consider the hypothesis as a function. We are going to talk about settings where hypotheses are functions. So before that, let me introduce machine learning."</div><div class="kr">데이터를 가장 잘 설명하는 μ와 σ²을 찾고 싶은 거예요. 지금까지 가설은 스칼라 값이나 벡터였어요. 그런데 진짜 목표는 가설을 <strong>함수</strong>로 다루는 거예요. 가설을 함수로 생각하고 싶은 거죠. 가설이 함수인 세팅을 얘기할 건데, 그 전에 머신러닝을 먼저 소개할게요.</div></div>
+      <div class="rec-supp"><div class="h">💬 보충 설명 — 교수님 말씀 이해 돕기</div><ul><li><strong>"스칼라 → 벡터 → 함수"</strong>: 이전엔 파라미터 몇 개를 찾았지만, 이제는 x를 y로 보내는 <strong>함수 h 자체</strong>를 찾습니다. 이게 본격 머신러닝의 출발점이에요.</li><li>μ, σ²은 정규분포의 평균·분산. "데이터를 가장 잘 설명한다"는 곧 <strong>likelihood(우도)를 가장 크게</strong> 하는 값을 찾는다는 뜻.</li></ul></div>
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <div class="prof-quote">
+    <span class="label">교수님 전환 발언</span>
+    <span class="timestamp-inline">[05:16]</span>
+    <div class="english">"So far our hypotheses, they are scalar values or vectors. But our goal actually is to consider the hypothesis as a function. We want to consider the hypothesis as a function. We are going to talk about the settings that hypotheses are functions. So before that, let me introduce machine learning."</div>
+    <div class="korean">"지금까지 우리의 가설들은 스칼라 값이거나 벡터였어요. 그런데 우리의 진짜 목표는 가설을 함수로 다루는 거예요. 가설을 함수로 생각하고 싶은 거죠. 가설이 함수인 세팅에 대해 얘기할 건데, 그 전에 머신러닝을 먼저 소개해 드릴게요."</div>
+    <span class="interpret">💬 풀어쓰면: 이 강의의 본격적인 시작점. "이제부터는 가설이 함수" — 이 한 줄이 오늘 강의 전체의 패러다임 전환.</span>
+  </div>
+
+  <!-- ============================================================== -->
+  <h2 id="sec3">3. 머신러닝의 정의 (Mitchell의 T, E, P) <span style="font-size:0.6em; font-weight:bold; color:#7f8c8d; background:#ecf0f1; border:1px solid #d5dbdb; padding:2px 8px; border-radius:4px; vertical-align:middle; letter-spacing:0.3px;">📖 PPT p.219</span> <span class="timestamp">06:04</span></h2>
+
+  <details class="toggle-section">
+    <summary>🎙️ 교수님 녹음 원문만 보기 — §3 전체 발언 (06:04 ~ 08:52) <span class="toggle-hint">음성인식 오류 보정 + 한국어 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p class="rec-intro">이 구간에서 교수님이 실제로 말씀하신 내용만 시간순으로 정리 (PPT 보강분 제외).</p>
+      <div class="rec-card"><div class="t">⏱ 06:04</div><div class="en">"In the first lecture, we talked about the definition of machine learning. This is the definition from 1959 by Arthur Samuel, from his literature: machine learning is the field of study that gives computers the ability to learn without being explicitly programmed. And the book says a computer can be programmed so that it will learn to play a better game of checkers than the person who wrote the program."</div><div class="kr">첫 강의에서 머신러닝의 정의를 얘기했죠. 이건 1959년 Arthur Samuel의 정의예요 — 머신러닝은 '명시적으로 프로그래밍되지 않고도 컴퓨터가 학습하는 능력을 갖게 하는 분야'. 책에는, 컴퓨터가 프로그램을 짠 사람보다 체커를 더 잘 두도록 학습할 수 있다고 적혀 있어요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 06:47</div><div class="en">"That's Arthur Samuel's definition, but today we'll use another definition from this book: a computer program is said to learn from experience E with respect to some class of tasks T and a performance measure P. We want this performance measure to be high. If its performance at task T, as measured by P, improves with experience E..."</div><div class="kr">그건 Arthur Samuel의 정의고, 오늘은 이 책의 다른 정의를 쓸 거예요 — 컴퓨터 프로그램이 작업 T, 성능 측정 P에 대해 경험 E로부터 학습한다고 해요. P가 높아지길 원하죠. 작업 T에서의 성능을 P로 쟀을 때 경험 E와 함께 향상된다면…</div></div>
+      <div class="rec-card"><div class="t">⏱ 07:46</div><div class="en">"If we provide experience (data), the program improves as measured by P. So that's the definition. We'll introduce examples of data and tasks to understand it. You can think of this 'learning from experience' as a belief update: before observing data, we have a prior distribution; after observing data, we update our belief — from P(H) to P(H|D)."</div><div class="kr">경험(데이터)을 주면 프로그램이 P로 측정한 성능이 좋아져요. 이게 정의예요. 이해를 위해 데이터와 작업의 예를 들 거예요. 이 '경험으로부터의 학습'을 belief update(믿음 갱신)로 볼 수 있어요 — 데이터를 보기 전엔 prior(사전 분포)가 있고, 데이터를 본 뒤 믿음을 갱신해요. P(H)에서 P(H|D)로.</div></div>
+      <div class="rec-card"><div class="t">⏱ 08:38</div><div class="en">"Given a prior, we update our belief. This is learning from experience."</div><div class="kr">사전 분포가 주어지면 믿음을 갱신하죠. 이게 경험으로부터의 학습이에요.</div></div>
+      <div class="rec-supp"><div class="h">💬 보충 설명 — 교수님 말씀 이해 돕기</div><ul><li><strong>T</strong>(Task)=무슨 작업, <strong>E</strong>(Experience)=경험=데이터, <strong>P</strong>(Performance)=성능 측정. 셋 중 하나라도 없으면 머신러닝이 아니에요.</li><li><strong>belief update</strong>: 데이터 보기 전 믿음 P(H)(prior) → 본 후 믿음 P(H|D)(posterior). "학습 = 믿음 갱신"이라는 베이즈 관점.</li><li>Samuel(1959)은 직관적 정의, Mitchell의 (T,E,P)는 형식적 정의 — 오늘부터 쓰는 건 Mitchell 쪽.</li></ul></div>
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <h3>3-1. Arthur Samuel (1959)의 정의 — 첫 정의</h3>
+
+  <div class="prof-quote">
+    <span class="label">교수님 인용</span>
+    <span class="timestamp-inline">[06:04]</span>
+    <div class="english">"This is the definition in 1959 Arthur Samuel. This is the definition from his literature. Machine learning is the field of study that gives the computer the ability to learn without being explicitly programmed. And in the book it says a computer can be programmed so that it will learn to play a better game of checker than can be played by the person who wrote the program."</div>
+    <div class="korean">"이건 1959년 Arthur Samuel의 정의예요. 그의 논문에 나온 정의죠. 머신러닝이란 '컴퓨터에게 명시적으로 프로그래밍되지 않고도 학습할 수 있는 능력을 부여하는 분야'예요. 그리고 그 책에 보면, 컴퓨터가 프로그램된 후에 그 프로그램을 짠 사람보다 체커 게임을 더 잘 두도록 학습할 수 있다고 적혀 있어요."</div>
+    <span class="interpret">💬 풀어쓰면: 머신러닝의 가장 고전적인 정의 — "프로그래머가 직접 규칙을 짜지 않아도 컴퓨터가 스스로 학습하는 것."</span>
+  </div>
+
+  <div class="key">
+    <strong>Arthur Samuel (1959)</strong>: "Machine learning is the field of study that gives the computer the ability to learn without being explicitly programmed."<br>
+    → 명시적 프로그래밍 없이 학습하는 능력을 컴퓨터에 부여하는 분야.
+  </div>
+
+  <h3>3-2. Tom Mitchell의 정의 — 오늘 사용할 정의</h3>
+
+  <div class="prof-quote">
+    <span class="label">교수님 강조</span>
+    <span class="timestamp-inline">[06:47]</span>
+    <div class="english">"So this is the definition by Arthur Samuel, but today we are going to use another definition from this book. So a computer program is said to learn from experience E with respect to some class of tasks T — we want to do some tasks — and performance measure P. We want this performance measure to be high. And if its performance at task T as measured by P improves with experience E..."</div>
+    <div class="korean">"Arthur Samuel의 정의가 위의 것이고, 오늘 우리는 이 책에 나오는 다른 정의를 쓸 거예요. '컴퓨터 프로그램이 어떤 작업 클래스 T — 우리가 하고 싶은 어떤 작업이 있죠 — 그리고 성능 측정 P에 대해, 경험 E로부터 배운다고 한다. 우리는 이 P가 높아지길 원해요. 작업 T에서의 성능이 P로 측정했을 때 경험 E와 함께 향상된다면…' 이게 정의예요."</div>
+    <span class="interpret">💬 풀어쓰면: 머신러닝 = T(작업) + E(경험/데이터) + P(성능 측정). 이 셋이 머신러닝의 골격.</span>
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 2: 머신러닝의 정의 — Mitchell의 T, E, P 삼각형</div>
+    <svg viewBox="0 0 700 320">
+      <defs>
+        <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#2c3e50"/>
+        </marker>
+      </defs>
+      <!-- Triangle nodes -->
+      <circle cx="350" cy="70" r="55" fill="#3498db" stroke="#21618c" stroke-width="2"/>
+      <text x="350" y="65" text-anchor="middle" font-size="20" font-weight="bold" fill="white">T</text>
+      <text x="350" y="88" text-anchor="middle" font-size="11" fill="white">Task</text>
+      <text x="350" y="103" text-anchor="middle" font-size="10" fill="white">(작업)</text>
+
+      <circle cx="180" cy="240" r="55" fill="#27ae60" stroke="#196f3d" stroke-width="2"/>
+      <text x="180" y="235" text-anchor="middle" font-size="20" font-weight="bold" fill="white">E</text>
+      <text x="180" y="258" text-anchor="middle" font-size="11" fill="white">Experience</text>
+      <text x="180" y="273" text-anchor="middle" font-size="10" fill="white">(경험/데이터)</text>
+
+      <circle cx="520" cy="240" r="55" fill="#e67e22" stroke="#a04000" stroke-width="2"/>
+      <text x="520" y="235" text-anchor="middle" font-size="20" font-weight="bold" fill="white">P</text>
+      <text x="520" y="258" text-anchor="middle" font-size="11" fill="white">Performance</text>
+      <text x="520" y="273" text-anchor="middle" font-size="10" fill="white">(성능 측정)</text>
+
+      <!-- Connecting lines -->
+      <line x1="320" y1="115" x2="220" y2="200" stroke="#7f8c8d" stroke-width="2" stroke-dasharray="4 3"/>
+      <line x1="380" y1="115" x2="480" y2="200" stroke="#7f8c8d" stroke-width="2" stroke-dasharray="4 3"/>
+      <line x1="235" y1="240" x2="465" y2="240" stroke="#7f8c8d" stroke-width="2" stroke-dasharray="4 3"/>
+
+      <!-- Bottom equation -->
+      <rect x="60" y="295" width="580" height="20" fill="none" stroke="none"/>
+      <text x="350" y="310" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">"E를 더 줄수록, T에서의 성능 P가 올라간다" → 학습이라고 부른다</text>
+
+      <!-- Title -->
+      <text x="350" y="30" text-anchor="middle" font-size="14" font-style="italic" fill="#34495e">Mitchell의 정의: 학습 = E↑ ⇒ P↑ on T</text>
+    </svg>
+    <div class="figure-caption">머신러닝의 핵심 골격. 세 요소(T, E, P) 중 어느 하나가 빠지면 머신러닝이 성립하지 않는다.</div>
+  </div>
+
+  <h3>3-3. 베이지안의 관점 — 사전 → 사후 업데이트</h3>
+
+  <div class="prof-quote">
+    <span class="label">교수님 직관</span>
+    <span class="timestamp-inline">[07:46]</span>
+    <div class="english">"Actually you can think of this 'learning from experience' as a belief update. So before observing the data, we have some prior distribution. After observing the data, we update our belief. So from P(H) to P(H|D), given a prior we update our belief. This is learning from experience. This is what machine learning is."</div>
+    <div class="korean">"이 '경험으로부터 학습'이라는 걸 사실 belief update — 즉 믿음의 갱신 — 라고 생각할 수 있어요. 데이터를 보기 전에는 우리에게 어떤 prior distribution(사전 분포)이 있어요. 데이터를 보고 나면 그 믿음을 업데이트하는 거예요. P(H)에서 P(H|D)로, 사전 분포가 주어졌을 때 우리의 믿음을 업데이트하는 거죠. 이게 바로 경험으로부터의 학습이고, 머신러닝이 하는 일이에요."</div>
+    <span class="interpret">💬 풀어쓰면: 머신러닝 = 베이지안적 관점에서 보면 "사전 믿음 → 데이터 관찰 → 사후 믿음으로 업데이트"하는 과정. 이것이 학습의 본질.</span>
+  </div>
+
+  <!-- ============================================================== -->
+  <h2 id="sec4">4. 데이터의 종류 <span class="timestamp">08:52</span></h2>
+
+  <details class="toggle-section">
+    <summary>🎙️ 교수님 녹음 원문만 보기 — §4 전체 발언 (08:52 ~ 14:26) <span class="toggle-hint">음성인식 오류 보정 + 한국어 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p class="rec-intro">이 구간에서 교수님이 실제로 말씀하신 내용만 시간순으로 정리 (PPT 보강분 제외).</p>
+      <div class="rec-card"><div class="t">⏱ 08:52</div><div class="en">"This is what machine learning is. Let me be specific and explain some data. First, we have tabular data, which looks like a matrix — an N×D matrix. Usually N is much larger than D. Each row (say x_i transpose) is one data point. So there are N data points, each D-dimensional. This is tabular data; in industry there's a lot of it."</div><div class="kr">이게 머신러닝이에요. 구체적으로 데이터를 설명할게요. 먼저 tabular data(테이블 데이터)는 행렬처럼 생겼어요 — N×D 행렬. 보통 N이 D보다 훨씬 커요. 각 행(x_i 전치)이 데이터 하나예요. N개의 데이터, 각 D차원이죠. 산업 현장에 정말 많아요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 09:57</div><div class="en">"Time-series data is very similar to tabular data, but the first dimension is the time step."</div><div class="kr">시계열(time-series) 데이터는 테이블 데이터와 아주 비슷한데, 첫 번째 차원이 시간 스텝(time step)이에요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 10:25</div><div class="en">"This vector is for time step T1, this one for T2 — one vector represents the data at a certain time step. For example, stock price data: data for yesterday, for today; each time step is a row. Another example is motion data. These two are very structured data."</div><div class="kr">이 벡터는 시점 T1, 이건 T2 — 한 벡터가 특정 시점의 데이터예요. 예를 들어 주가 데이터: 어제·오늘 데이터, 각 시점이 한 행. 또 모션 데이터도 있죠. 이 둘은 매우 구조적인(structured) 데이터예요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 11:28</div><div class="en">"In industry these are commonly used, but you may also have heard of the following, which become more important in the AI era: text data, image data, video data, graph data, speech data, and so on. For example, an image can be represented as a tensor with three (RGB) channels and a height and width."</div><div class="kr">산업에선 위 둘을 많이 쓰지만, AI 시대에 더 중요해지는 것들도 있어요 — 텍스트·이미지·비디오·그래프·음성 데이터 등. 예를 들어 이미지는 RGB 3채널 + 높이·너비를 가진 텐서로 나타내요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 12:25</div><div class="en">"For example, MNIST is an important image dataset, written as 1×28×28 — one channel because it's grayscale, each image 28×28. Another example is CIFAR-10, color data with three channels; here N is the number of samples."</div><div class="kr">예를 들어 MNIST는 1×28×28 — 흑백이라 1채널, 각 이미지 28×28. 또 CIFAR-10은 컬러라 3채널이고, 여기서 N은 샘플 수예요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 13:27</div><div class="en">"And C is the number of classes. There's also CIFAR-100 with 100 classes, and ImageNet with [1000] classes. Video can be understood as the temporal change of image data. There are many other data types, but you can think of many."</div><div class="kr">그리고 C는 클래스 수. CIFAR-100은 100클래스, ImageNet은 1000클래스. 비디오는 이미지의 시간적 변화로 볼 수 있어요. 데이터 종류는 더 많지만 이 정도로 해두죠.</div></div>
+      <div class="rec-supp"><div class="h">💬 보충 설명 — 교수님 말씀 이해 돕기</div><ul><li>N×D 행렬: <strong>N=샘플 수(행), D=feature 수(열)</strong>, 보통 N≫D.</li><li>구조적(tabular·time-series) vs 비구조적(image·text·video·graph). 이미지는 C×H×W 텐서(C=채널, RGB면 3).</li><li>⚠️ <strong>클래스 수 C ≠ 샘플 수 N</strong>. C는 "정답 후보 종류 수"예요 (앞에서 짚었던 그 구분).</li></ul></div>
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <p>머신러닝에서 다루는 데이터의 형태는 다양하다. 크게 <strong>구조적(structural) 데이터</strong>와 <strong>비구조적 데이터</strong>로 나눌 수 있다.</p>
+
+  <h3>4-1. Tabular Data (테이블 데이터)</h3>
+
+  <div class="prof-quote">
+    <span class="label">교수님 설명</span>
+    <span class="timestamp-inline">[08:52]</span>
+    <div class="english">"First of all, we have tabular data which looks like a matrix — an N by D matrix. So you can look at something like that. Usually N is much larger than D. So here each row, let's say x_i transpose, each row is a data. So there are N data, each data is D-dimensional. This is tabular data. So in the industrial field there are many tabular data."</div>
+    <div class="korean">"먼저 tabular data(테이블 데이터)가 있어요. 행렬처럼 생겼죠 — N × D 행렬이에요. 보통 N이 D보다 훨씬 커요. 각 행을 x_i transpose라고 표기하는데, 한 행이 하나의 데이터예요. N개의 데이터가 있고, 각 데이터는 D차원이에요. 이게 tabular data예요. 산업 현장에서는 tabular data가 정말 많아요."</div>
+    <span class="interpret">💬 풀어쓰면: 엑셀처럼 행이 샘플, 열이 feature인 가장 익숙한 데이터 구조. 행 수 N이 열 수 D보다 보통 훨씬 크다.</span>
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 3: Tabular Data 구조 (N × D 행렬)</div>
+    <svg viewBox="0 0 700 280">
+      <!-- Matrix -->
+      <rect x="170" y="40" width="360" height="200" fill="white" stroke="#2c3e50" stroke-width="2"/>
+      <!-- Column labels (D features) -->
+      <text x="220" y="30" text-anchor="middle" font-size="11" fill="#2980b9">feature 1</text>
+      <text x="290" y="30" text-anchor="middle" font-size="11" fill="#2980b9">feature 2</text>
+      <text x="360" y="30" text-anchor="middle" font-size="11" fill="#2980b9">...</text>
+      <text x="430" y="30" text-anchor="middle" font-size="11" fill="#2980b9">...</text>
+      <text x="500" y="30" text-anchor="middle" font-size="11" fill="#2980b9">feature D</text>
+
+      <!-- Row labels (N samples) -->
+      <text x="155" y="65" text-anchor="end" font-size="11" fill="#c0392b">x₁ᵀ →</text>
+      <text x="155" y="100" text-anchor="end" font-size="11" fill="#c0392b">x₂ᵀ →</text>
+      <text x="155" y="135" text-anchor="end" font-size="11" fill="#c0392b">x₃ᵀ →</text>
+      <text x="155" y="170" text-anchor="end" font-size="11" fill="#c0392b">...</text>
+      <text x="155" y="220" text-anchor="end" font-size="11" fill="#c0392b">xₙᵀ →</text>
+
+      <!-- Grid -->
+      <line x1="170" y1="75" x2="530" y2="75" stroke="#bdc3c7"/>
+      <line x1="170" y1="110" x2="530" y2="110" stroke="#bdc3c7"/>
+      <line x1="170" y1="145" x2="530" y2="145" stroke="#bdc3c7"/>
+      <line x1="170" y1="180" x2="530" y2="180" stroke="#bdc3c7"/>
+      <line x1="170" y1="215" x2="530" y2="215" stroke="#bdc3c7"/>
+
+      <line x1="240" y1="40" x2="240" y2="240" stroke="#bdc3c7"/>
+      <line x1="310" y1="40" x2="310" y2="240" stroke="#bdc3c7"/>
+      <line x1="380" y1="40" x2="380" y2="240" stroke="#bdc3c7"/>
+      <line x1="450" y1="40" x2="450" y2="240" stroke="#bdc3c7"/>
+
+      <!-- Sample values -->
+      <text x="205" y="62" text-anchor="middle" font-size="11" fill="#2c3e50">2.3</text>
+      <text x="275" y="62" text-anchor="middle" font-size="11" fill="#2c3e50">5.1</text>
+      <text x="345" y="62" text-anchor="middle" font-size="11" fill="#2c3e50">...</text>
+      <text x="415" y="62" text-anchor="middle" font-size="11" fill="#2c3e50">...</text>
+      <text x="485" y="62" text-anchor="middle" font-size="11" fill="#2c3e50">0.7</text>
+
+      <text x="205" y="97" text-anchor="middle" font-size="11" fill="#2c3e50">1.8</text>
+      <text x="275" y="97" text-anchor="middle" font-size="11" fill="#2c3e50">3.2</text>
+      <text x="345" y="97" text-anchor="middle" font-size="11" fill="#2c3e50">...</text>
+      <text x="415" y="97" text-anchor="middle" font-size="11" fill="#2c3e50">...</text>
+      <text x="485" y="97" text-anchor="middle" font-size="11" fill="#2c3e50">4.1</text>
+
+      <!-- Dimensions labels -->
+      <text x="350" y="263" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">D 차원 (열, 보통 작음)</text>
+      <text x="50" y="140" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold" transform="rotate(-90 50 140)">N 샘플 (행, 보통 큼)</text>
+
+      <text x="585" y="140" font-size="14" fill="#16a085">N ≫ D</text>
+    </svg>
+    <div class="figure-caption">각 행 = 하나의 샘플 (D차원 벡터), 각 열 = 하나의 feature. 산업 현장의 가장 보편적 데이터 형태.</div>
+  </div>
+
+  <h3>4-2. Time-series Data (시계열 데이터)</h3>
+
+  <p>Tabular과 비슷하지만 <strong>첫 번째 차원이 "시간(time step)"</strong>이라는 의미를 갖는다. 한 벡터가 어떤 시점 T₁의 데이터, 다음 벡터가 T₂의 데이터… 이런 식.</p>
+
+  <div class="example">
+    <strong>주식 가격</strong>(어제, 오늘, 내일의 가격 시퀀스), <strong>모션 데이터</strong>(시간에 따른 움직임) 등이 대표적.
+  </div>
+
+  <h3>4-3. 비구조적 데이터 — AI 시대의 핵심 데이터</h3>
+
+  <div class="prof-quote">
+    <span class="label">교수님 강조</span>
+    <span class="timestamp-inline">[11:28]</span>
+    <div class="english">"Actually in the industry field, these data are usually used nowadays, but you may also have heard of the following data. They become more important in the era of AI: for example, text data, image data, video data, graph data, and some other data — speech data, state data and so on."</div>
+    <div class="korean">"사실 산업 현장에서는 위의 tabular/time-series 데이터를 많이 쓰는데, 여러분도 들어봤을 다른 종류의 데이터들이 있어요. AI 시대에서 점점 더 중요해지고 있는 것들이죠 — 예를 들어 text data, image data, video data, graph data, 그리고 speech data, state data 같은 것들이에요."</div>
+    <span class="interpret">💬 풀어쓰면: tabular는 산업에서 여전히 중심이지만, AI 시대의 새로운 데이터(이미지/텍스트/비디오)는 비구조적이라 별도의 학습 기법이 필요.</span>
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 4: 데이터 종류 한눈에 비교</div>
+    <svg viewBox="0 0 760 320">
+      <!-- Tabular -->
+      <rect x="20" y="30" width="170" height="120" fill="#d1ecf1" stroke="#0c5460" stroke-width="2" rx="8"/>
+      <text x="105" y="55" text-anchor="middle" font-size="13" font-weight="bold" fill="#0c5460">Tabular</text>
+      <rect x="40" y="70" width="130" height="70" fill="white" stroke="#0c5460"/>
+      <line x1="40" y1="88" x2="170" y2="88" stroke="#bdc3c7"/>
+      <line x1="40" y1="106" x2="170" y2="106" stroke="#bdc3c7"/>
+      <line x1="40" y1="124" x2="170" y2="124" stroke="#bdc3c7"/>
+      <line x1="80" y1="70" x2="80" y2="140" stroke="#bdc3c7"/>
+      <line x1="120" y1="70" x2="120" y2="140" stroke="#bdc3c7"/>
+      <text x="105" y="170" text-anchor="middle" font-size="10" fill="#555">N×D 행렬</text>
+
+      <!-- Time-series -->
+      <rect x="200" y="30" width="170" height="120" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="8"/>
+      <text x="285" y="55" text-anchor="middle" font-size="13" font-weight="bold" fill="#b8860b">Time-series</text>
+      <polyline points="220,130 240,115 260,125 280,95 300,105 320,85 340,100 360,80" fill="none" stroke="#e67e22" stroke-width="2"/>
+      <line x1="220" y1="140" x2="365" y2="140" stroke="#7f8c8d"/>
+      <text x="285" y="170" text-anchor="middle" font-size="10" fill="#555">시간 → 값</text>
+
+      <!-- Image -->
+      <rect x="380" y="30" width="170" height="120" fill="#fadbd8" stroke="#e74c3c" stroke-width="2" rx="8"/>
+      <text x="465" y="55" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">Image</text>
+      <rect x="400" y="70" width="60" height="60" fill="#3498db"/>
+      <rect x="420" y="80" width="60" height="60" fill="#27ae60" opacity="0.6"/>
+      <rect x="440" y="90" width="60" height="50" fill="#e74c3c" opacity="0.6"/>
+      <text x="465" y="170" text-anchor="middle" font-size="10" fill="#555">C×H×W 텐서</text>
+
+      <!-- Text/Video/Graph -->
+      <rect x="560" y="30" width="180" height="120" fill="#e8daef" stroke="#9b59b6" stroke-width="2" rx="8"/>
+      <text x="650" y="55" text-anchor="middle" font-size="13" font-weight="bold" fill="#7d3c98">Text / Video / Graph</text>
+      <text x="650" y="85" text-anchor="middle" font-size="11" fill="#2c3e50">"Hello world"</text>
+      <text x="650" y="105" text-anchor="middle" font-size="11" fill="#2c3e50">▶ 영상</text>
+      <text x="650" y="125" text-anchor="middle" font-size="11" fill="#2c3e50">A—B—C 노드</text>
+      <text x="650" y="170" text-anchor="middle" font-size="10" fill="#555">비정형</text>
+
+      <!-- Categories -->
+      <rect x="20" y="200" width="350" height="100" fill="#e8f4f8" stroke="#5dade2" stroke-width="2" rx="8"/>
+      <text x="195" y="230" text-anchor="middle" font-size="14" font-weight="bold" fill="#21618c">📦 구조적 (Structural)</text>
+      <text x="195" y="260" text-anchor="middle" font-size="12" fill="#555">행/열로 잘 정리됨</text>
+      <text x="195" y="280" text-anchor="middle" font-size="12" fill="#555">→ 산업 현장의 주력</text>
+
+      <rect x="390" y="200" width="350" height="100" fill="#fdeaea" stroke="#e74c3c" stroke-width="2" rx="8"/>
+      <text x="565" y="230" text-anchor="middle" font-size="14" font-weight="bold" fill="#c0392b">🤖 비구조적 (Unstructured)</text>
+      <text x="565" y="260" text-anchor="middle" font-size="12" fill="#555">픽셀/단어/노드 등</text>
+      <text x="565" y="280" text-anchor="middle" font-size="12" fill="#555">→ AI 시대의 핵심</text>
+    </svg>
+    <div class="figure-caption">머신러닝 데이터의 네 가지 큰 줄기. 구조적/비구조적이라는 큰 분류 위에 다양한 형태가 존재.</div>
+  </div>
+
+  <h3>4-4. 데이터 종류 — PPT 정리 (교수님 필기 포함)</h3>
+
+  <p>교수님 PPT에 정리된 데이터 분류 (필기 주석 포함):</p>
+
+  <table>
+    <tr><th>종류</th><th>수학적 표기</th><th>특징 / 예시</th></tr>
+    <tr><td><strong>Tabular</strong></td><td>X ∈ ℝ^{n×d} (structured data)</td><td>각 행 = 한 샘플, 각 열 = feature</td></tr>
+    <tr><td><strong>Time series</strong></td><td>x ∈ ℝ^{T×d}, x[t] = 시점 t의 데이터</td><td>주가, 모션 데이터</td></tr>
+    <tr><td><strong>Text</strong></td><td>—</td><td>IMDB (n=25k), WMT(English-German), SQuAD</td></tr>
+    <tr><td><strong>Image</strong></td><td>x ∈ ℝ^{3×H×W} (3 = RGB)</td><td>아래 표에서 자세히</td></tr>
+    <tr><td><strong>Video</strong></td><td>x ∈ ℝ^{T×3×H×W}, x[t] = t번째 프레임 이미지</td><td>이미지의 시간적 변화</td></tr>
+    <tr><td><strong>Graph</strong></td><td>x = (V, A), V ∈ ℝ^{n×d}, A ∈ {0,1}^{n×n}</td><td>V: feature matrix, A: adjacency matrix</td></tr>
+    <tr><td><strong>Speech / State / Multimodal</strong></td><td>—</td><td>예: image + text</td></tr>
+  </table>
+
+  <h4>이미지 데이터셋 비교 (교수님 필기 주석 포함)</h4>
+
+  <table>
+    <tr><th>데이터셋</th><th>구조</th><th>샘플 수 n</th><th>클래스 수 C</th><th>비고</th></tr>
+    <tr><td><strong>MNIST</strong></td><td>1 × 28 × 28</td><td>60,000</td><td>10</td><td>1채널 (흑백 손글씨)</td></tr>
+    <tr><td><strong>FMNIST</strong></td><td>1 × 28 × 28</td><td>—</td><td>10</td><td>Fashion MNIST (옷)</td></tr>
+    <tr><td><strong>CIFAR-10</strong></td><td>3 × 28 × 28</td><td>60,000</td><td>10</td><td>컬러 (3 = RGB)</td></tr>
+    <tr><td><strong>CIFAR-100</strong></td><td>3 × 28 × 28</td><td>60,000</td><td>100</td><td>—</td></tr>
+    <tr><td><strong>ImageNet</strong></td><td>3 × 256 × 256</td><td>≈ 1.3M</td><td>1,000</td><td>대규모 — 대부분 사전학습 기준</td></tr>
+  </table>
+
+  <div class="quote">
+    📚 <strong>각 이름의 유래</strong> <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span> (PPT footnote): <em>MNIST = Modified NIST (National Institute of Standards and Technology). CIFAR = Canadian Institute for Advanced Research.</em>
+  </div>
+
+  <h4>Omniglot — 적은 데이터로 학습하는 도전적 데이터셋 <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></h4>
+
+  <div class="key">
+    <strong>Omniglot</strong>: 보다 사람과 비슷한 학습 알고리즘 개발을 위해 설계된 데이터셋
+    <ul>
+      <li><strong>1,623개</strong>의 서로 다른 손글씨 문자 (= 클래스) — 50개의 서로 다른 알파벳에서 수집</li>
+      <li>각 문자는 <strong>20명의 서로 다른 사람</strong>이 Amazon Mechanical Turk로 온라인에서 그림</li>
+      <li>이미지 크기: 105 × 105</li>
+      <li>→ "큰 데이터 vs 적은 데이터(few-shot learning)" 의 대표적 예시</li>
+    </ul>
+  </div>
+
+  <div class="prof-quote">
+    <span class="label">교수님 필기 메모</span>
+    <span class="timestamp-inline">[PPT 주석]</span>
+    <div class="korean">"Y = {airplane, automobile, bird, …, ship} — 1 of 10. 그래서 |Y| = 10 (CIFAR-10의 경우). ImageNet은 |Y| = 1000."</div>
+    <span class="interpret">💬 풀어쓰면: 라벨 집합의 크기가 곧 클래스 수 C. C가 작을수록 쉬운 분류, 클수록 어려운 분류.</span>
+  </div>
+
+  <!-- ============================================================== -->
+  <h2 id="sec5">5. 학습의 목표: Classification vs Regression <span class="timestamp">14:26</span></h2>
+
+  <details class="toggle-section">
+    <summary>🎙️ 교수님 녹음 원문만 보기 — §5 전체 발언 (14:26 ~ 21:08) <span class="toggle-hint">음성인식 오류 보정 + 한국어 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p class="rec-intro">이 구간에서 교수님이 실제로 말씀하신 내용만 시간순으로 정리 (PPT 보강분 제외).</p>
+      <div class="rec-card"><div class="t">⏱ 14:26</div><div class="en">"Actually, understanding the task is more important. Generally, our goal is to learn representations, features, or patterns from data. But we'll focus on specific tasks: first classification, second regression. We'll only focus on these two."</div><div class="kr">사실 작업(task)을 이해하는 게 더 중요해요. 일반적으로 목표는 데이터로부터 표현(representation)·특징·패턴을 배우는 거예요. 하지만 우린 구체적인 두 작업 — 분류(classification), 회귀(regression) — 에만 집중할 거예요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 15:13</div><div class="en">"For these two tasks, our goal is not just to learn representations; our goal is to learn a map or a function."</div><div class="kr">이 두 작업에서 목표는 표현을 배우는 게 아니라, map(맵)/함수를 배우는 거예요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 15:39</div><div class="en">"So generally we learn representations/features/patterns, but in this course our goal is to understand classification and regression — to learn a map or function from data. Using this map, we predict the future or make a decision. This is the slide I showed last week. There are two tasks: first, classification — we're given data..."</div><div class="kr">일반적으론 표현/특징/패턴을 배우지만, 이 수업에선 분류·회귀를 이해하는 게 목표예요 — 데이터로부터 map/함수를 배우는 것. 그 map으로 미래를 예측하거나 결정을 내려요. 지난주 보여준 슬라이드죠. 두 작업: 첫째 분류 — 데이터가 주어지면…</div></div>
+      <div class="rec-card"><div class="t">⏱ 16:24</div><div class="en">"...we want to learn a map called a classifier. The classifier is a function f from x to y. In this example there are three classes of iris flower, and we're given four features (petal/sepal width and length). So our input is a four-dimensional vector."</div><div class="kr">…classifier(분류기)라는 map을 배워요. 분류기는 x→y 함수 f죠. 이 예에선 붓꽃 3종이 있고, 4개 feature(꽃잎/꽃받침의 너비·길이)가 주어져요. 그래서 입력은 4차원 벡터.</div></div>
+      <div class="rec-card"><div class="t">⏱ 17:35</div><div class="en">"So f maps a four-dimensional vector and classifies into one of three classes. We're given actual observations: we measure flowers' petals/sepals (the x's) and have a label for each."</div><div class="kr">f는 4차원 벡터를 받아 3개 클래스 중 하나로 분류해요. 실제 관측이 주어져요 — 꽃의 꽃잎/꽃받침을 재서(x들) 각각 라벨이 있죠.</div></div>
+      <div class="rec-card"><div class="t">⏱ 18:36</div><div class="en">"So we have (x_i, y_i) from i=1 to, say, 150. Based on this data we learn the function. One important thing: here y is a discrete set — only three objects. The next example is regression: here x and y are both the real line. We're given the size of a house..."</div><div class="kr">그래서 (x_i, y_i), i=1~150. 이 데이터로 함수를 배워요. 중요한 점: 여기 y는 이산 집합 — 단 3개. 다음 예는 회귀: x와 y 둘 다 실수예요. 집 크기가 주어지면…</div></div>
+      <div class="rec-card"><div class="t">⏱ 19:33</div><div class="en">"...and we predict the price of that house. The input is a real number, the output also a (positive) real number. Here you must remember: y is a continuous real number. So for classification y is discrete, for regression y is continuous."</div><div class="kr">…그 집값을 예측해요. 입력도 실수, 출력도 (양의) 실수. 기억할 것: 회귀의 y는 연속 실수. 즉 분류는 y가 이산, 회귀는 y가 연속.</div></div>
+      <div class="rec-card"><div class="t">⏱ 20:16</div><div class="en">"So we want to make a decision or predict the output (predict the future). These two — classification and regression. In other words, find the function that maps set X to set Y: for classification y is discrete, for regression y is continuous; but for both, the goal is to predict / find the function."</div><div class="kr">그래서 결정을 내리거나 출력을 예측(미래 예측)해요. 이 둘 — 분류·회귀. 다시 말해 집합 X→Y로 가는 함수를 찾는 것: 분류는 y 이산, 회귀는 y 연속이지만, 둘 다 목표는 '예측 = 함수 찾기'예요.</div></div>
+      <div class="rec-supp"><div class="h">💬 보충 설명 — 교수님 말씀 이해 돕기</div><ul><li>분류 vs 회귀의 본질 차이: y가 <strong>이산(클래스)</strong>이냐 <strong>연속(실수)</strong>이냐. 이 한 끗이 뒤에서 손실함수(CE vs MSE)까지 가릅니다.</li><li>"map = function"은 같은 말. 둘 다 결국 <strong>x→y 함수</strong>를 찾는 일.</li><li>일반 ML은 representation(표현) 학습이 목표지만, 이 수업은 그중 좁은 "x→y 함수 찾기"에 집중해요.</li></ul></div>
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <h3>5-0. T(Task)의 큰 분류 — PPT 정리</h3>
+
+  <p>교수님 PPT에 정리된 머신러닝의 큰 분류:</p>
+
+  <div class="key">
+    학습 패러다임 = <strong>Supervised Learning ∪ Unsupervised Learning ∪ Reinforcement Learning ∪ …</strong> <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span><br>
+    T (Task) = <strong>"데이터로부터 representation / feature / pattern을 학습"</strong>
+    <ul style="margin-top: 10px;">
+      <li><strong>classification, regression</strong> ← 이 수업의 초점</li>
+      <li>detection, segmentation</li>
+      <li>translation, summary, image captioning</li>
+      <li>image / video / text / speech generation</li>
+      <li>policy (강화학습)</li>
+      <li>…</li>
+    </ul>
+  </div>
+
+  <div class="prof-quote">
+    <span class="label">교수님 필기 주석</span>
+    <span class="timestamp-inline">[PPT 주석]</span>
+    <div class="korean">"T: 데이터로부터 map(맵) / function(함수)를 학습하는 것."</div>
+    <span class="interpret">💬 풀어쓰면: 일반적인 ML 목표는 "representation 학습"이지만, 이 수업은 그 중 좁은 의미인 "x→y 함수 학습"에만 집중.</span>
+  </div>
+
+  <div class="quote">
+    📌 <strong>참고</strong> (footnote): ICLR = International Conference on Learning Representations. 머신러닝의 최상위 학회 중 하나.
+  </div>
+
+  <div class="prof-quote">
+    <span class="label">교수님 큰 그림</span>
+    <span class="timestamp-inline">[14:26]</span>
+    <div class="english">"Actually, to understand the task is more important. So generally speaking, our goal is as follows: our goal is to learn representation or features or patterns from data. So you are given data, and you want to learn representation of data or patterns of data or features of data. This is our goal generally speaking. But we are going to talk about specific examples of tasks. First, classification. And second, regression. We are going to only focus on these two tasks: classification and regression."</div>
+    <div class="korean">"사실 task(작업)를 이해하는 게 더 중요해요. 일반적으로 우리의 목표는 이거예요 — 데이터로부터 representation(표현)이나 feature(특징), pattern(패턴)을 학습하는 거죠. 데이터가 주어지면 그 데이터의 표현이나 패턴, 특징을 학습하고 싶은 거예요. 이게 일반적인 목표인데, 우리는 구체적인 두 가지 task에 대해 얘기할 거예요. 첫째가 classification, 둘째가 regression. 이 두 가지만 다룰 거예요."</div>
+    <span class="interpret">💬 풀어쓰면: 머신러닝 전체로 보면 "representation learning"이 목표지만, 이 수업에서는 가장 기본적인 두 작업 — 분류와 회귀 — 만 다룬다.</span>
+  </div>
+
+  <div class="prof-quote">
+    <span class="label">교수님 통일된 목표</span>
+    <span class="timestamp-inline">[15:13]</span>
+    <div class="english">"For these two tasks, our goal is not to learn the representation or feature patterns from data. Our goal is to learn a map or learn a function. So again, generally speaking, our goal is to learn representation/features/patterns from data. In this course, our goal is to understand classification and regression. So our goal is to learn a map or function from data. So we are given data and we want to learn our map. So using this map, using this map or function, we are going to predict the future or make a decision."</div>
+    <div class="korean">"Classification과 regression, 이 두 task에서 우리의 목표는 representation을 배우는 게 아니에요. 우리의 목표는 'map(맵)' 혹은 'function(함수)'를 배우는 거예요. 다시 말해, 일반적으로는 데이터로부터 representation/feature/pattern을 학습하지만, 이 수업에서는 classification과 regression을 이해하는 거고, 그래서 우리의 목표는 데이터로부터 어떤 map 또는 function을 학습하는 거예요. 데이터가 주어지면 그 map을 학습하고 싶어요. 그 map 혹은 function을 써서 미래를 예측하거나 의사결정을 하는 거예요."</div>
+    <span class="interpret">💬 풀어쓰면: 이 수업의 통일된 목표 = "x → y로 가는 함수를 찾기." 그 함수로 미래를 예측하거나 결정을 내리는 것이 전부.</span>
+  </div>
+
+  <h3>5-1. Classification (분류)</h3>
+
+  <p>입력 x에 대해 <strong>이산적인(discrete) 클래스 라벨 y</strong>를 예측. 함수 <code>f: 𝒳 → 𝒴</code>에서 𝒴가 유한 이산 집합.</p>
+
+  <div class="example">
+    <strong>Iris flower 데이터셋</strong>:
+    <ul>
+      <li>입력 x: 4차원 벡터 (sepal length <span style="font-size:0.8em; color:#7f8c8d;">(꽃받침 길이)</span>, sepal width <span style="font-size:0.8em; color:#7f8c8d;">(꽃받침 너비)</span>, petal length <span style="font-size:0.8em; color:#7f8c8d;">(꽃잎 길이)</span>, petal width <span style="font-size:0.8em; color:#7f8c8d;">(꽃잎 너비)</span>)</li>
+      <li>출력 y: 3개 클래스 중 하나 (class 1, class 2, class 3 — 붓꽃 종류)</li>
+      <li>함수 f: ℝ⁴ → {1, 2, 3}</li>
+      <li>데이터: (x_i, y_i), i=1, …, 150</li>
+    </ul>
+    <em>또 다른 예시: MNIST 손글씨 (10 클래스), CIFAR-10 (10 클래스), ImageNet (1000 클래스).</em>
+  </div>
+
+  <h3>5-2. Regression (회귀)</h3>
+
+  <p>입력 x와 출력 y가 모두 <strong>연속적인 실수(continuous real number)</strong>인 경우. 함수 <code>f: ℝ → ℝ</code> (혹은 ℝ⁺ → ℝ⁺).</p>
+
+  <div class="example">
+    <strong>집값 예측</strong>:
+    <ul>
+      <li>입력 x: 집의 크기 (실수)</li>
+      <li>출력 y: 집의 가격 (양의 실수)</li>
+    </ul>
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 5: Classification vs Regression 한눈에 비교</div>
+    <svg viewBox="0 0 800 350">
+      <!-- LEFT: Classification -->
+      <rect x="20" y="40" width="370" height="290" fill="#fdfdfd" stroke="#3498db" stroke-width="2" rx="8"/>
+      <text x="205" y="65" text-anchor="middle" font-size="16" font-weight="bold" fill="#21618c">📊 Classification (분류)</text>
+      <text x="205" y="85" text-anchor="middle" font-size="12" fill="#555">출력 y가 이산적 — y ∈ {1, …, C}</text>
+
+      <!-- Data points -->
+      <circle cx="80" cy="180" r="8" fill="#3498db"/>
+      <circle cx="105" cy="200" r="8" fill="#3498db"/>
+      <circle cx="115" cy="160" r="8" fill="#3498db"/>
+      <circle cx="140" cy="190" r="8" fill="#3498db"/>
+
+      <rect x="200" y="220" width="14" height="14" fill="#e74c3c"/>
+      <rect x="225" y="250" width="14" height="14" fill="#e74c3c"/>
+      <rect x="245" y="200" width="14" height="14" fill="#e74c3c"/>
+      <rect x="270" y="240" width="14" height="14" fill="#e74c3c"/>
+
+      <polygon points="320,150 333,170 307,170" fill="#27ae60"/>
+      <polygon points="340,130 353,150 327,150" fill="#27ae60"/>
+      <polygon points="350,170 363,190 337,190" fill="#27ae60"/>
+
+      <!-- Decision boundary -->
+      <line x1="170" y1="120" x2="180" y2="280" stroke="#7f8c8d" stroke-width="2" stroke-dasharray="6 4"/>
+      <line x1="300" y1="110" x2="290" y2="280" stroke="#7f8c8d" stroke-width="2" stroke-dasharray="6 4"/>
+
+      <text x="100" y="240" font-size="11" fill="#21618c">Class 1</text>
+      <text x="220" y="290" font-size="11" fill="#c0392b">Class 2</text>
+      <text x="330" y="220" font-size="11" fill="#196f3d">Class 3</text>
+
+      <text x="205" y="320" text-anchor="middle" font-size="11" fill="#555" font-style="italic">예: Iris, MNIST, CIFAR-10</text>
+
+      <!-- RIGHT: Regression -->
+      <rect x="410" y="40" width="370" height="290" fill="#fdfdfd" stroke="#e74c3c" stroke-width="2" rx="8"/>
+      <text x="595" y="65" text-anchor="middle" font-size="16" font-weight="bold" fill="#c0392b">📈 Regression (회귀)</text>
+      <text x="595" y="85" text-anchor="middle" font-size="12" fill="#555">출력 y가 연속 — y ∈ ℝ</text>
+
+      <!-- Axes -->
+      <line x1="450" y1="280" x2="750" y2="280" stroke="#2c3e50" stroke-width="2"/>
+      <line x1="450" y1="280" x2="450" y2="110" stroke="#2c3e50" stroke-width="2"/>
+      <text x="755" y="285" font-size="11" fill="#2c3e50">x (크기)</text>
+      <text x="435" y="105" font-size="11" fill="#2c3e50">y (가격)</text>
+
+      <!-- Regression line -->
+      <line x1="460" y1="270" x2="740" y2="130" stroke="#e74c3c" stroke-width="3"/>
+
+      <!-- Data points -->
+      <circle cx="480" cy="260" r="4" fill="#34495e"/>
+      <circle cx="520" cy="245" r="4" fill="#34495e"/>
+      <circle cx="560" cy="220" r="4" fill="#34495e"/>
+      <circle cx="600" cy="210" r="4" fill="#34495e"/>
+      <circle cx="640" cy="180" r="4" fill="#34495e"/>
+      <circle cx="680" cy="170" r="4" fill="#34495e"/>
+      <circle cx="720" cy="140" r="4" fill="#34495e"/>
+
+      <text x="595" y="320" text-anchor="middle" font-size="11" fill="#555" font-style="italic">예: 집값 예측, 주가 예측</text>
+    </svg>
+    <div class="figure-caption">두 task의 가장 큰 차이는 y의 성격: 이산(클래스 라벨) vs 연속(실수). 이 차이가 나중에 손실 함수 선택까지 결정한다.</div>
+  </div>
+
+  <table>
+    <tr><th>구분</th><th>Classification</th><th>Regression</th></tr>
+    <tr><td>출력 y</td><td>이산 (discrete)</td><td>연속 (continuous)</td></tr>
+    <tr><td>y 집합 예</td><td>{1, 2, …, C}</td><td>ℝ (or ℝ⁺)</td></tr>
+    <tr><td>함수 f</td><td>𝒳 → {1, …, C}</td><td>𝒳 → ℝ</td></tr>
+    <tr><td>예시 task</td><td>이미지 분류, 붓꽃 분류</td><td>집값 예측, 주가 예측</td></tr>
+    <tr><td>가설 분포</td><td>Categorical</td><td>Normal (Gaussian)</td></tr>
+    <tr><td>손실 함수</td><td>Cross-Entropy</td><td>MSE (Mean Squared Error)</td></tr>
+  </table>
+
+  <h3>5-3. 통합된 시각: "결정" 또는 "예측"</h3>
+
+  <div class="key">
+    교수님 PPT 필기 메모:<br>
+    "We want (a program) to <strong>① make decisions</strong> or <strong>② predict the outputs</strong> when the inputs are given."<br>
+    → 입력이 주어졌을 때 (1) 결정을 내리거나, (2) 출력을 예측하는 것.
+  </div>
+
+  <p>두 task 모두 결국 <strong>함수 f: 𝒳 → 𝒴</strong>를 찾는 것. classification은 "결정(어느 클래스)"에 가깝고, regression은 "예측(어느 실수값)"에 가깝다.</p>
+
+  <h3>5-4. 모호한 경우 — Classification인가 Regression인가? 🤔 <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></h3>
+
+  <p>교수님이 PPT에서 "이건 classification일까 regression일까?" 라고 학생들에게 던진 질문:</p>
+
+  <table>
+    <tr><th>Task</th><th>입력 x</th><th>출력 y</th><th>어느 쪽?</th></tr>
+    <tr><td><strong>Object Detection</strong></td><td>이미지</td><td>bounding box (좌표값)</td><td>주로 regression (좌표는 연속 실수)</td></tr>
+    <tr><td><strong>Machine Translation</strong></td><td>문장 (영어)</td><td>번역된 문장 (한국어)</td><td>이산 토큰 시퀀스 — 일종의 classification</td></tr>
+  </table>
+
+  <div class="prof-quote">
+    <span class="label">교수님 사고 유도 질문</span>
+    <span class="timestamp-inline">[PPT 주석 p.218]</span>
+    <div class="english">"Classification or Regression? Object detection: x (image) ↦ y (bounding box). Machine translation: x (sentence) ↦ y (translated sentence)."</div>
+    <div class="korean">"Classification일까요, Regression일까요? Object detection은 이미지를 입력으로 받고 bounding box를 출력하죠. Machine translation은 문장을 입력으로 받고 번역된 문장을 출력하고요."</div>
+    <span class="interpret">💬 풀어쓰면: 현실의 ML task는 두 가지가 섞여 있거나 모호하다. 그래도 핵심 프레임워크(분류/회귀)로 분해해서 이해할 수 있다.</span>
+  </div>
+
+  <!-- ============================================================== -->
+  <h2 id="sec6">6. 지도학습 (Supervised Learning) 설정 <span class="timestamp">21:08</span></h2>
+
+  <p>두 task 모두 <strong>지도학습(supervised learning)</strong> 세팅에서 다룬다.</p>
+
+  <details class="toggle-section">
+    <summary>🎙️ 교수님 녹음 원문만 보기 — §6 전체 발언 (21:08 ~ 26:24) <span class="toggle-hint">음성인식 오류 보정 + 한국어 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p style="color:#555;">아래는 이 구간에서 <strong>교수님이 실제로 입으로 말씀하신 내용</strong>만 시간순으로 모은 것이다. (Clova Note 음성인식 오류는 바로잡음.) 본문 정리에 섞인 <strong>PPT 보강 자료는 제외</strong>했으니, 녹음 범위 그대로만 공부하고 싶을 때 이 토글만 보면 된다.</p>
+
+      <div style="margin:14px 0; padding:12px 16px; background:#f8f9fb; border:1px solid #e5e8ec; border-left:3px solid #5dade2; border-radius:5px;">
+        <div style="margin-bottom:7px;"><span style="background:#d35400; color:white; padding:1px 8px; border-radius:3px; font-size:0.8em; font-weight:bold;">⏱ 21:08</span></div>
+        <div style="color:#1f4e79; font-style:italic; font-family:Georgia,'Times New Roman',serif; font-size:0.95em; line-height:1.6; margin-bottom:8px;">"So let's talk about supervised learning. Again, we are given data and we want to learn a function. Our data in the supervised learning setting looks like this: our data S is a set of pairs (x_i, y_i). For example, x_i is a four-dimensional vector, and y_i is the corresponding label. So this x_i can be the sepal/petal measurements, and y is the corresponding label."</div>
+        <div style="color:#2c3e50; line-height:1.7;">자, 이제 지도학습을 얘기해봅시다. 다시 말하지만 데이터가 주어지고 우리는 함수를 학습하려는 거예요. 지도학습에서 데이터는 이렇게 생겼어요 — 데이터 <strong>S는 (x_i, y_i) 쌍들의 집합</strong>. 예를 들어 x_i는 4차원 벡터, y_i는 거기 대응하는 라벨이에요. 그러니까 x_i는 꽃받침·꽃잎 측정값 같은 거고, y는 그 꽃의 라벨이죠.</div>
+      </div>
+
+      <div style="margin:14px 0; padding:12px 16px; background:#f8f9fb; border:1px solid #e5e8ec; border-left:3px solid #5dade2; border-radius:5px;">
+        <div style="margin-bottom:7px;"><span style="background:#d35400; color:white; padding:1px 8px; border-radius:3px; font-size:0.8em; font-weight:bold;">⏱ 22:03</span></div>
+        <div style="color:#1f4e79; font-style:italic; font-family:Georgia,'Times New Roman',serif; font-size:0.95em; line-height:1.6; margin-bottom:8px;">"Here x is called a feature, covariate, or predictor, but we can just think of it as a d-dimensional vector. And y is called a label, target, or response. For example, here our y is a discrete set, from 1 to C (or 0 to C−1) — a finite number of discrete elements. For regression, y is a continuous set. So, the classification case first."</div>
+        <div style="color:#2c3e50; line-height:1.7;">여기서 x는 <strong>feature(특징)·covariate(공변량)·predictor(예측변수)</strong>라고 불러요 — 그냥 d차원 벡터로 생각하면 돼요. y는 <strong>label(라벨)·target·response(반응)</strong>이라고 부르고요. 예를 들어 여기 y는 이산 집합 — 1~C(또는 0~C−1) 중 하나, 유한개의 이산 원소예요. 회귀에서는 y가 연속 집합이고요. 자, 먼저 분류 경우부터.</div>
+      </div>
+
+      <div style="margin:14px 0; padding:12px 16px; background:#f8f9fb; border:1px solid #e5e8ec; border-left:3px solid #5dade2; border-radius:5px;">
+        <div style="margin-bottom:7px;"><span style="background:#d35400; color:white; padding:1px 8px; border-radius:3px; font-size:0.8em; font-weight:bold;">⏱ 22:44</span></div>
+        <div style="color:#1f4e79; font-style:italic; font-family:Georgia,'Times New Roman',serif; font-size:0.95em; line-height:1.6; margin-bottom:8px;">"One example was the Iris flower dataset. Another example: we're given an image and we want to classify which digit it is. So how many possible labels are there for this task?"</div>
+        <div style="color:#2c3e50; line-height:1.7;">한 예는 Iris(붓꽃) 데이터셋이었고, 또 다른 예 — 이미지가 주어지면 그게 어떤 숫자인지 분류하는 거예요. 그럼 이 작업의 가능한 라벨은 몇 개일까요?</div>
+      </div>
+
+      <div style="margin:14px 0; padding:12px 16px; background:#f8f9fb; border:1px solid #e5e8ec; border-left:3px solid #5dade2; border-radius:5px;">
+        <div style="margin-bottom:7px;"><span style="background:#d35400; color:white; padding:1px 8px; border-radius:3px; font-size:0.8em; font-weight:bold;">⏱ 23:23</span></div>
+        <div style="color:#1f4e79; font-style:italic; font-family:Georgia,'Times New Roman',serif; font-size:0.95em; line-height:1.6; margin-bottom:8px;">"There are 10 possible outputs. Here our y is from 0, 1, …, 9 — 10 classes. And this one is called CIFAR-10; the '10' represents how many classes are in the data. As you can see, we have 10 classes: airplane, automobile, bird, and so on. The next example is ImageNet — 1000 labels."</div>
+        <div style="color:#2c3e50; line-height:1.7;">가능한 출력이 10개예요. y가 0,1,…,9 중 하나 — 클래스 10개죠. 그리고 이건 CIFAR-10이라고 불러요. '10'은 데이터의 클래스 개수를 뜻해요. 보다시피 클래스가 10개죠 — 비행기, 자동차, 새 등등. 다음 예는 ImageNet — 라벨 1000개.</div>
+      </div>
+
+      <div style="margin:14px 0; padding:12px 16px; background:#f8f9fb; border:1px solid #e5e8ec; border-left:3px solid #5dade2; border-radius:5px;">
+        <div style="margin-bottom:7px;"><span style="background:#d35400; color:white; padding:1px 8px; border-radius:3px; font-size:0.8em; font-weight:bold;">⏱ 24:29</span></div>
+        <div style="color:#1f4e79; font-style:italic; font-family:Georgia,'Times New Roman',serif; font-size:0.95em; line-height:1.6; margin-bottom:8px;">"So these are some examples. This kind of classification is especially called image classification — you're given an image and you classify which class it belongs to."</div>
+        <div style="color:#2c3e50; line-height:1.7;">자, 이런 예들이 있어요. 특히 이런 걸 image classification(이미지 분류)이라고 불러요 — 이미지가 주어지면 어느 클래스에 속하는지 분류하는 거죠.</div>
+      </div>
+
+      <div style="margin:14px 0; padding:12px 16px; background:#f8f9fb; border:1px solid #e5e8ec; border-left:3px solid #5dade2; border-radius:5px;">
+        <div style="margin-bottom:7px;"><span style="background:#d35400; color:white; padding:1px 8px; border-radius:3px; font-size:0.8em; font-weight:bold;">⏱ 24:48</span></div>
+        <div style="color:#1f4e79; font-style:italic; font-family:Georgia,'Times New Roman',serif; font-size:0.95em; line-height:1.6; margin-bottom:8px;">"So our goal is to learn a function. We use the letter h, because it's going to be a hypothesis. We want the best function — there are many possible functions, and we want the best one (the best hypothesis). And then there's a P, a performance measure, that we are not going to talk about…"</div>
+        <div style="color:#2c3e50; line-height:1.7;">우리 목표는 함수를 학습하는 거예요. <strong>h</strong>라는 문자를 쓰는데, 이게 <strong>가설(hypothesis)</strong>이 될 거라서예요. 가능한 함수가 많은데 그중 가장 좋은 함수(=최선의 가설)를 찾고 싶은 거죠. 그리고 <strong>P</strong>라는 게 있는데 이건 성능 측정(performance measure)이에요 — 지금은 안 다룰 거예요…</div>
+      </div>
+
+      <div style="margin:14px 0; padding:12px 16px; background:#f8f9fb; border:1px solid #e5e8ec; border-left:3px solid #5dade2; border-radius:5px;">
+        <div style="margin-bottom:7px;"><span style="background:#d35400; color:white; padding:1px 8px; border-radius:3px; font-size:0.8em; font-weight:bold;">⏱ 25:26</span></div>
+        <div style="color:#1f4e79; font-style:italic; font-family:Georgia,'Times New Roman',serif; font-size:0.95em; line-height:1.6; margin-bottom:8px;">"…at this moment. So we're given data and our task is to find the best function. How? We should consider maximum likelihood or maximum a posteriori (MAP). Let me set this up. We'll start with the regression problem first, then classification. For regression, the data S (= E)…"</div>
+        <div style="color:#2c3e50; line-height:1.7;">…지금은요. 자, 데이터가 주어지고 우리 과제는 가장 좋은 함수를 찾는 것. 어떻게? <strong>maximum likelihood(최대우도)</strong> 또는 <strong>maximum a posteriori(MAP, 최대사후확률)</strong>를 고려해야 해요. 이 부분을 세팅해볼게요. <strong>먼저 회귀(regression)부터</strong> 시작하고 그다음 분류. 회귀의 경우 데이터 S(=E)는… <em>→ (여기서부터 §7 정규분포 가설로 이어집니다.)</em></div>
+      </div>
+
+      <div class="rec-supp"><div class="h">💬 보충 설명 — 교수님 말씀 이해 돕기</div><ul><li>x의 별칭: feature·covariate·predictor / y의 별칭: label·target·response — 같은 걸 부르는 다른 이름일 뿐이에요.</li><li><strong>지도(supervised)학습</strong> = 입력 x에 정답 y가 짝지어 주어진 학습. (xᵢ, yᵢ) n쌍이 데이터.</li><li>MLE(최대우도)·MAP(최대사후)는 "데이터로부터 best 가설 h를 고르는 방법". 다음 섹션부터 회귀에 적용해요.</li></ul></div>
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <div class="prof-quote">
+    <span class="label">교수님 정의</span>
+    <span class="timestamp-inline">[21:08]</span>
+    <div class="english">"So our data S in the supervised learning setting looks like this. So our data S is a set of pairs (x_i, y_i). So x_i, for example, x_i is a four-dimensional vector. y_i is the corresponding label for the four-dimensional vector. So maybe this x_i can be sepal, petal width and length, and then y is the corresponding label."</div>
+    <div class="korean">"지도학습 세팅에서 우리 데이터 S는 이렇게 생겼어요. 데이터 S는 (x_i, y_i) 쌍들의 집합이에요. 예를 들어 x_i는 4차원 벡터고, y_i는 그 4차원 벡터에 대응하는 라벨이에요. 그러니까 x_i가 sepal length, sepal width, petal length, petal width 같은 것이고, y는 그 꽃에 해당하는 라벨인 거죠."</div>
+    <span class="interpret">💬 풀어쓰면: 지도학습 = 입력 x와 그에 대응하는 정답 y가 쌍으로 주어진 학습. (x_i, y_i)의 N개 쌍이 데이터.</span>
+  </div>
+
+  <h3>용어 정리</h3>
+
+  <table>
+    <tr><th>이름</th><th>의미</th><th>다른 명칭</th></tr>
+    <tr><td><strong>x</strong></td><td>입력 벡터 (보통 d차원)</td><td>feature, covariate, predictor</td></tr>
+    <tr><td><strong>y</strong></td><td>예측해야 할 출력</td><td>label, target, response</td></tr>
+  </table>
+
+  <div class="key">
+    데이터: 𝒮 = {(x_i, y_i)}_{i=1}^{n}, x_i ∈ ℝ^d
+    <ul>
+      <li><strong>Classification</strong>: y_i ∈ {1, 2, …, C} (또는 {0, 1, …, C−1}, 또는 binary case에서 {0,1}나 {−1,+1}). 유한 이산 집합.</li>
+      <li><strong>Regression</strong>: y_i ∈ ℝ. 연속 집합.</li>
+    </ul>
+  </div>
+
+  <h3>6-1. Design Matrix와 H = {f: ℝ^d → ℝ}</h3>
+
+  <p>데이터 행렬 표기 (PPT 정리):</p>
+
+  <div class="formula-block">
+    X = [x_1^T ; x_2^T ; ⋯ ; x_n^T] ∈ ℝ^{n×d}   ← <strong>design matrix</strong>
+  </div>
+
+  <div class="quote">
+    📌 <strong>참고</strong> (footnote 78): "How about d = ∞? … kernel." 즉 d가 무한대인 경우는 커널 방법(kernel method)으로 다룬다. 이 강의 범위 너머지만 알아둘 것.
+  </div>
+
+  <p>가설 공간은 함수의 집합 — 예컨대 regression이면:</p>
+
+  <div class="formula-block">
+    ℋ = { f : ℝ^d → ℝ }
+  </div>
+
+  <h3>6-2. ⭐ Supervised Learning의 완전한 (T, E, P) 형식화 — PPT 핵심</h3>
+
+  <p>교수님 PPT의 "Supervised Learning" 슬라이드는 (T, E, P) 세 요소를 명시적으로 정의한다:</p>
+
+  <table>
+    <tr><th>요소</th><th>정의</th></tr>
+    <tr>
+      <td><strong>E (Experience)</strong></td>
+      <td>𝒮 = {(x_i, y_i)}_{i=1}^n<br>
+      x ∈ 𝒳: feature / covariate / predictor (보통 ℝ^d)<br>
+      y ∈ 𝒴: label / target / response</td>
+    </tr>
+    <tr>
+      <td><strong>T (Task)</strong></td>
+      <td>입력 x ∈ 𝒳 에서 출력 y ∈ 𝒴 로 가는 함수 h를 학습</td>
+    </tr>
+    <tr>
+      <td><strong>P (Population Risk)</strong> <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></td>
+      <td>L_𝒫(h) — h의 "기대 손실"을 측정<br>
+      target function f: 𝒳 → 𝒴와의 비교로 정의</td>
+    </tr>
+  </table>
+
+  <h3>6-3. ⭐ Population Risk L_𝒫(h) — 핵심 개념 <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></h3>
+
+  <p>여기서 등장하는 새로운 개념이 <strong>Population Risk (모집단 위험)</strong>. h가 얼마나 좋은지 측정하는 "이론적" 지표 — 데이터의 진짜 분포 𝒫에서 기대값을 취함.</p>
+
+  <div class="formula-block" style="background: #16a085;">
+    <strong>L_𝒫(h) = 𝔼_{(x,y)~𝒫} [ ℓ(y, h(x)) ]</strong>
+  </div>
+
+  <p>여기서 <code>ℓ(·, ·)</code>는 손실 함수(loss function). task마다 다른 ℓ을 쓴다:</p>
+
+  <table>
+    <tr><th>Task</th><th>손실 함수 ℓ(y, h(x))</th><th>이름</th></tr>
+    <tr>
+      <td><strong>Classification</strong></td>
+      <td>𝟙( h(x) ≠ y )</td>
+      <td><strong>0-1 loss</strong> (틀리면 1, 맞으면 0)</td>
+    </tr>
+    <tr>
+      <td><strong>Classification</strong> (확률 출력)</td>
+      <td>−log h_y(x) = −log p(y|x)</td>
+      <td><strong>Cross-Entropy loss</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Regression</strong></td>
+      <td>(h(x) − f(x))²</td>
+      <td><strong>Squared loss</strong></td>
+    </tr>
+  </table>
+
+  <div class="prof-quote">
+    <span class="label">교수님 PPT 메모 (footnote 81)</span>
+    <span class="timestamp-inline">[PPT p.219]</span>
+    <div class="english">"Uncertainty… MSE… Gaussian distribution… MLE…"</div>
+    <div class="korean">"불확실성(uncertainty) — MSE — 가우시안 분포 — MLE…"</div>
+    <span class="interpret">💬 풀어쓰면: 이 한 줄에 강의 전체의 줄거리가 압축되어 있음. "데이터의 불확실성 → 분포 가정 → MLE → 손실 함수 유도"의 일관된 사고 흐름.</span>
+  </div>
+
+  <div class="warning">
+    <strong>주의</strong>: 실제로는 진짜 분포 𝒫를 모르므로 L_𝒫(h)를 직접 계산할 수 없다. 그래서 데이터에 대한 평균인 <strong>empirical risk</strong> (경험적 위험)을 대신 최소화한다. MLE = 경험적 NLL 최소화 = 결국 L_𝒫의 근사.
+  </div>
+
+  <details class="toggle-section">
+    <summary>6-4. Unsupervised Learning — 비교용 곁가지 <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span> <span class="toggle-hint">교수님이 ❌로 건너뛴 슬라이드 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p>교수님이 PPT에서 ❌ 표시로 건너뛴 슬라이드지만, supervised learning과 나란히 놓고 보면 오늘 배운 <code>p(y|x)</code> 구조가 무엇과 대비되는지 또렷해진다.</p>
+      <div class="key">
+        <strong>Unsupervised Learning</strong>: 라벨 없는 고차원 입력 x를 "설명"하고자 함.
+        <ul>
+          <li><strong>E</strong>: 𝒮 = {x_i}_{i=1}^n (라벨 없음 — 라벨링은 비싸고 시간이 많이 듦)</li>
+          <li><strong>T</strong>: generation (생성), density estimation (밀도 추정 / 클러스터링), representation learning</li>
+          <li><strong>P</strong>: Inception Score (IS), Fréchet Inception Distance (FID), NLL: 𝔼_{x~𝒫}[−log p(x|θ)]</li>
+          <li>학습한 표현을 downstream supervised task (linear probing, KNN 평가 등)의 feature로 활용</li>
+        </ul>
+        핵심 대응 관계: <strong>unsupervised : supervised = p(x) : p(y|x)</strong><br>
+        (또는 generative model: discriminative model = p(x,y) : p(y|x))
+      </div>
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 6: 지도학습 데이터의 구조</div>
+    <svg viewBox="0 0 800 280">
+      <text x="400" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">S = {(x₁, y₁), (x₂, y₂), …, (xₙ, yₙ)}</text>
+
+      <!-- 4 sample pairs -->
+      <g>
+        <rect x="40" y="80" width="100" height="60" fill="#d4e6f1" stroke="#3498db" stroke-width="2" rx="6"/>
+        <text x="90" y="100" text-anchor="middle" font-size="12" fill="#21618c">x₁ (4-d 벡터)</text>
+        <text x="90" y="125" text-anchor="middle" font-size="11" fill="#2c3e50">[5.1, 3.5, 1.4, 0.2]</text>
+
+        <text x="160" y="118" text-anchor="middle" font-size="20" fill="#7f8c8d">→</text>
+
+        <rect x="180" y="80" width="90" height="60" fill="#fadbd8" stroke="#e74c3c" stroke-width="2" rx="6"/>
+        <text x="225" y="100" text-anchor="middle" font-size="12" fill="#c0392b">y₁ (라벨)</text>
+        <text x="225" y="125" text-anchor="middle" font-size="11" fill="#2c3e50">Class 1</text>
+      </g>
+
+      <g>
+        <rect x="40" y="160" width="100" height="60" fill="#d4e6f1" stroke="#3498db" stroke-width="2" rx="6"/>
+        <text x="90" y="180" text-anchor="middle" font-size="12" fill="#21618c">x₂</text>
+        <text x="90" y="205" text-anchor="middle" font-size="11" fill="#2c3e50">[6.3, 2.5, 4.5, 1.5]</text>
+
+        <text x="160" y="198" text-anchor="middle" font-size="20" fill="#7f8c8d">→</text>
+
+        <rect x="180" y="160" width="90" height="60" fill="#fadbd8" stroke="#e74c3c" stroke-width="2" rx="6"/>
+        <text x="225" y="180" text-anchor="middle" font-size="12" fill="#c0392b">y₂</text>
+        <text x="225" y="205" text-anchor="middle" font-size="11" fill="#2c3e50">Class 2</text>
+      </g>
+
+      <text x="155" y="245" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">…(N개의 쌍)…</text>
+
+      <!-- Goal arrow -->
+      <path d="M 310 150 L 430 150" stroke="#16a085" stroke-width="3" marker-end="url(#arrG)"/>
+      <text x="370" y="135" text-anchor="middle" font-size="14" fill="#16a085" font-weight="bold">학습</text>
+
+      <defs>
+        <marker id="arrG" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#16a085"/>
+        </marker>
+      </defs>
+
+      <!-- Result: function h -->
+      <rect x="450" y="100" width="320" height="120" fill="#e8f8e8" stroke="#27ae60" stroke-width="3" rx="10"/>
+      <text x="610" y="130" text-anchor="middle" font-size="16" font-weight="bold" fill="#196f3d">함수 h: 𝒳 → 𝒴</text>
+      <text x="610" y="160" text-anchor="middle" font-size="13" fill="#2c3e50">"새로운 x가 들어오면 y를 예측"</text>
+      <text x="610" y="190" text-anchor="middle" font-size="12" fill="#2c3e50" font-family="monospace">x_new → h(x_new) → y_pred</text>
+    </svg>
+    <div class="figure-caption">지도학습 = (x, y) 쌍으로부터 "x를 y로 보내는 함수 h"를 찾는 과정.</div>
+  </div>
+
+  <!-- ============================================================== -->
+  <h2 id="sec7">7. Regression: 정규분포 가설 <span class="timestamp">26:24</span></h2>
+
+  <details class="toggle-section">
+    <summary>🎙️ 교수님 녹음 원문만 보기 — §7 전체 발언 (26:24 ~ 30:06) <span class="toggle-hint">음성인식 오류 보정 + 한국어 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p class="rec-intro">이 구간에서 교수님이 실제로 말씀하신 내용만 시간순으로 정리 (PPT 보강분 제외).</p>
+      <div class="rec-card"><div class="t">⏱ 26:24</div><div class="en">"The data S is a set of pairs (x_i, y_i); here x_i is a d-dimensional vector and y is continuous, a real number. So we want to learn a function h from input to output: x ∈ ℝ^d, y ∈ ℝ. We want the best function from ℝ^d to ℝ. First we consider the hypothesis — we have to make a hypothesis space."</div><div class="kr">데이터 S는 (x_i, y_i) 쌍들의 집합 — x_i는 d차원 벡터, y는 연속(실수)예요. 입력→출력 함수 h를 배우고 싶어요: x ∈ ℝ^d, y ∈ ℝ. ℝ^d→ℝ의 최선 함수를 원해요. 먼저 가설을 생각하는데, 가설 공간을 만들어야 해요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 27:18</div><div class="en">"The hypothesis space is the set of all functions from ℝ^d to ℝ, which is too large. So we have to restrict it. We'll talk about the restricted hypothesis space and do MAP or maximum likelihood within it. Our hypothesis looks like this: our feature x comes from some probability distribution P."</div><div class="kr">가설 공간은 ℝ^d→ℝ '모든 함수'의 집합인데, 너무 커요. 그래서 제한해야 해요. 제한된 가설 공간을 다루고, 그 안에서 MAP나 최대우도를 해요. 가설은 이래요 — feature x가 어떤 확률분포 P에서 나와요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 28:04</div><div class="en">"So x comes from some unknown distribution, and given x, y is sampled from a normal distribution centered at the hypothesis. More specifically: first, x is from an unknown distribution P; second, given x, y is from a normal distribution with the hypothesis as its mean. Then we do maximum likelihood. Our data E is the set (x_i, y_i), i = 1 to n."</div><div class="kr">x는 어떤 미지 분포에서 나오고, x가 주어지면 y는 가설을 중심으로 한 정규분포에서 샘플돼요. 구체적으로: x는 미지 분포 P에서, x가 주어지면 y는 가설을 평균으로 한 정규분포에서. 그다음 최대우도를 해요. 데이터 E는 (x_i, y_i), i=1~n.</div></div>
+      <div class="rec-card"><div class="t">⏱ 29:12</div><div class="en">"This hypothesis says: x is from some unknown distribution (doesn't matter), and given x, y is sampled from a normal distribution with center h(x) and variance σ²."</div><div class="kr">이 가설은: x는 미지 분포에서(중요치 않음), x가 주어지면 y는 중심 h(x), 분산 σ²의 정규분포에서 샘플돼요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 29:49</div><div class="en">"This is our hypothesis. Then we want to compute the likelihood first. How can you compute this directly?"</div><div class="kr">이게 우리 가설이에요. 그다음 likelihood(우도)부터 계산하려고 해요. 이걸 어떻게 직접 계산할까요?</div></div>
+      <div class="rec-supp"><div class="h">💬 보충 설명 — 교수님 말씀 이해 돕기</div><ul><li>왜 가설 공간을 제한? ℝ^d→ℝ '모든 함수'는 사실상 무한차원 → 그대로면 학습 불가. 그래서 특정 형태만 후보로 좁혀요.</li><li>가설의 핵심 한 줄: <strong>y|x ~ 𝒩(h(x), σ²)</strong> — "참 함수 h(x)를 중심으로 정규분포 노이즈가 퍼져 있다." 우리가 찾는 건 h.</li><li>p(x)는 신경 쓰지 않아요 — 가설 h와 무관해서 최적화에 영향이 없거든요.</li></ul></div>
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <p>이제 본격적으로 <strong>Regression부터</strong> MLE를 적용해본다. 데이터는 (x_i, y_i), x_i ∈ ℝ^d, y_i ∈ ℝ.</p>
+
+  <h3>7-1. 가설 공간을 제한하는 이유</h3>
+
+  <div class="prof-quote">
+    <span class="label">교수님 핵심 발언</span>
+    <span class="timestamp-inline">[27:18]</span>
+    <div class="english">"Actually the hypothesis space is the set of all functions from ℝ^d to ℝ, which is too large. So we have to restrict this hypothesis. We have to restrict this hypothesis space. So we are going to talk about this restricted hypothesis, and then we are going to do some MAP or maximum likelihood in the restricted hypothesis space."</div>
+    <div class="korean">"사실 가설 공간은 ℝ^d에서 ℝ로 가는 '모든 함수'의 집합이에요. 근데 이건 너무 커요. 그래서 이 가설 공간을 제한해야 해요. 제한된 가설 공간을 다룰 거고, 그 제한된 공간 안에서 MAP나 maximum likelihood를 하는 거예요."</div>
+    <span class="interpret">💬 풀어쓰면: ℝ^d → ℝ 함수의 집합은 무한히 크니까(거의 무한차원), 그대로 다루면 학습 불가능. 어떤 형태의 함수만 고려한다는 '제한'을 두어야 한다.</span>
+  </div>
+
+  <h3>7-2. Regression의 가설 — 가우시안 노이즈 모델</h3>
+
+  <div class="key">
+    Regression의 가설은 다음 두 가지로 구성:
+    <ol>
+      <li><strong>x</strong>는 어떤 알려지지 않은 분포 𝒫로부터 샘플링: x ~ 𝒫.</li>
+      <li><strong>x가 주어졌을 때 y</strong>는 정규분포로부터 샘플링: y | x ~ 𝒩(y; h(x), σ²).</li>
+    </ol>
+    여기서 <code>h(x) ∈ ℝ</code>가 우리가 찾고 싶은 함수이고, σ²은 분산.
+  </div>
+
+  <div class="formula-block">
+    y_i | x_i ~ 𝒩( y_i ; h(x_i), σ² )
+  </div>
+
+  <h4>Squared Loss — Regression의 표준 손실 함수</h4>
+
+  <p>Regression의 population risk에서 쓰이는 손실 함수는 <strong>squared loss</strong>:</p>
+
+  <div class="formula-block">
+    ℓ(f(x), h(x)) = ( h(x) − f(x) )²
+  </div>
+
+  <p>이로부터 population risk:</p>
+
+  <div class="formula-block">
+    L_𝒫(h) = 𝔼_{x~𝒫} [ ( h(x) − f(x) )² ]
+  </div>
+
+  <div class="quote">
+    📌 <strong>참고</strong> (PPT footnote 84): "Continuous data has intrinsic stochasticity (e.g., ε). There are many other factors we don't know that determine the response."<br>
+    → 연속 데이터는 본질적인 확률성(ε)을 가지며, 우리가 모르는 수많은 요인이 응답을 결정한다. (= 정규분포 가정의 정당화)
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 7: Regression 가설 — 각 x_i 위에 정규분포가 얹혀있다</div>
+    <svg viewBox="0 0 780 360">
+      <!-- Axes -->
+      <line x1="60" y1="320" x2="730" y2="320" stroke="#2c3e50" stroke-width="2"/>
+      <line x1="60" y1="320" x2="60" y2="50" stroke="#2c3e50" stroke-width="2"/>
+      <text x="730" y="340" font-size="13" fill="#2c3e50">x</text>
+      <text x="45" y="55" font-size="13" fill="#2c3e50">y</text>
+
+      <!-- h(x) function (regression line) -->
+      <path d="M 60 290 Q 250 220 400 180 T 720 80" fill="none" stroke="#3498db" stroke-width="3"/>
+      <text x="700" y="75" font-size="13" fill="#3498db" font-weight="bold">h(x)</text>
+
+      <!-- Sample x positions -->
+      <line x1="180" y1="320" x2="180" y2="325" stroke="#2c3e50"/>
+      <text x="180" y="338" text-anchor="middle" font-size="11" fill="#2c3e50">x_i</text>
+
+      <line x1="400" y1="320" x2="400" y2="325" stroke="#2c3e50"/>
+      <text x="400" y="338" text-anchor="middle" font-size="11" fill="#2c3e50">x_j</text>
+
+      <line x1="600" y1="320" x2="600" y2="325" stroke="#2c3e50"/>
+      <text x="600" y="338" text-anchor="middle" font-size="11" fill="#2c3e50">x_k</text>
+
+      <!-- Vertical line to h(x_i) -->
+      <line x1="180" y1="320" x2="180" y2="245" stroke="#bdc3c7" stroke-dasharray="3 3"/>
+      <circle cx="180" cy="245" r="4" fill="#3498db"/>
+      <text x="190" y="240" font-size="11" fill="#3498db">h(x_i)</text>
+
+      <!-- Gaussian distribution at x_i, rotated to be horizontal (over y axis) -->
+      <g transform="translate(180, 245)">
+        <path d="M 0 -60 Q 30 -60 30 -30 Q 30 0 0 0 Q -30 0 -30 -30 Q -30 -60 0 -60" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5" opacity="0.6"/>
+        <!-- Bell curve vertical -->
+        <path d="M 0 -60 C 18 -60 30 -45 30 -30 C 30 -15 18 0 0 0" fill="none" stroke="#e67e22" stroke-width="2"/>
+        <path d="M 0 -60 C -18 -60 -30 -45 -30 -30 C -30 -15 -18 0 0 0" fill="none" stroke="#e67e22" stroke-width="2"/>
+      </g>
+      <text x="220" y="215" font-size="10" fill="#e67e22">y ~ 𝒩(h(x_i), σ²)</text>
+
+      <!-- Vertical line to h(x_j) -->
+      <line x1="400" y1="320" x2="400" y2="180" stroke="#bdc3c7" stroke-dasharray="3 3"/>
+      <circle cx="400" cy="180" r="4" fill="#3498db"/>
+      <text x="410" y="175" font-size="11" fill="#3498db">h(x_j)</text>
+
+      <g transform="translate(400, 180)">
+        <path d="M 0 -60 C 18 -60 30 -45 30 -30 C 30 -15 18 0 0 0" fill="none" stroke="#e67e22" stroke-width="2"/>
+        <path d="M 0 -60 C -18 -60 -30 -45 -30 -30 C -30 -15 -18 0 0 0" fill="none" stroke="#e67e22" stroke-width="2"/>
+        <path d="M 0 -60 Q 30 -60 30 -30 Q 30 0 0 0 Q -30 0 -30 -30 Q -30 -60 0 -60" fill="#fdebd0" stroke="none" opacity="0.6"/>
+      </g>
+
+      <!-- Vertical line to h(x_k) -->
+      <line x1="600" y1="320" x2="600" y2="120" stroke="#bdc3c7" stroke-dasharray="3 3"/>
+      <circle cx="600" cy="120" r="4" fill="#3498db"/>
+      <text x="610" y="115" font-size="11" fill="#3498db">h(x_k)</text>
+
+      <g transform="translate(600, 120)">
+        <path d="M 0 -60 C 18 -60 30 -45 30 -30 C 30 -15 18 0 0 0" fill="none" stroke="#e67e22" stroke-width="2"/>
+        <path d="M 0 -60 C -18 -60 -30 -45 -30 -30 C -30 -15 -18 0 0 0" fill="none" stroke="#e67e22" stroke-width="2"/>
+        <path d="M 0 -60 Q 30 -60 30 -30 Q 30 0 0 0 Q -30 0 -30 -30 Q -30 -60 0 -60" fill="#fdebd0" stroke="none" opacity="0.6"/>
+      </g>
+
+      <!-- Sample y points (data) -->
+      <circle cx="180" cy="225" r="5" fill="#e74c3c"/>
+      <text x="155" y="218" font-size="11" fill="#e74c3c">y_i</text>
+
+      <circle cx="400" cy="200" r="5" fill="#e74c3c"/>
+      <text x="375" y="193" font-size="11" fill="#e74c3c">y_j</text>
+
+      <circle cx="600" cy="100" r="5" fill="#e74c3c"/>
+      <text x="575" y="93" font-size="11" fill="#e74c3c">y_k</text>
+    </svg>
+    <div class="figure-caption">파란 곡선 h(x)가 평균을 지나가고, 각 x_i 위에 표준편차 σ의 정규분포가 얹혀있다. 실제 데이터 y_i(빨간 점)는 그 분포에서 샘플링된 것.</div>
+  </div>
+
+  <!-- ============================================================== -->
+  <h2 id="sec8">8. Maximum Likelihood → MSE 유도 <span class="timestamp">30:06</span></h2>
+
+  <details class="toggle-section">
+    <summary>🎙️ 교수님 녹음 원문만 보기 — §8 전체 발언 (30:06 ~ 40:38) <span class="toggle-hint">음성인식 오류 보정 + 한국어 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p class="rec-intro">이 구간에서 교수님이 실제로 말씀하신 내용만 시간순으로 정리 (짧은 추임새는 합쳤고, PPT 보강분 제외).</p>
+      <div class="rec-card"><div class="t">⏱ 30:12</div><div class="en">"First, what is E in this example? It's (x, y). Our data E is the set of pairs (x_i, y_i) — we have n pairs. What's the next step?"</div><div class="kr">먼저, 이 예에서 E가 뭐죠? (x, y)예요. 데이터 E는 (x_i, y_i) 쌍들의 집합 — n개 쌍. 다음 단계는?</div></div>
+      <div class="rec-card"><div class="t">⏱ 30:50</div><div class="en">"Nothing special — not very different from before. Using the i.i.d. assumption, we multiply p(x_i, y_i) from i=1 to n. Now there's a big difference: here we have a pair, whereas before we only had a single value. So we decompose it into two: p(y_i | x_i) times p(x_i), given the hypothesis. We multiply these two."</div><div class="kr">특별할 거 없어요 — 이전과 크게 다르지 않아요. i.i.d. 가정으로 p(x_i, y_i)를 i=1~n까지 곱해요. 이제 큰 차이: 여기선 '쌍'이 있어요(전엔 값 하나). 그래서 둘로 분해해요 — p(y_i|x_i) 곱하기 p(x_i). 이 둘을 곱하죠.</div></div>
+      <div class="rec-card"><div class="t">⏱ 32:02</div><div class="en">"If you ignore the h part, this is just the definition of conditional distribution. Here p(x_i) is from the unknown distribution. This term is constant — it doesn't depend on the hypothesis h. If you change h, this value doesn't change. Now we take a log of both sides — the log-likelihood."</div><div class="kr">h 부분을 무시하면 이건 그냥 조건부 분포의 정의예요. p(x_i)는 미지 분포에서 나오고, 이 항은 상수 — 가설 h에 의존 안 해요. h를 바꿔도 안 변해요. 이제 양변에 log를 취해요 — 로그우도.</div></div>
+      <div class="rec-card"><div class="t">⏱ 33:04</div><div class="en">"...is the sum of log probabilities — now a conditional probability plus a constant. Since this term doesn't depend on h, don't worry about it. So what is this log p(y_i | x_i)?"</div><div class="kr">…로그 확률의 합 — 이제 조건부 확률 + 상수예요. 이 항은 h에 의존 안 하니 신경 안 써도 돼요. 그럼 이 log p(y_i|x_i)는 뭘까요?</div></div>
+      <div class="rec-card"><div class="t">⏱ 33:49</div><div class="en">"We assume the hypothesis is true and x_i is given. What is the probability of y_i? Given x_i, the hypothesis says y is sampled from this distribution — so what's the probability of getting y_i?"</div><div class="kr">가설이 참이고 x_i가 주어졌다고 해요. y_i의 확률은? x_i가 주어지면 가설은 y가 이 분포에서 샘플된다고 하죠 — 그럼 y_i가 나올 확률은?</div></div>
+      <div class="rec-card"><div class="t">⏱ 34:27 ~ 36:24</div><div class="en">"What's the PDF for this? Do you remember the terms in the normal distribution? The important parts are the exponential and the minus. If x_i is given, the mean is h(x_i), and the PDF is a·exp(−(y_i − h(x_i))² / constant). Remember three things: exponential, minus, square. Writing the constants as a and b (they don't really matter), the log-likelihood becomes Σ from i=1 to n of log[ a·exp(−(y_i − h(x_i))²) ]."</div><div class="kr">이것의 PDF는? 정규분포 항들 기억나요? 핵심은 지수함수와 마이너스예요. x_i가 주어지면 평균은 h(x_i), PDF는 a·exp(−(y_i−h(x_i))²/상수). 세 가지 기억: 지수함수·마이너스·제곱. 상수를 a, b로 쓰면(별로 안 중요), 로그우도는 Σ(i=1~n) log[a·exp(−(y_i−h(x_i))²)]가 돼요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 37:19</div><div class="en">"Given x_i, y is sampled from a normal distribution with expected value h(x_i) and variance σ². So the distribution looks like this."</div><div class="kr">x_i가 주어지면 y는 평균 h(x_i), 분산 σ²의 정규분포에서 샘플돼요. 분포가 이렇게 생겼죠.</div></div>
+      <div class="rec-card"><div class="t">⏱ 37:54</div><div class="en">"At the point x_i, you may sample some y. Say our data y_i is here. Its probability is a·exp(−(y_i − h(x_i))²). If y_i is far from the center h(x_i), then (y_i − h(x_i))² is large and exp(−large) is very small — so it's less likely. If y_i is close to h(x_i), it's more likely to occur."</div><div class="kr">x_i 지점에서 y를 샘플할 수 있어요. 데이터 y_i가 여기 있다고 해요. 그 확률은 a·exp(−(y_i−h(x_i))²). y_i가 중심 h(x_i)에서 멀면 (y_i−h(x_i))²가 커지고 exp(−큰값)은 아주 작아져 — 덜 일어나요. 가까우면 더 잘 일어나죠.</div></div>
+      <div class="rec-card"><div class="t">⏱ 39:04</div><div class="en">"So this is our likelihood (plus an unnecessary constant): Σ from 1 to n of [log a − (y_i − h(x_i))²] + const = n·log a − Σ(y_i − h(x_i))² + const. We want to maximize this log-likelihood. If you negate it, that's the negative log-likelihood (NLL)."</div><div class="kr">그래서 우리 likelihood는(불필요한 상수 포함): Σ(1~n)[log a − (y_i−h(x_i))²] + 상수 = n·log a − Σ(y_i−h(x_i))² + 상수. 이 로그우도를 최대화하고 싶어요. 부호를 뒤집으면 negative log-likelihood(NLL)예요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 40:11 ~ 40:38</div><div class="en">"We want to minimize this with respect to h — find the best h. If you multiply through, it becomes the mean squared error. So maximizing the likelihood is the same as minimizing the MSE — also called least squares. Who invented least squares? Gauss. Minimizing MSE = maximizing likelihood; this all comes from Gauss."</div><div class="kr">이걸 h에 대해 최소화하고 싶어요 — 최선의 h를 찾는 것. 정리하면 mean squared error(MSE)가 돼요. 즉 우도 최대화 = MSE 최소화 — 최소제곱법(least squares)이라고도 해요. 최소제곱법 누가 발명? Gauss요. MSE 최소화 = 우도 최대화, 다 Gauss에서 나왔어요.</div></div>
+      <div class="rec-supp"><div class="h">💬 보충 설명 — 교수님 말씀 이해 돕기</div><ul><li>큰 흐름: 우도 ∏p(yᵢ|xᵢ)p(xᵢ) → log로 <strong>곱을 합으로</strong> → p(xᵢ)는 상수라 버림 → 정규분포 PDF 대입 → −(yᵢ−h(xᵢ))²만 남음 → 최대화 = <strong>(yᵢ−h(xᵢ))² 최소화 = MSE</strong>.</li><li>왜 log? 곱→합으로 바꿔 계산이 쉬워지고, log는 단조증가라 최댓값 위치(argmax)가 안 변해요.</li><li>왜 negative(NLL)? 최대화 문제를 최소화 문제로 바꾸는 관례일 뿐.</li><li>결론: 가우시안 가정 하의 MLE = MSE 최소화 = 가우스의 최소제곱법.</li></ul></div>
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <p>이제 MLE를 이 가설에 적용해본다.</p>
+
+  <details class="toggle-section">
+    <summary>✍️ 교수님 판서 따라 읽기 — 손글씨 두 장을 한 줄씩 완전 해설 <span class="toggle-hint">흘림 글씨 → 또박또박 + 뜻풀이 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p class="rec-intro">교수님이 칠판/태블릿에 §8 전체(우도 → NLL → MSE)를 손으로 유도하신 <strong>판서 두 장</strong>을 사진 순서대로 한 줄씩 옮기고 뜻을 풀어 드립니다. 글씨가 흘려써져 헷갈리는 부분을 또박또박 다시 적었어요. (괄호 안 [⏱]은 위 🎙️ 녹음 토글에서 그 부분을 말씀하신 시점.)</p>
+
+      <details class="inner-toggle">
+        <summary>사진 속 정규분포 그림 먼저 이해하기 — 쉬운 예제 포함</summary>
+        <div class="inner-toggle-content">
+          <p>첨부한 판서의 핵심은 <strong>"xᵢ가 하나 정해지면, yᵢ는 h(xᵢ)를 중심으로 하는 정규분포에서 나온다"</strong>는 것이다. 즉 h(xᵢ)는 딱딱한 정답값이라기보다, 그 xᵢ에서 y가 나올 <strong>중심 위치</strong>다.</p>
+
+          <div class="handwriting-figure">
+            <svg viewBox="0 0 880 320" role="img" aria-label="x_i 위의 정규분포와 A exp minus squared error over B 공식">
+              <defs>
+                <marker id="hwArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                  <polygon points="0 0, 10 3, 0 6" fill="#e74c3c"/>
+                </marker>
+                <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                  <polygon points="0 0, 10 3, 0 6" fill="#3498db"/>
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="880" height="320" fill="#fffdf8"/>
+
+              <path d="M 34 275 C 180 268, 265 260, 360 255" fill="none" stroke="#e74c3c" stroke-width="2"/>
+              <path d="M 360 255 C 380 250, 385 240, 392 230" fill="none" stroke="#e74c3c" stroke-width="3" marker-end="url(#hwArrow)"/>
+              <text x="235" y="295" fill="#e74c3c" font-size="26" font-family="Georgia,serif" font-style="italic">xᵢ</text>
+              <circle cx="260" cy="260" r="4" fill="#e74c3c"/>
+
+              <path d="M 215 245 C 170 224, 170 187, 212 171 C 236 162, 235 138, 211 128 C 175 113, 185 76, 228 55" fill="none" stroke="#e74c3c" stroke-width="3"/>
+              <line x1="245" y1="82" x2="245" y2="215" stroke="#9b59b6" stroke-width="3"/>
+              <line x1="238" y1="92" x2="252" y2="92" stroke="#9b59b6" stroke-width="3"/>
+              <line x1="235" y1="124" x2="255" y2="124" stroke="#9b59b6" stroke-width="3"/>
+              <line x1="234" y1="155" x2="256" y2="155" stroke="#9b59b6" stroke-width="3"/>
+              <line x1="237" y1="190" x2="253" y2="190" stroke="#9b59b6" stroke-width="3"/>
+              <line x1="227" y1="130" x2="264" y2="130" stroke="#f39c12" stroke-width="3"/>
+              <text x="268" y="136" fill="#e74c3c" font-size="28" font-family="Georgia,serif" font-style="italic">h(xᵢ)</text>
+              <text x="265" y="78" fill="#f39c12" font-size="24" font-family="Georgia,serif" font-style="italic">yᵢ</text>
+
+              <text x="430" y="70" fill="#f39c12" font-size="32" font-family="Georgia,serif" font-style="italic">A exp( −</text>
+              <text x="582" y="55" fill="#f39c12" font-size="25" font-family="Georgia,serif" font-style="italic">(yᵢ − h(xᵢ))²</text>
+              <line x1="580" y1="68" x2="735" y2="68" stroke="#f39c12" stroke-width="2"/>
+              <text x="642" y="96" fill="#f39c12" font-size="28" font-family="Georgia,serif" font-style="italic">B</text>
+              <text x="750" y="70" fill="#f39c12" font-size="32" font-family="Georgia,serif" font-style="italic">)</text>
+
+              <text x="475" y="210" fill="#3498db" font-size="36" font-family="Georgia,serif" font-style="italic">A exp( −</text>
+              <text x="650" y="192" fill="#3498db" font-size="26" font-family="Georgia,serif" font-style="italic">(y − h(xᵢ))²</text>
+              <line x1="648" y1="207" x2="810" y2="207" stroke="#3498db" stroke-width="2"/>
+              <text x="715" y="238" fill="#3498db" font-size="30" font-family="Georgia,serif" font-style="italic">B</text>
+              <text x="825" y="210" fill="#3498db" font-size="36" font-family="Georgia,serif" font-style="italic">)</text>
+              <path d="M 340 276 C 430 250, 520 237, 650 244" fill="none" stroke="#3498db" stroke-width="2" marker-end="url(#blueArrow)"/>
+            </svg>
+            <div class="handwriting-caption">판서의 빨간 세로 종 모양 = xᵢ가 주어졌을 때 y가 나올 확률분포. 중심은 h(xᵢ), 실제 yᵢ가 중심에서 멀수록 확률이 작아진다.</div>
+          </div>
+
+          <p class="mini-title">쉬운 예제: 공부시간 → 시험점수</p>
+          <p>예를 들어 xᵢ를 <strong>공부시간 3시간</strong>, yᵢ를 <strong>실제 시험점수</strong>라고 하자. 어떤 가설 h가 <strong>h(3시간) = 80점</strong>이라고 예측했다면, 이 모델은 "3시간 공부한 학생의 점수는 80점을 중심으로 흔들려서 나온다"고 보는 것이다.</p>
+
+          <table>
+            <tr><th>상황</th><th>오차 yᵢ − h(xᵢ)</th><th>제곱오차</th><th>모델이 보는 그럴듯함</th></tr>
+            <tr><td>실제 yᵢ = 82점</td><td>82 − 80 = 2</td><td>4</td><td>중심에 가까워서 꽤 그럴듯함</td></tr>
+            <tr><td>실제 yᵢ = 100점</td><td>100 − 80 = 20</td><td>400</td><td>중심에서 멀어서 덜 그럴듯함</td></tr>
+          </table>
+
+          <div class="constant-demo">
+            p(yᵢ | xᵢ, h) = A exp( −(yᵢ − h(xᵢ))² / B )
+          </div>
+
+          <p>이 공식에서 A와 B는 모양을 맞춰 주는 상수이고, h가 직접 건드리는 핵심은 <strong>h(xᵢ)</strong>다. h(xᵢ)가 실제 yᵢ와 가까워지면 (yᵢ − h(xᵢ))²가 작아지고, exp(−작은값)이 되어 확률이 커진다. 반대로 멀어지면 제곱오차가 커지고, exp(−큰값)이 되어 확률이 작아진다.</p>
+
+          <div class="key">
+            좋은 h란 모든 데이터에서 실제 yᵢ가 h(xᵢ) 근처에 오게 만드는 함수다. 그래서 정규분포 가정을 넣고 MLE를 하면, 결국 <strong>Σ(yᵢ − h(xᵢ))²를 작게 만드는 문제</strong>, 즉 MSE 최소화로 이어진다.
+          </div>
+        </div>
+      </details>
+
+      <div class="key">먼저 약속 하나 — 손글씨에 갑자기 나오는 <strong>A, B</strong>의 정체:<br>
+      정규분포 PDF를 <strong>A · exp( −(y − h(x))² / B )</strong> 로 줄여 쓴 것.<br>
+      • <strong>A = 1/√(2πσ²)</strong> (맨 앞 정규화 상수) &nbsp; • <strong>B = 2σ²</strong> (분모 상수)<br>
+      → 둘 다 <strong>h와 무관한 상수</strong>예요. "그냥 상수"라고 보면 되고, 실제로 마지막에 다 떨어져 나갑니다.</div>
+
+      <h4>📷 사진 1 — 셋업 → 우도 분해 → NLL</h4>
+
+      <p style="margin:14px 0 4px;"><strong>① 데이터와 가설 (사진 맨 윗부분)</strong></p>
+      <div class="formula-block" style="text-align:left;">E : { (xᵢ, yᵢ) }ⁿᵢ₌₁ &nbsp;←(데이터 n쌍)<br>H = h : &nbsp; ① x ~ P &nbsp; ② x가 주어지면 &nbsp; y ~ 𝒩( y ; h(xᵢ), σ² ) &nbsp; ③ (xᵢ, yᵢ) 독립<br>[보라 박스] &nbsp; yᵢ = h(xᵢ) + ε , &nbsp; ε ~ 𝒩(0, σ²)</div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [29:12]</span><span class="en">"x is from some unknown distribution, and given x, y is sampled from a normal distribution with center h(x) and variance σ²."</span><span class="kr">"x는 미지 분포에서 나오고, x가 주어지면 y는 중심 h(x)·분산 σ²의 정규분포에서 샘플돼요."</span></div>
+      <p>§7에서 세운 가설을 다시 적은 것. 가운데 <strong>종 모양 그림</strong>은 "xᵢ 위에 정규분포가 세로로 서 있고, 실제 데이터 yᵢ는 그 분포에서 뽑힌 한 점"이라는 뜻. 오른쪽 보라 박스 <strong>yᵢ = h(xᵢ) + ε</strong>는 같은 말의 다른 얼굴 — "정답 = 함수값 + 가우시안 노이즈". (교수님 [29:12], [37:54])</p>
+
+      <p style="margin:14px 0 4px;"><strong>② 우도(likelihood) 정의</strong></p>
+      <div class="formula-block" style="text-align:left;">P(E | H) = p( { (xᵢ, yᵢ) }ⁿᵢ₌₁ | H )</div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [30:12]</span><span class="en">"First, what is E in this example? It's (x, y). Our data E is the set of pairs (x_i, y_i) — we have n pairs. What's the next step?"</span><span class="kr">"먼저, 이 예에서 E가 뭐죠? (x, y)예요. 데이터 E는 (xᵢ, yᵢ) 쌍 n개. 다음 단계는?"</span></div>
+      <p>"이 가설 H가 맞다면, 우리가 실제로 관측한 데이터 E 전체가 나올 확률." 이 값을 h에 대해 가장 크게 만드는 게 MLE(최대우도). (교수님 [30:12])</p>
+
+      <p style="margin:14px 0 4px;"><strong>③ 독립(iid) → 곱으로</strong></p>
+      <div class="formula-block" style="text-align:left;">= ∏ᵢ₌₁ⁿ p( (xᵢ, yᵢ) | H ) &nbsp; ←(사진 옆 "iid")</div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [30:50]</span><span class="en">"Nothing special — not very different from before. Using the i.i.d. assumption, we multiply p(x_i, y_i) from i=1 to n."</span><span class="kr">"특별할 거 없어요. i.i.d. 가정으로 p(xᵢ, yᵢ)를 i=1부터 n까지 곱해요."</span></div>
+      <p>데이터 쌍들이 서로 독립이라, 전체 확률 = 각 쌍 확률의 <strong>곱(∏)</strong>. (교수님 [30:50])</p>
+
+      <p style="margin:14px 0 4px;"><strong>④ 조건부 확률로 쪼개기 (빨간 동그라미 주목)</strong></p>
+      <div class="formula-block" style="text-align:left;">= ∏ᵢ₌₁ⁿ p(yᵢ | xᵢ, H) · p(xᵢ | H)<br>= ( ∏ᵢ p(yᵢ | xᵢ, H) ) · ( ∏ᵢ p(xᵢ | H) ) &nbsp; ←빨강 동그라미 = "const wrt. h"</div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [32:02]</span><span class="en">"If you ignore the h part, this is just the definition of conditional distribution. Here p(x_i) is from the unknown distribution. This term is constant — it does not depend on the hypothesis h."</span><span class="kr">"h 부분을 무시하면 이건 그냥 조건부 분포의 정의예요. p(xᵢ)는 미지 분포에서 나오고, 이 항은 상수 — 가설 h에 의존 안 해요."</span></div>
+      <p>한 쌍의 확률 p(xᵢ, yᵢ)를 <strong>조건부 정의</strong>로 분해: p(yᵢ|xᵢ)·p(xᵢ). 사진에서 빨갛게 동그라미 친 뒤쪽 ∏ p(xᵢ)에는 <strong>h가 안 들어 있어요</strong> → "h에 대해 상수(const wrt. h)". 그래서 나중에 통째로 버립니다. (교수님 [32:02] "h 부분을 무시하면… p(xᵢ)는 상수")</p>
+
+      <details class="inner-toggle">
+        <summary>왜 p(xᵢ)가 h에 대해 상수인지 자세히 보기</summary>
+        <div class="inner-toggle-content">
+          <p>여기서 <strong>constant</strong>는 "항상 같은 숫자"라는 뜻이 아니라, <strong>지금 비교하는 변수 h를 바꿔도 안 바뀐다</strong>는 뜻이다. p(xᵢ)는 xᵢ에 따라 달라질 수는 있지만, h에 따라 달라지지는 않는다.</p>
+
+          <div class="two-col-note">
+            <div><strong>p(yᵢ | xᵢ, h)</strong><br>h가 "xᵢ가 들어오면 y를 어디쯤으로 예측할지"를 정한다. 그래서 h가 바뀌면 h(xᵢ)가 바뀌고, 이 확률도 바뀐다.</div>
+            <div><strong>p(xᵢ)</strong><br>xᵢ 자체가 데이터 세계에서 얼마나 자주 나오는지에 관한 항이다. h는 y를 예측하는 함수이므로, h를 바꾼다고 이미 주어진 xᵢ의 발생 확률이 바뀌지는 않는다.</div>
+          </div>
+
+          <p class="mini-title">1. 지금 최적화하는 대상은 x가 아니라 h</p>
+          <p>MLE는 여러 후보 h 중에서 "주어진 데이터 E를 가장 그럴듯하게 설명하는 h"를 찾는 과정이다. 즉 xᵢ를 새로 고르는 문제가 아니라, <strong>h₁, h₂, h₃ 중 누구를 고를지 비교하는 문제</strong>다.</p>
+
+          <div class="constant-demo">
+            h₁ 점수 = ∏ p(yᵢ | xᵢ, h₁) · ∏ p(xᵢ)<br>
+            h₂ 점수 = ∏ p(yᵢ | xᵢ, h₂) · ∏ p(xᵢ)<br>
+            h₃ 점수 = ∏ p(yᵢ | xᵢ, h₃) · ∏ p(xᵢ)
+          </div>
+
+          <p>앞부분은 h마다 달라진다. 하지만 뒤의 ∏ p(xᵢ)는 h₁, h₂, h₃ 모두에게 <strong>똑같이 붙어 있는 공통 곱</strong>이다. 공통으로 붙은 값은 누가 1등인지의 순위를 바꾸지 못한다.</p>
+
+          <p class="mini-title">2. 숫자로 보면</p>
+          <div class="constant-demo">
+            h₁: 0.80 · 0.05 = 0.040<br>
+            h₂: 0.40 · 0.05 = 0.020<br>
+            h₃: 0.10 · 0.05 = 0.005
+          </div>
+          <p>0.05를 곱하면 전체 값은 작아지지만, <strong>h₁ &gt; h₂ &gt; h₃</strong>라는 순위는 그대로다. 그래서 h를 고르는 문제에서는 이 0.05 같은 항을 C로 묶어서 버릴 수 있다.</p>
+
+          <p class="mini-title">3. 헷갈림의 핵심: "x에 대해 변함"과 "h에 대해 변함"은 다르다</p>
+          <table>
+            <tr><th>질문</th><th>답</th><th>뜻</th></tr>
+            <tr><td>p(xᵢ)는 xᵢ가 바뀌면 바뀌나?</td><td>바뀔 수 있음</td><td>흔한 입력과 드문 입력의 확률은 다를 수 있다.</td></tr>
+            <tr><td>p(xᵢ)는 h가 바뀌면 바뀌나?</td><td>안 바뀜</td><td>h는 x 자체의 발생 분포가 아니라 y | x를 설명하는 함수다.</td></tr>
+            <tr><td>그래서 왜 무시하나?</td><td>h 비교에 영향 없음</td><td>모든 후보 h에 같은 값을 곱하거나 더해도 argmax/argmin은 그대로다.</td></tr>
+          </table>
+
+          <div class="key">
+            p(xᵢ)는 <em>xᵢ에 대해서는 함수</em>일 수 있지만, <em>h에 대해서는 상수</em>다. 그래서 log를 씌운 뒤에는 Σ log p(xᵢ)가 C로 빠지고, h를 찾는 최적화에서는 신경 쓰지 않는다.
+          </div>
+
+          <div class="warning">
+            위 수식에 p(xᵢ | H)처럼 H가 붙어 보여도, 이 강의의 회귀 세팅에서 h의 실질적 역할은 y | x의 평균 h(x)를 정하는 것이다. x는 "미지의 입력 분포 P에서 먼저 나온 것"으로 보고, h를 바꾼다고 그 입력 분포가 바뀌지는 않는다고 본다.
+          </div>
+        </div>
+      </details>
+
+      <p style="margin:14px 0 4px;"><strong>⑤ −log 씌우기 → NLL (사진 1 맨 아래)</strong></p>
+      <div class="formula-block" style="text-align:left;">NLL := −log P(E | H) = −Σᵢ₌₁ⁿ log p(yᵢ | xᵢ, H) + C &nbsp; ←C는 동그라미</div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [32:30~33:04]</span><span class="en">"Now we take a log from both sides. The log-likelihood is the sum of log probabilities, plus a constant. Because this term does not depend on h, you don't have to worry about it."</span><span class="kr">"이제 양변에 log를 취해요. 로그우도는 로그 확률의 합 + 상수예요. 이 항은 h에 의존 안 하니 신경 안 써도 돼요."</span></div>
+      <p>양변에 <strong>−log</strong>를 씌움. log는 <strong>곱을 합으로</strong> 바꿔줘서 ∏ → Σ. 그리고 방금 그 ∏ p(xᵢ)는 −log를 씌우면 상수 <strong>C</strong>로 빠져 "+ C"가 됨. 핵심: "우도 <em>최대화</em> = NLL <em>최소화</em>"로 문제를 뒤집은 것. (교수님 [32:30]~[33:04])</p>
+
+      <details class="inner-toggle">
+        <summary>우리 목적이 뭐길래 C로 놓고 무시해도 되는가?</summary>
+        <div class="inner-toggle-content">
+          <p>여기서 목표는 <strong>NLL의 정확한 숫자 자체를 구하는 것</strong>이 아니다. 목표는 <strong>NLL을 가장 작게 만드는 함수 h를 찾는 것</strong>이다.</p>
+
+          <div class="constant-demo">
+            h* = argmin_h NLL(h)
+          </div>
+
+          <p><strong>argmin_h</strong>는 "최솟값이 몇인가?"가 아니라, <strong>"어떤 h에서 최소가 되는가?"</strong>를 묻는 기호다. 그래서 h가 바뀌어도 똑같이 붙어 있는 C는 최종 선택을 바꾸지 못한다.</p>
+
+          <p class="mini-title">1. C가 있어도 순위는 그대로</p>
+          <div class="constant-demo">
+            h₁: 10 + C<br>
+            h₂: 15 + C<br>
+            h₃: 30 + C
+          </div>
+          <p>C가 100이어도 h₁이 제일 작고, C가 1000이어도 h₁이 제일 작다. 세 후보 모두에게 같은 값을 더하면 그래프가 위아래로만 이동할 뿐, <strong>최소가 되는 h의 위치는 변하지 않는다</strong>.</p>
+
+          <div class="constant-demo">
+            argmin_h [ −Σ log p(yᵢ | xᵢ, h) + C ]<br>
+            = argmin_h [ −Σ log p(yᵢ | xᵢ, h) ]
+          </div>
+
+          <p class="mini-title">2. 미분으로 봐도 C는 사라진다</p>
+          <p>최적의 h를 찾을 때는 보통 "기울기가 0이 되는 곳"을 찾는다. 그런데 C는 h와 무관하므로 h에 대해 미분하면 0이다.</p>
+          <div class="constant-demo">
+            d/dh [ −Σ log p(yᵢ | xᵢ, h) + C ]<br>
+            = d/dh [ −Σ log p(yᵢ | xᵢ, h) ] + 0
+          </div>
+
+          <p class="mini-title">3. log-likelihood라서 그런가?</p>
+          <p>반은 맞고, 반은 조심해야 한다. <strong>C가 h와 무관한 이유는 log 때문이 아니라 p(xᵢ)가 h와 무관하기 때문</strong>이다. log의 역할은 원래 곱으로 붙어 있던 공통항 ∏p(xᵢ)를 덧셈 상수 C로 바꿔 주는 것이다.</p>
+
+          <table>
+            <tr><th>단계</th><th>p(xᵢ) 항의 모습</th><th>의미</th></tr>
+            <tr><td>likelihood</td><td>∏ p(xᵢ)</td><td>h마다 똑같이 곱해지는 공통 곱</td></tr>
+            <tr><td>log-likelihood</td><td>Σ log p(xᵢ)</td><td>h마다 똑같이 더해지는 공통 합</td></tr>
+            <tr><td>NLL</td><td>C</td><td>h 선택에 영향 없는 상수</td></tr>
+          </table>
+
+          <div class="key">
+            <strong>결론</strong><br>
+            이 강의의 목적은 "정확한 NLL 값을 보고하자"가 아니라 <strong>"MLE를 하면 어떤 h가 선택되는지 보자"</strong>이다. 그래서 h와 무관한 C를 버리고, h가 들어 있는 항만 남겨서 결국 MSE 최소화 문제로 바꾼다.
+          </div>
+
+          <div class="warning">
+            만약 목적이 NLL의 절대값을 정확히 계산하거나, x의 분포까지 포함한 생성 모델 전체를 비교하는 것이라면 C를 무조건 버리면 안 된다. 하지만 여기서는 <strong>같은 데이터 E에 대해 h만 바꿔 비교</strong>하고 있으므로 C는 h 선택에 영향을 주지 않는다.
+          </div>
+        </div>
+      </details>
+
+      <h4>📷 사진 2 — PDF 대입 → MSE</h4>
+
+      <p style="margin:14px 0 4px;"><strong>⑥ 정규분포 PDF를 log 안에 대입</strong></p>
+      <div class="formula-block" style="text-align:left;">= −Σᵢ₌₁ⁿ log( A · exp( −(yᵢ − h(xᵢ))² / B ) ) + C</div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [34:27~36:24]</span><span class="en">"What's the PDF for this? If x_i is given, the mean is h(x_i), and the PDF is a·exp(−(y_i − h(x_i))² / constant). Remember three things: exponential, minus, square."</span><span class="kr">"이것의 PDF는? x_i가 주어지면 평균은 h(xᵢ), PDF는 a·exp(−(yᵢ−h(xᵢ))²/상수). 세 가지 기억: 지수함수·마이너스·제곱."</span></div>
+      <p>①에서 약속한 PDF &nbsp;p(yᵢ|xᵢ) = A·exp(−(yᵢ−h(xᵢ))²/B)&nbsp;를 log 안에 그대로 넣은 것. (교수님 [34:27~36:24] "exp·마이너스·제곱 세 가지 기억")</p>
+
+      <p style="margin:14px 0 4px;"><strong>⑦ log 분해 (exp와 log가 상쇄)</strong></p>
+      <div class="formula-block" style="text-align:left;">= −Σᵢ₌₁ⁿ ( log A − (yᵢ − h(xᵢ))² / B ) + C</div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [36:24]</span><span class="en">"So let's just write down the constants as a and b. This is a summation from i=1 to n of log( a · exp(−(y_i − h(x_i))²) )."</span><span class="kr">"상수를 그냥 a, b로 쓰죠. 이건 i=1부터 n까지 log( a·exp(−(yᵢ−h(xᵢ))²) )의 합이에요."</span></div>
+      <p>공식 <strong>log(A·exp(z)) = log A + z</strong> 사용 (여기서 z = −(yᵢ−h(xᵢ))²/B). exp와 log가 상쇄되면서 지수가 그대로 내려온 것. 이게 흘림 글씨라 제일 헷갈리는 줄인데, "로그 안의 곱 → 로그의 합" + "log(exp(…)) = …"만 쓴 거예요.</p>
+
+      <p style="margin:14px 0 4px;"><strong>⑧ −Σ 분배해서 정리 (초록 형광펜 박스)</strong></p>
+      <div class="formula-block" style="text-align:left; border:2px solid #2ecc71;">= −n·log A + (1/B) Σᵢ₌₁ⁿ (yᵢ − h(xᵢ))² + C</div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [39:04]</span><span class="en">"So this is our likelihood: Σ from 1 to n of [log a − (y_i − h(x_i))²] + const = n·log a − Σ(y_i − h(x_i))² + const. We want to maximize this log-likelihood."</span><span class="kr">"그래서 우리 우도는: Σ[log a − (yᵢ−h(xᵢ))²] + 상수 = n·log a − Σ(yᵢ−h(xᵢ))² + 상수. 이 로그우도를 최대화하고 싶어요."</span></div>
+      <p>−Σ를 안으로 분배: (a) −Σ log A = log A를 n번 더한 것의 음수 = <strong>−n log A</strong>. (b) −Σ( −(yᵢ−h(xᵢ))²/B ) = <strong>+(1/B) Σ(yᵢ−h(xᵢ))²</strong>. 교수님이 <strong>초록 형광펜으로 박스</strong> 친 게 바로 이 가운데 항 — 여기에 §8의 핵심이 다 들어 있어요.</p>
+
+      <p style="margin:14px 0 4px;"><strong>⑨ h와 무관한 건 다 떼어내기 ("minimize this term wrt. h", ×B/n)</strong></p>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [40:11]</span><span class="en">"We want to minimize this term with respect to h — we want to find the best h that minimizes this."</span><span class="kr">"이 항을 h에 대해 최소화하고 싶어요 — 최소화하는 최선의 h를 찾는 거죠."</span></div>
+      <p>이 식에서 <strong>h가 들어 있는 건 초록 박스 (1/B)Σ(yᵢ−h(xᵢ))² 하나뿐</strong>. −n log A 와 C 는 h와 무관한 상수라 최소화에 영향이 없으니 버립니다. 남은 항에 <strong>양수 B/n</strong>을 곱해도(사진의 "× B/n") 최소가 되는 h는 그대로 — 양수를 곱하는 건 argmin을 안 바꾸니까요.</p>
+
+      <p style="margin:14px 0 4px;"><strong>⑩ 최종 결론 — MSE = Least Squares (사진 2 맨 아래)</strong></p>
+      <div class="formula-block" style="text-align:left;">minimize &nbsp; "MSE" = (1/n) Σᵢ₌₁ⁿ (yᵢ − h(xᵢ))² &nbsp; = "Least Squares"</div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [40:38]</span><span class="en">"So maximizing the likelihood is the same as minimizing the MSE. This is also called least squares. Do you remember who invented least squares? Gauss. This is all from Gauss."</span><span class="kr">"우도를 최대화하는 건 MSE를 최소화하는 것과 같아요. 이걸 최소제곱법(least squares)이라고도 하죠. 최소제곱법 누가 발명했는지 기억나요? Gauss요. 다 Gauss에서 나왔어요."</span></div>
+      <p>그래서 남는 건 <strong>MSE(Mean Squared Error)</strong>. 이름 그대로 분해돼요 — <strong>Mean</strong>(1/n로 평균) · <strong>Squared</strong>(제곱 ²) · <strong>Error</strong>(yᵢ − h(xᵢ), 예측 오차). 즉 <strong>NLL 최소화 = MSE 최소화 = 최소제곱법(Least Squares)</strong>. "가우시안 노이즈를 가정"한 게 결국 "MSE로 학습"을 <em>유도</em>해 준 거예요. (교수님 [40:11~40:38] "Gauss가 만든 least squares")</p>
+
+      <div class="rec-supp"><div class="h">💬 한 줄로 꿰면</div><ul><li><strong>정규분포 가정</strong> → 우도에 <strong>−log</strong>(곱→합) → <strong>h 없는 항(p(xᵢ), log A, C)은 전부 상수라 버림</strong> → 남는 건 <strong>Σ(yᵢ−h(xᵢ))²</strong> → 이게 곧 <strong>MSE</strong>.</li><li>그래서 사진 두 장의 결론은 한 문장: <strong>"가우시안 노이즈 가정으로 MLE를 하면, MSE를 최소화하는 것과 똑같다."</strong></li><li>A·B 같은 상수에 겁먹지 말 것 — 어차피 h를 못 건드리는 항이라 마지막에 다 사라져요.</li></ul></div>
+
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <h3>8-1. Likelihood의 구성</h3>
+
+  <p>데이터 𝒮 = {(x_i, y_i)}는 i.i.d.이므로:</p>
+
+  <div class="formula-block">
+    p(𝒮 | h) = ∏_{i=1}^{n} p(x_i, y_i | h)
+  </div>
+
+  <p>조건부 분포의 정의에 의해 p(x_i, y_i | h) = p(y_i | x_i, h) · p(x_i)로 분해:</p>
+
+  <div class="formula-block">
+    p(𝒮 | h) = ∏_{i=1}^{n} p(y_i | x_i, h) · p(x_i)
+  </div>
+
+  <div class="prof-quote">
+    <span class="label">교수님 핵심 트릭</span>
+    <span class="timestamp-inline">[32:02]</span>
+    <div class="english">"If you ignore this part — if you ignore the h part — then this is just from the definition of conditional distribution. So then here this p(x_i) is from the unknown distribution. This term is constant. It does not depend on the hypothesis function h. If you change the h, this value does not change. At this moment we are going to take a log from both sides."</div>
+    <div class="korean">"여기 이 부분 — h 부분을 무시하면 — 이건 그냥 conditional distribution(조건부 분포)의 정의에서 나온 거예요. 그러면 여기 p(x_i)는 알려지지 않은 분포에서 나온 거고요. 이 항은 상수예요. 가설 함수 h에 의존하지 않아요. h를 바꿔도 이 값은 안 변해요. 이 시점에서 양쪽에 log를 취할 거예요."</div>
+    <span class="interpret">💬 풀어쓰면: p(x_i)는 h와 무관 → 최적화 대상에서 빠지는 상수. log 씌우면 곱이 합으로 바뀌어 다루기 쉬워진다.</span>
+  </div>
+
+  <details class="toggle-section">
+    <summary>📐 8-2. NLL → MSE 단계별 완전 유도 (PPT p.224) <span class="toggle-hint">아래 8-3·8-4와 같은 결론 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p>교수님 PPT는 NLL을 다음과 같이 단계별로 분해한다 (아래 8-3·8-4는 같은 결론을 transcript 흐름으로 다시 짚는다):</p>
+
+      <div class="formula-block">
+        NLL(h) = −log P(E|H)<br>
+        = Σᵢ −log p((x_i, y_i) | H)<br>
+        = Σᵢ −log p(y_i | x_i, H) + <strong>C</strong> &nbsp;&nbsp; ← C = Σ −log p(x_i | H)<br>
+        = Σᵢ −log 𝒩(y_i; h(x_i), σ²) + C &nbsp;&nbsp; ← 가설 대입<br>
+        = Σᵢ (1/(2σ²)) (y_i − h(x_i))² + C &nbsp;&nbsp; ← C = Σ −log p(x_i|H) + (n/2) log(2πσ²)
+      </div>
+
+      <div class="quote">
+        📌 <strong>참고</strong> (PPT footnote 87): "We often use <strong>C</strong> to indicate 'a constant term'. C may have different values."<br>
+        → 매 줄마다 등장하는 C는 "h와 무관한 상수"라는 의미일 뿐, 매번 다른 값. h에 대해 최적화할 때는 무시.
+      </div>
+
+      <p>위 식의 마지막 줄에서 σ², C는 모두 h와 무관 → h에 대한 NLL 최소화는 결국 Σ (y_i − h(x_i))² 최소화와 동치.</p>
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <h3>8-3. 정규분포 PDF 대입</h3>
+
+  <p>y_i | x_i ~ 𝒩(h(x_i), σ²)이므로 PDF는:</p>
+
+  <div class="formula-block">
+    p(y_i | x_i, h) = a · exp( −(y_i − h(x_i))² / (2σ²) )
+  </div>
+
+  <p>(a는 정규화 상수, σ²이 분모에 있는 형태.)</p>
+
+  <div class="prof-quote">
+    <span class="label">교수님 시각적 직관</span>
+    <span class="timestamp-inline">[37:19]</span>
+    <div class="english">"So at the point x_i, you may have some y sample from this distribution. So let's say our true, our data y_i is here. The probability for this y_i is going to be a · exp(−(y_i − h(x_i))² / (2σ²)). So if this y_i is far from the center h(x_i), then this y_i is less likely to occur. So if this y_i is far from this value, then this value (y_i − h(x_i))² becomes large, and the exponential of negative this value becomes very small — which becomes less likely to occur. So if this y_i is close to h(x_i), more likely to occur."</div>
+    <div class="korean">"x_i 시점에서 이 분포로부터 어떤 y가 샘플링될 수 있어요. 우리의 실제 데이터 y_i가 여기 있다고 해봐요. 이 y_i의 확률은 a · exp(−(y_i − h(x_i))² / (2σ²))가 돼요. 만약 y_i가 중심값 h(x_i)에서 멀리 떨어져 있으면, 이 y_i가 발생할 확률은 낮아져요. y_i가 h(x_i)에서 멀면 (y_i − h(x_i))² 값이 커지고, exp(−큰값)은 아주 작아지죠 — 즉 발생할 가능성이 낮아져요. 반대로 y_i가 h(x_i)에 가까우면 발생할 가능성이 높아요."</div>
+    <span class="interpret">💬 풀어쓰면: "데이터 y_i가 h(x_i)에 가까울수록 확률이 높다" — 이게 likelihood의 직관. likelihood를 최대화한다는 건 "h를 데이터에 가깝게 만든다"는 뜻.</span>
+  </div>
+
+  <h3>8-4. MSE 유도 — 최종 단계</h3>
+
+  <p>log를 씌우고 정리:</p>
+
+  <div class="formula-block">
+    log p(𝒮|h) = Σᵢ [ log a − (y_i − h(x_i))² / (2σ²) ] + const<br>
+    = n·log a − (1/(2σ²)) · Σᵢ (y_i − h(x_i))² + const
+  </div>
+
+  <p>여기서 log a, const, σ²은 모두 <strong>h와 무관한 상수</strong>. h에 대해 최대화하는 것은 결국:</p>
+
+  <div class="formula-block" style="background: #16a085;">
+    <strong>maximize log p(𝒮|h) ⟺ minimize Σᵢ (y_i − h(x_i))²</strong>
+  </div>
+
+  <p>이것이 바로 <strong>Mean Squared Error (MSE)</strong> = <strong>최소제곱법 (Least Squares)</strong>.</p>
+
+  <div class="prof-quote">
+    <span class="label">⭐ 교수님 핵심 결론 + 역사 이야기</span>
+    <span class="timestamp-inline">[40:38]</span>
+    <div class="english">"So again, to maximize the likelihood is the same as minimizing the MSE. So this is also called least squares. Do you remember who invented least squares? Gauss invented least squares, and least squares is the same as the minimizing the MSE. Minimizing MSE is same as maximizing the likelihood. This is all from the Gauss."</div>
+    <div class="korean">"다시 정리하면, likelihood를 최대화하는 것은 MSE를 최소화하는 것과 같아요. 이걸 'least squares (최소제곱법)'이라고도 하죠. 최소제곱법을 누가 발명했는지 기억나요? Gauss가 발명했어요. 그리고 least squares는 MSE를 최소화하는 것과 같고, MSE 최소화는 likelihood 최대화와 같아요. 이게 다 Gauss로부터 나온 거예요."</div>
+    <span class="interpret">💬 풀어쓰면: 가우스가 200년 전에 만든 최소제곱법 = 가우시안 노이즈 가정 하에서의 MLE. 머신러닝의 가장 기본 공식의 뿌리.</span>
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 8: MLE → MSE 유도 흐름도</div>
+    <svg viewBox="0 0 800 320">
+      <defs>
+        <marker id="arr3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#2c3e50"/>
+        </marker>
+      </defs>
+
+      <!-- Step 1 -->
+      <rect x="20" y="30" width="220" height="80" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="8"/>
+      <text x="130" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#b8860b">① 가설</text>
+      <text x="130" y="78" text-anchor="middle" font-size="11" fill="#2c3e50">y_i | x_i ~ 𝒩(h(x_i), σ²)</text>
+      <text x="130" y="98" text-anchor="middle" font-size="10" fill="#7f8c8d">가우시안 노이즈 모델</text>
+
+      <!-- Arrow -->
+      <path d="M 250 70 L 295 70" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr3)"/>
+
+      <!-- Step 2 -->
+      <rect x="305" y="30" width="240" height="80" fill="#d1ecf1" stroke="#0c5460" stroke-width="2" rx="8"/>
+      <text x="425" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#0c5460">② Likelihood</text>
+      <text x="425" y="78" text-anchor="middle" font-size="11" fill="#2c3e50">p(𝒮|h) = ∏ p(y_i|x_i,h) · p(x_i)</text>
+      <text x="425" y="98" text-anchor="middle" font-size="10" fill="#7f8c8d">조건부 분해 + i.i.d.</text>
+
+      <!-- Arrow -->
+      <path d="M 555 70 L 600 70" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr3)"/>
+
+      <!-- Step 3 -->
+      <rect x="610" y="30" width="170" height="80" fill="#fadbd8" stroke="#c0392b" stroke-width="2" rx="8"/>
+      <text x="695" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b">③ Log</text>
+      <text x="695" y="78" text-anchor="middle" font-size="11" fill="#2c3e50">log p(𝒮|h) =</text>
+      <text x="695" y="93" text-anchor="middle" font-size="11" fill="#2c3e50">Σ log p(y_i|x_i,h) + C</text>
+
+      <!-- Arrow down -->
+      <path d="M 695 120 L 695 140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr3)"/>
+
+      <!-- Step 4 -->
+      <rect x="490" y="150" width="350" height="80" fill="#e8daef" stroke="#7d3c98" stroke-width="2" rx="8"/>
+      <text x="665" y="175" text-anchor="middle" font-size="12" font-weight="bold" fill="#7d3c98">④ PDF 대입</text>
+      <text x="665" y="200" text-anchor="middle" font-size="11" fill="#2c3e50">log p(y_i|x_i,h) = log a − (y_i − h(x_i))²/(2σ²)</text>
+      <text x="665" y="218" text-anchor="middle" font-size="10" fill="#7f8c8d">정규분포 PDF</text>
+
+      <!-- Arrow left -->
+      <path d="M 490 190 L 440 190" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr3)"/>
+
+      <!-- Step 5: Final -->
+      <rect x="100" y="150" width="330" height="160" fill="#d5f5e3" stroke="#196f3d" stroke-width="3" rx="10"/>
+      <text x="265" y="180" text-anchor="middle" font-size="13" font-weight="bold" fill="#196f3d">⑤ 결론: MLE = MSE 최소화</text>
+      <text x="265" y="215" text-anchor="middle" font-size="12" fill="#2c3e50">argmax_h log p(𝒮|h)</text>
+      <text x="265" y="235" text-anchor="middle" font-size="14" fill="#2c3e50">⇕</text>
+      <text x="265" y="260" text-anchor="middle" font-size="12" fill="#2c3e50">argmin_h Σᵢ (y_i − h(x_i))²</text>
+      <text x="265" y="290" text-anchor="middle" font-size="11" fill="#16a085" font-style="italic">= Gauss의 최소제곱법!</text>
+    </svg>
+    <div class="figure-caption">가우시안 노이즈 가정 + MLE → 최소제곱법(MSE). 두 식이 정확히 같은 최적화 문제.</div>
+  </div>
+
+  <!-- ============================================================== -->
+  <h2 id="sec9">9. 왜 정규분포인가? (Central Limit Theorem) <span class="timestamp">40:11</span></h2>
+
+  <details class="toggle-section">
+    <summary>🎙️ 교수님 녹음 원문만 보기 — §9 전체 발언 (40:38 ~ 53:11) <span class="toggle-hint">음성인식 오류 보정 + 한국어 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p class="rec-intro">이 구간에서 교수님이 실제로 말씀하신 내용만 시간순으로 정리 (PPT 보강분 제외).</p>
+      <div class="rec-card"><div class="t">⏱ 41:48</div><div class="en">"We assumed y is from a Gaussian. From this hypothesis you derive that maximum likelihood = minimizing MSE (least squares). So one more question: why assume the normal distribution? You can write y_i = h(x_i) + ε, where ε ~ 𝒩(0, σ²) — an equivalent equation."</div><div class="kr">y가 가우시안에서 나온다고 가정했죠. 이 가설에서 최대우도 = MSE 최소화(최소제곱)를 유도해요. 그럼 질문 하나 더: 왜 정규분포를 가정할까요? y_i = h(x_i) + ε로 쓸 수 있어요, ε ~ 𝒩(0, σ²) — 동등한 식이죠.</div></div>
+      <div class="rec-card"><div class="t">⏱ 42:42</div><div class="en">"So y is h(x_i) plus noise, the noise from this normal distribution. The reason? This comes from the Central Limit Theorem — this is why the normal distribution is called 'normal.' Take the house-price example: there are many factors that determine the price."</div><div class="kr">그래서 y = h(x_i) + 노이즈, 노이즈는 이 정규분포에서. 이유는? 중심극한정리(CLT)에서 와요 — 정규분포가 'normal'이라 불리는 이유죠. 집값 예처럼, 가격을 정하는 요인이 정말 많아요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 43:28</div><div class="en">"Besides size, there are hundreds of factors. Say x is a 100-dimensional vector — but 100 features aren't enough. Say we actually need 1000 pieces of information (size, location, ...) to predict the price exactly, but we only have 100. Then it's hard to predict with just 100."</div><div class="kr">크기 말고도 수백 개 요인이 있어요. x가 100차원이라 해도 100개론 부족해요. 정확히 예측하려면 사실 1000개(크기·위치 등)가 필요한데 100개뿐이면, 그걸로는 예측이 어렵죠.</div></div>
+      <div class="rec-card"><div class="t">⏱ 44:22</div><div class="en">"The other 900 factors also determine the price, and since we don't have data for them, we call them 'noise.' There are so many such factors that they follow a normal distribution. This is the reasoning: y = h(x) + noise; the d dimensions of x aren't enough to explain y, so we have this noise term."</div><div class="kr">가격을 정하는 나머지 900개 요인이 더 있고, 데이터가 없으니 '노이즈'라 불러요. 이런 요인이 너무 많아 정규분포를 따라요. 근거예요: y = h(x) + 노이즈; x의 d차원으론 y를 다 설명 못 해 노이즈 항이 생겨요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 45:20</div><div class="en">"It's natural to assume this noise is Gaussian, because of the Central Limit Theorem — this is why 'normal' is normal. So we assume the normal distribution to get that minimizing the NLL (maximizing likelihood) = minimizing the MSE (least squares). I explained the whole process; let me give you five minutes to summarize it."</div><div class="kr">이 노이즈가 가우시안이라 보는 게 자연스러워요 — 중심극한정리 덕분이죠. 그래서 정규분포를 가정해 'NLL 최소화(=우도 최대화) = MSE 최소화(최소제곱)'을 얻어요. 전체 과정을 설명했으니 5분 줄게요 — 정리해보세요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 46:07</div><div class="en">"From the data and the hypothesis, summarize the equivalence between minimizing the negative log-likelihood and minimizing the MSE."</div><div class="kr">데이터와 가설로부터, NLL 최소화와 MSE 최소화가 동등하다는 걸 정리해보세요. <em>(이후 약 5~7분간 학생 정리 시간 — 강의는 53:11에 분류(classification)로 재개됩니다.)</em></div></div>
+      <div class="rec-supp"><div class="h">💬 보충 설명 — 교수님 말씀 이해 돕기</div><ul><li><strong>y = h(x) + ε</strong> 구조. ε(노이즈) = "우리가 못 재거나 모르는 수많은 작은 요인들의 합".</li><li><strong>중심극한정리(CLT)</strong>: 독립인 많은 요인의 합은 정규분포에 가까워짐 → 그래서 ε ~ 𝒩(0, σ²) 가정이 자연스러워요.</li><li>집값 예: 가진 feature 100개로는 부족, 나머지 ~900개를 노이즈로 처리. (정규분포가 'normal'이라 불리는 이유)</li></ul></div>
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <p>"왜 하필 가우시안 노이즈를 가정하는가?" 라는 질문에 대한 답.</p>
+
+  <div class="prof-quote">
+    <span class="label">⭐ 교수님 깊은 통찰</span>
+    <span class="timestamp-inline">[40:38]</span>
+    <div class="english">"So there is one more question — why do we assume this? What is the reason that we assume this normal distribution? So you can write this down as follows: y_i = h(x_i) + ε, where ε is sampled from 𝒩(0, σ²). This is the same as the previous equation. What is the reason? Okay, this is from the Central Limit Theorem. Or, this is why normal distribution is called 'normal'."</div>
+    <div class="korean">"여기서 질문이 하나 더 있어요 — 왜 정규분포를 가정하는 걸까요? 우리가 정규분포를 가정하는 이유가 뭘까요? 이렇게 쓸 수 있어요 — y_i = h(x_i) + ε, 여기서 ε은 𝒩(0, σ²)에서 샘플링돼요. 이건 앞의 식과 똑같아요. 그럼 이유가 뭘까요? 이건 Central Limit Theorem(중심극한정리)에서 와요. 또는 — 정규분포가 왜 'normal(정상)'이라고 불리는지에 대한 이유이기도 해요."</div>
+    <span class="interpret">💬 풀어쓰면: 정규분포 가정은 임의의 선택이 아니라, "수많은 작은 요인들의 합은 정규분포를 따른다"는 CLT에서 자연스럽게 나오는 결론.</span>
+  </div>
+
+  <h3>9-1. 집값 예시로 본 직관</h3>
+
+  <div class="prof-quote">
+    <span class="label">⭐ 교수님 비유 (꼭 기억할 것)</span>
+    <span class="timestamp-inline">[42:42]</span>
+    <div class="english">"Let's say we want to predict the price of the house, and there are many factors that determine the price of the house. Let's say we have 10 factors — well, more than size, there are hundreds of factors. So here our x is, let's say, a 100-dimensional vector. But with this 100 information, we don't have enough information. Even though we have a hundred features, we still need some other information. Let's say we actually need a thousand pieces of information to predict the price — size, location and so on. To predict the price exactly, we actually require 1000, but we have 100. Then it is hard to predict the price with this 100 data. So there are 900 more pieces of data which determine the price, and these 900 we call 'noise' because we don't have the data for those 900 factors. So there are so many such factors, so they follow the normal distribution. This is the reasoning behind this assumption."</div>
+    <div class="korean">"집값을 예측한다고 해봐요. 집값을 결정하는 요인이 정말 많죠. 10개라고 합시다 — 아니 사실, 크기 외에도 수백 가지 요인이 있어요. 그래서 우리 x가 100차원 벡터라고 해봐요. 그런데 이 100개 정보로는 충분하지 않아요. 100개 feature가 있어도 더 필요해요. 집값을 정확히 예측하려면 사실 1000개 정보가 필요하다고 해봐요 — 크기, 위치 등등. 정확한 예측을 위해 1000개가 필요한데 우리는 100개만 가진 거예요. 그러면 이 100개로 예측하기 어려워요. 집값을 결정하는 나머지 900개 정보가 더 있는 거고, 우리는 그 900개에 대한 데이터가 없으니까 그걸 '노이즈(noise)'라고 부르는 거예요. 이런 요인이 너무 많아서, 결국 정규분포를 따라요. 이게 우리 가정 뒤에 숨은 이유예요."</div>
+    <span class="interpret">💬 풀어쓰면: "노이즈 = 우리가 모르는(또는 측정 안 한) 수백 개의 작은 요인들의 합." 그 합은 CLT에 의해 자연스럽게 정규분포가 된다. 이게 가우시안 가정의 정당화.</span>
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 9: Central Limit Theorem의 직관 — "수많은 모르는 요인 = 정규분포"</div>
+    <svg viewBox="0 0 800 360">
+      <!-- Left: Known features -->
+      <rect x="20" y="40" width="220" height="280" fill="#d4e6f1" stroke="#3498db" stroke-width="2" rx="8"/>
+      <text x="130" y="65" text-anchor="middle" font-size="14" font-weight="bold" fill="#21618c">✅ 우리가 가진 100개 feature</text>
+      <text x="130" y="90" text-anchor="middle" font-size="11" fill="#2c3e50">size, location, 침실 수, …</text>
+
+      <text x="40" y="115" font-size="11" fill="#2c3e50">• 평수</text>
+      <text x="40" y="135" font-size="11" fill="#2c3e50">• 지하철 거리</text>
+      <text x="40" y="155" font-size="11" fill="#2c3e50">• 학군</text>
+      <text x="40" y="175" font-size="11" fill="#2c3e50">• 연식</text>
+      <text x="40" y="195" font-size="11" fill="#2c3e50">• 층수</text>
+      <text x="40" y="215" font-size="11" fill="#2c3e50">• 향</text>
+      <text x="40" y="235" font-size="11" fill="#2c3e50">…</text>
+      <text x="130" y="275" text-anchor="middle" font-size="12" font-style="italic" fill="#21618c">→ h(x)로 모델링</text>
+
+      <!-- Middle: Unknown factors -->
+      <rect x="290" y="40" width="220" height="280" fill="#fff3cd" stroke="#e67e22" stroke-width="2" rx="8"/>
+      <text x="400" y="65" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b">❓ 모르는 900개 요인</text>
+      <text x="400" y="90" text-anchor="middle" font-size="11" fill="#7f8c8d">측정 못함 / 모름</text>
+
+      <text x="310" y="115" font-size="11" fill="#555">• 이웃 인성</text>
+      <text x="310" y="135" font-size="11" fill="#555">• 소음 정도</text>
+      <text x="310" y="155" font-size="11" fill="#555">• 햇볕 시간</text>
+      <text x="310" y="175" font-size="11" fill="#555">• 바람</text>
+      <text x="310" y="195" font-size="11" fill="#555">• 풍수</text>
+      <text x="310" y="215" font-size="11" fill="#555">• 매도인 성격</text>
+      <text x="310" y="235" font-size="11" fill="#555">• … (수백 개)</text>
+      <text x="400" y="275" text-anchor="middle" font-size="12" font-style="italic" fill="#b8860b">→ "노이즈"로 처리</text>
+
+      <!-- Right: Normal distribution -->
+      <rect x="560" y="40" width="220" height="280" fill="#d5f5e3" stroke="#16a085" stroke-width="2" rx="8"/>
+      <text x="670" y="65" text-anchor="middle" font-size="14" font-weight="bold" fill="#196f3d">📈 CLT → 정규분포</text>
+      <text x="670" y="90" text-anchor="middle" font-size="11" fill="#2c3e50">수많은 요인의 합 = 𝒩(0, σ²)</text>
+
+      <!-- Bell curve -->
+      <path d="M 580 270 Q 600 270 615 250 Q 635 200 670 180 Q 705 200 725 250 Q 740 270 760 270" fill="#a9dfbf" stroke="#16a085" stroke-width="2.5"/>
+      <line x1="580" y1="270" x2="760" y2="270" stroke="#2c3e50"/>
+      <line x1="670" y1="270" x2="670" y2="180" stroke="#bdc3c7" stroke-dasharray="3 3"/>
+      <text x="670" y="290" text-anchor="middle" font-size="11" fill="#2c3e50">0</text>
+      <text x="670" y="305" text-anchor="middle" font-size="10" fill="#7f8c8d" font-style="italic">ε ~ 𝒩(0, σ²)</text>
+    </svg>
+    <div class="figure-caption">"우리가 모르는 수많은 요인의 합 = ε ~ 𝒩(0, σ²)" — Central Limit Theorem이 가우시안 노이즈 가정을 정당화한다.</div>
+  </div>
+
+  <div class="key">
+    정규분포 가정의 정당화:
+    <ul>
+      <li><strong>y = h(x) + ε</strong>, where ε ~ 𝒩(0, σ²)</li>
+      <li>실제 y를 정확히 설명하려면 수많은 요인이 필요하지만, 우리는 일부 feature x만 가짐.</li>
+      <li>나머지 모르는 요인들의 합 = noise ε.</li>
+      <li>중심극한정리 (CLT)에 의해 수많은 독립 요인의 합은 정규분포를 따름.</li>
+      <li>그래서 ε ~ 𝒩(0, σ²) 가정이 자연스럽다. ("normal"이 "정상적"이라는 뜻인 이유)</li>
+    </ul>
+  </div>
+
+  <!-- ============================================================== -->
+  <h2 id="sec10">10. Classification: Categorical 분포 가설 <span class="timestamp">53:11</span></h2>
+
+  <details class="toggle-section">
+    <summary>🎙️ 교수님 녹음 원문만 보기 — §10 전체 발언 (53:11 ~ 01:01:29) <span class="toggle-hint">음성인식 오류 보정 + 한국어 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p class="rec-intro">이 구간에서 교수님이 실제로 말씀하신 내용만 시간순으로 정리 (PPT 보강분 제외).</p>
+      <div class="rec-card"><div class="t">⏱ 53:11</div><div class="en">"Our next step is to do the same thing for classification. We need to understand the hypothesis and then do the same. Again, our data is a set of pairs (x_i, y_i), n pairs. Here x is again a d-dimensional vector, but now y is a finite discrete set, from 1 to C. We want to classify input x among these C classes."</div><div class="kr">다음은 분류(classification)에 똑같이 적용해요. 가설을 이해하고 같은 걸 해요. 데이터는 (x_i, y_i) n쌍. x는 또 d차원 벡터지만, 이제 y는 1~C의 유한 이산 집합. 입력 x를 C개 클래스 중으로 분류하려는 거죠.</div></div>
+      <div class="rec-card"><div class="t">⏱ 54:24</div><div class="en">"Then we want to learn a function — but here a conditional probability function of x. Now our function is C-dimensional. So h is not just from x to y; here h goes from x to ℝ^C."</div><div class="kr">그다음 함수를 배우는데 — 여기선 x의 조건부 확률 함수예요. 이제 함수가 C차원. 그래서 h는 x→y가 아니라 x→ℝ^C로 가요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 55:07</div><div class="en">"For example, if C = 3 (like iris, 3 classes from a 4-dim input), our output is something like [0.1, 0.2, 0.7]. These three numbers are the probabilities that x belongs to each class: class 1, class 2, class 3."</div><div class="kr">예를 들어 C=3이면(4차원 입력의 붓꽃 3종처럼), 출력이 [0.1, 0.2, 0.7] 같은 거예요. 이 세 숫자는 x가 각 클래스에 속할 확률 — class 1, 2, 3.</div></div>
+      <div class="rec-card"><div class="t">⏱ 56:01</div><div class="en">"Our output must sum to 1. So we map x to a C-dim vector whose sum is 1. How do you design such a function, and what's its purpose? Construct this function, then take the largest number among them (here the 3rd), and this composite becomes a function from x to y."</div><div class="kr">출력은 합이 1이어야 해요. 그래서 x를 합이 1인 C차원 벡터로 보내요. 이런 함수를 어떻게 설계하고 목적은 뭘까요? 이 함수를 만들고, 그중 가장 큰 값(여기선 3번째)을 고르면, 이 합성이 x→y 함수가 돼요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 57:15</div><div class="en">"This is the setting for classification. Now our hypothesis: x is sampled from some unknown distribution P; for given x, y is sampled from a categorical distribution. Importantly, here y is from a categorical distribution (previously y was from a normal distribution). y is discrete."</div><div class="kr">이게 분류의 세팅이에요. 이제 가설: x는 미지 분포 P에서; x가 주어지면 y는 categorical 분포에서 샘플돼요. 중요한 건 여기 y가 categorical에서 나온다는 것(앞 예선 정규분포였죠). y는 이산.</div></div>
+      <div class="rec-card"><div class="t">⏱ 58:00</div><div class="en">"The simplest distribution is when the sample space size is 2 — the Bernoulli distribution. When it's more than 2, say C (e.g., a dice with six outcomes), it's the categorical distribution. To describe it, you specify C numbers, each the probability of belonging to class 1, 2, ..., up to C."</div><div class="kr">가장 단순한 분포는 표본공간 크기가 2일 때 — Bernoulli(베르누이). 2보다 클 때, 예컨대 C(주사위는 6가지)면 categorical(카테고리컬) 분포예요. 나타내려면 C개 숫자를 정하는데, 각각 class 1, 2, …, C에 속할 확률이에요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 59:02</div><div class="en">"So this C-dim vector represents the probability for each class. Our data is pairs (x_i, y_i), and the hypothesis: given x, y is sampled from a categorical distribution with parameter h(x). For example, [0.1, 0.2, 0.7] is an example of a categorical distribution."</div><div class="kr">그래서 이 C차원 벡터가 각 클래스의 확률을 나타내요. 데이터는 (x_i, y_i) 쌍, 가설은: x가 주어지면 y가 파라미터 h(x)인 categorical 분포에서 샘플. 예: [0.1, 0.2, 0.7]이 categorical 분포의 한 예죠.</div></div>
+      <div class="rec-card"><div class="t">⏱ 01:00:18</div><div class="en">"We give C numbers (e.g., six for a dice) to represent the categorical distribution; this is the probability of y=1, etc. If the dice is fair, every number is 1/6. Anyway, we specify h(x) (a C-dim vector) to understand the sampling. This is our hypothesis, and (x_i, y_i) are independent — so, same as before, we start from the product."</div><div class="kr">categorical 분포를 나타내려고 C개 숫자(주사위면 6개)를 줘요; 이게 y=1일 확률 등. 공정한 주사위면 모두 1/6. 어쨌든 h(x)(C차원 벡터)를 정해 샘플링을 이해해요. 이게 가설이고, (x_i, y_i)는 독립이라 — 앞과 같이 곱(product)에서 시작해요.</div></div>
+      <div class="rec-supp"><div class="h">💬 보충 설명 — 교수님 말씀 이해 돕기</div><ul><li>회귀와 <strong>딱 하나만 다름</strong>: y|x의 분포가 정규분포 → <strong>Categorical로 교체</strong>. 나머지 MLE 흐름은 그대로예요.</li><li>h(x) = C차원 확률 벡터(각 클래스 확률), 합=1·각≥0. 마지막에 argmax로 클래스를 결정.</li><li>Categorical = Bernoulli(클래스 2개)를 C개로 확장한 것. 주사위(6면)가 대표 예.</li></ul></div>
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <p>이제 같은 방식을 <strong>Classification</strong>에 적용한다. 데이터는 (x_i, y_i), x_i ∈ ℝ^d, y_i ∈ {1, …, C}.</p>
+
+  <details class="toggle-section">
+    <summary>✍️ 교수님 판서 따라 읽기 — 분류·CE·Softmax·Sigmoid (강의 설명 순서대로) <span class="toggle-hint">사진 4장을 강의 흐름대로 재배열 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p class="rec-intro">사진은 4장이지만, <strong>교수님이 강의에서 설명하신 순서대로 재배열</strong>했어요(사진 순서 ≠ 강의 순서). 그래야 "이게 왜 지금 나오지?" 없이 자연스럽게 이어집니다. 강의 흐름: <strong>① 가설(Cat) → ② Categorical이 뭔지 → ③ Cross-Entropy 유도 → ④ "h가 확률 벡터이려면?" 질문 → ⑤ 그래서 Softmax → ⑥ 이진이면 Sigmoid → ⑦ Sigmoid 식·그래프</strong>. 각 단계에 출처 사진과 교수님 인용을 함께 답니다.</p>
+
+      <p style="margin:16px 0 4px;"><strong>① 분류의 가설 — h는 "확률 벡터"</strong> &nbsp;<span style="color:#9b59b6; font-size:0.9em;">📷 사진1 왼쪽</span></p>
+      <p style="color:#1e7a52; margin:2px 0 6px;">🧭 회귀를 끝낸 교수님이 "분류도 똑같이 MLE로 풀자"며 시작 — 먼저 가설부터.</p>
+      <div class="formula-block" style="text-align:left;">H = h : &nbsp; x ~ P, &nbsp; x가 주어지면 &nbsp; y ~ Cat( y | h(x) ), &nbsp; (xᵢ, yᵢ) 독립 &nbsp;·&nbsp; h : x → ℝ^C (각 클래스 확률), &nbsp; 라벨 = argmax</div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [54:24]</span><span class="en">"Here our h is not from just the x to y. Here our h is from x to ℝ^C."</span><span class="kr">"여기서 h는 그냥 x에서 y로 가는 게 아니에요. x에서 ℝ^C로 가요 (C차원 확률 벡터)."</span></div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [57:15]</span><span class="en">"For given x, y is sampled from a categorical distribution."</span><span class="kr">"x가 주어지면 y는 categorical 분포에서 샘플돼요."</span></div>
+      <p>분류에서 h는 <strong>라벨이 아니라 "클래스별 확률 벡터"</strong>를 내놓는다(라벨은 마지막에 argmax). 회귀와 딱 하나 다름: 분포가 정규분포 → <strong>Categorical</strong>.</p>
+
+      <p style="margin:16px 0 4px;"><strong>② Categorical 분포가 뭔지</strong> &nbsp;<span style="color:#9b59b6; font-size:0.9em;">📷 사진1 주사위</span></p>
+      <p style="color:#1e7a52; margin:2px 0 6px;">🧭 가설에 나온 그 "Cat(…)"을 먼저 짚고 감.</p>
+      <div class="formula-block" style="text-align:left;">Bernoulli(클래스 2개) → Categorical(C개) &nbsp; — 예: 주사위 [0.1, 0.2, 0.3, 0.4, 0, 0], 각 칸 = p(y=1) … p(y=6)</div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [58:00]</span><span class="en">"The simplest distribution is Bernoulli (size 2). When more than 2, say C — a dice has six outcomes — it's the categorical distribution."</span><span class="kr">"가장 단순한 분포는 Bernoulli(크기 2). 2보다 크면, 예컨대 C(주사위는 6가지)면 categorical 분포예요."</span></div>
+      <p>Categorical = Bernoulli를 C개로 확장. h(x)의 각 성분이 그 클래스일 확률.</p>
+
+      <p style="margin:16px 0 4px;"><strong>③ 우도 → NLL → Cross-Entropy</strong> &nbsp;<span style="color:#9b59b6; font-size:0.9em;">📷 사진1 아래 + 사진4</span></p>
+      <p style="color:#1e7a52; margin:2px 0 6px;">🧭 가설을 세웠으니 회귀(§8)와 똑같이 MLE — 우도에 −log를 씌운다.</p>
+      <div class="formula-block" style="text-align:left;">P(E|H) = ∏ᵢ p(yᵢ|xᵢ,H) · C &nbsp;→&nbsp; NLL = −Σᵢ log p(yᵢ|xᵢ,H) + C<br>p(yᵢ|xᵢ) = Cat(yᵢ|h(xᵢ)) = [h(xᵢ)]<sub>yᵢ</sub> &nbsp; (초록 대조: 회귀였다면 𝒩(yᵢ|h(xᵢ),σ²))<br>NLL = −Σᵢ log [h(xᵢ)]<sub>yᵢ</sub> + C = n ( <strong>−(1/n) Σᵢ log [h(xᵢ)]<sub>yᵢ</sub></strong> ) + C &nbsp;→&nbsp; <strong>Cross-Entropy (CE)</strong></div>
+      <div style="margin:8px 0; padding:9px 13px; background:#eef7ef; border:1px solid #cce8cc; border-left:3px solid #27ae60; border-radius:5px; font-size:0.9em; color:#2c3e50;"><strong style="color:#1e7a52;">📌 숫자로</strong> — 정답이 <strong>yᵢ = 3</strong>이고 모델 출력 h(xᵢ) = [0.1, 0.2, <strong>0.7</strong>]이면 → <strong>[h(xᵢ)]<sub>3</sub> = 0.7</strong> (벡터의 <strong>3번째 칸</strong>을 꺼냄). 즉 p(yᵢ|xᵢ) = 0.7. (정답이 1이었다면 → 0.1) &nbsp;⇒ CE는 이 값에 −log: −log 0.7 ≈ 0.36(잘 맞힘) vs −log 0.05 ≈ 3.0(벌점).</div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [01:01:29]</span><span class="en">"Because they're independent, this is the product over i. By conditional probability, p(y_i | x_i) times a constant."</span><span class="kr">"독립이니 i에 대한 곱. 조건부 확률로 p(yᵢ|xᵢ) 곱하기 상수(C)."</span></div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [01:02:35]</span><span class="en">"The probability is the y_i-th element of this vector. (The previous example was the normal distribution, for regression.)"</span><span class="kr">"확률은 이 벡터의 yᵢ번째 원소예요. (앞 예는 회귀라 정규분포였죠.)"</span></div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [01:04:38~48]</span><span class="en">"Normalize by n: −Σ log[h(x_i)]_{y_i}. This is cross-entropy, used for classification. Cross-entropy and MSE are the same thing."</span><span class="kr">"n으로 정규화: −Σ log[h(xᵢ)]_{yᵢ}. 이게 cross-entropy, 분류에 써요. CE와 MSE는 같은 거예요."</span></div>
+      <p>정답 클래스 확률 <strong>[h(xᵢ)]<sub>yᵢ</sub></strong> 하나에 −log. 1에 가까우면 손실≈0, 0이면 폭발. n으로 평균 낸 게 <strong>CE</strong> — 회귀의 MSE와 같은 뿌리(NLL).</p>
+
+      <p style="margin:16px 0 4px;"><strong>④ ⭐ "그런데 h가 확률 벡터이려면?" — Softmax가 나오는 이유</strong> &nbsp;<span style="color:#9b59b6; font-size:0.9em;">📷 사진1 주황</span></p>
+      <p style="color:#1e7a52; margin:2px 0 6px;">🧭 여기서 교수님이 멈추고 질문 — <strong>이게 빠지면 다음 Softmax가 "갑자기" 느껴지는 핵심 연결고리.</strong></p>
+      <div class="formula-block" style="text-align:left;">h(x)가 확률 벡터이려면: &nbsp; Σᵢ [h(x)]ᵢ = 1, &nbsp; [h(x)]ᵢ ≥ 0 &nbsp; — "근데 아무 함수나 이걸 만족하진 않잖아요?"</div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [01:05:43]</span><span class="en">"Our h should be a C-dim vector, sum up to 1, each element non-negative — because they represent probabilities. How can you make this happen? Any function cannot satisfy this property."</span><span class="kr">"h는 C차원 벡터에 합=1, 각 원소 ≥0이어야 해요 — 확률이니까. 어떻게 이렇게 만들죠? 아무 함수나 이 성질을 만족하진 않아요."</span></div>
+      <p>모델의 raw 출력은 음수·양수 아무 실수라 확률 벡터 조건을 어긴다. <strong>이 문제를 풀려고 바로 다음에 Softmax가 등장</strong>한다. (그래서 Softmax는 갑자기가 아니라 "이 질문의 답"이에요.)</p>
+
+      <p style="margin:16px 0 4px;"><strong>⑤ Softmax — 그 조건을 만족시키는 장치</strong> &nbsp;<span style="color:#9b59b6; font-size:0.9em;">📷 사진1 초록 강조</span></p>
+      <p style="color:#1e7a52; margin:2px 0 6px;">🧭 ④의 답: raw 점수를 확률 벡터로 바꾸는 2단계.</p>
+      <div class="formula-block" style="text-align:left;">x ↦ z = [z₁, …, z_C] &nbsp;↦ (exp) ↦&nbsp; [e^{z₁}, …, e^{z_C}] &nbsp;↦ (÷합) ↦&nbsp; e^{zₖ} / Σⱼ e^{zⱼ} = h(x)</div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [01:06:10]</span><span class="en">"The output may be positive or negative. So we take the exponential; they become non-negative."</span><span class="kr">"출력은 양수일 수도 음수일 수도. 그래서 지수함수를 취해요 — 음수가 아니게 돼요."</span></div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [01:07:47]</span><span class="en">"Divide each number by the sum of all numbers. This is the softmax function."</span><span class="kr">"각 숫자를 전체 합으로 나눠요. 이게 softmax 함수예요."</span></div>
+      <p>(1) <strong>exp로 양수화</strong> → (2) <strong>합으로 나눠 합=1</strong>. ④의 두 조건이 정확히 해결됨. 학습 대상은 사실 앞단 z(x).</p>
+
+      <details class="inner-toggle">
+        <summary>🐶 쉬운 예시로 "z"가 뭔지 이해하기 (강아지·고양이·토끼)</summary>
+        <div class="inner-toggle-content">
+          <p style="margin-top:0;">사진(x)을 보고 모델이 후보마다 <strong>점수</strong>를 매긴 게 <strong>z</strong>예요:</p>
+          <div class="formula-block" style="text-align:left;">z = [ 강아지 3.0, &nbsp; 고양이 1.0, &nbsp; 토끼 −2.0 ] &nbsp; ← 음수도 있고 합(=2)도 1이 아님 &nbsp;<strong>(아직 확률 아님!)</strong><br>softmax: &nbsp; exp → [20.1, 2.7, 0.14] &nbsp;→(÷합 22.9)→&nbsp; h(x) = [ 강아지 0.88, 고양이 0.12, 토끼 0.01 ] &nbsp; <strong>(합=1, 확률!)</strong></div>
+          <p style="margin-bottom:0;">즉 <strong>z = 점수표</strong>(부호·크기 자유) → softmax → <strong>h(x) = 확률표</strong>. 이제 "강아지 <strong>88%</strong>"처럼 읽을 수 있어요. 모델이 학습하는 건 "사진 → z 점수를 잘 매기는 능력"(= z(x) 함수).</p>
+        </div>
+      </details>
+
+      <p style="margin:16px 0 4px;"><strong>⑥ 이진 분류 → Sigmoid 트릭</strong> &nbsp;<span style="color:#9b59b6; font-size:0.9em;">📷 사진2</span></p>
+      <p style="color:#1e7a52; margin:2px 0 6px;">🧭 클래스가 2개면 Softmax가 더 단순해진다.</p>
+      <div class="formula-block" style="text-align:left;">이진 Softmax: x ↦ (z₁, z₂) ↦ e^{z₁}/(e^{z₁}+e^{z₂}) &nbsp;⟶&nbsp; 트릭(한 점수만, 다른 쪽 0): &nbsp; x ↦ (z₁, 0) ↦ e^{z₁}/(e^{z₁}+e^{0})</div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [01:08:28]</span><span class="en">"What if we only have two classes? x maps to g₁ and g₂; take exp and divide by their sum."</span><span class="kr">"클래스가 둘뿐이면? x를 g₁, g₂로 보내 exp 취해 합으로 나눠요."</span></div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [01:09:30]</span><span class="en">"We don't need two values. Map x to a single g₁; consider the other value as 0 — a baseline."</span><span class="kr">"값 두 개는 필요 없어요. x를 g₁ 하나로만 보내고, 다른 값은 0(기준선)으로."</span></div>
+      <p>점수 두 개는 낭비 — <strong>z₁ 하나 vs 0</strong> 비교로 단순화. 이게 sigmoid의 출발.</p>
+
+      <details class="inner-toggle">
+        <summary>🤔 "왜 하나를 0으로 만들어도 되지?" — 차이만 중요해서 (꼭 보기)</summary>
+        <div class="inner-toggle-content">
+          <p style="margin-top:0;">0으로 만드는 건 <strong>정보를 버리는 게 아니라, 둘 중 하나를 기준(0)으로 삼는 것</strong>이에요. softmax는 두 점수의 <strong>'차이'만</strong> 보거든요.</p>
+          <div class="formula-block" style="text-align:left;">P(class 1) = e^{z₁}/(e^{z₁}+e^{z₂}) &nbsp;—(위·아래 ÷ e^{z₂})→&nbsp; e^{z₁−z₂}/(e^{z₁−z₂}+1) &nbsp; ⇒ <strong>오직 (z₁−z₂) 차이에만 의존</strong></div>
+          <table>
+            <tr><th>점수 z</th><th>차이</th><th>P(class 1)</th></tr>
+            <tr><td>(5, 3)</td><td>2</td><td>e⁵/(e⁵+e³) = 148.4/168.5 = <strong>0.88</strong></td></tr>
+            <tr><td>(2, 0)</td><td>2</td><td>e²/(e²+1) = 7.39/8.39 = <strong>0.88</strong></td></tr>
+          </table>
+          <p>→ (5,3)이든 (2,0)이든 <strong>차이가 2면 확률이 똑같아요(0.88)</strong>. 그러니 두 번째를 <strong>0으로 고정</strong>하고 하나(z₁)가 차이를 대표하게 하면 끝 — 정보 손실 0.</p>
+          <p style="margin-bottom:0;">⚖️ 비유: 키 175·170을 재든 5·0(상대)으로 재든, "누가 얼마나 큰지"는 <strong>차이(5)</strong>만 알면 돼요(한 명을 기준 0으로 둔 것). 그래서 z₂=0이면 P = 1/(1+e<sup>−z₁</sup>) = <strong>sigmoid</strong>.</p>
+        </div>
+      </details>
+
+      <p style="margin:16px 0 4px;"><strong>⑦ Sigmoid 식 + 그래프</strong> &nbsp;<span style="color:#9b59b6; font-size:0.9em;">📷 사진3</span></p>
+      <p style="color:#1e7a52; margin:2px 0 6px;">🧭 트릭을 정리하면 그 유명한 sigmoid.</p>
+      <div class="formula-block" style="text-align:left;">e^{z₁}/(e^{z₁}+e^{0}) = e^{z₁}/(e^{z₁}+1) = <strong>1 / (1 + e^{−z₁})</strong> &nbsp;·&nbsp; 그래프: z₁=0 → ½, +∞ → 1, −∞ → 0 &nbsp; (S자 = sigmoid = logistic)</div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [01:10:37]</span><span class="en">"Divide numerator and denominator by exp(g₁): this becomes 1/(1+exp(−g₁))."</span><span class="kr">"분자·분모를 exp(g₁)로 나누면 1/(1+exp(−g₁))."</span></div>
+      <div class="pq-mini"><span class="tm">🗣️ 교수님 [01:11:27]</span><span class="en">"Always between 0 and 1; at 0 it's 1/2. The sigmoid — an S-shape function — a special case of softmax."</span><span class="kr">"항상 0~1; 0에서 1/2. S자 모양 sigmoid 함수, softmax의 특수 경우."</span></div>
+      <p>실수 z₁을 (0,1) 확률로 눌러 담는 매끄러운 S자. logistic regression의 핵심.</p>
+
+      <div class="rec-supp"><div class="h">💬 강의 순서로 한 줄</div><ul><li><strong>가설 y|x~Cat(h(x))</strong> → 같은 MLE로 <strong>Cross-Entropy</strong> 유도 → "근데 h가 확률 벡터이려면 합=1·≥0" → <strong>그래서 Softmax</strong> → 클래스 2개면 <strong>Sigmoid</strong>.</li><li>핵심: <strong>Softmax·Sigmoid는 "확률 벡터를 만드는 도구"</strong>라 CE 다음 '조건'에서 나온다 — 사진엔 위쪽에 그려져 있어도 강의 순서로는 여기. 그래서 갑자기가 아님!</li><li>회귀(§8)와 평행: 분포만 정규→Categorical, 흐름(MLE→−log→상수 버림)은 동일 → MSE와 CE는 같은 뿌리(NLL).</li></ul></div>
+
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <h3>10-1. Classification의 함수 출력 — Conditional Probability Function</h3>
+
+  <p>Regression에서 h: ℝ^d → ℝ였다면, Classification에서는 더 복잡하다. 모델 h의 출력은 <strong>"각 클래스에 속할 확률 벡터"</strong>이다.</p>
+
+  <div class="formula-block">
+    h: ℝ^d → ℝ^C
+  </div>
+
+  <h4>⭐ 정확한 정의 (PPT 정리)</h4>
+
+  <p>교수님 PPT는 Classification의 task를 <strong>"conditional probability function 학습"</strong>으로 명시한다:</p>
+
+  <div class="key">
+    <strong>T (Classification)</strong>: 다음 형태의 함수 h를 학습:
+    <div class="formula-block" style="margin: 10px 0;">
+      h(x) = [ h_1(x), h_2(x), ⋯, h_C(x) ]^T
+    </div>
+    여기서 각 성분은 다음과 같이 정의:
+    <div class="formula-block" style="margin: 10px 0;">
+      <strong>h_c(x) := p(y = c | x)</strong>
+    </div>
+    즉, h의 c번째 성분은 "입력 x가 주어졌을 때 클래스 c일 조건부 확률".
+  </div>
+
+  <div class="prof-quote">
+    <span class="label">교수님 핵심 정의 (PPT p.221)</span>
+    <span class="timestamp-inline">[PPT 주석]</span>
+    <div class="english">"T: to learn a conditional probability function h(x) = [h_1(x), h_2(x), ⋯, h_C(x)]^T given inputs x ∈ 𝒳, where h_c(x) := p(y = c | x)."</div>
+    <div class="korean">"T(작업)은 조건부 확률 함수를 학습하는 거예요. 입력 x가 주어지면 h(x)는 C차원 벡터인데, 각 성분 h_c(x)는 '클래스가 c일 조건부 확률 p(y=c|x)'로 정의돼요."</div>
+    <span class="interpret">💬 풀어쓰면: classification은 단순히 "어느 클래스"를 맞추는 게 아니라, "각 클래스일 확률"을 학습하는 것. 그래서 출력이 확률 벡터.</span>
+  </div>
+
+  <h4>두 가지 손실 함수 — Zero-One vs Cross-Entropy</h4>
+
+  <p>같은 classification task에도 손실 함수는 두 종류가 있다:</p>
+
+  <table>
+    <tr><th>손실 함수</th><th>정의 ℓ(y, h(x))</th><th>특징</th></tr>
+    <tr>
+      <td><strong>Zero-One loss</strong> <span class="src-ppt" title="교수님 강의 미언급 · PPT/PDF에만 있던 내용">📑 PPT only (강의 미언급)</span></td>
+      <td>𝟙( h(x) ≠ y )</td>
+      <td>틀리면 1, 맞으면 0. 미분 불가능 → 직접 최적화 어려움</td>
+    </tr>
+    <tr>
+      <td><strong>Cross-Entropy loss</strong></td>
+      <td>−log h_y(x) = −log p(y|x)</td>
+      <td>확률 벡터에 대한 매끈한 손실. 미분 가능 → 실전에서 사용</td>
+    </tr>
+  </table>
+
+  <div class="warning">
+    실제로 우리가 최적화하는 건 <strong>cross-entropy</strong>. zero-one은 "이상적인 측정"일 뿐 (미분 불가).
+  </div>
+
+  <div class="example">
+    Iris 분류 (C=3) 예시: h(x) = [0.1, 0.2, 0.7]
+    <ul>
+      <li>class 1에 속할 확률 = 0.1</li>
+      <li>class 2에 속할 확률 = 0.2</li>
+      <li>class 3에 속할 확률 = 0.7</li>
+    </ul>
+    이 벡터의 합은 반드시 1, 각 원소는 0 이상.
+  </div>
+
+  <div class="prof-quote">
+    <span class="label">교수님 핵심 발언</span>
+    <span class="timestamp-inline">[55:07]</span>
+    <div class="english">"So our output here is going to be 0.1, 0.2, 0.7. And these three numbers represent the probability of x belongs to each class. This is the probability of x to belong to class 1, this is for class 2, this is for class 3. So our output must sum up to 1. So how can you design this function, and what is the purpose of this function? It is important to understand these two things. Construct this function — then we find the largest number among here, which is 3 in this example. And this composite function becomes a function from x to y."</div>
+    <div class="korean">"그래서 출력은 예컨대 0.1, 0.2, 0.7이 될 거예요. 이 세 숫자는 x가 각 클래스에 속할 확률을 나타내요. 0.1은 class 1에 속할 확률, 0.2는 class 2, 0.7은 class 3. 이 출력은 합이 1이어야 해요. 그럼 어떻게 이 함수를 설계할까요? 그리고 이 함수의 목적은 뭘까요? 이 두 가지를 이해하는 게 중요해요. 이 함수를 만들고, 그 안에서 가장 큰 값을 찾는 거예요 — 이 예시에서는 3번째 값 — 그러면 합성 함수가 결국 x → y로 가는 함수가 되죠."</div>
+    <span class="interpret">💬 풀어쓰면: Classification 함수 = "확률 벡터를 출력" + "argmax를 취해 최종 클래스 선택." 두 단계의 합성.</span>
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 10: Classification에서 h(x)의 출력 구조</div>
+    <svg viewBox="0 0 780 320">
+      <defs>
+        <marker id="arr4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#2c3e50"/>
+        </marker>
+      </defs>
+
+      <!-- Input -->
+      <rect x="20" y="120" width="130" height="80" fill="#d4e6f1" stroke="#3498db" stroke-width="2" rx="6"/>
+      <text x="85" y="150" text-anchor="middle" font-size="13" font-weight="bold" fill="#21618c">입력 x</text>
+      <text x="85" y="175" text-anchor="middle" font-size="11" fill="#2c3e50">[5.1, 3.5, 1.4, 0.2]</text>
+
+      <path d="M 160 160 L 205 160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr4)"/>
+
+      <!-- Function h -->
+      <rect x="215" y="115" width="160" height="90" fill="#fadbd8" stroke="#c0392b" stroke-width="3" rx="10"/>
+      <text x="295" y="140" text-anchor="middle" font-size="15" font-weight="bold" fill="#c0392b">함수 h</text>
+      <text x="295" y="165" text-anchor="middle" font-size="11" fill="#2c3e50">ℝ⁴ → ℝ³</text>
+      <text x="295" y="190" text-anchor="middle" font-size="10" font-style="italic" fill="#7f8c8d">확률 벡터 출력</text>
+
+      <path d="M 385 160 L 430 160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr4)"/>
+
+      <!-- Probability vector output -->
+      <rect x="440" y="100" width="170" height="130" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="8"/>
+      <text x="525" y="125" text-anchor="middle" font-size="13" font-weight="bold" fill="#b8860b">확률 벡터</text>
+      <text x="460" y="155" font-size="13" fill="#2c3e50">P(class 1) = 0.1</text>
+      <text x="460" y="180" font-size="13" fill="#2c3e50">P(class 2) = 0.2</text>
+      <text x="460" y="205" font-size="13" fill="#27ae60" font-weight="bold">P(class 3) = 0.7 ⭐</text>
+      <text x="525" y="225" text-anchor="middle" font-size="10" fill="#7f8c8d">합 = 1, 각 ≥ 0</text>
+
+      <path d="M 620 160 L 665 160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr4)"/>
+
+      <!-- Final prediction -->
+      <rect x="675" y="125" width="90" height="70" fill="#d5f5e3" stroke="#16a085" stroke-width="2" rx="6"/>
+      <text x="720" y="155" text-anchor="middle" font-size="12" font-weight="bold" fill="#196f3d">argmax</text>
+      <text x="720" y="180" text-anchor="middle" font-size="14" fill="#196f3d">y = 3</text>
+
+      <!-- Bottom note -->
+      <text x="390" y="290" text-anchor="middle" font-size="12" fill="#555" font-style="italic">확률 벡터를 만드는 것까지가 학습의 핵심. argmax는 마지막 결정 단계.</text>
+    </svg>
+    <div class="figure-caption">Classification의 진짜 학습 대상은 "x → 확률 벡터" 부분. 그 다음 argmax는 단순한 결정 단계.</div>
+  </div>
+
+  <h3>10-2. Categorical Distribution</h3>
+
+  <div class="key">
+    Classification의 가설:
+    <ol>
+      <li><strong>x</strong> ~ p(x) (알려지지 않은 분포)</li>
+      <li><strong>y | x</strong> ~ Categorical( h(x) ) — 카테고리컬 분포에서 샘플링</li>
+    </ol>
+    여기서 h(x)는 C차원 확률 벡터.
+  </div>
+
+  <div class="prof-quote">
+    <span class="label">교수님 설명</span>
+    <span class="timestamp-inline">[58:00]</span>
+    <div class="english">"So the first simplest distribution was when s equals 2, which is called Bernoulli distribution. When s, the size of the sample space becomes more than 2, let's say a C — for example, dice problem we have six possible outcomes — it is called categorical distribution. Then we have to specify C numbers to understand this distribution. And here these C numbers, they represent the probability to belong to the class — class 1, class 2 and so on up to class C."</div>
+    <div class="korean">"가장 단순한 분포는 s=2일 때 — Bernoulli distribution이죠. sample space의 크기 s가 2보다 클 때, 예를 들어 C라고 하면 — 주사위 문제에서는 6가지 가능한 결과가 있죠 — 그게 categorical distribution이에요. 이 분포를 이해하려면 C개의 숫자를 명시해야 해요. 이 C개의 숫자는 각각 class 1, class 2, …, class C에 속할 확률을 나타내요."</div>
+    <span class="interpret">💬 풀어쓰면: Categorical = Bernoulli의 확장 (2 → C). 주사위 굴리기 예처럼 C개 결과 중 하나가 나오는 분포.</span>
+  </div>
+
+  <div class="example">
+    <strong>공정한 주사위 (C=6)</strong>: categorical(1/6, 1/6, 1/6, 1/6, 1/6, 1/6)<br>
+    <strong>편향된 주사위</strong>: categorical(0.1, 0.2, 0.05, 0.05, 0.5, 0.1) — 합 = 1
+  </div>
+
+  <!-- ============================================================== -->
+  <h2 id="sec11">11. Cross-Entropy Loss 유도 <span class="timestamp">01:01:29</span></h2>
+
+  <details class="toggle-section">
+    <summary>🎙️ 교수님 녹음 원문만 보기 — §11 전체 발언 (01:01:29 ~ 01:05:43) <span class="toggle-hint">음성인식 오류 보정 + 한국어 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p class="rec-intro">이 구간에서 교수님이 실제로 말씀하신 내용만 시간순으로 정리 (PPT 보강분 제외).</p>
+      <div class="rec-card"><div class="t">⏱ 01:01:29</div><div class="en">"Because they're independent, this can be written as the product over i of p(x_i, y_i). By conditional probability, it's p(y_i | x_i) times a constant. If you take the log, it's the negative of the sum of log p(y_i | x_i) plus a constant. So what is this probability?"</div><div class="kr">독립이니까 이건 i에 대한 p(x_i, y_i)의 곱으로 써요. 조건부 확률로 p(y_i|x_i) 곱하기 상수. log를 취하면 −Σ log p(y_i|x_i) + 상수. 그럼 이 확률은 뭘까요?</div></div>
+      <div class="rec-card"><div class="t">⏱ 01:02:35</div><div class="en">"If x_i is given, this probability is a categorical distribution, with the probability for each class given by h(x_i). So it's Categorical(y_i; h(x_i)). Note the previous example was the normal distribution 𝒩(y_i; x_i, σ²) for regression. This is the probability for each class — a C-dim vector. If the label is y_i, the probability is the y_i-th element of this vector. Say y_i = 1; then we take the first element."</div><div class="kr">x_i가 주어지면 이 확률은 categorical 분포고, 각 클래스의 확률이 h(x_i)로 주어져요. 즉 Categorical(y_i; h(x_i)). 앞 예는 회귀라 정규분포 𝒩(y_i; x_i, σ²)였죠. 이건 각 클래스의 확률 — C차원 벡터. 라벨이 y_i면 확률은 이 벡터의 y_i번째 원소. y_i=1이면 첫 번째 원소를 꺼내요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 01:03:29</div><div class="en">"So the probability is the y_i-th element of this probability vector. Again, you can write the sum of −log of that."</div><div class="kr">그래서 확률은 이 확률 벡터의 y_i번째 원소예요. 다시, 그것의 −log 합으로 쓸 수 있어요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 01:04:38</div><div class="en">"You can normalize by n (it doesn't matter): −Σ log[h(x_i)]_{y_i} + constant. This term is called cross-entropy, commonly used for the classification task."</div><div class="kr">n으로 정규화해도 돼요(상관없음): −Σ log[h(x_i)]_{y_i} + 상수. 이 항을 cross-entropy(교차 엔트로피)라 하고, 분류에 흔히 써요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 01:04:48</div><div class="en">"So cross-entropy and MSE — cross-entropy is for classification, MSE for regression. But they're the same thing: both are derived [from MLE] the same way. One more thing about h: it should be a C-dim vector; summing all elements from 1 to C gives 1; and each element should be non-negative — because they represent probabilities."</div><div class="kr">그래서 cross-entropy와 MSE — CE는 분류, MSE는 회귀. 근데 둘은 같은 거예요: 둘 다 [MLE에서] 같은 식으로 유도돼요. h에 대해 하나 더: C차원 벡터여야 하고, 1~C 원소를 다 더하면 1, 각 원소는 음수가 아니어야 해요 — 확률이니까요.</div></div>
+      <div class="rec-supp"><div class="h">💬 보충 설명 — 교수님 말씀 이해 돕기</div><ul><li><strong>[h(xᵢ)]<sub>yᵢ</sub></strong> = "정답 클래스에 모델이 매긴 확률". CE = −Σ log(그 확률).</li><li>정답 확률이 1에 가까우면 손실≈0, 0에 가까우면 손실이 폭발 → 모델이 정답에 높은 확률을 주도록 압박해요.</li><li>CE와 MSE는 <strong>같은 뿌리(NLL)</strong>. 분포 가정(Categorical/정규)만 다를 뿐이에요.</li></ul></div>
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <p>Regression에서 했던 것과 똑같이 MLE를 적용:</p>
+
+  <div class="formula-block">
+    p(𝒮 | h) = ∏ᵢ p(x_i, y_i | h) = ∏ᵢ p(y_i | x_i, h) · p(x_i)
+  </div>
+
+  <p>log를 취하면:</p>
+
+  <div class="formula-block">
+    log p(𝒮|h) = Σᵢ log p(y_i | x_i, h) + const
+  </div>
+
+  <h3>11-1. Categorical PDF로 표현</h3>
+
+  <p>y_i | x_i ~ Categorical(h(x_i))이고, h(x_i)는 C차원 확률 벡터. 만약 y_i = k (k번째 클래스)라면 그 확률은 h(x_i)의 k번째 원소.</p>
+
+  <div class="formula-block">
+    p(y_i | x_i, h) = h(x_i)<sub>[y_i]</sub>
+  </div>
+
+  <div class="prof-quote">
+    <span class="label">교수님 표기 설명</span>
+    <span class="timestamp-inline">[01:02:35]</span>
+    <div class="english">"So if x_i is given, this probability is going to be a categorical distribution, and the probability for each class is given as h(x_i). So this is the same as categorical (y_i, h(x_i)). Please note that the previous example was normal distribution 𝒩(y_i, x_i, σ²) for the continuous example, regression example. So this is actually this is a probability for each class — three-dimensional vector. And let's say our data say this is label y_i, then the probability of this is y_i-th element of this vector. Okay, let's say this y_i is 1. Then we pick the first element of this probability vector. This is the notation: y_i-th element of this vector."</div>
+    <div class="korean">"x_i가 주어졌을 때 이 확률은 categorical 분포가 되고, 각 클래스에 대한 확률은 h(x_i)로 주어져요. 그러니까 이건 Categorical(y_i, h(x_i))와 같아요. 앞 예시에서는 regression이라 𝒩(y_i, x_i, σ²) 정규분포였다는 걸 기억하세요. 이건 각 클래스에 대한 확률 — 3차원 벡터예요. 그리고 데이터의 라벨이 y_i라고 하면, 확률은 이 벡터의 y_i번째 원소예요. 예를 들어 y_i가 1이면 확률 벡터의 첫 번째 원소를 꺼내요. 이게 우리 표기법 — 벡터의 y_i번째 원소."</div>
+    <span class="interpret">💬 풀어쓰면: 라벨이 어떤 클래스인지에 따라 확률 벡터에서 해당 원소만 꺼내 쓴다. 그 원소가 그 데이터의 likelihood.</span>
+  </div>
+
+  <h3>11-2. NLL → Cross-Entropy Loss</h3>
+
+  <p>Regression에서 했던 것과 <strong>똑같은 흐름</strong>(MLE → log → h와 무관한 상수 분리)을 그대로 적용하면 classification의 손실 함수가 나온다. 핵심 결과부터 보면:</p>
+
+  <div class="formula-block" style="background: #16a085;">
+    <strong>CE loss = − (1/n) Σᵢ log [h(x_i)]<sub>y_i</sub></strong>
+  </div>
+
+  <p>이것이 바로 <strong>Cross-Entropy Loss (CE)</strong>. 여기서 [h(x_i)]<sub>y_i</sub>는 "확률 벡터 h(x_i)의 y_i번째 원소" — 즉 <strong>정답 클래스에 모델이 매긴 확률</strong>이다. 그 확률이 1에 가까울수록 −log 값이 0에 가까워져 손실이 작아지고, 0에 가까울수록 손실이 폭발한다. Classification에서 가장 표준적인 손실 함수.</p>
+
+  <details class="toggle-section">
+    <summary>📐 PPT p.222 — NLL → CE 단계별 완전 유도 <span class="toggle-hint">regression과 똑같은 흐름 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p>교수님 PPT는 Classification NLL을 다음과 같이 단계별로 분해한다:</p>
+
+      <div class="formula-block">
+        NLL(h) = −log P(E|H)<br>
+        = Σᵢ −log p((x_i, y_i) | H)<br>
+        = Σᵢ −log p(y_i | x_i, H) + C<br>
+        = Σᵢ −log Cat(y_i | h(x_i)) + C &nbsp;&nbsp; ← 카테고리컬 가설 대입<br>
+        = Σᵢ −log [h(x_i)]<sub>y_i</sub> + C
+      </div>
+
+      <p>마지막 줄을 n으로 나누어 평균화(normalize)하면 위의 CE loss 식이 된다. (p(x_i) 항은 regression 때와 똑같이 h와 무관한 상수 C로 빠진다.)</p>
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <div class="prof-quote">
+    <span class="label">교수님 표기 정리 (PPT 우측 메모)</span>
+    <span class="timestamp-inline">[PPT p.222]</span>
+    <div class="korean">"|S| = 2 → Bernoulli distribution. |S| = C → Categorical distribution."</div>
+    <span class="interpret">💬 풀어쓰면: 표본 공간 크기 |S|에 따라 부르는 이름이 다름. 2개면 Bernoulli, C개면 Categorical — 같은 가족.</span>
+  </div>
+
+  <div class="prof-quote">
+    <span class="label">⭐ 교수님 통일된 통찰</span>
+    <span class="timestamp-inline">[01:04:48]</span>
+    <div class="english">"So Cross-Entropy and MSE — Cross-Entropy is used for the classification task, MSE rule is used for the regression task. But they are the same thing. They are both derivative rules like this."</div>
+    <div class="korean">"그래서 Cross-Entropy와 MSE — Cross-Entropy는 classification에 쓰이고, MSE는 regression에 쓰여요. 근데 사실 둘은 같은 거예요. 둘 다 (MLE로부터) 유도된 같은 종류의 룰이에요."</div>
+    <span class="interpret">💬 풀어쓰면: MSE와 Cross-Entropy는 별개의 발명품이 아니라, "MLE + 분포 가정(정규/카테고리컬)"의 두 가지 결과물. 같은 뿌리에서 나왔다.</span>
+  </div>
+
+  <table>
+    <tr><th>Task</th><th>분포 가정</th><th>NLL 결과 = 손실 함수</th></tr>
+    <tr><td>Regression</td><td>y|x ~ 𝒩(h(x), σ²)</td><td>MSE = Σ (y_i − h(x_i))²</td></tr>
+    <tr><td>Classification</td><td>y|x ~ Categorical(h(x))</td><td>Cross-Entropy = −Σ log h(x_i)<sub>[y_i]</sub></td></tr>
+  </table>
+
+  <!-- ============================================================== -->
+  <h2 id="sec12">12. Softmax 함수 <span class="timestamp">01:05:43</span></h2>
+
+  <details class="toggle-section">
+    <summary>🎙️ 교수님 녹음 원문만 보기 — §12 전체 발언 (01:05:43 ~ 01:08:28) <span class="toggle-hint">음성인식 오류 보정 + 한국어 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p class="rec-intro">이 구간에서 교수님이 실제로 말씀하신 내용만 시간순으로 정리 (PPT 보강분 제외).</p>
+      <div class="rec-card"><div class="t">⏱ 01:05:43</div><div class="en">"...because they represent probabilities. How can you make this happen? Not any function satisfies this property, right? Our h must satisfy it. How?"</div><div class="kr">…확률을 나타내니까요. 이걸 어떻게 만들죠? 아무 함수나 이 성질을 만족하진 않잖아요. 우리 h는 만족해야 하는데, 어떻게?</div></div>
+      <div class="rec-card"><div class="t">⏱ 01:06:10</div><div class="en">"Each element should be positive. Say the output is g_1, g_2, ..., g_C — they may be positive or negative. How to make them all positive? Maybe absolute value — many choices. But we also want a higher value to mean a higher score for that class. So usually we take the exponential: e^{g_1}, ..., e^{g_C}. They become non-negative."</div><div class="kr">각 원소가 양수여야 해요. 출력이 g_1, …, g_C라 하면 양수일 수도 음수일 수도 있어요. 다 양수로? 절댓값 등 방법이 많지만, 큰 값이 그 클래스 점수가 높다는 뜻이길 원해요. 그래서 보통 지수함수를 취해요: e^{g_1}, …, e^{g_C}. 그러면 음수가 아니게 돼요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 01:07:10</div><div class="en">"But there's still a problem: the sum isn't 1. What to do? They don't sum to 1, so we normalize — divide each number by the sum of all numbers."</div><div class="kr">근데 문제가 남아요: 합이 1이 아니에요. 어떻게? 합이 1이 아니니 정규화해요 — 각 숫자를 전체 합으로 나눠요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 01:07:47</div><div class="en">"So e^{g_1} maps to e^{g_1} / Σ_i e^{g_i}, and so on. Sum all the numbers, then divide each by that sum. This is called the softmax function: you're given a vector, and it transforms into a probability vector that sums to 1."</div><div class="kr">그래서 e^{g_1} → e^{g_1} / Σ_i e^{g_i} 식으로. 다 더한 뒤 각 숫자를 그 합으로 나눠요. 이게 softmax(소프트맥스) 함수예요 — 벡터를 받아 합이 1인 확률 벡터로 바꿔주죠.</div></div>
+      <div class="rec-supp"><div class="h">💬 보충 설명 — 교수님 말씀 이해 돕기</div><ul><li>문제: 모델 출력 g는 음수·양수 아무 실수 → 확률 벡터 조건(각≥0, 합=1)을 위반해요.</li><li><strong>Softmax 2단계</strong>: ① exp로 전부 양수화 → ② 전체 합으로 나눠 합=1. 결과는 항상 확률 벡터.</li><li>진짜 학습 대상은 softmax 앞단의 <strong>g(x)</strong>. 즉 h(x) = softmax(g(x)).</li></ul></div>
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <p>그런데 h(x)가 "확률 벡터"가 되려면 두 조건을 만족해야 한다:</p>
+
+  <ol>
+    <li>각 원소 ≥ 0 (음수가 될 수 없음)</li>
+    <li>모든 원소의 합 = 1</li>
+  </ol>
+
+  <div class="prof-quote">
+    <span class="label">교수님 문제 제기</span>
+    <span class="timestamp-inline">[01:05:43]</span>
+    <div class="english">"And one more thing — we listed our function h. h should be C-dimensional vector. First, C-dimensional vector. Second, if we sum up all the elements from 1 to C, this becomes 1, and the i-th element should be non-negative — because they represent the probability. How can you make this happen? How can you make it? So any function cannot satisfy this property, right? Our h should satisfy this. How can you make it?"</div>
+    <div class="korean">"한 가지 더 — 우리 함수 h를 다시 정리하면, h는 C차원 벡터여야 해요. 첫째, C차원 벡터. 둘째, 모든 원소 합이 1이어야 하고, 각 원소는 음수가 아니어야 해요 — 확률을 나타내니까요. 어떻게 이렇게 만들 수 있을까요? 아무 함수나 이 조건을 만족하지 못하잖아요. 우리 h는 이 조건을 만족해야 하는데, 어떻게 만들까요?"</div>
+    <span class="interpret">💬 풀어쓰면: 임의의 함수 출력을 그대로 쓰면 안 됨. "확률 벡터로 변환하는 장치"가 필요. 그게 바로 Softmax.</span>
+  </div>
+
+  <h3>12-1. Softmax의 두 단계</h3>
+
+  <div class="key">
+    임의의 출력 (g₁, g₂, …, g_C) (음수든 양수든 OK) → 확률 벡터로 변환:
+    <ol>
+      <li><strong>지수 함수 적용</strong>: (e^{g₁}, e^{g₂}, …, e^{g_C}) — 모두 양수로.</li>
+      <li><strong>정규화</strong>: 합이 1이 되도록 각 원소를 합으로 나눔.</li>
+    </ol>
+  </div>
+
+  <div class="formula-block">
+    Softmax(g)<sub>k</sub> = e^{g_k} / Σⱼ e^{g_j}
+  </div>
+
+  <div class="prof-quote">
+    <span class="label">교수님 단계별 설명</span>
+    <span class="timestamp-inline">[01:07:10]</span>
+    <div class="english">"So they become non-negative after that. But still there is a problem. What is the problem for this function? The summation is not 1. What should you do? So they don't sum up to 1. So we have to normalize this — divide each number by the sum of all numbers. So this becomes e^{g_1} divided by summation of e^{g_i} from i=1 to C, and so on. We have to sum all the numbers and then divide the number by that summation. This number is called the Softmax function."</div>
+    <div class="korean">"그래서 (exponential 후에는) 음수가 아니게 돼요. 그런데 아직 문제가 있어요. 뭐가 문제일까요? 합이 1이 아니에요. 그럼 어떻게 해야 할까요? 합이 1이 아니니까, 정규화를 해야 해요 — 각 숫자를 모든 숫자의 합으로 나누는 거죠. 그러면 e^{g_1} / (Σᵢ e^{g_i})이 돼요. 모든 숫자를 더한 뒤 그 합으로 각 숫자를 나누는 거예요. 이게 Softmax function이에요."</div>
+    <span class="interpret">💬 풀어쓰면: Softmax는 "임의의 실수 벡터를 확률 벡터로 바꾸는" 표준적인 장치. 모든 분류 모델의 마지막 층.</span>
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 11: Softmax 변환의 두 단계</div>
+    <svg viewBox="0 0 800 280">
+      <defs>
+        <marker id="arr5" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#2c3e50"/>
+        </marker>
+      </defs>
+
+      <!-- Stage 1: Raw output -->
+      <rect x="20" y="80" width="170" height="140" fill="#fadbd8" stroke="#c0392b" stroke-width="2" rx="8"/>
+      <text x="105" y="105" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">① Raw output g</text>
+      <text x="105" y="135" text-anchor="middle" font-size="12" fill="#2c3e50">g₁ = 2.0</text>
+      <text x="105" y="160" text-anchor="middle" font-size="12" fill="#2c3e50">g₂ = −0.5</text>
+      <text x="105" y="185" text-anchor="middle" font-size="12" fill="#2c3e50">g₃ = 1.0</text>
+      <text x="105" y="205" text-anchor="middle" font-size="10" fill="#7f8c8d" font-style="italic">(음수도 있음)</text>
+
+      <path d="M 200 150 L 240 150" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr5)"/>
+      <text x="220" y="140" text-anchor="middle" font-size="10" fill="#2c3e50">exp</text>
+
+      <!-- Stage 2: Exponential -->
+      <rect x="250" y="80" width="170" height="140" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="8"/>
+      <text x="335" y="105" text-anchor="middle" font-size="13" font-weight="bold" fill="#b8860b">② e^g</text>
+      <text x="335" y="135" text-anchor="middle" font-size="12" fill="#2c3e50">e^2.0 ≈ 7.39</text>
+      <text x="335" y="160" text-anchor="middle" font-size="12" fill="#2c3e50">e^(−0.5) ≈ 0.61</text>
+      <text x="335" y="185" text-anchor="middle" font-size="12" fill="#2c3e50">e^1.0 ≈ 2.72</text>
+      <text x="335" y="205" text-anchor="middle" font-size="10" fill="#7f8c8d" font-style="italic">모두 양수 ✓ 합 ≠ 1</text>
+
+      <path d="M 430 150 L 470 150" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr5)"/>
+      <text x="450" y="140" text-anchor="middle" font-size="10" fill="#2c3e50">÷ sum</text>
+
+      <!-- Stage 3: Probability vector -->
+      <rect x="480" y="80" width="180" height="140" fill="#d5f5e3" stroke="#16a085" stroke-width="2" rx="8"/>
+      <text x="570" y="105" text-anchor="middle" font-size="13" font-weight="bold" fill="#196f3d">③ 확률 벡터</text>
+      <text x="570" y="135" text-anchor="middle" font-size="12" fill="#2c3e50">7.39 / 10.72 ≈ 0.69</text>
+      <text x="570" y="160" text-anchor="middle" font-size="12" fill="#2c3e50">0.61 / 10.72 ≈ 0.06</text>
+      <text x="570" y="185" text-anchor="middle" font-size="12" fill="#2c3e50">2.72 / 10.72 ≈ 0.25</text>
+      <text x="570" y="205" text-anchor="middle" font-size="10" fill="#16a085" font-style="italic">✓ 합 = 1, 각 ≥ 0</text>
+
+      <!-- Formula box at bottom -->
+      <rect x="100" y="240" width="600" height="35" fill="#2c3e50" rx="6"/>
+      <text x="400" y="263" text-anchor="middle" font-size="13" fill="#ecf0f1" font-family="monospace">Softmax(g)_k  =  exp(g_k) / Σⱼ exp(g_j)</text>
+
+      <!-- Title -->
+      <text x="400" y="55" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">실수 벡터 → 확률 벡터로 변환하는 표준 장치</text>
+    </svg>
+    <div class="figure-caption">Softmax는 두 단계 — (1) exp로 양수화 → (2) 합으로 나누어 정규화. 결과는 항상 합이 1인 확률 벡터.</div>
+  </div>
+
+  <h3>12-2. 학습은 g(x)를 찾는 것</h3>
+
+  <div class="prof-quote">
+    <span class="label">교수님 정리</span>
+    <span class="timestamp-inline">[01:08:28]</span>
+    <div class="english">"Actually you may only consider this part. Let's say this is g(x). If you find the best g(x) and then compose it with the softmax function, then that becomes h(x). So our goal is now to find this g function."</div>
+    <div class="korean">"실은 이 부분만 생각해도 돼요. 이걸 g(x)라고 하면, 최선의 g(x)를 찾고 그걸 softmax 함수와 합성하면 그게 h(x)가 되는 거예요. 그러니까 이제 우리 목표는 이 g 함수를 찾는 거예요."</div>
+    <span class="interpret">💬 풀어쓰면: 학습의 진짜 대상은 "확률 벡터 h"가 아니라 그 앞의 "원시 점수 g". g는 자유로운 실수 벡터를 출력하면 되니까 함수 설계가 훨씬 자유롭다.</span>
+  </div>
+
+  <div class="formula-block">
+    h(x) = Softmax( g(x) )
+  </div>
+
+  <p>모델 = g (자유로운 ℝ^d → ℝ^C 함수) + Softmax (확률화). 학습은 결국 g를 찾는 문제.</p>
+
+  <!-- ============================================================== -->
+  <h2 id="sec13">13. Sigmoid: Binary Classification의 특수 경우 <span class="timestamp">01:08:28</span></h2>
+
+  <details class="toggle-section">
+    <summary>🎙️ 교수님 녹음 원문만 보기 — §13 전체 발언 (01:08:28 ~ 01:12:12) <span class="toggle-hint">음성인식 오류 보정 + 한국어 · 펼쳐보기</span></summary>
+    <div class="toggle-content">
+      <p class="rec-intro">이 구간에서 교수님이 실제로 말씀하신 내용만 시간순으로 정리 (PPT 보강분 제외).</p>
+      <div class="rec-card"><div class="t">⏱ 01:08:28</div><div class="en">"Actually you may only consider this part — call it g(x). If you find the best g(x) and compose it with softmax, that becomes h(x). So our goal is now to find g. One more thing: what if we only have two classes (binary classification, yes/no)? What's the softmax for binary? x maps to g_1 and g_2; take exp of both and divide by their sum."</div><div class="kr">사실 이 부분만 생각해도 돼요 — g(x)라 하죠. 최선의 g(x)를 찾아 softmax와 합성하면 h(x)가 돼요. 이제 목표는 g 찾기. 하나 더: 클래스가 둘뿐인 이진 분류(yes/no)면? 이진에서 softmax는? x를 g_1, g_2로 보내고, 둘 다 exp 취해 합으로 나눠요.</div></div>
+      <div class="rec-card"><div class="t">⏱ 01:09:30</div><div class="en">"That's one choice, but we don't actually need two values. Another way: x maps to a single g_1; take exp of it, and treat the other value as 0 (a baseline) — we just compare with g_1. So P(class 1) = e^{g_1} / (e^{g_1} + e^0)."</div><div class="kr">그것도 한 방법이지만, 사실 값 두 개는 필요 없어요. 다른 방법: x를 g_1 하나로만 보내고 exp 취하고, 다른 값은 0(기준선)으로 둬요 — g_1과 비교만. 그래서 P(class 1) = e^{g_1} / (e^{g_1} + e^0).</div></div>
+      <div class="rec-card"><div class="t">⏱ 01:10:37</div><div class="en">"That equals e^{g_1} / (e^{g_1} + 1). If you divide numerator and denominator by e^{g_1}, this becomes 1 / (1 + e^{−g_1}). If you graph it: as g_1 → −∞ it goes to 0; as g_1 → +∞ it goes to 1; at g_1 = 0 the value is 1/2."</div><div class="kr">= e^{g_1} / (e^{g_1} + 1). 분자·분모를 e^{g_1}로 나누면 1 / (1 + e^{−g_1}). 그래프로: g_1 → −∞면 0, g_1 → +∞면 1, g_1 = 0이면 1/2.</div></div>
+      <div class="rec-card"><div class="t">⏱ 01:11:27</div><div class="en">"The value always lies between 0 and 1. As g_1 → +∞ it becomes 1; as g_1 → −∞ it becomes 0; at 0 (the two are equal) the output is 1/2. This is called the sigmoid function — 'sigmoid' means S-shaped. And it's a special case of the softmax function."</div><div class="kr">값은 항상 0과 1 사이. g_1 → +∞면 1, → −∞면 0, 0이면(두 값이 같음) 1/2. 이걸 sigmoid(시그모이드) 함수라 해요 — 'sigmoid'는 S자 모양이란 뜻. 그리고 softmax의 특수한 경우예요.</div></div>
+      <div class="rec-supp"><div class="h">💬 보충 설명 — 교수님 말씀 이해 돕기</div><ul><li>이진 분류(클래스 2개)는 softmax가 <strong>sigmoid로 단순화</strong>돼요.</li><li>트릭: 두 점수(g₁, g₂) 대신 하나(g₁)만 쓰고 다른 쪽은 0 기준 → <strong>σ(g₁) = 1/(1+e<sup>−g₁</sup>)</strong>.</li><li>S자 곡선, 출력 범위 (0,1), g=0에서 0.5. logistic regression의 핵심 함수.</li></ul></div>
+      <div class="toggle-close-wrap"><button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button></div>
+    </div>
+  </details>
+
+  <p>두 클래스만 있는 경우 (binary classification, yes/no), Softmax는 특별한 형태로 단순화된다.</p>
+
+  <div class="prof-quote">
+    <span class="label">교수님 질문 + 직관</span>
+    <span class="timestamp-inline">[01:08:28]</span>
+    <div class="english">"One more thing — what if we only have two classes, binary classification, yes or no question? What is the softmax function for the binary classification? So x is mapped to g₁ and g₂. Taking exponential for those two and then dividing both numbers by the summation of the two. This is one possible choice. But we actually do not need two values. There's another truth — x is mapped to just a single g₁. And then we take an exponential for that, and then actually consider the other value as 0, because we don't need two values — one is a baseline, and then we compare it with g₁."</div>
+    <div class="korean">"한 가지 더 — 클래스가 두 개뿐인 binary classification 경우는 어떨까요? Yes or no 문제죠. binary classification에서의 softmax는 어떻게 될까요? x가 g₁과 g₂로 매핑되고, 두 값에 exponential을 취한 뒤 합으로 나누는 거예요. 하나의 방법이긴 한데, 사실 두 개의 값은 필요 없어요. 다른 진실이 있어요 — x를 그냥 하나의 g₁으로만 매핑하고, 그 값에 exponential을 취하고, 다른 값은 0으로 놓는 거예요. 두 개 값이 필요 없거든요 — 하나를 기준선(baseline)으로 잡고, g₁과 비교만 하면 돼요."</div>
+    <span class="interpret">💬 풀어쓰면: 이진 분류에서는 두 값 (g₁, g₂)이 필요 없고 "g₁ 하나 vs 기준 0"만으로 충분. 이게 sigmoid의 출발점.</span>
+  </div>
+
+  <h3>13-1. Sigmoid 유도</h3>
+
+  <p>g₂ = 0이라 가정하면 (한 클래스를 기준으로):</p>
+
+  <div class="formula-block">
+    P(class 1) = e^{g₁} / (e^{g₁} + e^0) = e^{g₁} / (e^{g₁} + 1)
+  </div>
+
+  <p>분자/분모를 e^{g₁}로 나누면:</p>
+
+  <div class="formula-block" style="background: #16a085;">
+    <strong>σ(g₁) = 1 / (1 + e^{−g₁})</strong>
+  </div>
+
+  <p>이것이 바로 <strong>Sigmoid 함수</strong> (logistic function).</p>
+
+  <h3>13-2. Sigmoid의 모양과 성질</h3>
+
+  <div class="prof-quote">
+    <span class="label">교수님 그래프 묘사</span>
+    <span class="timestamp-inline">[01:11:27]</span>
+    <div class="english">"The value always lies between 0 and 1. If you take the limit that g₁ goes to infinity, it becomes 1. If we take the limit goes to negative infinity, it becomes 0. If we plug in 0 — 0 means that these two are the same — so the output is 1/2. And this is called the sigmoid function or sigmoid. The sigmoid means that S-shape function. As you can see, S-shape function. And also called — this is one special example of the softmax function."</div>
+    <div class="korean">"값은 항상 0과 1 사이에 있어요. g₁이 무한대로 가면 1이 되고, 음의 무한대로 가면 0이 되죠. 0을 넣으면 — 0이라는 건 두 값이 같다는 뜻이니까 — 출력은 1/2이 돼요. 이걸 sigmoid function이라고 불러요. Sigmoid는 'S-자 모양 함수'라는 뜻이에요. 보시다시피 S자 모양이죠. 그리고 이건 — softmax 함수의 한 가지 특수한 경우예요."</div>
+    <span class="interpret">💬 풀어쓰면: Sigmoid는 Softmax의 binary case. S자 모양으로, 어떤 실수든 0~1 사이 확률로 매끄럽게 매핑.</span>
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 12: Sigmoid 함수 σ(g) = 1/(1+e^{−g})</div>
+    <svg viewBox="0 0 700 360">
+      <!-- Axes -->
+      <line x1="80" y1="320" x2="640" y2="320" stroke="#2c3e50" stroke-width="2"/>
+      <line x1="360" y1="40" x2="360" y2="320" stroke="#2c3e50" stroke-width="2"/>
+
+      <!-- Axis labels -->
+      <text x="650" y="325" font-size="13" fill="#2c3e50">g₁</text>
+      <text x="345" y="35" font-size="13" fill="#2c3e50">σ(g₁)</text>
+
+      <!-- Reference lines -->
+      <line x1="80" y1="80" x2="640" y2="80" stroke="#bdc3c7" stroke-dasharray="3 3"/>
+      <line x1="80" y1="200" x2="640" y2="200" stroke="#bdc3c7" stroke-dasharray="3 3"/>
+
+      <text x="70" y="85" text-anchor="end" font-size="11" fill="#7f8c8d">1.0</text>
+      <text x="70" y="205" text-anchor="end" font-size="11" fill="#7f8c8d">0.5</text>
+      <text x="70" y="325" text-anchor="end" font-size="11" fill="#7f8c8d">0.0</text>
+
+      <!-- Sigmoid curve -->
+      <!-- Points: y = 320 - (1/(1+e^-x)) * 240 where x in [-6, 6] mapped to [80, 640] -->
+      <!-- x=-6: 0.0025 ≈ 320, x=-3: 0.047 ≈ 309, x=-1: 0.27 ≈ 256, x=0: 0.5 = 200, x=1: 0.73 ≈ 145, x=3: 0.95 ≈ 92, x=6: 0.998 ≈ 80 -->
+      <path d="M 80 318 Q 180 315 220 295 Q 280 250 360 200 Q 440 150 500 105 Q 540 85 640 82" fill="none" stroke="#e67e22" stroke-width="3"/>
+
+      <!-- Key points -->
+      <circle cx="360" cy="200" r="5" fill="#e74c3c"/>
+      <text x="370" y="195" font-size="11" fill="#c0392b">(0, 0.5)</text>
+
+      <!-- Limit annotations -->
+      <text x="600" y="100" font-size="11" fill="#16a085" font-style="italic">g₁ → +∞: σ → 1</text>
+      <text x="100" y="305" font-size="11" fill="#16a085" font-style="italic">g₁ → −∞: σ → 0</text>
+
+      <!-- Equation -->
+      <rect x="180" y="335" width="340" height="20" fill="#2c3e50" rx="4"/>
+      <text x="350" y="350" text-anchor="middle" font-size="12" fill="#ecf0f1" font-family="monospace">σ(g) = 1 / (1 + e^(−g))  ∈ (0, 1)</text>
+    </svg>
+    <div class="figure-caption">전형적인 S자(시그모이드) 곡선. g=0에서 0.5, 양쪽 극한으로 0/1에 매끄럽게 수렴. logistic regression의 기본 함수.</div>
+  </div>
+
+  <div class="key">
+    Sigmoid (= logistic) 함수의 핵심 성질
+    <ul>
+      <li>출력 범위: (0, 1)</li>
+      <li>g → +∞ ⟹ σ(g) → 1</li>
+      <li>g → −∞ ⟹ σ(g) → 0</li>
+      <li>σ(0) = 1/2</li>
+      <li>Softmax의 binary case (C=2)</li>
+      <li>S-자 모양 ("sigmoid"는 그리스어로 "S 모양")</li>
+    </ul>
+  </div>
+
+  <!-- ============================================================== -->
+  <h2 id="summary">14. 최종 요약 <span class="timestamp">01:12:12</span></h2>
+
+  <div class="prof-quote">
+    <span class="label">교수님 마무리</span>
+    <span class="timestamp-inline">[01:12:12]</span>
+    <div class="english">"So today we talked about the function — hypothesis as a function. So there are two examples, classification and regression. For regression, we consider normal distribution. For classification, we consider categorical distribution. For categorical distribution, our output should sum up to 1. So we use the softmax function. Especially for the binary classification, the softmax function is logistic. Okay, so that's it for today. I'll see you Tuesday."</div>
+    <div class="korean">"오늘은 가설을 함수로 다뤘어요. 두 가지 예시 — classification과 regression. Regression에서는 정규분포를 가정했고, classification에서는 categorical 분포를 가정했어요. Categorical 분포에서는 출력이 합이 1이어야 하니까 softmax 함수를 썼고, 특히 binary classification에서는 softmax가 logistic (sigmoid) 함수가 돼요. 자, 오늘은 여기까지. 화요일에 봬요."</div>
+    <span class="interpret">💬 풀어쓰면: 오늘 강의 한 줄 요약 = "Regression(정규분포) + Classification(Categorical/Softmax/Sigmoid)" — 두 task의 가설과 손실 함수를 MLE로 통일.</span>
+  </div>
+
+  <h3>⭐⭐ PPT 마지막 슬라이드 — 강의 전체의 핵심 메시지</h3>
+
+  <div style="background: linear-gradient(135deg, #d5f5e3, #a9dfbf); border: 3px solid #16a085; padding: 30px; border-radius: 12px; margin: 25px 0; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+    <div style="font-size: 1.3em; font-weight: bold; color: #196f3d; margin-bottom: 15px;">🎯 The Punchline</div>
+    <div style="font-size: 1.15em; color: #2c3e50; line-height: 1.6;">
+      "The two loss functions, <strong>cross-entropy loss</strong> and <strong>MSE loss</strong>, are <em>the same objective</em> <strong>(NLL)</strong>!"
+    </div>
+    <div style="margin-top: 18px; color: #196f3d; font-size: 1.05em;">
+      → Cross-Entropy와 MSE는 형태만 다를 뿐 <strong>같은 목적 함수</strong>(NLL)<br>
+      = Negative Log-Likelihood의 두 가지 얼굴
+    </div>
+  </div>
+
+  <div class="prof-quote">
+    <span class="label">⭐⭐ 교수님이 PPT 마지막에 띄운 한 줄 (PDF p.225)</span>
+    <span class="timestamp-inline">[01:12+]</span>
+    <div class="english">"The two loss functions, cross-entropy loss and MSE loss, are the same objective (NLL)!"</div>
+    <div class="korean">"두 손실 함수, cross-entropy loss와 MSE loss는 사실 <em>같은 목적함수(NLL)</em>예요!"</div>
+    <span class="interpret">💬 풀어쓰면: 이 한 줄이 오늘 강의 전체의 결론. 분포 가정(정규/카테고리컬)이 다를 뿐, 둘 다 "−log P(E|H)"를 최소화하는 같은 게임. 머신러닝을 통일된 시각으로 보는 결정적 통찰.</span>
+  </div>
+
+  <div class="summary-box">
+    <h3 style="margin-top:0;">🎯 오늘 강의의 핵심 통찰</h3>
+    <ol>
+      <li><strong>가설의 진화</strong>: 스칼라 → 벡터 → <em>함수</em>. 오늘부터 가설은 ℝ^d → ℝ (또는 ℝ^C) 함수.</li>
+      <li><strong>머신러닝 정의</strong>: Mitchell의 (T, E, P). 경험 E로부터 task T의 성능 P가 향상.</li>
+      <li><strong>Supervised Learning 형식화</strong>: E = {(x_i, y_i)}, T = h 학습, P = <strong>Population Risk L_𝒫(h) = 𝔼[ℓ(y, h(x))]</strong>.</li>
+      <li><strong>두 핵심 task</strong>: Classification (y 이산) vs Regression (y 연속).</li>
+      <li><strong>Classification = Conditional Probability Function</strong>: h_c(x) := p(y=c|x). 즉 h는 클래스별 확률 벡터.</li>
+      <li><strong>손실 함수 3종</strong>: 0-1 loss (classification, 이상적), Cross-Entropy (classification, 실전), Squared loss / MSE (regression).</li>
+      <li><strong>Regression 가설</strong>: y | x ~ 𝒩(h(x), σ²) → MLE = MSE 최소화 = Gauss의 최소제곱법.</li>
+      <li><strong>왜 정규분포</strong>: y = h(x) + ε. ε은 "우리가 모르는 수많은 작은 요인들의 합" → CLT에 의해 자연스럽게 𝒩(0, σ²).</li>
+      <li><strong>Classification 가설</strong>: y | x ~ Categorical(h(x)) → NLL = Cross-Entropy 최소화.</li>
+      <li><strong>⭐ 통일된 결론</strong>: <em>"Cross-Entropy와 MSE는 같은 목적함수 NLL의 두 얼굴"</em>. 분포 가정이 다를 뿐 같은 게임.</li>
+      <li><strong>Softmax</strong>: 임의의 실수 벡터를 확률 벡터로 변환. 학습 대상은 사실 그 앞의 raw output g(x).</li>
+      <li><strong>Sigmoid</strong>: Softmax의 binary case. 1/(1+e^{−g}), S자 모양, (0,1) 범위. Logistic regression의 핵심.</li>
+    </ol>
+  </div>
+
+  <div class="figure">
+    <div class="figure-title">📊 그림 13: 오늘 강의 전체 한 장 정리</div>
+    <svg viewBox="0 0 800 480">
+      <!-- Title -->
+      <text x="400" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#2c3e50">함수 h를 찾는 두 가지 경로</text>
+
+      <!-- Common starting point -->
+      <rect x="280" y="55" width="240" height="60" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="8"/>
+      <text x="400" y="80" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b">데이터 (xᵢ, yᵢ)</text>
+      <text x="400" y="102" text-anchor="middle" font-size="11" fill="#2c3e50">+ MLE (가설 공간 안에서 best h)</text>
+
+      <!-- Split arrows -->
+      <path d="M 350 120 L 220 165" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr6)"/>
+      <path d="M 450 120 L 580 165" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr6)"/>
+
+      <defs>
+        <marker id="arr6" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#2c3e50"/>
+        </marker>
+      </defs>
+
+      <!-- LEFT: Regression -->
+      <rect x="40" y="170" width="350" height="290" fill="#d4e6f1" stroke="#21618c" stroke-width="2" rx="10"/>
+      <text x="215" y="195" text-anchor="middle" font-size="15" font-weight="bold" fill="#21618c">🟦 Regression</text>
+
+      <rect x="60" y="210" width="310" height="40" fill="white" stroke="#3498db"/>
+      <text x="215" y="225" text-anchor="middle" font-size="11" fill="#21618c">가설</text>
+      <text x="215" y="243" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="monospace">y | x ~ 𝒩(h(x), σ²)</text>
+
+      <text x="215" y="270" text-anchor="middle" font-size="14" fill="#21618c">↓ MLE</text>
+
+      <rect x="60" y="285" width="310" height="40" fill="white" stroke="#3498db"/>
+      <text x="215" y="300" text-anchor="middle" font-size="11" fill="#21618c">손실</text>
+      <text x="215" y="318" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="monospace">MSE: Σ (yᵢ − h(xᵢ))²</text>
+
+      <text x="215" y="345" text-anchor="middle" font-size="14" fill="#21618c">↓ 의미</text>
+
+      <rect x="60" y="360" width="310" height="40" fill="white" stroke="#3498db"/>
+      <text x="215" y="375" text-anchor="middle" font-size="11" fill="#21618c">유래</text>
+      <text x="215" y="393" text-anchor="middle" font-size="12" fill="#2c3e50">최소제곱법 (Gauss, 200년 전)</text>
+
+      <text x="215" y="430" text-anchor="middle" font-size="11" fill="#555" font-style="italic">왜 𝒩? — CLT: 모르는 수백 개 요인의 합</text>
+
+      <!-- RIGHT: Classification -->
+      <rect x="410" y="170" width="350" height="290" fill="#fadbd8" stroke="#c0392b" stroke-width="2" rx="10"/>
+      <text x="585" y="195" text-anchor="middle" font-size="15" font-weight="bold" fill="#c0392b">🟥 Classification</text>
+
+      <rect x="430" y="210" width="310" height="40" fill="white" stroke="#e74c3c"/>
+      <text x="585" y="225" text-anchor="middle" font-size="11" fill="#c0392b">가설</text>
+      <text x="585" y="243" text-anchor="middle" font-size="13" fill="#2c3e50" font-family="monospace">y | x ~ Cat(h(x))</text>
+
+      <text x="585" y="270" text-anchor="middle" font-size="14" fill="#c0392b">↓ MLE</text>
+
+      <rect x="430" y="285" width="310" height="40" fill="white" stroke="#e74c3c"/>
+      <text x="585" y="300" text-anchor="middle" font-size="11" fill="#c0392b">손실</text>
+      <text x="585" y="318" text-anchor="middle" font-size="12" fill="#2c3e50" font-family="monospace">Cross-Entropy: −Σ log h(xᵢ)[yᵢ]</text>
+
+      <text x="585" y="345" text-anchor="middle" font-size="14" fill="#c0392b">↓ 출력 구조</text>
+
+      <rect x="430" y="360" width="310" height="40" fill="white" stroke="#e74c3c"/>
+      <text x="585" y="375" text-anchor="middle" font-size="11" fill="#c0392b">필수 변환</text>
+      <text x="585" y="393" text-anchor="middle" font-size="12" fill="#2c3e50">Softmax (binary → Sigmoid)</text>
+
+      <text x="585" y="430" text-anchor="middle" font-size="11" fill="#555" font-style="italic">합 = 1, 각 ≥ 0 조건을 만족시키기 위해</text>
+    </svg>
+    <div class="figure-caption">두 task는 분포 가정만 다를 뿐, 데이터 + MLE라는 같은 뿌리에서 나온 자매 관계.</div>
+  </div>
+
+  <h3>📌 다음 시간 예고 (화요일)</h3>
+  <p>이번 시간에 다룬 "가설로서의 함수 h"를 어떻게 <strong>구체적으로 설계</strong>할지 — 즉 함수 공간을 어떻게 제한할지, 그리고 최적화는 어떻게 수행할지가 다음 강의의 주제가 될 것으로 예상됨.</p>
+
+  <footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+    <p>📚 강의 정리: 5/12 확률통계론 | 강의자: 이성윤 교수님 | 강의일: 2026.05.12</p>
+    <p>📜 자료 출처: 음성 transcript <code style="background:#ecf0f1; color:#34495e;">5_12.txt</code> (1시간 12분) + 교수님 PPT 필기본 <code style="background:#ecf0f1; color:#34495e;">Prob___Stat (1300) (3).pdf</code> (22페이지) 통합 정리.</p>
+    <p>💡 교수님 직접 인용 박스 33개 + 인라인 SVG 다이어그램 13개 + 접이식 토글 17개(섹션별 🎙️ 녹음 원문 13 + 심화 유도 3 + ✍️ §8 판서 해설 1) 포함.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,556 @@
+참석자 1 03:01
+Today we are going to talk about the motion.
+
+참석자 1 03:14
+We talked about Basian probability.
+So there is a hypothesis space and in that there is an element H which is called hypothesis.
+So our goal is to find the best hypothesis in the hypothesis space.
+So we use the
+
+참석자 1 03:48
+and then we find the best hypothesis in the hypothesis space.
+This is our goal. So we consider two setups.
+First point in the coin touching what is our hypothesis space in the coin toching problem our hypothesis space interval from 0 to 1.
+And the hypothesis is just a scalar value setup.
+So we want to find the best setup in the interval.
+What's the second setting?
+We consider there are two two scar value that we want to.
+
+참석자 1 05:16
+So we want to find the best mu and sigma square that explains the data from now on our hypothesis they are scalar value or vectors but so far they are scholar value or vector.
+But our goal actually is to consider the hypothesis as a function.
+We want to consider the hypothesis as a function.
+We are going to talk about the settings that hypothesis are functions.
+So before that, let me introduce machine learnings.
+
+참석자 1 06:04
+So in the first lecture, we actually talked about the definition of the machine learning.
+This is the definition in 1959 Arthur Samwer This is the definition from his literature.
+Machine learning is the field of study that gives the computer the ability to run without being explicitly programmed.
+And in the book it says a computer can be programmed so that it will learn to play a better game checker than can be played by the person who wrote the program.
+
+참석자 1 06:47
+So this is the definition by Arso Summer but today we are going to use the another definition from this book.
+So a computer program is said to run from experience.
+The first one, the long from experience e o e is experience or data observation data observation experience with respect to some class of tasks we want to do some tasks and performance measure p.
+We want this performance measure to be high and if his performance at task in t as measured by p improves with its variance E.
+
+참석자 1 07:46
+If we provide some experience for the data, then the computer program improves as a measure by the performance measure P.
+So this is the definition.
+So we are going to introduce some examples of the data and examples of the task so that we can understand what this definition means.
+So actually you can think of this run-of experience as a bill up.
+So before observing the data we, we have some prior distribution.
+After observing the data, we update our bill.
+So from PH to P
+
+참석자 1 08:38
+it's given me prior to we update our belief.
+This is learning from experience.
+
+참석자 1 08:52
+This is what machine learnings.
+So let me be specific let me explain some data.
+First of all, we have a tabular data which looks like a matrix okay MB D matrix so you can look to something like that.
+So actually usually it has a D matrix.
+N is usually much larger than D.
+So here each row, each row, let's say I transpose each row is a data.
+So there are N data each data is -dimensional data.
+This is table data. So in the industrial field there are many table data.
+
+참석자 1 09:57
+Time shield data is very similar to the table data but this is the first dimension is called the time step.
+So for example, similar to the table data but this one is for the,
+
+참석자 1 10:25
+this vector vector is for the time step T1 and this vector is for the time step T2..
+One vector represent data at a certain time step.
+So for example, there is a stock price data.
+For example, we have some data for yesterday or we have some data for today.
+Each time step represents each row.
+Some other example is motion data.
+We can represent motion data as a time-set data.
+These two datas are very structural data.
+As you can see in here, they have some
+
+참석자 1 11:28
+actually in the industry field, these datas are usually used nowadays but you may also heard of the following data.
+They become more important in the era of AI for example, text data, text data, image data, video data and graph data and some others data.
+So speech data, state data and so on.
+For example, image data so one image, one image can be represented as a tensor tensor with three channels, RGB channels and with the height and width.
+
+참석자 1 12:25
+So for example, mis data is one of the important image data written as 1 by 28 by 28 pencil here it is it has one channel because it is - and B as you can see in this here this is so they are each data is 28 by 20 and they are that.
+So this is one example. There are many other examples for example, CR10 data this is a color data we have three channels here and here this N represents the number of samples in the data
+
+참석자 1 13:27
+and here C represents the number of classes classes.
+So we are going to talk about this in a moment.
+So there are another examples like CPR 100.
+It has 100 classes and the image net it has 00 classes.
+So there are many dates. Also video can be understood as time changes of the image data.
+There are many other datas but I'm not gonna and details but anyway, you can think of many datas.
+These are some examples
+
+참석자 1 14:26
+actually to understand test is more important.
+So generally speaking, our goal is as follows.
+Our goal is to learn representation or features for patterns from data.
+So you are given data, data and you want to run representation of data or patterns of data or features of data.
+This is our goal generally speaking but we are going to talk about specific examples of tasks.
+First classification and second regression.
+We are going to only focus on these two tasks classification and regression
+
+참석자 1 15:13
+for these two tests our goal is not to run the presentation or feature patterns from data.
+O goal is to run a map OGO is to run a map or run a function.
+
+참석자 1 15:39
+So again, generally speaking, our goal is to learn representation, feature patterns from data.
+In this course our goal is to understand classification and regression.
+So our goal is to run a map or function from data.
+So we are given data and we want to run our map.
+So using this map, using this map or function, we are going to predict the future or make a decision.
+So this is the slide that I showed you last week.
+There are two tasks first classification we are given data
+
+참석자 1 16:24
+we want to run a map which is called a classifier.
+We want to run classifier.
+The classifier is a function f from x to y here x so in this example so actually this is not true.
+Our input is not this one actually for this example.
+So as you can see here so there are three classes of iris flower.
+There are three classes and we are given four features four features pear and zatar width and length four pictures hear with and lens and satar.
+So our data input data
+
+참석자 1 17:35
+are just a four dimensional vector so I can this x, our f from r to four dimensional vector.
+We take the input from four dimensional vector and then we classify.
+Then I thought so the following three things class 1 class ones 2ass.
+There are three possible classes.
+So we want to run this function.
+So we are given some data so our data is actual observation.
+So we know some flowers and then we measure the peals spars so there are some XS and then we have some label for that
+
+참석자 1 18:36
+flower okay so I fair pairs okay so we have, let's say XI, YI from 1 to let's say one actual 150.
+Let's say you have 150 data based on this data we want to run this function.
+This is our goal. So one important thing you have to remember is that here our y is discrete set.
+There are only three objects in the set.
+The next example is a regression.
+Here we want to run this function x and y.
+They are both real line so we are given size of the house
+
+참석자 1 19:33
+and then we want to predict the price of that house.
+So the input is going to be some real number and output is also going to be a real number or positive real number.
+So here you have to remember that here our y is continuous real number.
+So for the classification task our y is to crash by so our y is discrete and here regression, our y is a continuous set.
+You have to remember this.
+So our goal is as follows.
+
+참석자 1 20:16
+So we want to make a decision or predict the output, predict the future.
+This two is our classification or regression.
+In other words, you want to find the function.
+We're going to find the function that maps x to y and the set x to set y for classification, y is discrete for regression, y is continuous but for both of them our goal is to predict or find the function.
+
+참석자 1 21:08
+So let's talk about the superware run.
+So again we are given data and we want to run a function.
+So our data in the supervised learning setting looks like this.
+So our data S is a set of pairs XI and YI.
+So XI, for example, x, y is a four-dimensional vectors YI is the corresponding label for the four dimensional por.
+So maybe this XI can be spars, spars, petals, petals and then y is the corresponding labor.
+
+참석자 1 22:03
+Here x is called a feature covariate and predictor but we can think of it as just a vector in the -dimensional vector like this four-dimensional vector.
+And y is called a labor target or response.
+So for example, here in this example our y is discrete set from 1 to c or 0 to c minus 1..
+It doesn't matter there are discrete finite number of elements in the cell.
+And for the regression, y is a continuous cell.
+So classification case.
+
+참석자 1 22:44
+So one example was the IDS Flower dataset and the other examples are for example, this is another example we are given data, this data and then we want to classify which digit this images you're given an image and then you want to predict what digit it is.
+So there are how many possible labels for this task
+
+참석자 1 23:23
+there are 10 possible outputs.
+So here our y y is from 0, 1, 2, 4, 0, 2, 9.
+There are 10 possible classes okay and this here, this one is called 3 part 10.
+This 10 represents how many classes we have in the data.
+So as you can see here we have 10 classes, airplane, automobile birds and so on.
+We've got 10 classes so our y have as the labels.
+This example is IMM example 1000 labors.
+
+참석자 1 24:29
+So these are some examples.
+So the classification especially they are called image classification.
+So you are given image and then you want to classify which class the image will be.
+
+참석자 1 24:48
+So our goal is to run a function.
+So now our goal is to run a function.
+So we use the letter H because it's going to be a hypothesis.
+So we want to find the function we want to find the best function.
+There are many possible functions and then we want to find the best function.
+We have to find the best hypothesis and then there is a P which is a performance measure that we are not going to talk about
+
+참석자 1 25:26
+at this moment anyway. So we are given data data looks like this and then our task is to find the mass function okay so how can you do this?
+We are given data and we want to find the best hypothesis.
+We should consider the maximum likelihood or maximum a posterio.
+So let me stick this part.
+We're going to, we're going to start with the regression problem first and then we are going to talk about the classification for the regression.
+The data s or e
+
+참석자 1 26:24
+is set of pairs XI and YI here XI they are just a d-dimensional vector and y is a continuous y is a re real line.
+So we want to run a function h from input to output here our x is r2d here our y is just a real number r.
+We want to find the best function from rd to r.
+So don't worry about this part.
+We first consider the hypothesis.
+We have to make a hypothesis p.
+We have to make hypothesis hypothesis space.
+Actually the hypothesis space is
+
+참석자 1 27:18
+set of all functions from rd to r which is too large.
+So we have to restrict this hypothesis we have to restrict this hypothesis.
+So we are going to talk about this hypothesis, the restricted hypothesis and then we are going to do some map or maximum likelihood in the restricted hypothesis space.
+This is the hypothesis space.
+So our hypothesis looks like this.
+Let me highlight this first our data x or feature x is from some probability distribution p.
+
+참석자 1 28:04
+So x is from some distribution we don't know.
+And then for given that x given that x y is sample from the following distribution.
+So so let me be more specific.
+First, x is from the some unknown distribution p.
+Second for a given that x, y is from this normal distribution with the hypothesis.
+So this is our hypothesis and then we want to do the maximum likelihood first.
+So so again, first, our data e is a set XI YI 1 to m.
+This is our data our hypothesis which is represented by a function.
+
+참석자 1 29:12
+This hypothesis is x is from some unknown distribution.
+It doesn't matter actually given x given x y is sampled from the following distribution normal distribution with the center h x and the variance of sigma squared.
+
+참석자 1 29:49
+This is our hypothesis. Then we want to compute the likelihood first.
+How can you complete this directly?
+
+참석자 1 30:06
+Gang oo
+
+참석자 1 30:12
+first what is e in this example is x y.
+So our data e is XI YI set of pairs we have n pairs okay what is the next step?
+
+참석자 1 30:50
+Nothing special okay not very much different from the previous examples.
+So there are any examples okay so actually using the are iad x i YI given we multiply them from i 1 to n.
+And then now there is a big difference between the previous examples.
+So here we have a pair previously we only have a square value.
+So we decompose this into two so you can think of it as probability of YI where XI is given and then second, probability of XI and then the hypothesis we have to multiply these two okay
+
+참석자 1 32:02
+if you ignore this part, if you ignore the hh part, then this is just from the definition of the conditional distribution.
+So then here this pxi XI is from the unknown distribution.
+
+참석자 1 32:30
+This one is product of some number but you don't have to worry about this.
+This term is constant it does not depend on the hypothesis function h.
+If you change the, this value does not change at this moment we are going to take a log from the both side.
+A log likelihood
+
+참석자 1 33:04
+is summation of the log probability.
+But now this is a conditional probability plus some constant okay?
+Because this term does not depend on the hypothesis function h, you don't have to worry about this term.
+So what is this log p of YI given XI?
+
+참석자 1 33:49
+So we assume that our hypothesis is true and XI is given.
+What is the probability of this YI?
+So XI is given then our hypothesis says that x is given then y if sample from this distribution, then what is the probability to get a YI
+
+참석자 1 34:27
+can so me more clearly.
+
+참석자 1 34:36
+So what is the PDF for this one?
+
+참석자 1 35:02
+What is the PDF?
+
+참석자 1 35:15
+So what is the equation? Do you remember any terms in the equation lower distribution?
+There are some important terms okay so thecation exponential minus these two are important things okay so if XI is given, this is XI.
+So our being is going to be hxi and this PDF is y minus XI square divided by some constant.
+So you have to remember some constant here, some constant here not that important.
+So you have to remember three things exponential
+
+참석자 1 36:24
+minus square here this is a PDF with respect to y and our mean is XI.
+So let's just write down this one as a and b the constants actually doesn't matter and then we borrow this here.
+So this is a summation from i1 to n log of a exponential minus YI minus XI squared.
+
+참석자 1 37:03
+So we plug in YI into this y.
+So this is the decision Let me draw
+
+참석자 1 37:19
+this value is h over let's say i this is given XI.
+Our y is going to be sampled from the normal distribution with the expected value of XI XI and the variance of sigma squared variance of sigma squared.
+So the, the distribution is I'm this.
+
+참석자 1 37:54
+So at the point XI, you may have some y sample from this distribution.
+So let's say our true, our data YI is here.
+The probability for this YI is going to be a exponential minus p YI minus XI squared.
+So this YI is far from the center XI then this YI is less likely to occur.
+So this YI is far from this value then this value becomes large this exponential negative, this value becomes very small which becomes less likely to occur.
+So this YI is close to XI
+
+참석자 1 39:04
+more likely to occur. So this is our setting.
+So this is our likely and some unnecessary constant.
+So time from 1 to n log a a. So mean to minus YI minus i squared plus some constant.
+So here we got n times over g a minus constant.
+Okay here this is constant this is also constant.
+We want to maximize this maximize the log likely.
+In other words, if you take a negation here, this is called negative log likely NG negation negation.
+Now we want to
+
+참석자 1 40:11
+minimize this term with respect to, we want to find the best that minimizes this.
+In other words, you can multiply over then this one becomes
+
+참석자 1 40:38
+which is called mean squared.
+So again, to maximize, to maximize the likelihood is the same as minimizing the Mse.
+So this is also called list squar.
+Do you remember who invented this square?
+Gofs invented this square and this square is the same as the minimizing the Mse.
+Minimizing MSE is same as the maximizing the likelihood.
+This is all from the Gauss.
+So this is why. So we assume that we assume that here we assume here our y is from
+
+참석자 1 41:48
+Gaussian distribution normal distribution.
+From this assumption from this hypothesis phase, you can derive that maximum likelihood is the same as minimizing the MSC or risk-care problem.
+So there is one more question why do we assume this?
+What is the reason that we assume this Bomar distribution?
+So you can write this down as follows y is YI is XI plus epsilon epsilon is sample from 0 sigma squared.
+This is the same as this term equivalent equation.
+So y is separate from the,
+
+참석자 1 42:42
+this normal distribution or y is XI plus some lows tongue and low is, is sample from this normal distribution.
+What is the reason cent? Okay this is from the centering theorem or this is why normal distribution is called normal.
+So for the previous example, let's say this example.
+Let's say we want to predict the price of the house and there are many factors that determine the price of the house.
+Let's say we have a 10 factors let's say other than the size we
+
+참석자 1 43:28
+more than size there are hundreds vectors we have a beta so here our x, let's say our x is in the 100 dimensional vector okay but with this 100 information, we don't have enough information.
+Even though we have cone information, we still have some other information.
+Let's say we actually need thousand data information to predict the price, the size or location and so on.
+To predict the price exactly we actually requires 1000 but we have 100.
+Then it is hard to predict
+
+참석자 1 44:22
+the price with this 100 data.
+So there are 900 more data which determines the price and this 900 data is called the NOIS because we don't have the data for this 900 factors.
+So there are so many such factors so they follow the normal distribution.
+This is the reasoning behind this assumption.
+So y is XI plus some noise.
+XI is from -dimensional vector but this d is not enough to explain the response y response y this t is not enough to explain y.
+So we have this Louis term
+
+참석자 1 45:20
+and it is natural to assume that this Louisis tongue follows the Gaussian distribution because of the central Gthorum or this is the reason why normal distribution is called normal.
+So anyway, we assume do distribution to obtain that minimizing negative low likelihood or maximizing the likelihood is the same as minimizing the MSE or risk curve.
+I explain this whole process.
+So let me give you five minutes to summarize this.
+
+참석자 1 46:07
+So from the data and the hypothesis, I want you to summarize the equivalence between minimizing the negative load likelihood and minimizing the ey.
+
+참석자 1 53:11
+So our next step is going to be doing the same thing for the classification, same thing for the classification.
+So we have to understand the hypothesis and then do the same thing for the classification back to here.
+Okay there are many similar things.
+So again our data is set of pairs XI, YI, n pairs.
+Here our x is again a three-dimensional vector but now our y is a finite set discrete set from 1 to 3..
+Let's say we have a from 1 to c.
+We want to classify given input x among this c
+
+참석자 1 54:24
+then we want to run a function, run a function but here we want to run this conditional probability function which of x here.
+Now our function is three-dimensional vector.
+So here our h is not from just the x to y.
+Here our h is from x2, r to the power of c.
+And then this is here
+
+참석자 1 55:07
+actually for example, if you are given small x, then this one is me to let's say c equals three.
+Like an ids classification problem, we are given four-dimensional vector and then we want to classify which class it belongs to among three classes.
+So our output here is going to be 0.1, 0.2, 0.7.
+And these three numbers represent the probability of x belongs to each class.
+This is the probability of x to belong to class 1.
+This is for the class 2 this is for the class 3..
+
+참석자 1 56:01
+So our output must be sum up to 1.
+There is the probability from x to three-dimensional vector and then we have to make it The summation should be one How can you design this function and then what is the purpose of this function?
+It is important to understand these two things construct this function which then we find the largest number among here which is three.
+And this composite function becomes a function from x to y.
+So now we only consider this part x2, r to the power of c.
+
+참석자 1 57:15
+This is the setting for the classification.
+So now our hypothesis is as follows again first, x is sample from some unknown distribution p for y for a given x y is sample from now categorical distrision.
+It is important here y is sampled from categorical distribution.
+For the previous example, our y is sampled from normal distribution but here it is discrete.
+Y is going to be discrete so you have to make a sample from some discrete
+
+참석자 1 58:00
+distribution for example, categorical distribution.
+Do you remember what categorical distribution?
+
+참석자 1 58:14
+So the first simplest distribution was when s equals 2 which is called boundary distribution.
+When s, the side of the sample space becomes more than 2, let's say a C for example, iceboing problem we have six possible outcomes.
+It is called categorical distribution.
+Then we have to specify the sixth number to understand this distribution.
+And here this number C numbers they represent the probability to belong to the class
+
+참석자 1 59:02
+class 2 and so on up to class C.
+So this x, which is three-dimensional vector, represents the probability for each class.
+So let me write down again here our e is pairs XI YI, y to and the hypothesis with the function h x follows some unknown distribution and given x, y is sample from now categorical distribution categorical distribution categorical distribution the h x for example, if you think of CE, that is categorical diffusion 0.1, 0.2, 0.
+This is an example of the categorical diffusion.
+
+참석자 1 01:00:18
+We give six numbers to represent the categorical distribution.
+So this is the probability of y equals 1..
+
+참석자 1 01:00:43
+These six numbers represent the categorical distribution.
+If the dice is fair, then the old number is 1 over 6..
+Anyway, we have to specify this h of x which is three-dimensional vector to understand the sampling process.
+So this is our hypothesis and XI YI they are independent then same as before we start from the p
+
+참석자 1 01:01:29
+which is given because they are independent.
+This can be written as y to n p XI YI.
+And from the conditional probability, this can be written as p YI when x i is given with and some constant.
+So you have to multiply with some constant if you take a logarithm here log of t's.
+So it's negative of this negation of summation t YI given XI plus some constant okay so what is the probability of this one?
+
+참석자 1 01:02:35
+So if XI is given, this probability is going to be a categorical distribution and the probability for each class is given as h of XI.
+So this is the same as categorical decision YI h XI.
+Please know that the previous example was normal distribution YI XI SMA squared case for the continuous example regression example.
+So this is actually this is a probability for each class three-dimensional vector.
+And let's say our data say this is label YI then the probability of this
+
+참석자 1 01:03:29
+is YI element of this vector.
+Okay let's say this YI is 1.
+Then repeat the first element of this probability vector.
+This is the notation so y e element for this vector.
+So again you can write it first summation of the
+
+참석자 1 01:04:06
+so you can multiply n it doesn't matter nation h XI constant this term is called the plus
+
+참석자 1 01:04:38
+which is commonly used for the classification task.
+
+참석자 1 01:04:48
+So cross- anthropills and Mseos, cross- anthropills is used for the classification test.
+MSC rules is used for the regression tasks but they are the same thing.
+They are both devative rule like.
+And one more thing we listed our function h h should be c-dimensional vector.
+First c-dimensional vector RC ho should be RC and second x.
+If we sum up all the elements from 1 to n, this becomes one and x the right element should be non-negative
+
+참석자 1 01:05:43
+because they represent the probability.
+How can you make this happen?
+How can you make it? So any function cannot satisfy this property right?
+Our h should satisfy this.
+How can you make it?
+
+참석자 1 01:06:10
+So our output, each element should be positive How can you make it?
+Okay so from x2, let's say our output is g1, g2, g10.
+They may be positive or negative.
+How can you make it all positive maybe absolute value There are many possible choices.
+One thing we want to be higher value to be so higher value means that they have a higher rate for that class.
+So usually you take a exponential function exponential g1, exponential g2 and so on.
+Exponential g10. So they become
+
+참석자 1 01:07:10
+a non-negative after that.
+But still there is a problem.
+What is the problem for this function?
+The summation is not one the what should you do?
+
+참석자 1 01:07:32
+So they does not sum up to one.
+So we have to normalize this divide each number by the sum of all numbers.
+
+참석자 1 01:07:47
+This one is map to exponential g1 divided by summation of exponential GI from i1 to c and so on.
+We have to sum all the numbers and then divide the number by that summation.
+So from here g2, this number is called a soft mass function.
+So you are given just a vector.
+This is just a vector. This vector transforms into some probity vector which is sum of to 1..
+This is called a SoftMax function.
+
+참석자 1 01:08:28
+Actually you may only consider this part.
+Let's say this is a go x. If you find the best go x and then compos it with the soft function then that becomes.
+So our goal is now to find this g function.
+One more thing what if we only have two classes binary classification yes or no question what is the source mix function for the binary specification?
+So x is map to g1 and g2.. So taken exponential for this two and then we divide both numbers by the summation of the two.
+
+참석자 1 01:09:30
+This is one possible choice but we actually do not need two values.
+There's another truth x is mapped to just a single g1.
+And then we take an exponential for that and then actually consider the other value as zero because we don't need a two value one baseline and then we compare it with the g1.
+So this value is going to exponential zero.
+So this one left to exponential g1 divided by exponential g1 plus exponential 0.
+So this is our exponential g1 divided by exponential g1 plus exponential 0.1.
+
+참석자 1 01:10:37
+1 plus 1.. If you divide both sides numerator and numerator by exponential g1, this becomes 1 over 1 plus exponential negative 0.
+If you draw this graph is to g1, it becomes ero.
+If you take the g1 to be negative infinity, negative infinity.
+If you take the limit of g1 to the infinite, then this one becomes zero.
+So it goes to one if you plug in zero into g1 and the value is 1 over 2..
+So the graph looks something like that this
+
+참석자 1 01:11:27
+the value always rise between 0 and 1..
+If you take a limit that 21 goes to infinite and it becomes if we take the limit goes to negative infinity that it becomes zero.
+If we plug in zero, zero means that these two are the same.
+So the output is 1 over 2. And this is called the signal layer function or sigmoid.
+The sigmoid means that s- shape function as you can see, S shape function and also called
+
+참석자 1 01:12:12
+this is one special example of the software function.
+So today we talk about the function hypothesis as a function.
+So there are two examples classification regression.
+For regression, we consider normal distribution.
+For classification, we consider categorical distributions.
+For categorical distribution, our output should be sum up to 1.
+So we use the slips function especially for the binary classification.
+The slip slan function is logistic point.
+Okay so that's it for today.
+Ill see you too.

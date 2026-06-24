@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23fbeae6' stroke='%23823e2b' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23e06b4a'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>5</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23823e2b' text-anchor='middle'>19</text></svg>">
+<title>확률통계론 전체 강의노트 — Linear Regression (2026.05.19)</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.toggle-close-wrap { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #d5dbdb; }
+.toggle-close-btn { background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); border: 1px solid #d5dbdb; color: #6c3483; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: bold; transition: all 0.2s ease; font-family: inherit; user-select: none; }
+.toggle-close-btn:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.toggle-close-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.src-ppt { display: inline-block; font-size: 0.72em; font-weight: bold; color: #5b4b8a; background: #ece9f7; border: 1px solid #c9bce8; padding: 1px 7px; border-radius: 4px; vertical-align: middle; margin-left: 6px; letter-spacing: 0.2px; white-space: nowrap; cursor: help; }
+</style>
+<script>
+function closeToggle(btn) {
+  const details = btn.closest('details');
+  if (!details) return;
+  const anchor = details.nextElementSibling;
+  if (!anchor) { details.open = false; return; }
+  const before = anchor.getBoundingClientRect().top;
+  details.open = false;
+  const after = anchor.getBoundingClientRect().top;
+  window.scrollBy({top: after - before, left: 0, behavior: 'instant'});
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>📚 확률통계론 전체 강의노트 — Linear Regression</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.05.19 (화) | <strong>교수:</strong> 이성윤 교수님 | <strong>강의 시간:</strong> 약 74분 (녹취 03:06 ~ 1:14:18)<br>
+    <strong>주제:</strong> Linear Regression — 함수와 벡터, Newton's method, MSE, Normal Equation, Ridge(정규화), Under-determined 문제, MLE vs MAP, XOR와 비선형 basis, Two-layer NN의 universal approximation<br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript — 교수님 발화 <strong>89개 블록을 한 마디도 빼지 않고 1:1 인용 박스</strong>로 수록 (완전 수록 + 타임스탬프 누락 0 검증). 이 강의는 학생 발언 없이 교수님 발화로만 진행됨.<br>
+    <strong>📊 다이어그램 28종 포함</strong> — 지능=함수, √7 영점, Newton 접선, 반복 수렴, linear approximation 두 기둥, matrix=선형변환, grandmother cell, scalar→함수→벡터, 함수↔벡터, Linear vs Logistic, linear prior, augmented vector, 데이터 행렬, y=Xθ+ε, MSE 잔차, normal equation 유도, a+b=1 해집합, under-determined, MLE vs MAP, 해의 두 경우, ridge prior, normal vs ridge, XOR, φ(x) 비선형 basis, 3단계 일반화, strong vs weak prior, 전체 흐름
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">도입 — 오늘은 Linear Regression</a></li>
+    <li><a href="#sec2">함수와 벡터란 무엇인가 — 지능도 하나의 함수다</a></li>
+    <li><a href="#sec3">√7을 어떻게 계산하나 — 문제 정의</a></li>
+    <li><a href="#sec4">Newton's Method — Linear Approximation으로 √7 찾기</a></li>
+    <li><a href="#sec5">Newton's Method 일반식과 반복</a></li>
+    <li><a href="#sec6">모든 함수의 첫걸음은 Linear Approximation — Calculus &amp; Linear Algebra</a></li>
+    <li><a href="#sec7">Grandmother Cell — 인식도 함수다</a></li>
+    <li><a href="#sec8">왜 Linear Regression부터? — Bayesian 복습과 hypothesis</a></li>
+    <li><a href="#sec9">함수 최적화의 어려움 → Parameterized Function</a></li>
+    <li><a href="#sec10">Linear Regression vs Logistic Regression</a></li>
+    <li><a href="#sec11">Regression 셋업 — MSE와 Linear Prior</a></li>
+    <li><a href="#sec12">Parameterized Model — bias를 벡터로 통합</a></li>
+    <li><a href="#sec13">데이터 셋업 — 행렬 X와 타깃 y</a></li>
+    <li><a href="#sec14">True Function — y = Xθ + ε (행렬-벡터 표기)</a></li>
+    <li><a href="#sec15">MSE를 벡터 노름으로</a></li>
+    <li><a href="#sec16">최적 w 구하기 — 미분과 Normal Equation</a></li>
+    <li><a href="#sec17">예제 — 데이터 한 점으로 w 찾기</a></li>
+    <li><a href="#sec18">Under-determined Problem — 현재 AI와 같은 상황</a></li>
+    <li><a href="#sec19">Normal Equation은 항상 해가 있다 + MLE vs MAP</a></li>
+    <li><a href="#sec20">Regularization (Ridge) — Soft Prior 추가</a></li>
+    <li><a href="#sec21">Ridge Normal Equation — Unique Solution</a></li>
+    <li><a href="#sec22">정리 — Hard Prior + Soft Prior</a></li>
+    <li><a href="#sec23">Linear Function의 한계 — XOR Problem</a></li>
+    <li><a href="#sec24">Non-linear Basis Function φ(x)</a></li>
+    <li><a href="#sec25">3단계 — Linear → Basis → Two-layer NN (Universal Approximation)</a></li>
+    <li><a href="#sec26">Strong Prior vs Weak Prior — 데이터 양에 따라</a></li>
+    <li><a href="#summary">최종 요약</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. 도입 — 오늘은 Linear Regression <span class="timestamp">03:06</span></h2>
+
+<p>오늘 강의의 주제는 <strong>linear regression(선형 회귀)</strong>이다. 교수님은 회귀 문제이기 때문에 MSE를 다룰 것이고, 그 전에 이번 학기 내내 깔려 있던 두 개의 큰 개념 — <strong>함수(function)</strong>와 <strong>벡터(vector)</strong> — 를 다시 짚고 넘어가겠다고 예고한다. linear regression은 단순한 한 가지 알고리즘이 아니라, "모든 복잡한 함수의 첫걸음은 선형 근사"라는 오늘 강의 전체의 철학으로 들어가는 입구다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: 오늘 강의 로드맵 — 지능=함수, 그 첫걸음은 Linear</div>
+  <svg viewBox="0 0 820 200">
+    <defs>
+      <marker id="arrRoad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+    </defs>
+    <rect x="20" y="70" width="150" height="60" rx="8" fill="#3498db"/>
+    <text x="95" y="95" text-anchor="middle" fill="white" font-weight="bold" font-size="13">지능 = 함수</text>
+    <text x="95" y="115" text-anchor="middle" fill="#eaf2f8" font-size="11">input → output</text>
+    <line x1="172" y1="100" x2="208" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrRoad)"/>
+    <rect x="210" y="70" width="170" height="60" rx="8" fill="#e67e22"/>
+    <text x="295" y="95" text-anchor="middle" fill="white" font-weight="bold" font-size="13">함수는 복잡하다</text>
+    <text x="295" y="115" text-anchor="middle" fill="#fdebd0" font-size="11">첫걸음 = linear 근사</text>
+    <line x1="382" y1="100" x2="418" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrRoad)"/>
+    <rect x="420" y="70" width="180" height="60" rx="8" fill="#16a085"/>
+    <text x="510" y="95" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Linear Regression</text>
+    <text x="510" y="115" text-anchor="middle" fill="#d1f2eb" font-size="11">MSE + 선형 가정</text>
+    <line x1="602" y1="100" x2="638" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrRoad)"/>
+    <rect x="640" y="70" width="160" height="60" rx="8" fill="#9b59b6"/>
+    <text x="720" y="92" text-anchor="middle" fill="white" font-weight="bold" font-size="12">비선형 basis →</text>
+    <text x="720" y="112" text-anchor="middle" fill="#f4ecf7" font-size="11">2-layer NN</text>
+    <text x="410" y="170" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">오늘 강의: 가장 단순한 linear에서 출발해 임의의 함수(지능)까지 가는 3단계의 첫 칸</text>
+  </svg>
+  <div class="figure-caption">강의 전체를 관통하는 한 줄: <em>모든 함수는 복잡하고, 그 복잡함을 다루는 첫걸음은 항상 선형 근사다.</em></div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[03:06]</span>
+  <div class="english">"Today we are going to talk about the linear regression."</div>
+  <div class="korean">"오늘은 linear regression(선형 회귀)에 대해 이야기할 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘의 단 하나의 주제 선언. 단순해 보이지만 이 한 줄이 강의 끝의 neural network까지 이어진다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[03:16]</span>
+  <div class="english">"For the class, I highly recommend you to attend the class."</div>
+  <div class="korean">"수업은 꼭 출석하는 걸 강력히 권합니다."</div>
+  <span class="interpret">💬 풀어쓰면: 출석 당부. (ASR이 'class'를 'claim'으로 잘못 옮긴 부분 — 수업에 직접 나오라는 가벼운 안내다.)</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[03:35]</span>
+  <div class="english">"So today we are going to talk about the linear regression. So linear regression is a regression problem. So what is the negative log likelihood I set up for the linear regression? I mean regression."</div>
+  <div class="korean">"오늘은 linear regression을 다룹니다. linear regression은 회귀(regression) 문제예요. 그러면 회귀 문제에서 우리가 세우는 negative log likelihood는 무엇이었죠? 그러니까 회귀 말이에요."</div>
+  <span class="interpret">💬 풀어쓰면: regression이니까 손실함수(negative log likelihood)가 곧 MSE가 된다는 복선을 깐다. ('negative rule I created' → negative log likelihood의 ASR 오류.)</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[04:02]</span>
+  <div class="english">"We are going to talk about the MSE, because linear regression is a regression problem. And another thing — why do you care about the linear functions? We are going to talk about the two important concepts. Before that, let's go back to the first slide. I guess our first slide looked at something. We talked about the function. So what is a function and what is a vector? So, my definition..."</div>
+  <div class="korean">"linear regression은 회귀 문제라서 MSE를 다룰 거예요. 그리고 또 하나 — 왜 우리가 선형 함수(linear function)에 신경 쓸까요? 두 가지 중요한 개념을 이야기할 겁니다. 그 전에 첫 슬라이드로 돌아가 보죠. 우리 첫 슬라이드가 뭔가 다뤘는데, 함수(function)에 대해 이야기했어요. 그래서 함수란 무엇이고 벡터란 무엇인가? 제 정의로는…"</div>
+  <span class="interpret">💬 풀어쓰면: 본격적인 수식 전에 "함수란 무엇인가, 벡터란 무엇인가"라는 근본 질문으로 되돌아간다 — 오늘 강의의 진짜 출발점.</span>
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. 함수와 벡터란 무엇인가 — 지능도 하나의 함수다 <span class="timestamp">05:16</span></h2>
+
+<p>교수님은 수학 교과서식 정의 대신 자신만의 직관적 정의를 제시한다: <strong>벡터(vector)는 "대상(object)"</strong>이고, <strong>함수(function)는 "그 대상으로 무언가를 하는 것(manipulation·algorithm)"</strong>이다. 이 관점에서 보면 우리의 <strong>지능(intelligence)조차 하나의 함수</strong>다 — 이미지 같은 입력을 받아 판단(출력)을 내놓기 때문이다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: 지능 = 함수 (입력 → 함수 → 출력)</div>
+  <svg viewBox="0 0 760 220">
+    <defs>
+      <marker id="arrFn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+    </defs>
+    <rect x="30" y="80" width="150" height="70" rx="8" fill="#d6eaf8" stroke="#3498db" stroke-width="2"/>
+    <text x="105" y="110" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">입력 (vector)</text>
+    <text x="105" y="132" text-anchor="middle" font-size="11" fill="#34495e">이미지 · 소리 · 데이터</text>
+    <line x1="182" y1="115" x2="258" y2="115" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrFn)"/>
+    <text x="220" y="105" text-anchor="middle" font-size="11" fill="#7f8c8d">x</text>
+    <rect x="260" y="70" width="200" height="90" rx="10" fill="#e67e22"/>
+    <text x="360" y="105" text-anchor="middle" fill="white" font-weight="bold" font-size="15">함수 = 지능</text>
+    <text x="360" y="128" text-anchor="middle" fill="#fdebd0" font-size="12">manipulation / algorithm</text>
+    <line x1="462" y1="115" x2="538" y2="115" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrFn)"/>
+    <text x="500" y="105" text-anchor="middle" font-size="11" fill="#7f8c8d">f(x)</text>
+    <rect x="540" y="80" width="180" height="70" rx="8" fill="#d1f2eb" stroke="#16a085" stroke-width="2"/>
+    <text x="630" y="110" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">출력 (decision)</text>
+    <text x="630" y="132" text-anchor="middle" font-size="11" fill="#34495e">"이건 고양이다"</text>
+    <text x="375" y="195" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">벡터 = 다루는 대상 · 함수 = 그 대상으로 무언가를 하는 것</text>
+  </svg>
+  <div class="figure-caption">교수님의 정의: <em>vector는 object, function은 그 object를 가지고 무언가 하는 algorithm.</em> 지능은 입력을 받아 출력을 내는 함수다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[05:16]</span>
+  <div class="english">"You may have some mathematical definition, but for me, a vector is anything — anything is a vector. What is a function? So a vector is an object. If you consider anything is a vector, then what is a function? Actually, a relationship is a set; a function is a manipulation."</div>
+  <div class="korean">"수학적 정의가 따로 있겠지만, 저한테 벡터는 '아무거나'예요 — 무엇이든 벡터가 될 수 있어요. 그럼 함수는 뭘까요? 벡터는 '대상(object)'이에요. 무엇이든 벡터라고 보면, 함수는 무엇일까요? 관계(relationship)는 집합(set)이고, 함수는 '조작(manipulation)'이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 벡터=다루는 대상, 함수=그 대상을 변형하는 작업. 이 추상적 정의가 뒤에서 "함수도 벡터로 볼 수 있다"로 이어진다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[06:06]</span>
+  <div class="english">"So a vector is an object, the function is doing something with that object. So you can think of it as an algorithm — because I think you guys are all familiar with the concept of algorithm. You can think of a function as an algorithm or manipulation. So let's think of intelligence. We all have intelligence. Maybe they have some functions. For example, I see some images like this classroom and I make some decisions. This is what intelligence does."</div>
+  <div class="korean">"벡터는 대상이고, 함수는 그 대상으로 뭔가를 하는 거예요. 그러니 함수를 알고리즘이라고 생각해도 돼요 — 여러분 모두 알고리즘 개념엔 익숙하잖아요. 함수를 알고리즘 또는 조작이라고 보세요. 자, 지능을 생각해 봅시다. 우리 모두 지능이 있죠. 지능에는 어떤 함수들이 있어요. 예를 들어 제가 이 강의실 같은 이미지를 보고 판단을 내려요. 이게 바로 지능이 하는 일이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 함수=알고리즘으로 등치시키면, "보고 판단한다"는 지능의 작동도 함수다 — 입력(이미지)→출력(판단).</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[07:01]</span>
+  <div class="english">"So we take some input and then we produce some outputs. So intelligence is a function. How can you define intelligence as a function?"</div>
+  <div class="korean">"입력을 받아서 출력을 만들어내죠. 그러니 지능은 함수예요. 그러면 지능을 어떻게 함수로 정의할 수 있을까요?"</div>
+  <span class="interpret">💬 풀어쓰면: "지능 = 함수"라는 오늘의 대전제. AI를 만든다는 건 결국 이 함수를 찾는 일이다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[07:22]</span>
+  <div class="english">"So is it simple or complex? It's very complex. How about this — let's consider the following problem. How can you compute the square root of 7? Do you know how a calculator computes the square root?"</div>
+  <div class="korean">"그게 단순할까요, 복잡할까요? 아주 복잡하죠. 그럼 이건 어때요 — 다음 문제를 생각해 봅시다. √7을 어떻게 계산할까요? 계산기가 제곱근을 어떻게 계산하는지 아세요?"</div>
+  <span class="interpret">💬 풀어쓰면: 지능이라는 '복잡한 함수' 대신, 먼저 √7 계산이라는 작은 복잡한 함수로 워밍업한다. 여기서 Newton's method가 나온다.</span>
+</div>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. √7을 어떻게 계산하나 — 문제 정의 <span class="timestamp">07:51</span></h2>
+
+<p>√7의 정의는 "제곱하면 7이 되는 양수 x"다. 즉 <code>f(x) = x² − 7 = 0</code>의 양의 근을 찾는 문제. 그런데 이 방정식의 해를 직접(closed-form으로) 깔끔히 구하긴 어렵다 — 지능이라는 복잡한 함수처럼, 이 함수도 "직접 영점을 못 찾는" 복잡한 함수의 축소판이다. 가장 소박한 접근은 2와 3 사이를 좁혀 가는 <strong>binary search(이분 탐색)</strong>.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: √7의 정의 — f(x) = x² − 7 의 양의 영점</div>
+  <svg viewBox="0 0 720 320">
+    <line x1="60" y1="240" x2="660" y2="240" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="668" y="244" font-size="12" fill="#7f8c8d">x</text>
+    <line x1="120" y1="40" x2="120" y2="300" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="104" y="50" font-size="12" fill="#7f8c8d">y</text>
+    <!-- parabola x^2-7, shifted to view; vertex at x where? draw schematic -->
+    <path d="M 130 70 Q 300 320 410 240 Q 470 200 620 70" stroke="#3498db" stroke-width="2.5" fill="none"/>
+    <text x="600" y="90" font-size="13" fill="#2980b9" font-weight="bold">f(x) = x² − 7</text>
+    <!-- zero crossing -->
+    <circle cx="410" cy="240" r="6" fill="#e74c3c"/>
+    <text x="410" y="270" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">√7 ≈ 2.6458</text>
+    <text x="410" y="288" text-anchor="middle" font-size="11" fill="#7f8c8d">f(x)=0 인 양의 x</text>
+    <!-- 2 and 3 markers -->
+    <line x1="330" y1="235" x2="330" y2="245" stroke="#2c3e50" stroke-width="2"/>
+    <text x="330" y="258" text-anchor="middle" font-size="11" fill="#2c3e50">2</text>
+    <line x1="470" y1="235" x2="470" y2="245" stroke="#2c3e50" stroke-width="2"/>
+    <text x="470" y="258" text-anchor="middle" font-size="11" fill="#2c3e50">3</text>
+    <text x="400" y="40" text-anchor="middle" font-size="12" fill="#16a085" font-style="italic">2² = 4 &lt; 7 &lt; 9 = 3² → 해는 2와 3 사이</text>
+  </svg>
+  <div class="figure-caption">√7은 <em>x² = 7 인 양수</em>. 곧 함수 <code>f(x)=x²−7</code>의 양의 영점을 찾는 문제로 바뀐다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[07:51]</span>
+  <div class="english">"What is the definition of the square root...?"</div>
+  <div class="korean">"제곱근의 정의가 뭐죠…?"</div>
+  <span class="interpret">💬 풀어쓰면: 계산법 이전에 "정의"부터 묻는다 — 제곱근은 결국 한 방정식의 해라는 점을 끌어내려는 질문.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[07:57]</span>
+  <div class="english">"...such that its square is 7 and it's positive — x. This is the definition of the square root of 7. How can you compute this value? How can you find the positive x such that x squared is 7? Newton's method. Okay, Newton's method — I'd like to talk about Newton's method. So the definition is x² − 7 = 0. We want to find the zero for this function f(x). We want to find the zero for this function x² − 7, but..."</div>
+  <div class="korean">"…제곱하면 7이 되는 양수 x, 이게 √7의 정의예요. 이 값을 어떻게 계산할까요? x²=7인 양수 x를 어떻게 찾을까요? Newton's method(뉴턴 방법)예요. 자, Newton's method에 대해 이야기하고 싶어요. 정의는 x²−7=0이에요. 이 함수 f(x)의 영점(zero)을 찾고 싶은 거죠. x²−7의 영점을 찾고 싶은데, 그런데…"</div>
+  <span class="interpret">💬 풀어쓰면: √7 찾기 = f(x)=x²−7의 영점 찾기. 해법으로 Newton's method를 예고한다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[08:42]</span>
+  <div class="english">"...in some sense this function is a complex function, just like intelligence. So we want to find the zero for this function, but it is complex in the sense we cannot find the zero directly. The definition is the square root of 7, but we need an exact value or an approximated value. It is hard to compute it directly. How can you compute this? How do humans compute this? What is any possible approach? We want to find the approximated value. I think you may plug in two first, or three."</div>
+  <div class="korean">"어떤 의미에선 이 함수도 지능처럼 복잡한 함수예요. 영점을 찾고 싶은데, 복잡해서 영점을 직접 못 구해요. 정의는 √7이지만, 우리는 정확한 값이나 근삿값이 필요하잖아요. 직접 계산하긴 어려워요. 그럼 어떻게 계산할까요? 사람은 어떻게 계산할까요? 가능한 접근이 뭐가 있을까요? 근삿값을 찾고 싶은 거예요. 아마 먼저 2나 3을 넣어보겠죠."</div>
+  <span class="interpret">💬 풀어쓰면: "직접 못 푸는 복잡한 함수"라는 점이 지능과 같다. 그래서 근사(approximation)로 접근한다 — 일단 2, 3을 대입.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[09:42]</span>
+  <div class="english">"Two is too small, three is too large. I think the solution is between two and three. Okay, what is the next step? 2.5 — which is called the binary search. Then the error becomes..."</div>
+  <div class="korean">"2는 너무 작고 3은 너무 커요. 해는 2와 3 사이에 있겠죠. 자, 다음 단계는? 2.5 — 이걸 binary search(이분 탐색)라고 해요. 그러면 오차가…"</div>
+  <span class="interpret">💬 풀어쓰면: 구간을 절반씩 좁히는 이분 탐색. 단순하지만 한 번에 절반밖에 못 줄인다 — 더 빠른 방법(Newton)이 나올 차례.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[10:07]</span>
+  <div class="english">"...an efficient method in some sense, but there is a more efficient method — I'd like to talk about that. This is the function x² − 7. We want to find this value, right? This point. Okay, let me start from three. At the point three, what is f(x)? The value of f(x) at... if you plug in 3, then f(3) = 2. So the point is (3, 2). However, this is a positive value, so three is too large — we need a better value instead of three. What is a possible choice?"</div>
+  <div class="korean">"이분 탐색도 어느 정도 효율적이지만, 더 효율적인 방법이 있어요 — 그걸 이야기하고 싶어요. 이게 함수 x²−7이에요. 우리는 이 값(영점)을 찾고 싶죠? 이 점이요. 자, 3에서 시작해 봅시다. x=3에서 f(x)는? 3을 넣으면 f(3)=2예요. 그래서 점은 (3, 2)죠. 그런데 이 값이 양수라서 3은 너무 커요 — 3보다 나은 값이 필요해요. 어떤 선택이 가능할까요?"</div>
+  <span class="interpret">💬 풀어쓰면: f(3)=9−7=2&gt;0이니 3은 해보다 오른쪽. 이분 탐색보다 똑똑하게 다음 후보를 고르는 길 → 접선(linear approximation)을 쓰는 Newton's method.</span>
+</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. Newton's Method — Linear Approximation으로 √7 찾기 <span class="timestamp">11:08</span></h2>
+
+<p>핵심 아이디어: 곡선 <code>f(x)=x²−7</code>은 복잡(quadratic)하지만, 한 점에서 <strong>접선(linear function)</strong>으로 근사하면 영점을 쉽게 구할 수 있다. x=3에서 기울기는 <code>f′(3)=6</code>, 접선은 <code>y = 6(x−3) + 2</code>. 이 접선의 영점이 다음 후보 <code>x = 8/3 ≈ 2.667</code>이다. 이 과정을 반복하면 binary search보다 훨씬 빠르게 √7로 수렴한다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: Newton's Method — 접선의 영점으로 다음 점 찾기</div>
+  <svg viewBox="0 0 720 340">
+    <defs>
+      <marker id="arrNewt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#c0392b"/></marker>
+    </defs>
+    <line x1="60" y1="260" x2="660" y2="260" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="668" y="264" font-size="12" fill="#7f8c8d">x</text>
+    <!-- curve -->
+    <path d="M 150 60 Q 360 360 560 110" stroke="#3498db" stroke-width="2.5" fill="none"/>
+    <text x="520" y="95" font-size="12" fill="#2980b9" font-weight="bold">f(x)=x²−7</text>
+    <!-- point at x=3 -->
+    <circle cx="520" cy="175" r="5" fill="#2c3e50"/>
+    <text x="535" y="170" font-size="12" fill="#2c3e50">(3, 2)</text>
+    <line x1="520" y1="175" x2="520" y2="260" stroke="#7f8c8d" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="520" y="278" text-anchor="middle" font-size="11" fill="#2c3e50">x₀=3</text>
+    <!-- tangent line through (3,2) slope 6 reaching axis at 8/3 -->
+    <line x1="430" y1="260" x2="585" y2="115" stroke="#e67e22" stroke-width="2.5"/>
+    <text x="560" y="135" font-size="11" fill="#d35400">접선: y=6(x−3)+2</text>
+    <!-- next point at 8/3 -->
+    <circle cx="450" cy="260" r="5" fill="#e74c3c"/>
+    <text x="450" y="300" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">x₁=8/3≈2.667</text>
+    <path d="M 520 245 Q 485 250 458 258" stroke="#c0392b" stroke-width="1.5" fill="none" marker-end="url(#arrNewt)"/>
+    <!-- true zero -->
+    <circle cx="425" cy="260" r="4" fill="#16a085"/>
+    <text x="400" y="245" font-size="11" fill="#16a085" font-weight="bold">√7</text>
+  </svg>
+  <div class="figure-caption">x₀=3에서의 접선이 x축과 만나는 점이 x₁=8/3. 곡선의 영점(√7)에 한 번에 크게 가까워진다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[11:08]</span>
+  <div class="english">"What is...? So there is a better method than the binary search, because this quadratic function is too complex. We apply the linear approximation here. So we draw a linear function. What is this linear function? What is the slope for this linear function? It is the derivative of this function. So the slope at the point x=3 is f′(3), which is 6. The slope is this. And then at (3, 2), since the point (3,2) is on the right, this linear function is y = 6(x − 3) + 2. This is our new function, which is linear."</div>
+  <div class="korean">"이분 탐색보다 나은 방법이 있어요. 이 이차함수가 너무 복잡하니까, 여기에 linear approximation(선형 근사)을 적용해요. 선형 함수를 하나 그리는 거죠. 이 선형 함수는 뭘까요? 이 직선의 기울기는? 바로 함수의 미분이에요. x=3에서의 기울기는 f′(3)=6이에요. 기울기가 이거고, (3,2)를 지나니까 이 직선은 y=6(x−3)+2예요. 이게 우리의 새 함수, 즉 선형 함수예요."</div>
+  <span class="interpret">💬 풀어쓰면: 복잡한 곡선 대신 접선(기울기=미분 f′(3)=6)으로 갈아끼운다. 이게 'linear approximation'의 첫 등장.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[12:23]</span>
+  <div class="english">"...linear function. And then what is the next step? We find the zero for this function, which is easy, because we just solve this equation. What is the solution then — this point? Okay, this point is 6x − 16 = 0. So the next point is 16 over 6, okay, 8 over 3, which is somewhat closer to the square root of 7. And what is the next step? We do the same thing for this 8 over 3 — compute the value here. So here this point is 8 over 3."</div>
+  <div class="korean">"선형 함수죠. 그럼 다음 단계는? 이 함수의 영점을 찾아요 — 방정식만 풀면 되니까 쉬워요. 해가 뭘까요? 이 직선은 6x−16=0이에요. 그래서 다음 점은 16/6, 즉 8/3이고, √7에 조금 더 가까워졌어요. 그럼 다음 단계는? 이 8/3에 대해 똑같이 해요 — 여기서 값을 계산하는 거죠. 여기 이 점은 8/3이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 접선의 영점 6x−16=0 → x=16/6=8/3≈2.667. 그리고 이 점에서 다시 같은 절차를 반복한다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[13:41]</span>
+  <div class="english">"...(8/3)² − 7, which is..."</div>
+  <div class="korean">"…(8/3)² − 7, 이건…"</div>
+  <span class="interpret">💬 풀어쓰면: 새 점 8/3에서 함수값을 계산하는 중. (8/3)² = 64/9이므로 64/9 − 7을 구한다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[13:59]</span>
+  <div class="english">"...1 over 9. So this point is (8/3, 1/9), which is still positive but closer to zero. And then what is the next step? Again, use the linear approximation at this point. So the slope is f′(8/3) = 16/3. So the function is y = (16/3)(x − 8/3) + 1/9. And then the next step is to solve the zero for this function, then we get the next x — and we repeat this. This method is much faster than the binary search. Let me show you the answer."</div>
+  <div class="korean">"…1/9이에요. 그래서 이 점은 (8/3, 1/9)이고, 아직 양수지만 0에 더 가까워졌어요. 다음 단계는? 또 이 점에서 선형 근사를 써요. 기울기는 f′(8/3)=16/3이에요. 그래서 직선은 y=(16/3)(x−8/3)+1/9예요. 다음 단계는 이 직선의 영점을 푸는 거고, 그럼 다음 x가 나와요 — 이걸 반복해요. 이 방법은 이분 탐색보다 훨씬 빨라요. 답을 보여드릴게요."</div>
+  <span class="interpret">💬 풀어쓰면: f(8/3)=64/9−7=1/9. 같은 절차(접선→영점)를 반복하면 오차가 급격히 줄어든다 — Newton's method의 빠른 수렴.</span>
+</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. Newton's Method 일반식과 반복 <span class="timestamp">15:12</span></h2>
+
+<p>각 점 <code>xₜ</code>에서 접선(linear approximation)을 그리고 그 영점을 다음 점 <code>xₜ₊₁</code>로 삼는 일반식은 <code>xₜ₊₁ = xₜ − f(xₜ)/f′(xₜ)</code>. <code>f(x)=x²−7</code>이면 <code>f′(x)=2x</code>이므로, 정리하면 <code>xₜ₊₁ = xₜ/2 + 7/(2xₜ)</code>. 3에서 시작하면 단 3~4번 반복으로 √7≈2.6458에 도달한다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: Newton 반복 수렴 — x₀=3에서 √7까지</div>
+  <svg viewBox="0 0 760 200">
+    <defs>
+      <marker id="arrIter" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+    </defs>
+    <rect x="20" y="70" width="120" height="60" rx="6" fill="#e74c3c"/>
+    <text x="80" y="95" text-anchor="middle" fill="white" font-weight="bold" font-size="14">x₀ = 3</text>
+    <text x="80" y="115" text-anchor="middle" fill="#fadbd8" font-size="11">오차 큼</text>
+    <line x1="142" y1="100" x2="178" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrIter)"/>
+    <rect x="180" y="70" width="130" height="60" rx="6" fill="#e67e22"/>
+    <text x="245" y="95" text-anchor="middle" fill="white" font-weight="bold" font-size="13">x₁ = 2.667</text>
+    <text x="245" y="115" text-anchor="middle" fill="#fdebd0" font-size="11">16/6</text>
+    <line x1="312" y1="100" x2="348" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrIter)"/>
+    <rect x="350" y="70" width="140" height="60" rx="6" fill="#f1c40f"/>
+    <text x="420" y="95" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="13">x₂ = 2.6458</text>
+    <text x="420" y="115" text-anchor="middle" fill="#7f6000" font-size="11">거의 정답</text>
+    <line x1="492" y1="100" x2="528" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrIter)"/>
+    <rect x="530" y="70" width="210" height="60" rx="6" fill="#16a085"/>
+    <text x="635" y="92" text-anchor="middle" fill="white" font-weight="bold" font-size="13">x₃ ≈ √7</text>
+    <text x="635" y="113" text-anchor="middle" fill="#d1f2eb" font-size="11">2.6457513… (수렴)</text>
+    <text x="380" y="175" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">xₜ₊₁ = xₜ/2 + 7/(2xₜ) — 반복마다 정확한 자릿수가 약 두 배로 늘어난다</text>
+  </svg>
+  <div class="figure-caption">단 3~4번의 반복으로 √7에 도달. 이분 탐색이 매번 오차를 절반으로 줄이는 데 비해 Newton은 자릿수를 배가시킨다.</div>
+</div>
+
+<div class="key">
+선형 함수만 예외다. 나머지 모든 함수는 복잡하므로, 무엇을 계산하든 <strong>첫걸음은 그 함수를 한 점에서 직선으로 근사</strong>하는 것 — 이것이 오늘 강의 전체를 관통하는 대명제다.
+</div>
+
+<table>
+  <tr><th>단계</th><th>xₜ</th><th>f(xₜ) = xₜ²−7</th><th>비고</th></tr>
+  <tr><td>x₀</td><td>3</td><td>2</td><td>시작점 (너무 큼)</td></tr>
+  <tr><td>x₁</td><td>16/6 = 8/3 ≈ 2.667</td><td>1/9 ≈ 0.111</td><td>접선의 영점</td></tr>
+  <tr><td>x₂</td><td>≈ 2.6458</td><td>≈ 0.0002</td><td>거의 정답</td></tr>
+  <tr><td>√7</td><td>2.6457513…</td><td>0</td><td>수렴값</td></tr>
+</table>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[15:12]</span>
+  <div class="english">"Okay, here is the answer. First we use three, and then the next is 16 over 6, which is 2.666 and so on. That's x₂, x₃, and we repeat. Then the answer is this number — but after the one, two, three, four iterations, the value is very close to the square root of 7. So again, we compute this as follows. At the point xₜ, we first compute the value, so this point xₜ, f(xₜ). At this point we compute the linear approximation..."</div>
+  <div class="korean">"자, 답이 여기 있어요. 처음엔 3을 쓰고, 다음은 16/6, 즉 2.666… 이런 식이에요. 그게 x₂, x₃이고 반복해요. 그러면 답이 이 숫자인데 — 한, 두, 세, 네 번 반복하면 값이 √7에 아주 가까워져요. 다시, 이렇게 계산해요. 점 xₜ에서 먼저 값을 계산하니 점 (xₜ, f(xₜ))이고, 이 점에서 선형 근사를 계산해요…"</div>
+  <span class="interpret">💬 풀어쓰면: 단 4번 반복으로 √7에 수렴. 일반 절차 = "현재 점에서 함수값 → 접선(선형 근사) → 영점 → 다음 점".</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[16:07]</span>
+  <div class="english">"...which is y = f′(xₜ)(x − xₜ) + f(xₜ). This is the linear approximation. And then we compute the zero for this function — this x becomes the next xₜ₊₁. So xₜ₊₁ = xₜ − f(xₜ)/f′(xₜ). And for f(x) = x² − 7, f′(x) = 2x. So if you plug this in here, then this becomes xₜ₊₁ = xₜ − (xₜ² − 7)/(2xₜ)."</div>
+  <div class="korean">"…그게 y = f′(xₜ)(x−xₜ) + f(xₜ)예요. 이게 선형 근사죠. 그리고 이 함수의 영점을 계산하면 — 그 x가 다음 xₜ₊₁이 돼요. 그래서 xₜ₊₁ = xₜ − f(xₜ)/f′(xₜ)예요. f(x)=x²−7이면 f′(x)=2x니까, 여기 대입하면 xₜ₊₁ = xₜ − (xₜ²−7)/(2xₜ)가 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: Newton's method의 일반 점화식 <code>xₜ₊₁ = xₜ − f(xₜ)/f′(xₜ)</code>. 접선의 영점을 한 줄 공식으로 정리한 것.</span>
+</div>
+
+<div class="formula-block">
+  xₜ₊₁ = xₜ − f(xₜ)/f′(xₜ) &nbsp;&nbsp;⟶&nbsp;&nbsp; (f=x²−7) &nbsp;&nbsp; xₜ₊₁ = xₜ − (xₜ²−7)/(2xₜ) = xₜ/2 + 7/(2xₜ)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[17:09]</span>
+  <div class="english">"xₜ minus xₜ over 2... so this becomes xₜ/2 plus 7 over 2xₜ — this plus 7 over 2xₜ. So first we plug in 3 here, and then we repeat this process to approximate the square root of 7. Okay, so here what I want to say is: every function is complex except for the linear function. So even intelligence is a function, but our first step is always to approximate it with the linear function. It is always important to understand the linear function, or linear approximation. What is the study of linear approximation called?"</div>
+  <div class="korean">"xₜ에서 xₜ/2를 빼고… 정리하면 xₜ/2 + 7/(2xₜ)가 돼요. 먼저 여기 3을 넣고, 이 과정을 반복해서 √7을 근사해요. 자, 제가 하고 싶은 말은 이거예요: 선형 함수를 빼면 모든 함수는 복잡하다. 지능조차 함수지만, 우리의 첫걸음은 항상 선형 함수로 근사하는 거예요. 선형 함수, 즉 선형 근사를 이해하는 게 늘 중요해요. 선형 근사를 공부하는 학문이 뭘까요?"</div>
+  <span class="interpret">💬 풀어쓰면: 정리식 <code>xₜ₊₁ = xₜ/2 + 7/(2xₜ)</code>. 그리고 오늘의 대명제 — "linear만 빼면 모든 함수는 복잡하다. 그래서 첫걸음은 늘 선형 근사다."</span>
+</div>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. 모든 함수의 첫걸음은 Linear Approximation — Calculus &amp; Linear Algebra <span class="timestamp">18:09</span></h2>
+
+<p>"선형 근사를 공부하는 학문"이 바로 <strong>미적분학(calculus)</strong>이다. 미적분의 주된 목표 중 하나가 한 점에서의 선형 근사(=미분)다. 그리고 선형 근사를 다루는 또 하나의 핵심 과목이 <strong>선형대수(linear algebra)</strong>. 선형대수의 주인공인 <strong>행렬(matrix)은 곧 선형 변환(linear transformation), 즉 선형 함수</strong>이고, 다변수 함수의 미분(derivative)도 결국 행렬이다. 그래서 지능(복잡한 함수)을 이해하려면 선형 함수=행렬부터 이해해야 한다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: 복잡한 함수를 다루는 두 기둥 — Calculus와 Linear Algebra</div>
+  <svg viewBox="0 0 760 240">
+    <rect x="40" y="40" width="320" height="160" rx="10" fill="#eaf2f8" stroke="#3498db" stroke-width="2"/>
+    <text x="200" y="70" text-anchor="middle" font-size="15" fill="#2980b9" font-weight="bold">Calculus (미적분)</text>
+    <text x="200" y="100" text-anchor="middle" font-size="12" fill="#2c3e50">한 점에서의 선형 근사</text>
+    <text x="200" y="124" text-anchor="middle" font-size="12" fill="#2c3e50">= 미분(derivative)</text>
+    <text x="200" y="155" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">곡선 → 접선</text>
+    <text x="200" y="178" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">f(x) ≈ f(a)+f′(a)(x−a)</text>
+    <rect x="400" y="40" width="320" height="160" rx="10" fill="#fef5e7" stroke="#e67e22" stroke-width="2"/>
+    <text x="560" y="70" text-anchor="middle" font-size="15" fill="#d35400" font-weight="bold">Linear Algebra (선형대수)</text>
+    <text x="560" y="100" text-anchor="middle" font-size="12" fill="#2c3e50">행렬(matrix) = 선형 변환</text>
+    <text x="560" y="124" text-anchor="middle" font-size="12" fill="#2c3e50">= 선형 함수 x ↦ Ax</text>
+    <text x="560" y="155" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">벡터 → 벡터</text>
+    <text x="560" y="178" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">다변수 미분 = 행렬</text>
+  </svg>
+  <div class="figure-caption">선형 근사를 다루는 두 과목. <em>calculus는 "근사하는 법"을, linear algebra는 "선형 함수(행렬) 그 자체"를 공부한다.</em></div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[18:09]</span>
+  <div class="english">"When do you learn the linear approximation? Calculus. So the main object of calculus is to compute the linear approximation. And actually it is not the only class where you learn the linear approximation. There's one more important class."</div>
+  <div class="korean">"선형 근사는 언제 배우죠? 미적분학(calculus)이에요. 미적분의 주된 목표가 선형 근사를 계산하는 거예요. 그런데 선형 근사를 배우는 수업이 미적분만 있는 건 아니에요. 또 하나 중요한 과목이 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 미분 = 한 점에서의 선형 근사. 그래서 미적분의 본질은 "복잡한 함수를 직선으로 바꾸는 법"이다. 다음 과목은 선형대수.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[18:36]</span>
+  <div class="english">"Linear algebra. Linear algebra — you guys are already taking linear algebra. What is the main object of linear algebra? Vector and matrix. What is a matrix? A linear transformation. A matrix is a linear transformation — in other words, a linear function. So the definition is: a matrix A, there is a corresponding linear function or linear transformation that maps x to Ax. This is a linear function from ℝⁿ to ℝᵐ."</div>
+  <div class="korean">"선형대수(linear algebra)예요. 여러분 이미 선형대수 듣고 있죠. 선형대수의 주된 대상이 뭘까요? 벡터와 행렬이에요. 행렬이 뭐죠? 선형 변환(linear transformation)이에요. 행렬은 선형 변환 — 다시 말해 선형 함수예요. 정의하자면: 행렬 A에는 x를 Ax로 보내는 선형 함수(선형 변환)가 대응돼요. 이건 ℝⁿ에서 ℝᵐ으로 가는 선형 함수예요."</div>
+  <span class="interpret">💬 풀어쓰면: 행렬 A = "x ↦ Ax"라는 선형 함수 그 자체. 행렬과 선형 함수는 같은 것의 두 얼굴이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: 행렬 = 선형 변환 (x ↦ Ax), 다변수 미분도 행렬</div>
+  <svg viewBox="0 0 760 210">
+    <defs>
+      <marker id="arrMat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+    </defs>
+    <circle cx="110" cy="105" r="42" fill="#d6eaf8" stroke="#3498db" stroke-width="2"/>
+    <text x="110" y="100" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">x</text>
+    <text x="110" y="120" text-anchor="middle" font-size="11" fill="#34495e">∈ ℝⁿ</text>
+    <line x1="158" y1="105" x2="300" y2="105" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrMat)"/>
+    <rect x="195" y="70" width="70" height="40" rx="6" fill="#e67e22"/>
+    <text x="230" y="96" text-anchor="middle" fill="white" font-weight="bold" font-size="15">A</text>
+    <text x="230" y="135" text-anchor="middle" font-size="11" fill="#7f8c8d">행렬 = 선형함수</text>
+    <circle cx="370" cy="105" r="42" fill="#d1f2eb" stroke="#16a085" stroke-width="2"/>
+    <text x="370" y="100" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">Ax</text>
+    <text x="370" y="120" text-anchor="middle" font-size="11" fill="#34495e">∈ ℝᵐ</text>
+    <line x1="460" y1="105" x2="500" y2="105" stroke="#bdc3c7" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <rect x="505" y="55" width="235" height="100" rx="8" fill="#fef9e7" stroke="#f1c40f" stroke-width="2"/>
+    <text x="622" y="85" text-anchor="middle" font-size="13" fill="#7f6000" font-weight="bold">복잡한 함수 F: ℝⁿ→ℝᵐ</text>
+    <text x="622" y="110" text-anchor="middle" font-size="12" fill="#2c3e50">의 미분(derivative) =</text>
+    <text x="622" y="133" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">행렬 (Jacobian)</text>
+  </svg>
+  <div class="figure-caption">행렬 A는 벡터를 벡터로 보내는 선형 함수. 임의의 복잡한 함수도 한 점에서 미분하면 <em>그 선형 근사가 곧 행렬</em>이다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[19:26]</span>
+  <div class="english">"So if you think of two vectors — an input vector and an output vector — and then you think of any function which is complex, then your first step is to approximate it with a linear function, which is a matrix. So again, we are given a function. This function is from one domain to the codomain. We deal with some objects, usually they are vectors, so we always deal with vectors. So in this function, the linear approximation is a matrix. In other words, the derivative..."</div>
+  <div class="korean">"입력 벡터와 출력 벡터 두 개를 생각하고, 거기에 어떤 복잡한 함수를 떠올리면, 첫걸음은 그걸 선형 함수 — 즉 행렬 — 로 근사하는 거예요. 다시, 우리에게 함수가 주어져요. 이 함수는 정의역(domain)에서 공역(codomain)으로 가요. 우리는 대상(object)을 다루는데 보통 벡터죠, 그래서 늘 벡터를 다뤄요. 이 함수에서 선형 근사가 바로 행렬이에요. 다시 말해 미분(derivative)이…"</div>
+  <span class="interpret">💬 풀어쓰면: 벡터→벡터인 복잡한 함수의 첫 근사 = 행렬. §4의 1차원 접선(미분=기울기)을 다차원으로 올린 것.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[20:19]</span>
+  <div class="english">"...of this function is a matrix. So it is the reason why we learn about linear algebra. I think Korean high school did not teach matrices, which is very wrong in this sense — we need to learn about matrices, because this is the first step to understand the function, and a function is intelligence. To build artificial intelligence, we need to understand the function and the linear function — the matrix. That is why you learn all the calculus and linear algebra stuff. Okay, so this is called Newton's method."</div>
+  <div class="korean">"…이 함수의 미분이 행렬이에요. 그래서 우리가 선형대수를 배우는 거예요. 한국 고등학교에서 행렬을 안 가르친다고 들었는데, 그런 점에서 아주 잘못됐어요 — 행렬을 배워야 해요. 행렬이 함수를 이해하는 첫걸음이고, 함수가 곧 지능이니까요. 인공지능을 만들려면 함수와 선형 함수 — 행렬 — 를 이해해야 해요. 그래서 미적분과 선형대수를 다 배우는 거예요. 자, 지금까지가 Newton's method였어요."</div>
+  <span class="interpret">💬 풀어쓰면: "함수의 미분 = 행렬". AI를 만들려면 선형 함수(행렬)부터 이해해야 한다는 게 미적분·선형대수를 배우는 이유. 여기서 √7 예시(Newton's method)는 마무리.</span>
+</div>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. Grandmother Cell — 인식도 함수다 <span class="timestamp">21:17</span></h2>
+
+<p>잠깐 신경과학으로 — <strong>grandmother cell(할머니 세포; 일명 Jennifer Aniston 뉴런)</strong> 이야기. "할머니"라는 단어를 보거나 듣거나 떠올리거나 관련된 냄새를 맡으면 발화(fire)하는 특정 뉴런이 있다는 개념이다. 이 세포 하나가 곧 "입력(자극) → 출력(발화 0/1)"인 함수다. 즉 인식(perception)도 함수로 볼 수 있다 — 지능=함수라는 관점의 생물학적 사례.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: Grandmother Cell — 자극이 들어오면 0/1로 발화하는 함수</div>
+  <svg viewBox="0 0 760 230">
+    <defs>
+      <marker id="arrGm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+    </defs>
+    <text x="80" y="40" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">자극 (domain)</text>
+    <rect x="20" y="55" width="120" height="28" rx="5" fill="#d6eaf8" stroke="#3498db"/><text x="80" y="74" text-anchor="middle" font-size="11" fill="#2c3e50">"할머니" 글자</text>
+    <rect x="20" y="90" width="120" height="28" rx="5" fill="#d6eaf8" stroke="#3498db"/><text x="80" y="109" text-anchor="middle" font-size="11" fill="#2c3e50">할머니 목소리</text>
+    <rect x="20" y="125" width="120" height="28" rx="5" fill="#d6eaf8" stroke="#3498db"/><text x="80" y="144" text-anchor="middle" font-size="11" fill="#2c3e50">할머니 냄새</text>
+    <rect x="20" y="160" width="120" height="28" rx="5" fill="#d6eaf8" stroke="#3498db"/><text x="80" y="179" text-anchor="middle" font-size="11" fill="#2c3e50">할머니 생각</text>
+    <line x1="145" y1="120" x2="290" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrGm)"/>
+    <circle cx="360" cy="120" r="48" fill="#fdebd0" stroke="#e67e22" stroke-width="2.5"/>
+    <text x="360" y="115" text-anchor="middle" font-size="13" fill="#d35400" font-weight="bold">Grandmother</text>
+    <text x="360" y="133" text-anchor="middle" font-size="13" fill="#d35400" font-weight="bold">Cell</text>
+    <line x1="412" y1="120" x2="540" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrGm)"/>
+    <rect x="545" y="95" width="180" height="55" rx="8" fill="#d1f2eb" stroke="#16a085" stroke-width="2"/>
+    <text x="635" y="120" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">발화 여부 ∈ {0, 1}</text>
+    <text x="635" y="140" text-anchor="middle" font-size="11" fill="#34495e">fire or not (codomain)</text>
+  </svg>
+  <div class="figure-caption">하나의 개념(할머니·개·고양이·선형대수…)마다 대응하는 세포가 있고, 그 세포는 <em>"자극 → 발화 0/1"</em>이라는 함수다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[21:17]</span>
+  <div class="english">"Okay, just — there is a concept called the grandmother cell, also called the Jennifer (Aniston) cell. The name doesn't matter. This is a neuron or cell. It is called a grandmother cell because when you see the word 'grandmother', or when you hear the word 'grandmother', or when you think of grandmother, when you smell something related to grandmother, then this cell fires. This is how perception works. So there is a cell..."</div>
+  <div class="korean">"자, 잠깐 — grandmother cell(할머니 세포)이라는 개념이 있어요. Jennifer (Aniston) cell이라고도 해요. 이름은 중요하지 않아요. 이건 뉴런(neuron), 즉 세포예요. '할머니'라는 단어를 보거나, 듣거나, 할머니를 떠올리거나, 할머니와 관련된 냄새를 맡으면 이 세포가 발화(fire)해요. 그래서 할머니 세포예요. 인식(perception)은 이렇게 작동해요. 그러니까 어떤 세포가 있어요…"</div>
+  <span class="interpret">💬 풀어쓰면: 특정 개념에만 반응하는 뉴런이 있다는 신경과학 일화. 핵심은 "자극→발화"가 곧 함수라는 점.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[22:02]</span>
+  <div class="english">"...that is related to any concept — like a dog or cat or linear algebra or whatever. So this is a function: if you think of something, some cell fires or not. So you can think of it as a function from some domain — it can be an image domain or a speech domain or whatever — and the codomain is 0 or 1: it fires or not. So you can think of it as a function. Anyway, intelligence is a function, and to understand intelligence you need to understand the linear function first."</div>
+  <div class="korean">"…어떤 개념과도 연결돼 있어요 — 개, 고양이, 선형대수, 뭐든지요. 그러니 이건 함수예요: 무언가를 떠올리면 어떤 세포가 발화하거나 안 하거나. 그래서 이걸 함수로 볼 수 있어요. 정의역은 이미지 도메인이든 음성 도메인이든 뭐든 될 수 있고, 공역은 0 또는 1 — 발화하거나 안 하거나예요. 그러니 함수죠. 어쨌든 지능은 함수이고, 지능을 이해하려면 먼저 선형 함수를 이해해야 해요."</div>
+  <span class="interpret">💬 풀어쓰면: 인식=함수(입력→0/1). 다시 결론으로 수렴 — 지능을 이해하려면 선형 함수부터. 그래서 linear regression부터 배운다.</span>
+</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. 왜 Linear Regression부터? — Bayesian 복습과 hypothesis <span class="timestamp">22:49</span></h2>
+
+<p>linear regression을 먼저 배우는 두 번째 이유는 지금까지의 흐름과 연결된다. Bayesian 확률에서 핵심은 <strong>가설(hypothesis)</strong>이었다. 처음엔 동전 던지기 같은 단순 문제(스칼라 하나 θ를 추정)에서 시작했고, Gaussian 데이터 피팅처럼 값 두 개(μ, σ)를 고르는 문제로 갔다. 즉 "최적의 벡터(=최적의 가설)"를 찾는 문제였다가, 이제 <strong>함수</strong>를 찾는 문제(분류·회귀)로 넘어간다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: 지금까지의 흐름 — scalar → vector(hypothesis) → function</div>
+  <svg viewBox="0 0 800 200">
+    <defs>
+      <marker id="arrFlow8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+    </defs>
+    <rect x="20" y="70" width="170" height="70" rx="8" fill="#3498db"/>
+    <text x="105" y="98" text-anchor="middle" fill="white" font-weight="bold" font-size="13">① 스칼라 추정</text>
+    <text x="105" y="120" text-anchor="middle" fill="#eaf2f8" font-size="11">동전 θ 하나</text>
+    <line x1="192" y1="105" x2="228" y2="105" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow8)"/>
+    <rect x="230" y="70" width="180" height="70" rx="8" fill="#e67e22"/>
+    <text x="320" y="98" text-anchor="middle" fill="white" font-weight="bold" font-size="13">② 벡터 = 가설</text>
+    <text x="320" y="120" text-anchor="middle" fill="#fdebd0" font-size="11">Gaussian (μ, σ)</text>
+    <line x1="412" y1="105" x2="448" y2="105" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow8)"/>
+    <rect x="450" y="70" width="200" height="70" rx="8" fill="#16a085"/>
+    <text x="550" y="98" text-anchor="middle" fill="white" font-weight="bold" font-size="13">③ 함수 찾기</text>
+    <text x="550" y="120" text-anchor="middle" fill="#d1f2eb" font-size="11">분류 · 회귀</text>
+    <line x1="652" y1="105" x2="688" y2="105" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow8)"/>
+    <rect x="690" y="78" width="95" height="54" rx="8" fill="#9b59b6"/>
+    <text x="737" y="100" text-anchor="middle" fill="white" font-weight="bold" font-size="12">오늘</text>
+    <text x="737" y="120" text-anchor="middle" fill="#f4ecf7" font-size="11">linear reg</text>
+    <text x="400" y="180" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">모든 단계의 공통 질문: "데이터에 가장 잘 맞는 best hypothesis는 무엇인가?"</text>
+  </svg>
+  <div class="figure-caption">Bayesian의 핵심은 hypothesis. 스칼라 하나에서 벡터로, 다시 함수로 — 그 함수 추정의 가장 단순한 형태가 linear regression.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[22:49]</span>
+  <div class="english">"So this is why we learn about linear regression first. There is one more reason. We talked about Bayesian probability. Starting from Bayesian probability, the important concept in Bayesian probability is a hypothesis. What is the first hypothesis we talked about? We first considered the coin-flipping problem. We considered the scalar, and then we also considered the Gaussian data fitting problem."</div>
+  <div class="korean">"그래서 우리가 linear regression을 먼저 배우는 거예요. 이유가 하나 더 있어요. 우리는 Bayesian 확률을 이야기했죠. Bayesian 확률에서 중요한 개념은 가설(hypothesis)이에요. 우리가 처음 다룬 가설이 뭐였죠? 먼저 동전 던지기 문제를 생각했어요. 스칼라(scalar)를 생각했고, 그다음 Gaussian 데이터 피팅 문제도 생각했죠."</div>
+  <span class="interpret">💬 풀어쓰면: Bayesian = "가설 찾기". 동전(스칼라 θ) → Gaussian(μ,σ) → … 이 흐름의 연장선에 linear regression이 있다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[23:31]</span>
+  <div class="english">"So we have to pick two values. So we have to find the vector — the optimal vector, the best hypothesis — and then we consider the function."</div>
+  <div class="korean">"그래서 값 두 개를 골라야 했어요. 즉 벡터 — 최적의 벡터, 최선의 가설 — 를 찾아야 했고, 그다음 함수를 생각하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: Gaussian이면 (μ, σ) 두 값 = 2차원 벡터. "최적 벡터=최적 가설" 찾기에서 이제 "최적 함수" 찾기로 한 단계 올라간다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[24:05]</span>
+  <div class="english">"...and then we move on to the function. Here we consider classification and regression. But as I said, a function is very complex. A function is very complex. So instead of a function, we consider a vector again. So a vector — there are many definitions of a vector. One definition is an element in a vector space. So you can imagine a vector in a vector space. For example, a data point in ℝ² can be a point. You can imagine its trajectory or something like that. However, it is hard to imagine a function."</div>
+  <div class="korean">"…그다음 함수로 넘어가요. 여기서 분류(classification)와 회귀(regression)를 생각해요. 그런데 말했듯이 함수는 아주 복잡해요. 함수는 아주 복잡하죠. 그래서 함수 대신 다시 벡터를 생각해요. 벡터의 정의는 여러 가지인데, 하나는 '벡터 공간(vector space)의 원소'예요. 벡터 공간 안의 벡터를 상상할 수 있죠. 예를 들어 ℝ²의 데이터 점은 하나의 점이에요. 그 궤적 같은 것도 그릴 수 있어요. 하지만 함수를 상상하긴 어려워요."</div>
+  <span class="interpret">💬 풀어쓰면: 함수는 머릿속에 그리기 어렵지만 벡터(점)는 쉽다. 그래서 "함수를 벡터로 환원"하는 전략(§9의 parameterized function)으로 간다.</span>
+</div>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. 함수 최적화의 어려움 → Parameterized Function <span class="timestamp">25:06</span></h2>
+
+<p>"최적의 함수 f"를 직접 찾는 것은 어렵다 — 함수에 대해 미분(∂L/∂f)을 한다는 게 직관적으로 와닿지 않기 때문이다. 해결책은 <strong>parameterized function(매개변수화된 함수)</strong>: 함수마다 그것을 설명하는 <strong>벡터(parameter)</strong>를 대응시키는 것. 예를 들어 직선 <code>y = ax + b</code>는 벡터 <code>(a, b) ∈ ℝ²</code> 하나로 완전히 표현된다. 그러면 "최적 함수 찾기"가 "최적 벡터 찾기"로 바뀌어, 익숙한 미분·최적화를 쓸 수 있다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: 함수 ↔ 벡터 — 직선 y=ax+b 는 점 (a,b)</div>
+  <svg viewBox="0 0 760 300">
+    <!-- left: function space -->
+    <text x="190" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">함수 공간 (그리기 어려움)</text>
+    <line x1="60" y1="250" x2="330" y2="250" stroke="#2c3e50" stroke-width="1.2"/>
+    <line x1="120" y1="60" x2="120" y2="265" stroke="#2c3e50" stroke-width="1.2"/>
+    <line x1="70" y1="250" x2="320" y2="120" stroke="#3498db" stroke-width="2"/><text x="300" y="115" font-size="11" fill="#2980b9">y=x</text>
+    <line x1="70" y1="170" x2="320" y2="170" stroke="#16a085" stroke-width="2"/><text x="300" y="162" font-size="11" fill="#16a085">y=1</text>
+    <line x1="70" y1="90" x2="320" y2="240" stroke="#e74c3c" stroke-width="2"/><text x="300" y="245" font-size="11" fill="#c0392b">y=2x−6</text>
+    <!-- right: parameter space -->
+    <text x="575" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">파라미터 공간 ℝ² (점)</text>
+    <line x1="430" y1="250" x2="730" y2="250" stroke="#2c3e50" stroke-width="1.2"/><text x="735" y="254" font-size="11" fill="#7f8c8d">a</text>
+    <line x1="490" y1="60" x2="490" y2="265" stroke="#2c3e50" stroke-width="1.2"/><text x="476" y="68" font-size="11" fill="#7f8c8d">b</text>
+    <circle cx="560" cy="170" r="6" fill="#3498db"/><text x="568" y="166" font-size="11" fill="#2980b9">(1,0): y=x</text>
+    <circle cx="490" cy="170" r="6" fill="#16a085"/><text x="430" y="160" font-size="11" fill="#16a085">(0,1): y=1</text>
+    <circle cx="630" cy="230" r="6" fill="#e74c3c"/><text x="612" y="246" font-size="11" fill="#c0392b">(2,−6)</text>
+    <text x="395" y="150" text-anchor="middle" font-size="22" fill="#7f8c8d">↔</text>
+  </svg>
+  <div class="figure-caption">각 직선(함수)은 계수 벡터 (a,b) 하나에 1:1 대응. <em>"최적 함수 찾기"가 ℝ²에서 "최적 점 찾기"로 환원된다.</em></div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[25:06]</span>
+  <div class="english">"If you want to find the best function, it is hard to imagine how to find the best function f. And let's say L is the negative log likelihood. We want to compute the best f. So we want to minimize L over f. We want to find the best f that minimizes the negative log likelihood — but this is very difficult."</div>
+  <div class="korean">"최선의 함수를 찾고 싶어도, 최선의 함수 f를 어떻게 찾을지 상상하기 어려워요. L을 negative log likelihood라고 합시다. 우리는 최선의 f를 구하고 싶어요. 그러니 f에 대해 L을 최소화하려는 거죠. negative log likelihood를 최소화하는 최선의 f를 찾고 싶은데 — 이게 아주 어려워요."</div>
+  <span class="interpret">💬 풀어쓰면: 목적은 "손실 L을 최소화하는 함수 f". 그런데 '함수에 대한 최소화'는 손에 잡히지 않는다 — 다음 블록에서 그 이유.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[25:49]</span>
+  <div class="english">"...to minimize the negative log likelihood, right? We take the derivative with respect to that scalar. But here we need to compute something like this. Can you take a derivative with respect to a function? It's hard to imagine something like that. So instead of thinking of a function, we consider something called a parameterized function. So there is a corresponding vector that explains the function. For example, here we have a function..."</div>
+  <div class="korean">"…negative log likelihood를 최소화하려면, 맞죠? 그 스칼라에 대해 미분을 했었죠. 그런데 여기선 이런 걸 계산해야 해요. 함수에 대해 미분을 할 수 있나요? 그런 건 상상하기 어려워요. 그래서 함수를 생각하는 대신, parameterized function(매개변수화된 함수)이라는 걸 생각해요. 함수를 설명하는 대응 벡터가 있는 거예요. 예를 들어 여기 함수가 하나 있는데…"</div>
+  <span class="interpret">💬 풀어쓰면: 스칼라/벡터로는 미분이 익숙하지만 "함수로 미분"은 막막하다. 그래서 함수↔벡터(parameter) 대응을 도입한다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[26:32]</span>
+  <div class="english">"...this is a function ax + b — this is a function. There are many such functions: a′x + b′, there are many such functions, and there is a corresponding vector for this function, which is (a, b) ∈ ℝ² for this one, (a′, b′) ∈ ℝ² for that one. So in this sense — this is y = x, this is y = 1. How about this, y = 2x − 6? So you can draw this function on a 2D plane. For example, this one goes to (1, 0), this one goes to (0, 1), this one goes to (2, −6)."</div>
+  <div class="korean">"…이건 함수 ax+b예요 — 하나의 함수죠. 이런 함수가 많아요: a′x+b′ 등 무수히 많고, 각 함수마다 대응 벡터가 있어요. 이건 (a,b)∈ℝ², 저건 (a′,b′)∈ℝ²예요. 이런 식으로 — 이건 y=x, 이건 y=1이에요. 그럼 y=2x−6은? 이 함수들을 2D 평면에 점으로 그릴 수 있어요. 예를 들어 이건 (1,0), 이건 (0,1), 이건 (2,−6)으로 가요."</div>
+  <span class="interpret">💬 풀어쓰면: 직선 y=ax+b ↔ 점 (a,b). y=x는 (1,0), y=1은 (0,1), y=2x−6은 (2,−6) — 함수가 평면 위 한 점이 된다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[27:50]</span>
+  <div class="english">"So you can think of a function as a vector in a 2D — whatever — vector space. So this is what we try to do. We are going to consider a function as a vector, and then we want to find the best vector. Again, starting from the vector and then going to the function — but it is hard to find the best function. So we use the so-called parameterized function, and then we optimize the negative log likelihood with respect to the so-called parameter, which is a vector."</div>
+  <div class="korean">"그래서 함수를 2D — 뭐든 — 벡터 공간의 벡터로 볼 수 있어요. 이게 우리가 하려는 거예요. 함수를 벡터로 보고, 그 최선의 벡터를 찾는 거죠. 다시, 벡터에서 출발해 함수로 가는데 — 최선의 함수를 직접 찾긴 어려우니까요. 그래서 parameterized function을 쓰고, parameter(=벡터)에 대해 negative log likelihood를 최적화해요."</div>
+  <span class="interpret">💬 풀어쓰면: 전략 확정 — "함수=벡터"로 보고 그 벡터(parameter)를 최적화한다. 이게 머신러닝 학습의 본질.</span>
+</div>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. Linear Regression vs Logistic Regression <span class="timestamp">28:43</span></h2>
+
+<p>오늘 다룰 함수는 두 종류 — <strong>linear regression</strong>과 <strong>logistic regression</strong>. 이름에 둘 다 "regression"이 들어가지만, <strong>logistic regression은 사실 분류(classification)</strong>다. 0~1 사이의 확률(연속값)을 예측한 뒤, 그 확률로 결정 경계(decision boundary)를 만들어 이진 분류를 한다. 진짜 회귀는 linear regression이고, logistic은 오늘이 아니라 다음 시간 주제다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: Linear Regression vs Logistic Regression</div>
+  <svg viewBox="0 0 760 300">
+    <!-- linear -->
+    <text x="190" y="28" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">Linear Regression (회귀)</text>
+    <rect x="40" y="45" width="300" height="220" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="60" y1="245" x2="330" y2="245" stroke="#2c3e50" stroke-width="1.2"/>
+    <line x1="70" y1="60" x2="70" y2="245" stroke="#2c3e50" stroke-width="1.2"/>
+    <circle cx="110" cy="210" r="4" fill="#3498db"/><circle cx="150" cy="190" r="4" fill="#3498db"/><circle cx="190" cy="160" r="4" fill="#3498db"/><circle cx="230" cy="135" r="4" fill="#3498db"/><circle cx="270" cy="100" r="4" fill="#3498db"/>
+    <line x1="90" y1="220" x2="300" y2="85" stroke="#e67e22" stroke-width="2.5"/>
+    <text x="250" y="220" font-size="11" fill="#d35400">연속값 y 예측</text>
+    <!-- logistic -->
+    <text x="575" y="28" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">Logistic Regression (분류)</text>
+    <rect x="425" y="45" width="300" height="220" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="445" y1="245" x2="715" y2="245" stroke="#2c3e50" stroke-width="1.2"/>
+    <line x1="455" y1="60" x2="455" y2="245" stroke="#2c3e50" stroke-width="1.2"/>
+    <text x="450" y="72" font-size="10" fill="#7f8c8d">1</text>
+    <path d="M 460 235 C 540 235, 560 75, 700 70" stroke="#16a085" stroke-width="2.5" fill="none"/>
+    <text x="640" y="95" font-size="11" fill="#16a085">P∈[0,1] (sigmoid)</text>
+    <line x1="575" y1="60" x2="575" y2="245" stroke="#c0392b" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="575" y="262" text-anchor="middle" font-size="10" fill="#c0392b">decision boundary</text>
+    <circle cx="500" cy="225" r="4" fill="#3498db"/><circle cx="525" cy="225" r="4" fill="#3498db"/>
+    <text x="650" y="225" font-size="14" fill="#c0392b" font-weight="bold">✕ ✕</text>
+  </svg>
+  <div class="figure-caption">linear은 연속값을 직선으로 예측. logistic은 0~1 확률(sigmoid)을 예측한 뒤 경계로 <em>분류</em>한다 — 이름과 달리 분류기.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[28:43]</span>
+  <div class="english">"So we are going to talk about linear regression and logistic regression. Okay, there are two functions: linear regression function, logistic regression. But here, logistic regression has the name 'regression' in it, but this is not a regression — this is for classification. It has 'regression' in it because it predicts a probability, a probability from 0 to 1. Somehow the probability is a continuous value, but using that probability it makes a decision."</div>
+  <div class="korean">"오늘은 linear regression과 logistic regression을 다뤄요. 함수가 두 개죠: linear regression 함수, logistic regression 함수. 그런데 logistic regression은 이름에 'regression'이 있지만 회귀가 아니에요 — 분류(classification)용이에요. 이름에 regression이 있는 건 확률 — 0에서 1 사이 확률 — 을 예측하기 때문이에요. 확률은 어쨌든 연속값이지만, 그 확률을 써서 결정을 내려요."</div>
+  <span class="interpret">💬 풀어쓰면: logistic은 0~1 확률(연속)을 내놓아 "regression"이란 이름이 붙었지만, 그 확률로 분류 결정을 하므로 실제론 classifier.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[29:29]</span>
+  <div class="english">"...binary classification here. So this is the decision boundary. If the point is on one side, then it makes a decision — let's say class two here, or class one here. So logistic regression is not a regression, it is a classification. Anyway, we are going to talk about this maybe tomorrow. Today we are going to talk about linear regression. So here the function is from x to... this is an output. We want to predict this with a linear function. So last week..."</div>
+  <div class="korean">"…여기선 이진 분류(binary classification)예요. 이게 결정 경계(decision boundary)죠. 점이 한쪽에 있으면 결정을 내려요 — 여기선 class 2, 저기선 class 1 식으로요. 그러니 logistic regression은 회귀가 아니라 분류예요. 어쨌든 이건 아마 내일 이야기하고, 오늘은 linear regression을 다뤄요. 여기서 함수는 x에서 출력으로 가는데, 이 출력을 선형 함수로 예측하고 싶어요. 지난주에…"</div>
+  <span class="interpret">💬 풀어쓰면: 경계 기준 좌/우로 class를 가르는 게 logistic(분류). 오늘 주제는 linear regression으로 다시 못박고 본론(회귀)으로.</span>
+</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. Regression 셋업 — MSE와 Linear Prior <span class="timestamp">30:14</span></h2>
+
+<p>회귀 문제의 목표: 데이터에 가장 잘 맞는 함수 h를 찾되, 손실은 <strong>MSE(mean squared error)</strong> — <code>(1/n)Σᵢ (h(xᵢ) − yᵢ)²</code> — 로 잰다. MSE를 최소화하려면 각 점에서 <code>h(xᵢ) ≈ yᵢ</code>가 되어야 한다. 그런데 가설을 <strong>선형(linear)으로 제한</strong>하면(=linear prior), 서로 독립이던 점들이 하나의 직선 위에 놓여야 한다는 강한 제약이 생긴다. 이게 linear regression의 핵심 — "사전 지식(prior)"으로 직선 가정을 넣는 것.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: 점별 독립 피팅 vs Linear Prior (한 직선 강제)</div>
+  <svg viewBox="0 0 760 280">
+    <text x="190" y="26" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">prior 없음: 점마다 독립</text>
+    <rect x="40" y="42" width="300" height="210" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <circle cx="100" cy="180" r="5" fill="#3498db"/><circle cx="160" cy="120" r="5" fill="#3498db"/><circle cx="220" cy="200" r="5" fill="#3498db"/><circle cx="280" cy="100" r="5" fill="#3498db"/>
+    <line x1="100" y1="180" x2="100" y2="240" stroke="#7f8c8d" stroke-dasharray="2,2"/><line x1="160" y1="120" x2="160" y2="240" stroke="#7f8c8d" stroke-dasharray="2,2"/><line x1="220" y1="200" x2="220" y2="240" stroke="#7f8c8d" stroke-dasharray="2,2"/><line x1="280" y1="100" x2="280" y2="240" stroke="#7f8c8d" stroke-dasharray="2,2"/>
+    <text x="190" y="270" text-anchor="middle" font-size="11" fill="#7f8c8d">각 x의 답이 따로 — 일반화 불가</text>
+    <text x="575" y="26" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">linear prior: 한 직선 위에</text>
+    <rect x="425" y="42" width="300" height="210" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="445" y1="225" x2="705" y2="85" stroke="#e67e22" stroke-width="2.5"/>
+    <circle cx="490" cy="200" r="5" fill="#3498db"/><circle cx="545" cy="172" r="5" fill="#3498db"/><circle cx="600" cy="142" r="5" fill="#3498db"/><circle cx="655" cy="112" r="5" fill="#3498db"/>
+    <text x="575" y="270" text-anchor="middle" font-size="11" fill="#d35400">두 점이 직선을 공유 → 예측 가능</text>
+  </svg>
+  <div class="figure-caption">prior가 없으면 각 점의 답이 독립이라 새 x를 예측 못 한다. <em>선형 가정(prior)</em>이 점들을 한 직선으로 묶어 일반화를 가능케 한다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[30:14]</span>
+  <div class="english">"...last week we wanted to find the best function for the regression problem. We want to find the best — the negative log likelihood, or MSE, which is also a constant — for the hypothesis, plus (1/n) times the summation from 1 to n of (h(xᵢ) − yᵢ) squared."</div>
+  <div class="korean">"…지난주에 우리는 회귀 문제에서 최선의 함수를 찾고 싶었어요. 가설에 대한 negative log likelihood, 또는 (상수배인) MSE를 최소화하는 거죠. 즉 (1/n)·Σᵢ₌₁ⁿ (h(xᵢ) − yᵢ)² 예요."</div>
+  <span class="interpret">💬 풀어쓰면: 회귀의 손실 = MSE = 예측 h(xᵢ)와 정답 yᵢ 차이의 제곱 평균. NLL과 상수배 차이라 같은 최소화 문제.</span>
+</div>
+
+<div class="formula-block">
+  L(h) = (1/n) Σᵢ₌₁ⁿ ( h(xᵢ) − yᵢ )² &nbsp;&nbsp;←&nbsp; MSE (regression의 negative log likelihood)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[30:56]</span>
+  <div class="english">"To minimize this MSE — to minimize this MSE, this h(xᵢ) should be yᵢ for each xᵢ. So regression is actually, for any point x, we want to do the Gaussian fitting for any x. But there is no relationship between this x and another x′. We do these two independently — these two problems are independent. But if we assume this hypothesis is linear, then this point h(x) and h(x′) should be on a line. This is what linear regression is. We apply some prior knowledge here."</div>
+  <div class="korean">"이 MSE를 최소화하려면, 각 xᵢ에서 h(xᵢ)가 yᵢ가 돼야 해요. 그래서 회귀는 사실, 임의의 점 x마다 Gaussian fitting을 하는 거예요. 그런데 이 x와 다른 x′ 사이엔 아무 관계가 없어요. 두 문제를 독립적으로 푸는 거죠. 하지만 가설이 선형이라고 가정하면, h(x)와 h(x′)는 한 직선 위에 있어야 해요. 이게 바로 linear regression이에요. 여기에 사전 지식(prior knowledge)을 적용하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: prior가 없으면 각 점은 독립이라 새 점을 예측 못 한다. "선형" 가정이 점들을 직선으로 묶어 일반화를 가능케 한다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[32:10]</span>
+  <div class="english">"Our prior knowledge here is: x and y are somewhat linearly related. We have some prior knowledge, then we are going to use that with this linear function. So the example was the size of the house and the price of the house. In this sense, we know that if the size gets bigger, the price gets higher. It might not be a linear relationship — maybe an exponential function or whatever — but our first step is to use the linear function to fit the relationship."</div>
+  <div class="korean">"여기서 우리의 사전 지식은: x와 y가 어느 정도 선형으로 관련돼 있다는 거예요. 그런 사전 지식을 선형 함수와 함께 쓰는 거죠. 예가 집 크기와 집 가격이었어요. 크기가 커지면 가격이 올라간다는 걸 알잖아요. 선형 관계가 아닐 수도 있어요 — 지수 함수든 뭐든 — 하지만 첫걸음은 선형 함수로 그 관계를 피팅하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 집 크기↑→가격↑처럼 "대략 선형"이라는 상식이 prior. 실제론 곡선일 수 있지만 §5의 교훈대로 첫 근사는 늘 직선.</span>
+</div>
+
+<div class="example">
+집 크기 x가 커지면 가격 y도 오른다 — 정확히 직선은 아니어도, 첫 모델로는 <code>가격 ≈ a·크기 + b</code>라는 선형 관계를 가정한다. 이 "대략 선형"이라는 믿음이 linear regression의 hard prior다.
+</div>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. Parameterized Model — bias를 벡터로 통합 <span class="timestamp">33:02</span></h2>
+
+<p>선형 모델은 <code>f(x) = xᵀw + b</code> (내적 + bias b). 그런데 b를 따로 쓰기 번거로우니, <strong>w와 b를 하나의 벡터로 통합</strong>한다: 파라미터를 <code>w̃ = (w₁,…,w_p, b)</code> 로 (p+1)차원으로 늘리고, 입력에도 더미 <code>1</code>을 붙여 <code>x̃ = (x₁,…,x_p, 1)</code> 로 만든다. 그러면 <code>x̃ᵀw̃ = xᵀw + b</code> 가 되어 bias를 자동으로 흡수한다. 이후로는 깔끔하게 <code>f_w(x) = xᵀw</code> 로 쓴다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: bias 흡수 — 더미 1을 붙여 xᵀw+b 를 x̃ᵀw̃ 로</div>
+  <svg viewBox="0 0 760 250">
+    <text x="150" y="35" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">원래 (분리)</text>
+    <text x="150" y="95" text-anchor="middle" font-size="15" fill="#2c3e50">f(x) = xᵀw + b</text>
+    <rect x="60" y="120" width="180" height="40" rx="6" fill="#fdebd0" stroke="#e67e22"/>
+    <text x="150" y="146" text-anchor="middle" font-size="12" fill="#d35400">w 와 b 따로 관리 (번거로움)</text>
+    <text x="385" y="140" text-anchor="middle" font-size="26" fill="#7f8c8d">⟶</text>
+    <text x="600" y="35" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">통합 (augmented)</text>
+    <text x="600" y="95" text-anchor="middle" font-size="15" fill="#2c3e50">f(x) = x̃ᵀw̃</text>
+    <rect x="470" y="120" width="125" height="95" rx="6" fill="#d6eaf8" stroke="#3498db"/>
+    <text x="532" y="142" text-anchor="middle" font-size="12" fill="#2980b9" font-weight="bold">w̃ (p+1차원)</text>
+    <text x="532" y="163" text-anchor="middle" font-size="11" fill="#2c3e50">w₁, w₂, …, w_p</text>
+    <text x="532" y="183" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">b ← 마지막 칸</text>
+    <rect x="610" y="120" width="125" height="95" rx="6" fill="#d1f2eb" stroke="#16a085"/>
+    <text x="672" y="142" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">x̃ (p+1차원)</text>
+    <text x="672" y="163" text-anchor="middle" font-size="11" fill="#2c3e50">x₁, x₂, …, x_p</text>
+    <text x="672" y="183" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">1 ← 더미 변수</text>
+  </svg>
+  <div class="figure-caption">입력 끝에 상수 1을 붙이면 b가 내적 안으로 흡수된다. <em>bias를 따로 쓰지 않으려는 표기 트릭</em> — 이후 모델은 f_w(x)=xᵀw.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[33:02]</span>
+  <div class="english">"So this is the model. So our function is a parameterized function with the parameter w here — this w is a parameter, so this w is a vector. Let's say I use ℝᵖ here. So this is a linear function, so we can write it as xᵀw + b — here, an inner product. This b is just a scalar, but we don't write this notation, so we don't write this so-called bias. We don't want to use this one. So instead of using x, w and b together..."</div>
+  <div class="korean">"이게 모델이에요. 우리 함수는 parameter w를 가진 parameterized function이에요 — 이 w가 parameter이고 벡터예요. ℝᵖ라고 합시다. 선형 함수니까 xᵀw + b 로 쓸 수 있어요 — 여기 내적(inner product)이죠. 이 b는 스칼라인데, 이 표기를 쓰고 싶지 않아요. 이 bias를 따로 쓰기 싫은 거예요. 그래서 x, w, b를 따로 쓰는 대신…"</div>
+  <span class="interpret">💬 풀어쓰면: 선형 모델 f(x)=xᵀw+b. 여기서 w는 p차원 parameter 벡터. b(bias)를 깔끔히 없애는 트릭이 곧 등장.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[33:48]</span>
+  <div class="english">"...we integrate them into a single vector w̃ — the previous w together with the b, okay? In other words, this is w₁, w₂, …, w_p, and then b. So our new w̃ becomes a (p+1)-dimensional vector. And then our new x also has another dummy variable, 1, here, so that we can take an inner product between these two and recover the original xᵀw + b. Okay, this is the reason — I mean, we do this because we don't want to write b. So we are going to use this notation: f_w(x) = xᵀw."</div>
+  <div class="korean">"…하나의 벡터 w̃로 통합해요 — 기존 w에 b를 붙이는 거죠. 다시 말해 w₁, w₂, …, w_p, 그리고 b예요. 그래서 새 w̃는 (p+1)차원 벡터가 돼요. 그리고 새 x에도 더미 변수 1을 붙여서, 둘의 내적이 원래 xᵀw + b가 되게 해요. 이게 이유예요 — b를 안 쓰려고 이렇게 하는 거죠. 그래서 이 표기를 쓸 거예요: f_w(x) = xᵀw."</div>
+  <span class="interpret">💬 풀어쓰면: w̃=(w; b), x̃=(x; 1)로 차원을 하나 늘리면 x̃ᵀw̃ = xᵀw+b. bias가 사라진 깔끔한 f_w(x)=xᵀw 표기 완성.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[34:51]</span>
+  <div class="english">"We are given data — we are always given data — and then we want to find the best hypothesis. The data we are given is x₁, x₂, …, x_n. We are given n data points; they are p-dimensional (or (p+1)-dimensional) vectors. This x is given, and then we want to find the best w. So this w is our hypothesis — we want to find the best function. In other words, we have to find the best parameter."</div>
+  <div class="korean">"우리에겐 데이터가 주어져요 — 항상 데이터가 주어지죠 — 그리고 최선의 가설을 찾고 싶어요. 주어진 데이터는 x₁, x₂, …, x_n이에요. n개의 데이터 점이 주어지고, 이들은 p차원(또는 (p+1)차원) 벡터예요. 이 x는 주어진 거고, 우리는 최선의 w를 찾고 싶어요. 이 w가 우리의 가설이에요 — 최선의 함수를 찾고 싶은 거죠. 다시 말해 최선의 parameter를 찾아야 해요."</div>
+  <span class="interpret">💬 풀어쓰면: 데이터 x₁..x_n은 주어진 입력. 우리가 찾는 건 parameter w — w를 정하면 함수(가설)가 정해진다. "best function = best parameter".</span>
+</div>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. 데이터 셋업 — 행렬 X와 타깃 y <span class="timestamp">35:40</span></h2>
+
+<p>데이터를 행렬로 정리한다. 입력은 <strong>n×p 행렬 X</strong> — 각 행 <code>xᵢᵀ</code>가 한 데이터(한 집)의 p차원 feature 벡터다. 타깃은 <strong>벡터 y = (y₁,…,y_n)</strong> — 각 yᵢ가 xᵢ에 대응하는 정답(집값). feature의 각 차원은 위치·크기 같은 속성을 뜻한다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: 데이터 행렬 X (n×p)와 타깃 벡터 y</div>
+  <svg viewBox="0 0 760 280">
+    <text x="180" y="35" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">입력 X : n × p 행렬</text>
+    <rect x="70" y="55" width="220" height="180" fill="#d6eaf8" stroke="#3498db" stroke-width="2"/>
+    <line x1="70" y1="100" x2="290" y2="100" stroke="#3498db" stroke-dasharray="3,2"/>
+    <line x1="70" y1="145" x2="290" y2="145" stroke="#3498db" stroke-dasharray="3,2"/>
+    <line x1="70" y1="190" x2="290" y2="190" stroke="#3498db" stroke-dasharray="3,2"/>
+    <text x="180" y="82" text-anchor="middle" font-size="12" fill="#2c3e50">x₁ᵀ  (1번 집 feature)</text>
+    <text x="180" y="127" text-anchor="middle" font-size="12" fill="#2c3e50">x₂ᵀ  (2번 집)</text>
+    <text x="180" y="172" text-anchor="middle" font-size="12" fill="#2c3e50">⋮</text>
+    <text x="180" y="217" text-anchor="middle" font-size="12" fill="#2c3e50">x_nᵀ  (n번 집)</text>
+    <text x="180" y="255" text-anchor="middle" font-size="11" fill="#7f8c8d">열 = 위치·크기 등 p개 속성</text>
+    <text x="420" y="145" text-anchor="middle" font-size="24" fill="#7f8c8d">→</text>
+    <text x="560" y="35" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">타깃 y : n차원 벡터</text>
+    <rect x="510" y="55" width="100" height="180" fill="#d1f2eb" stroke="#16a085" stroke-width="2"/>
+    <text x="560" y="82" text-anchor="middle" font-size="12" fill="#2c3e50">y₁</text>
+    <text x="560" y="127" text-anchor="middle" font-size="12" fill="#2c3e50">y₂</text>
+    <text x="560" y="172" text-anchor="middle" font-size="12" fill="#2c3e50">⋮</text>
+    <text x="560" y="217" text-anchor="middle" font-size="12" fill="#2c3e50">y_n</text>
+    <text x="660" y="145" text-anchor="middle" font-size="11" fill="#7f8c8d">각 집의<tspan x="660" dy="16">가격</tspan></text>
+  </svg>
+  <div class="figure-caption">행 하나 = 데이터 한 개(집 한 채)의 feature. yᵢ는 xᵢ에 대응하는 정답값. <em>n개 데이터, p차원 feature.</em></div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[35:40]</span>
+  <div class="english">"So our goal is to find the best regression function. So we use the MSE there. So here is our data. First, we are given capital X — here this X is a matrix: x₁ᵀ, x₂ᵀ, …, x_nᵀ. So we have n rows, and they are all p-dimensional vectors. So this is an n-by-p matrix. Then we are also given the corresponding target value y. y is also a vector: y₁, y₂, …, y_n. So y₁ is the corresponding target for this x₁."</div>
+  <div class="korean">"우리 목표는 최선의 회귀 함수를 찾는 거예요. 그래서 MSE를 써요. 여기 우리 데이터가 있어요. 먼저 대문자 X가 주어지는데 — 이 X는 행렬이에요: x₁ᵀ, x₂ᵀ, …, x_nᵀ. 행이 n개이고, 모두 p차원 벡터예요. 그러니 n×p 행렬이죠. 그리고 대응하는 타깃 y도 주어져요. y도 벡터예요: y₁, y₂, …, y_n. y₁은 x₁에 대응하는 타깃이에요."</div>
+  <span class="interpret">💬 풀어쓰면: X는 n×p 행렬(행=데이터, 열=feature), y는 n차원 정답 벡터. 표준적인 데이터 행렬 표기.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[36:38]</span>
+  <div class="english">"y₂ is the corresponding target for x₂, y_n is the corresponding target for x_n, and so on. So for example, they are — let's say — housing prices: y₁, y₂, …, y_n, they are all housing prices for the n houses. And here, this is the feature for the first house, this is the feature for the second house, and so on. We have a p-dimensional feature for the house."</div>
+  <div class="korean">"y₂는 x₂에 대응하는 타깃, y_n은 x_n에 대응하는 타깃, 이런 식이에요. 예를 들면 — 집값이라고 합시다 — y₁, y₂, …, y_n은 n채 집의 가격이에요. 그리고 여기 이건 첫 번째 집의 feature, 이건 두 번째 집의 feature, 이런 식이죠. 집마다 p차원 feature가 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 구체적 예 — yᵢ=i번째 집값, xᵢ=i번째 집의 p차원 특성 벡터. 추상 행렬에 실제 의미를 붙인다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[37:24]</span>
+  <div class="english">"...so each dimension represents, for example, a location or size or so on. So this is our setting. So our observation, or data, is these two — X and y — they are given. And then our true function is from this set up: then yᵢ is generated with this equation, just xᵢᵀ vector here — this β (theta) is the true value — and then some noise. So yᵢ..."</div>
+  <div class="korean">"…그래서 각 차원은 예를 들어 위치나 크기 같은 걸 나타내요. 이게 우리 셋업이에요. 우리의 관측, 즉 데이터는 이 둘 — X와 y — 이고, 주어진 거예요. 그리고 우리의 참 함수(true function)는 이렇게 설정돼요: yᵢ는 이 방정식으로 생성되는데, 여기 xᵢᵀ 벡터에 — 이 θ(theta)가 참값(true value)이에요 — 그리고 약간의 노이즈가 더해져요. 그래서 yᵢ는…"</div>
+  <span class="interpret">💬 풀어쓰면: feature 차원 = 위치·크기 등. 그리고 데이터 생성 모델 등장 — yᵢ = xᵢᵀθ + 노이즈, θ는 우리가 모르는 참 파라미터.</span>
+</div>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. True Function — y = Xθ + ε (행렬-벡터 표기) <span class="timestamp">38:08</span></h2>
+
+<p>데이터 생성 가정: 각 정답은 참 파라미터 θ와의 선형 결합에 노이즈가 더해진 것 — <code>yᵢ = xᵢᵀθ + εᵢ</code>. 이 n개의 식을 한꺼번에 행렬-벡터로 묶으면 <code>y = Xθ + ε</code>. "선형 함수 + 노이즈로 y가 생성된다"는 이 형태가 곧 회귀 문제의 뼈대이고, 우리는 데이터(X, y)로부터 θ에 해당하는 최적 w를 찾는다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 15: y = Xθ + ε — n개의 식을 한 줄로</div>
+  <svg viewBox="0 0 760 250">
+    <!-- y -->
+    <rect x="40" y="60" width="70" height="150" fill="#d1f2eb" stroke="#16a085" stroke-width="2"/>
+    <text x="75" y="100" text-anchor="middle" font-size="12" fill="#2c3e50">y₁</text>
+    <text x="75" y="135" text-anchor="middle" font-size="12" fill="#2c3e50">⋮</text>
+    <text x="75" y="180" text-anchor="middle" font-size="12" fill="#2c3e50">y_n</text>
+    <text x="75" y="232" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">y</text>
+    <text x="135" y="140" text-anchor="middle" font-size="22" fill="#2c3e50">=</text>
+    <!-- X -->
+    <rect x="165" y="60" width="180" height="150" fill="#d6eaf8" stroke="#3498db" stroke-width="2"/>
+    <text x="255" y="100" text-anchor="middle" font-size="12" fill="#2c3e50">— x₁ᵀ —</text>
+    <text x="255" y="135" text-anchor="middle" font-size="12" fill="#2c3e50">⋮</text>
+    <text x="255" y="180" text-anchor="middle" font-size="12" fill="#2c3e50">— x_nᵀ —</text>
+    <text x="255" y="232" text-anchor="middle" font-size="13" fill="#3498db" font-weight="bold">X (n×p)</text>
+    <!-- theta -->
+    <rect x="370" y="90" width="55" height="90" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+    <text x="397" y="120" text-anchor="middle" font-size="12" fill="#2c3e50">θ₁</text>
+    <text x="397" y="145" text-anchor="middle" font-size="12" fill="#2c3e50">⋮</text>
+    <text x="397" y="168" text-anchor="middle" font-size="12" fill="#2c3e50">θ_p</text>
+    <text x="397" y="232" text-anchor="middle" font-size="13" fill="#d35400" font-weight="bold">θ (참값)</text>
+    <text x="450" y="140" text-anchor="middle" font-size="22" fill="#2c3e50">+</text>
+    <!-- epsilon -->
+    <rect x="485" y="60" width="70" height="150" fill="#f9e0e0" stroke="#e74c3c" stroke-width="2"/>
+    <text x="520" y="100" text-anchor="middle" font-size="12" fill="#2c3e50">ε₁</text>
+    <text x="520" y="135" text-anchor="middle" font-size="12" fill="#2c3e50">⋮</text>
+    <text x="520" y="180" text-anchor="middle" font-size="12" fill="#2c3e50">ε_n</text>
+    <text x="520" y="232" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">ε (noise)</text>
+    <text x="660" y="120" text-anchor="middle" font-size="14" fill="#7f8c8d" font-style="italic">선형 함수</text>
+    <text x="660" y="145" text-anchor="middle" font-size="14" fill="#7f8c8d" font-style="italic">+ 잡음</text>
+    <text x="660" y="170" text-anchor="middle" font-size="14" fill="#7f8c8d" font-style="italic">= 관측 y</text>
+  </svg>
+  <div class="figure-caption">개별 식 yᵢ = xᵢᵀθ + εᵢ 를 쌓으면 <code>y = Xθ + ε</code>. 회귀 문제의 데이터 생성 모델.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[38:08]</span>
+  <div class="english">"...this is a scalar value. And then we use this: x₁ᵀθ + ε₁. y₂ = x₂ᵀθ + ε₂, all the way to y_n = x_nᵀθ + ε_n. So we write this down in vector notation. Okay: y₁, y₂, …, y_n equals x₁ᵀ, x₂ᵀ, all the way to x_nᵀ..."</div>
+  <div class="korean">"…이건 스칼라 값이에요. 그리고 이렇게 써요: x₁ᵀθ + ε₁. y₂ = x₂ᵀθ + ε₂, 쭉 가서 y_n = x_nᵀθ + ε_n. 이걸 벡터 표기로 적어요. y₁, y₂, …, y_n은 x₁ᵀ, x₂ᵀ, …, x_nᵀ (행렬)과…"</div>
+  <span class="interpret">💬 풀어쓰면: 각 yᵢ는 스칼라. n개의 식 yᵢ=xᵢᵀθ+εᵢ를 세로로 쌓아 벡터/행렬로 묶는 중. ('color value'→scalar value의 ASR 오류.)</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[38:55]</span>
+  <div class="english">"This is the matrix-vector notation for these equations. So this vector is y, and this matrix is capital X, and this vector is ε (epsilon). So y = Xθ + ε. This is the matrix-vector notation for the equations. y is generated from a linear function plus noise. This is very similar to the regression problem, right? And we want to find this θ. So we use the model f_w(x) here. In other words, the MSE, or the f_w, by definition, is (1/n) the sum of these values (yᵢ − f_w(xᵢ))²..."</div>
+  <div class="korean">"이게 이 방정식들의 행렬-벡터 표기예요. 이 벡터가 y, 이 행렬이 대문자 X, 이 벡터가 ε(epsilon)이에요. 그래서 y = Xθ + ε. 이게 방정식들의 행렬-벡터 표기예요. y는 선형 함수 + 노이즈로 생성돼요. 회귀 문제랑 아주 비슷하죠? 그리고 우리는 이 θ를 찾고 싶어요. 그래서 모델 f_w(x)를 써요. 다시 말해 MSE는 정의상 (1/n)·Σ(yᵢ − f_w(xᵢ))²…"</div>
+  <span class="interpret">💬 풀어쓰면: 데이터 생성 모델 <code>y = Xθ + ε</code> 완성. 참값 θ를 모르니, 모델 f_w로 MSE를 최소화해 w(≈θ)를 추정한다.</span>
+</div>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="sec15">15. MSE를 벡터 노름으로 <span class="timestamp">40:12</span></h2>
+
+<p>예측 오차 벡터 <code>(y₁−f_w(x₁), …, y_n−f_w(x_n))</code>의 각 성분을 제곱해 더한 것이 MSE의 분자다. 이는 정확히 <strong>벡터의 노름 제곱</strong> — <code>‖y − Xw‖²</code> — 이다. 그래서 목적함수는 깔끔하게 <code>(1/n)‖Xw − y‖²</code> 로 쓰이고, 우리는 이걸 최소화하는 w를 찾는다. 상수(1/n이든 1/2든)는 최소화에 영향을 주지 않는다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 16: MSE = (1/n)‖Xw − y‖² — 잔차(residual)의 제곱합</div>
+  <svg viewBox="0 0 760 280">
+    <line x1="60" y1="240" x2="700" y2="240" stroke="#2c3e50" stroke-width="1.2"/>
+    <line x1="80" y1="40" x2="80" y2="245" stroke="#2c3e50" stroke-width="1.2"/>
+    <line x1="90" y1="225" x2="690" y2="80" stroke="#e67e22" stroke-width="2.5"/>
+    <text x="610" y="95" font-size="12" fill="#d35400">예측 f_w(x)=Xw (직선)</text>
+    <!-- points and residuals -->
+    <circle cx="180" cy="170" r="5" fill="#3498db"/><line x1="180" y1="170" x2="180" y2="197" stroke="#c0392b" stroke-width="2"/>
+    <circle cx="300" cy="200" r="5" fill="#3498db"/><line x1="300" y1="170" x2="300" y2="200" stroke="#c0392b" stroke-width="2"/>
+    <circle cx="430" cy="110" r="5" fill="#3498db"/><line x1="430" y1="110" x2="430" y2="142" stroke="#c0392b" stroke-width="2"/>
+    <circle cx="560" cy="150" r="5" fill="#3498db"/><line x1="560" y1="115" x2="560" y2="150" stroke="#c0392b" stroke-width="2"/>
+    <text x="320" y="270" text-anchor="middle" font-size="12" fill="#c0392b">빨간 선분 = 잔차 (yᵢ − f_w(xᵢ))</text>
+    <text x="560" y="255" text-anchor="middle" font-size="12" fill="#2980b9">파란 점 = 데이터 yᵢ</text>
+  </svg>
+  <div class="figure-caption">각 데이터와 예측 직선 사이 세로 거리(잔차)를 제곱해 모두 더한 것이 MSE. 벡터로는 <code>‖Xw − y‖²</code>.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[40:12]</span>
+  <div class="english">"...the vector (y₁ − f_w(x₁), y₂ − f_w(x₂), …, y_n − f_w(x_n)) again. So this is a vector. We compute the norm, which is the square root of the sum of all squares of these, and then we take a square — then this is the sum of squares. This is the MSE. So we use the vector notation here: (1/n)‖y − Xw‖². Again, this is our objective. We want to minimize this — we want to find the best w."</div>
+  <div class="korean">"…벡터 (y₁ − f_w(x₁), y₂ − f_w(x₂), …, y_n − f_w(x_n))이에요. 이건 벡터죠. 노름(norm)을 계산하는데, 노름은 이 성분들의 제곱합의 제곱근이에요. 거기에 다시 제곱하면 제곱합이 되죠. 이게 MSE예요. 그래서 벡터 표기로 (1/n)‖y − Xw‖² 라고 써요. 다시, 이게 우리 목적함수예요. 이걸 최소화하고 싶어요 — 최선의 w를 찾고 싶은 거죠."</div>
+  <span class="interpret">💬 풀어쓰면: 오차 벡터의 노름을 제곱하면 제곱합 = MSE. 목적함수가 <code>(1/n)‖y − Xw‖²</code>로 압축된다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[41:07]</span>
+  <div class="english">"...to minimize this one. We want to minimize this over w. We want to find the best w that minimizes this. So we use the following loss function. The constant doesn't matter — whether it's 1/n or 1/2, it doesn't matter, it's just a constant. It is important to note here we have a norm of (Xw − y), squared. This is the objective. We want to find the best w to minimize this."</div>
+  <div class="korean">"…이걸 최소화하는 거예요. w에 대해 이걸 최소화하고 싶어요. 이걸 최소화하는 최선의 w를 찾고 싶어요. 그래서 다음 손실 함수를 써요. 상수는 중요하지 않아요 — 1/n이든 1/2이든 상관없어요, 그냥 상수니까요. 중요한 건 여기 (Xw − y)의 노름을 제곱한 형태라는 거예요. 이게 목적함수예요. 이걸 최소화하는 최선의 w를 찾고 싶어요."</div>
+  <span class="interpret">💬 풀어쓰면: 손실 = ‖Xw − y‖². 앞의 상수(1/n, 1/2)는 최소점 위치를 안 바꾸므로 무시 가능 — 본질은 노름 제곱.</span>
+</div>
+
+<div class="formula-block">
+  ŵ = argmin<sub>w</sub> &nbsp; ‖ Xw − y ‖² &nbsp;&nbsp;(상수배 1/n, 1/2 는 최소화에 무관)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[41:47]</span>
+  <div class="english">"Let me write it down here. ‖Xw − y‖ — what is the definition of the norm? What is the norm of this? We can compute it: v₁² + v₂² + … + v_n², the square root of the sum of squares. So we can write it as follows. So there is a square — there is another expression for this: the vector vᵀv."</div>
+  <div class="korean">"여기 적어볼게요. ‖Xw − y‖ — 노름의 정의가 뭐죠? 이것의 노름이 뭘까요? 계산할 수 있어요: v₁² + v₂² + … + v_n², 제곱합의 제곱근이에요. 그래서 이렇게 쓸 수 있어요. 제곱이 있는데 — 이걸 다른 식으로도 표현할 수 있어요: 벡터 vᵀv."</div>
+  <span class="interpret">💬 풀어쓰면: 노름 제곱 ‖v‖² = v₁²+…+v_n² = vᵀv. 이 내적 표현이 다음 블록의 전개(Xw−y를 대입)로 이어진다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[42:35]</span>
+  <div class="english">"So to compute this, (1/2)(Xw − y)ᵀ(Xw − y). To compute this here, (Xw − y)ᵀ = (wᵀXᵀ − yᵀ), times (Xw − y). Okay, this is wᵀXᵀXw − 2·yᵀXw + yᵀy."</div>
+  <div class="korean">"이걸 계산하려면, (1/2)(Xw − y)ᵀ(Xw − y). 여기서 (Xw − y)ᵀ = (wᵀXᵀ − yᵀ)이고, (Xw − y)를 곱해요. 그러면 이건 wᵀXᵀXw − 2·yᵀXw + yᵀy 예요."</div>
+  <span class="interpret">💬 풀어쓰면: ‖Xw−y‖² = (Xw−y)ᵀ(Xw−y)를 전개 → <code>wᵀXᵀXw − 2yᵀXw + yᵀy</code>. w에 대한 2차식(quadratic)이 됐다.</span>
+</div>
+
+<div class="formula-block">
+  ‖Xw − y‖² = (Xw − y)ᵀ(Xw − y) = wᵀXᵀXw − 2 yᵀXw + yᵀy
+</div>
+
+<!-- ============ SECTION 16 ============ -->
+<h2 id="sec16">16. 최적 w 구하기 — 미분과 Normal Equation <span class="timestamp">43:11</span></h2>
+
+<p>손실은 w에 대한 2차식이다. 스칼라 2차식 <code>aw²+bw+c</code>를 미분하면 <code>2aw+b</code>이듯, 벡터-스칼라 미분도 형태가 같다. <code>wᵀXᵀXw</code>의 미분은 <code>2XᵀXw</code>, <code>−2yᵀXw</code>의 미분은 <code>−2Xᵀy</code>. 0으로 놓으면 <strong>normal equation</strong> <code>XᵀXw = Xᵀy</code>를 얻는다. 이 선형방정식을 만족하는 w가 최적 가설.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 17: Normal Equation 유도 흐름</div>
+  <svg viewBox="0 0 800 230">
+    <defs>
+      <marker id="arrNE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+    </defs>
+    <rect x="20" y="80" width="170" height="70" rx="8" fill="#3498db"/>
+    <text x="105" y="108" text-anchor="middle" fill="white" font-size="12" font-weight="bold">손실 L(w)</text>
+    <text x="105" y="130" text-anchor="middle" fill="#eaf2f8" font-size="11">wᵀXᵀXw−2yᵀXw+yᵀy</text>
+    <line x1="192" y1="115" x2="228" y2="115" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrNE)"/>
+    <text x="210" y="105" text-anchor="middle" font-size="11" fill="#7f8c8d">∂/∂w</text>
+    <rect x="230" y="80" width="180" height="70" rx="8" fill="#e67e22"/>
+    <text x="320" y="108" text-anchor="middle" fill="white" font-size="12" font-weight="bold">미분 = 0</text>
+    <text x="320" y="130" text-anchor="middle" fill="#fdebd0" font-size="11">2XᵀXw − 2Xᵀy = 0</text>
+    <line x1="412" y1="115" x2="448" y2="115" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrNE)"/>
+    <rect x="450" y="80" width="200" height="70" rx="8" fill="#16a085"/>
+    <text x="550" y="108" text-anchor="middle" fill="white" font-size="13" font-weight="bold">Normal Equation</text>
+    <text x="550" y="130" text-anchor="middle" fill="#d1f2eb" font-size="13">XᵀX w = Xᵀ y</text>
+    <text x="400" y="195" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">2차식의 미분을 0으로 → w에 대한 선형방정식</text>
+  </svg>
+  <div class="figure-caption">손실(2차식)을 w로 미분해 0으로 놓으면 <code>XᵀXw = Xᵀy</code>. 이 선형방정식이 normal equation.</div>
+</div>
+
+<div class="key">
+최적 가설을 찾는 일이 결국 <strong>선형방정식 <code>XᵀXw = Xᵀy</code> 한 줄을 푸는 것</strong>으로 환원된다. 손실의 미분=0 조건이 곧 normal equation.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[43:11]</span>
+  <div class="english">"So now we want to find the best w. How can you find the best w?"</div>
+  <div class="korean">"이제 최선의 w를 찾고 싶어요. 최선의 w를 어떻게 찾을까요?"</div>
+  <span class="interpret">💬 풀어쓰면: 손실을 정리했으니 이제 최소점을 찾을 차례 — 미분해서 0으로.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[43:23]</span>
+  <div class="english">"Okay, you can think of it as a negative log likelihood with some constant multiplication. How can you compute the best w that minimizes the negative log likelihood? We compute the derivative. So we compute the derivative — but here this L is a scalar and this w is a vector. This is a scalar-by-vector derivative. Okay, I'm not going to talk about this in detail, but the answer is very similar to the quadratic differentiation."</div>
+  <div class="korean">"이건 상수배가 붙은 negative log likelihood라고 볼 수 있어요. negative log likelihood를 최소화하는 최선의 w를 어떻게 계산할까요? 미분을 해요. 미분을 계산하는데 — 여기서 L은 스칼라이고 w는 벡터예요. 이건 스칼라를 벡터로 미분하는 거죠. 자세히는 안 다루겠지만, 답은 2차식 미분과 아주 비슷해요."</div>
+  <span class="interpret">💬 풀어쓰면: 손실=NLL(상수배). 최소화는 미분=0. 스칼라를 벡터로 미분하지만, 결과 형태는 익숙한 1차원 2차식 미분과 닮았다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[44:19]</span>
+  <div class="english">"It's from here — a quadratic term. So I think it is easier for you to think of it as aw² + bw + c. This is a scalar equation. What is the derivative of this function with respect to w? 2aw + b, right? So we use this coefficient: two times the coefficient here. Here, for the wᵀ(XᵀX)w term, the coefficient is XᵀX — this goes here (giving 2XᵀXw, but because of the 1/2 we get XᵀXw). And here we just have the yᵀXw term — we multiply these two vectors, so we have Xᵀy."</div>
+  <div class="korean">"이건 2차항에서 나와요. 그래서 aw² + bw + c로 생각하면 더 쉬울 거예요. 이건 스칼라 방정식이죠. 이 함수를 w로 미분하면? 2aw + b, 맞죠? 그러니 이 계수를 써요: 여기 계수의 두 배요. wᵀ(XᵀX)w 항에서 계수는 XᵀX고, 이게 여기로 와요(2XᵀXw가 되지만 1/2 덕에 XᵀXw가 돼요). 그리고 yᵀXw 항에서는 두 벡터를 곱해 Xᵀy를 얻어요."</div>
+  <span class="interpret">💬 풀어쓰면: 스칼라 aw²+bw+c 미분=2aw+b와 동일 패턴. wᵀ(XᵀX)w → 2XᵀXw, −2yᵀXw → −2Xᵀy.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[45:12]</span>
+  <div class="english">"So we want to find the w that satisfies this equation, which is a linear equation: XᵀXw = Xᵀy. If you find the w that satisfies this, then you can find the best hypothesis. So let me give you an example. I think this example was given previously. So let's say our X is..."</div>
+  <div class="korean">"그래서 이 방정식을 만족하는 w를 찾고 싶어요. 이건 선형 방정식이에요: XᵀXw = Xᵀy. 이걸 만족하는 w를 찾으면 최선의 가설을 찾는 거예요. 예를 들어볼게요. 이 예는 전에도 든 것 같아요. 우리 X가 이렇다고 합시다…"</div>
+  <span class="interpret">💬 풀어쓰면: 최적 조건 = normal equation <code>XᵀXw = Xᵀy</code> (선형방정식). 이걸 푸는 w가 최적해. 다음은 구체적 예제.</span>
+</div>
+
+<div class="formula-block">
+  ∂L/∂w = XᵀXw − Xᵀy = 0 &nbsp;&nbsp;⟹&nbsp;&nbsp; <strong>XᵀX w = Xᵀy</strong> &nbsp;(Normal Equation)
+</div>
+
+<!-- ============ SECTION 17 ============ -->
+<h2 id="sec17">17. 예제 — 데이터 한 점으로 w 찾기 <span class="timestamp">45:56</span></h2>
+
+<p>구체적 예: 데이터가 단 한 개 — <code>x = [1, 1]</code> (augmented 입력), <code>y = 1</code>. X는 1×2 행렬(n=1, p=2)이고 w는 2차원 벡터 <code>(a, b)</code>. 모델은 <code>f_w(x) = xᵀw = a + b</code>, 손실은 <code>(a + b − 1)²</code>. 이를 최소화하는 해는 <code>a + b = 1</code> 직선 위 <strong>무수히 많은 점</strong> — (1,0), (0,1), (½,½) 모두 최적이다. 데이터(1개)보다 파라미터(2개)가 많아 해가 하나로 결정되지 않는다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 18: 최적해가 무수히 많다 — 직선 a + b = 1 전체가 minimizer</div>
+  <svg viewBox="0 0 720 320">
+    <line x1="60" y1="260" x2="420" y2="260" stroke="#2c3e50" stroke-width="1.2"/><text x="426" y="264" font-size="12" fill="#7f8c8d">a</text>
+    <line x1="120" y1="40" x2="120" y2="270" stroke="#2c3e50" stroke-width="1.2"/><text x="106" y="50" font-size="12" fill="#7f8c8d">b</text>
+    <!-- line a+b=1 -->
+    <line x1="120" y1="120" x2="320" y2="260" stroke="#e67e22" stroke-width="3"/>
+    <text x="330" y="150" font-size="13" fill="#d35400" font-weight="bold">a + b = 1</text>
+    <text x="330" y="170" font-size="11" fill="#7f8c8d">(모든 점이 최적)</text>
+    <circle cx="120" cy="120" r="6" fill="#3498db"/><text x="92" y="118" font-size="11" fill="#2980b9">(0,1)</text>
+    <circle cx="260" cy="260" r="6" fill="#3498db"/><text x="250" y="282" font-size="11" fill="#2980b9">(1,0)</text>
+    <circle cx="190" cy="190" r="6" fill="#16a085"/><text x="198" y="186" font-size="11" fill="#16a085">(½,½)</text>
+    <text x="300" y="300" text-anchor="middle" font-size="12" fill="#c0392b">n=1 데이터 &lt; p=2 파라미터 → 해가 무한히 많음</text>
+    <!-- mini note -->
+    <rect x="470" y="70" width="220" height="180" rx="8" fill="#fef9e7" stroke="#f1c40f"/>
+    <text x="580" y="100" text-anchor="middle" font-size="12" fill="#7f6000" font-weight="bold">데이터 X=[1,1], y=1</text>
+    <text x="580" y="130" text-anchor="middle" font-size="12" fill="#2c3e50">f_w(x)=a·1+b·1=a+b</text>
+    <text x="580" y="160" text-anchor="middle" font-size="12" fill="#2c3e50">손실 = (a+b−1)²</text>
+    <text x="580" y="190" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">a+b=1 이면 손실 0</text>
+    <text x="580" y="220" text-anchor="middle" font-size="11" fill="#7f8c8d">→ minimizer 무한대</text>
+  </svg>
+  <div class="figure-caption">데이터 한 점으로는 두 파라미터를 못 정한다. <em>직선 a+b=1 위 모든 (a,b)가 똑같이 최적</em> — under-determined의 전형.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[45:56]</span>
+  <div class="english">"X is [1, 1] and y is 1. We want to find the w that minimizes this. Again, we are given X, which is just [1, 1]. So this is an n-by-p matrix. We only have one data point, which is [1, 1]. And the corresponding label is also one. We have only one data point, and then we want to find the w that minimizes this. What is the dimension for w? One by... what is the dimension of X? One by 2. So w should be 2 by 1 — that is a two-dimensional vector."</div>
+  <div class="korean">"X는 [1, 1]이고 y는 1이에요. 이걸 최소화하는 w를 찾고 싶어요. 다시, X가 주어졌는데 그냥 [1, 1]이에요. 이건 n×p 행렬이죠. 데이터 점이 딱 하나, [1, 1]이에요. 대응하는 라벨도 1이고요. 데이터가 하나뿐인데 이걸 최소화하는 w를 찾고 싶어요. w의 차원은 뭘까요? X의 차원은? 1×2예요. 그러니 w는 2×1 — 즉 2차원 벡터여야 해요."</div>
+  <span class="interpret">💬 풀어쓰면: 데이터 1개(X는 1×2), 그런데 파라미터 w는 2차원. 차원만 봐도 "데이터보다 미지수가 많다"는 게 보인다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[47:00]</span>
+  <div class="english">"...that minimize this loss function. Okay, let me give you five minutes — just [solve] this."</div>
+  <div class="korean">"…이 손실 함수를 최소화하는 거예요. 자, 5분 줄게요 — 이걸 한번 풀어보세요."</div>
+  <span class="interpret">💬 풀어쓰면: 학생들에게 직접 풀어볼 시간을 준다 — (a,b)를 어떻게 잡아야 손실이 최소가 되는지.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[47:58]</span>
+  <div class="english">"Let's see — our norm is (a + b), so find the best a and b."</div>
+  <div class="korean">"보죠 — 우리 노름(예측값)은 (a + b)예요. 그러니 최선의 a와 b를 찾아보세요."</div>
+  <span class="interpret">💬 풀어쓰면: 예측 f_w(x)=a+b, 목표 y=1. (a+b−1)²을 최소화하는 a, b를 찾으라는 과제. ('dome'→norm의 ASR 오류.)</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[51:23]</span>
+  <div class="english">"Okay, what is the solution? What is the best a and b?"</div>
+  <div class="korean">"자, 해가 뭘까요? 최선의 a와 b는 무엇일까요?"</div>
+  <span class="interpret">💬 풀어쓰면: 풀이 시간 종료 후 정답 확인. 핵심은 "정답이 하나가 아니다"라는 점.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[51:33]</span>
+  <div class="english">"Okay, let's solve this together. So let's just directly plug in a, b here. So we have [1, 1] for the x, (a, b) for the w, and 1 for the y. Okay, this [predicted value] is the vector — it is a + b − 1. Actually it is a scalar. So what is the best a and b? There are infinitely many such a and b. If you think of (0, 1) — that is also the best w. (1, 0) is also the best w. (½, ½) is also the best w. In other words, let's draw a and b here. All the values on this line, a + b = 1..."</div>
+  <div class="korean">"같이 풀어봅시다. a, b를 직접 대입해요. x에 [1,1], w에 (a,b), y에 1을 넣어요. 그러면 (예측−정답)은 a + b − 1이에요. 사실 스칼라죠. 그럼 최선의 a, b는? 그런 a, b가 무수히 많아요. (0,1)을 생각하면 — 그것도 최선의 w예요. (1,0)도 최선의 w고, (½,½)도 최선의 w예요. 다시 말해 a, b를 평면에 그리면, 직선 a + b = 1 위의 모든 값이…"</div>
+  <span class="interpret">💬 풀어쓰면: a+b=1만 만족하면 손실 0. (0,1),(1,0),(½,½)… 직선 위 모든 점이 똑같이 최적해 → 해가 유일하지 않다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[52:41]</span>
+  <div class="english">"They are all best hypotheses. Actually this represents the current AI status. So all the points — all the points on this line — they are the minimizer; they are all minimizers. In other words, here we have n = 1. We have n = 1, but we have p = 2, which means that we have a single data point but we need to find two parameters. We have more parameters than data. You know what I mean?"</div>
+  <div class="korean">"이들은 모두 최선의 가설이에요. 사실 이게 현재 AI의 상태를 보여줘요. 이 직선 위 모든 점이 minimizer예요, 전부 최소점이에요. 다시 말해 n=1인데 p=2예요. 데이터 점은 하나인데 파라미터는 두 개를 찾아야 한다는 뜻이죠. 데이터보다 파라미터가 많아요. 무슨 말인지 알겠죠?"</div>
+  <span class="interpret">💬 풀어쓰면: 파라미터(2) &gt; 데이터(1) → 최적해 무한대. 이게 곧 "현재 AI(거대모델)의 상황"이라는 강력한 비유로 이어진다.</span>
+</div>
+
+<!-- ============ SECTION 18 ============ -->
+<h2 id="sec18">18. Under-determined Problem — 현재 AI와 같은 상황 <span class="timestamp">53:42</span></h2>
+
+<p>데이터보다 파라미터가 많아 해가 하나로 안 정해지는 경우를 <strong>under-determined problem(미결정 문제)</strong>이라 한다. 이게 바로 오늘날 <strong>deep learning / large model(LLM)</strong>의 상황 — 파라미터가 수백만·수십억·수조 개로 데이터 수보다 압도적으로 많다. 그래서 "최적해(minimizer)"가 무수히 많고, 그 모두가 손실 기준으론 똑같이 "최선"이다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 19: Under-determined — n(데이터) ≪ p(파라미터)</div>
+  <svg viewBox="0 0 760 240">
+    <rect x="40" y="60" width="300" height="140" rx="10" fill="#eaf2f8" stroke="#3498db" stroke-width="2"/>
+    <text x="190" y="90" text-anchor="middle" font-size="13" fill="#2980b9" font-weight="bold">전통적 (over-determined)</text>
+    <text x="190" y="120" text-anchor="middle" font-size="13" fill="#2c3e50">데이터 n &gt; 파라미터 p</text>
+    <text x="190" y="148" text-anchor="middle" font-size="12" fill="#7f8c8d">해가 유일하게 결정됨</text>
+    <text x="190" y="175" text-anchor="middle" font-size="12" fill="#16a085">✓ unique solution</text>
+    <rect x="420" y="60" width="300" height="140" rx="10" fill="#fdeee6" stroke="#e67e22" stroke-width="2"/>
+    <text x="570" y="90" text-anchor="middle" font-size="13" fill="#d35400" font-weight="bold">딥러닝 (under-determined)</text>
+    <text x="570" y="120" text-anchor="middle" font-size="13" fill="#2c3e50">데이터 n ≪ 파라미터 p</text>
+    <text x="570" y="148" text-anchor="middle" font-size="12" fill="#7f8c8d">p = 수백만~수조 개</text>
+    <text x="570" y="175" text-anchor="middle" font-size="12" fill="#c0392b">∞ 개의 minimizer</text>
+  </svg>
+  <div class="figure-caption">데이터보다 파라미터가 많으면 손실을 0으로 만드는 해가 무수히 많다. <em>현대 대규모 모델(LLM)이 정확히 이 상황.</em></div>
+</div>
+
+<div class="key">
+데이터보다 파라미터가 많으면(n &lt; p) 손실을 0으로 만드는 해가 무한히 많다. 거대 신경망·LLM이 바로 이 <strong>under-determined</strong> 상태이고, 그래서 "어느 해를 고를까"를 정하는 prior(정규화)가 본질적으로 필요해진다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[53:42]</span>
+  <div class="english">"In this case we call it the under-determined problem. You cannot determine the best parameter. This is very similar to the current AI, because n is the number of data, p is the number of parameters. And you may have heard of a similar..."</div>
+  <div class="korean">"이런 경우를 under-determined problem(미결정 문제)이라고 해요. 최선의 파라미터를 결정할 수 없어요. 이건 현재 AI랑 아주 비슷해요. n은 데이터 수, p는 파라미터 수니까요. 비슷한 걸 들어봤을 텐데…"</div>
+  <span class="interpret">💬 풀어쓰면: under-determined = "데이터로 파라미터를 다 못 정함". 현대 AI의 본질적 상황과 동일하다는 게 핵심.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[54:18]</span>
+  <div class="english">"...that is a very similar concept in these two terms. This is called deep learning. It is also called a large language model, because the number of parameters is very large — it's like millions, billions, trillions. The number of parameters is very large compared to the number of data. So in this sense, our deep learning is an under-determined problem. There are many possible hypotheses; they are all best hypotheses. So here, as you can see, all the points on this line — they are all best models."</div>
+  <div class="korean">"…이 두 용어가 아주 비슷한 개념이에요. 이걸 deep learning이라 하고, large language model이라고도 해요. 파라미터 수가 아주 많거든요 — 수백만, 수십억, 수조 개요. 데이터 수에 비해 파라미터가 엄청 많죠. 그런 의미에서 딥러닝은 under-determined problem이에요. 가능한 가설이 많고, 다 최선의 가설이에요. 여기 보면 이 직선 위 모든 점이 전부 최선의 모델이에요."</div>
+  <span class="interpret">💬 풀어쓰면: deep learning·LLM = 파라미터 ≫ 데이터 → under-determined. 손실만 보면 수많은 모델이 다 "최적".</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[55:13]</span>
+  <div class="english">"For example, let's say this (½, ½) represents the linear model y = (½)x + ½. Here, let's say this is (0, 1) — this point represents y = 1. Okay, so any model on this line, they are all best models. So for deep learning, this is very similar. There are many best types — but actually, when you use the model, all the models on this line, they are not [equally] the best model when you use the model, because what we did is minimizing the negative log likelihood."</div>
+  <div class="korean">"예를 들어 (½, ½)는 선형 모델 y = (½)x + ½ 를 나타내요. 여기 (0, 1)은 y = 1 을 나타내고요. 그러니 이 직선 위 어떤 모델이든 다 최선의 모델이에요. 딥러닝도 아주 비슷해요. 최선의 모델이 여러 개죠 — 그런데 막상 모델을 '쓸 때'는, 이 직선 위 모델들이 다 똑같이 최선은 아니에요. 우리가 한 건 negative log likelihood를 최소화한 것뿐이거든요."</div>
+  <span class="interpret">💬 풀어쓰면: 직선 위 각 점은 서로 다른 직선 모델. 손실 기준엔 다 최적이지만 "실제 쓸 땐" 다르다 — 다음 절 MLE vs MAP의 복선.</span>
+</div>
+
+<!-- ============ SECTION 19 ============ -->
+<h2 id="sec19">19. Normal Equation은 항상 해가 있다 + MLE vs MAP <span class="timestamp">56:26</span></h2>
+
+<p>핵심 통찰: NLL을 최소화하는 건 곧 <strong>likelihood를 최대화(MLE)</strong>하는 것인데, 그게 우리의 진짜 목표는 아니다. 진짜 목표는 <strong>posterior를 최대화(MAP)</strong>하는 것. 무수히 많은 최적해는 모두 likelihood만 최대화할 뿐이다. 한편 normal equation <code>XᵀXw = Xᵀy</code>는 (선형 회귀에서) <strong>항상 해를 가진다</strong> — 해가 없는 경우는 없고, 유일하거나 무수히 많거나 둘 중 하나다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 20: MLE(likelihood) vs MAP(posterior) — 우리의 진짜 목표</div>
+  <svg viewBox="0 0 760 250">
+    <rect x="40" y="50" width="320" height="160" rx="10" fill="#fdeee6" stroke="#e67e22" stroke-width="2"/>
+    <text x="200" y="80" text-anchor="middle" font-size="13" fill="#d35400" font-weight="bold">MLE — 우리가 한 것</text>
+    <text x="200" y="108" text-anchor="middle" font-size="12" fill="#2c3e50">min NLL = max likelihood</text>
+    <text x="200" y="134" text-anchor="middle" font-size="12" fill="#2c3e50">데이터에만 의존</text>
+    <text x="200" y="162" text-anchor="middle" font-size="12" fill="#c0392b">→ 해가 무수히 많을 수 있음</text>
+    <text x="200" y="188" text-anchor="middle" font-size="11" fill="#7f8c8d">"우리의 목표가 아님"</text>
+    <text x="390" y="135" text-anchor="middle" font-size="22" fill="#7f8c8d">vs</text>
+    <rect x="420" y="50" width="320" height="160" rx="10" fill="#e8f6f0" stroke="#16a085" stroke-width="2"/>
+    <text x="580" y="80" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">MAP — 진짜 목표</text>
+    <text x="580" y="108" text-anchor="middle" font-size="12" fill="#2c3e50">max posterior</text>
+    <text x="580" y="134" text-anchor="middle" font-size="12" fill="#2c3e50">likelihood × prior</text>
+    <text x="580" y="162" text-anchor="middle" font-size="12" fill="#16a085">→ prior가 해를 하나로</text>
+    <text x="580" y="188" text-anchor="middle" font-size="11" fill="#7f8c8d">다음 절: regularization</text>
+  </svg>
+  <div class="figure-caption">손실 최소화는 MLE다. 무수한 해 중 "하나"를 고르려면 prior가 필요하다 — MAP로 가는 길이 regularization.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[56:26]</span>
+  <div class="english">"So minimizing the negative log likelihood is the same as maximizing the likelihood. So what it is, is maximum likelihood — which is not our goal. What is our goal? Our goal is maximizing the posterior, actually. So maximizing the likelihood is not our goal. So all these points, they maximize the likelihood, but we want to find the points that maximize the posterior."</div>
+  <div class="korean">"negative log likelihood를 최소화하는 건 likelihood를 최대화하는 거예요. 그러니 이건 maximum likelihood(MLE)인데 — 그게 우리 목표는 아니에요. 우리 목표는 뭐죠? 사실 posterior를 최대화하는 거예요. 그러니 likelihood 최대화는 우리 목표가 아니에요. 이 모든 점은 likelihood를 최대화하지만, 우리는 posterior를 최대화하는 점을 찾고 싶어요."</div>
+  <span class="interpret">💬 풀어쓰면: MSE 최소화 = MLE. 하지만 Bayesian 관점의 진짜 목표는 MAP(posterior 최대화). 무수한 해 중 하나를 고르는 기준이 곧 prior다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[57:08]</span>
+  <div class="english">"So this is called the normal equation. This one always has a solution. Sometimes there are infinitely many solutions, but there is no case [where it has no solution]. This equation has no 'no solution' case. So there are two cases. First, there is no solution — there is no such case for the linear regression problem. Okay, so this is our case. So it is either this equation has a unique solution, or it has infinitely many solutions. There are only two cases."</div>
+  <div class="korean">"이걸 normal equation이라고 해요. 이건 항상 해를 가져요. 때로는 해가 무수히 많지만, 해가 없는 경우는 없어요. 이 방정식에 '해 없음'은 없어요. 그래서 경우가 둘이에요. 첫째, 해가 없음 — 선형 회귀 문제에선 이런 경우가 없어요. 그러니 우리 경우는, 이 방정식이 유일한 해를 갖거나, 무수히 많은 해를 갖거나 둘 중 하나예요. 경우는 둘뿐이에요."</div>
+  <span class="interpret">💬 풀어쓰면: normal equation은 해가 없을 수 없다(선형 회귀에선). "유일" 아니면 "무한히 많음" — 딱 두 경우.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[57:59]</span>
+  <div class="english">"So let me skip why — this is why this normal equation always has a solution. You don't have to read this part."</div>
+  <div class="korean">"왜 그런지는 건너뛸게요 — 이게 normal equation이 항상 해를 갖는 이유예요. 이 부분은 안 읽어도 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: "항상 해가 있다"의 증명은 생략(시험 범위 밖). 결론만 기억하면 된다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[58:22]</span>
+  <div class="english">"Let's move to here. The normal equation looks like this. So we want to find w that satisfies this. There is always a solution. It is either unique or infinitely many."</div>
+  <div class="korean">"여기로 넘어가죠. normal equation은 이렇게 생겼어요. 이걸 만족하는 w를 찾고 싶어요. 해는 항상 있어요. 유일하거나, 무수히 많거나예요."</div>
+  <span class="interpret">💬 풀어쓰면: 다시 강조 — XᵀXw=Xᵀy는 늘 풀린다. 문제는 "무한히 많을 때 어느 걸 고르나" — 그 답이 regularization.</span>
+</div>
+
+<!-- ============ SECTION 20 ============ -->
+<h2 id="sec20">20. Regularization (Ridge) — Soft Prior 추가 <span class="timestamp">58:55</span></h2>
+
+<p>무수한 해 중 하나를 고르기 위해 손실에 항을 하나 더한다 — <code>‖Xw−y‖² + λ‖w‖²</code>. 첫 항(MSE)은 negative log likelihood, 둘째 항은 <strong>negative log prior</strong>다. 즉 우리의 prior는 <code>p(w) ∝ exp(−λ‖w‖²)</code> — w의 크기가 크면 prior가 낮고, w가 0(원점)에 가까우면 prior가 높다. "작은 w를 선호"하는 이 soft prior를 넣으면 목적은 MLE에서 MAP(posterior 최대화)로 바뀐다. 이게 <strong>ridge regression(정규화)</strong>.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 21: Ridge prior — p(w) ∝ exp(−λ‖w‖²), 작은 w를 선호</div>
+  <svg viewBox="0 0 760 270">
+    <line x1="60" y1="220" x2="700" y2="220" stroke="#2c3e50" stroke-width="1.2"/><text x="706" y="224" font-size="12" fill="#7f8c8d">w</text>
+    <line x1="380" y1="40" x2="380" y2="225" stroke="#2c3e50" stroke-width="1.2"/><text x="392" y="52" font-size="11" fill="#7f8c8d">p(w)</text>
+    <!-- bell curve centered at 0 -->
+    <path d="M 90 218 Q 250 215 320 130 Q 360 60 380 55 Q 400 60 440 130 Q 510 215 670 218" stroke="#16a085" stroke-width="2.5" fill="none"/>
+    <path d="M 90 218 Q 250 215 320 130 Q 360 60 380 55 Q 400 60 440 130 Q 510 215 670 218 L 670 220 L 90 220 Z" fill="rgba(22,160,133,0.12)"/>
+    <text x="380" y="248" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">w=0 (원점): prior 높음 ✓</text>
+    <text x="160" y="200" text-anchor="middle" font-size="11" fill="#c0392b">‖w‖ 큼: prior 낮음</text>
+    <text x="600" y="200" text-anchor="middle" font-size="11" fill="#c0392b">‖w‖ 큼: prior 낮음</text>
+  </svg>
+  <div class="figure-caption">prior가 0 근처에서 가장 높은 종 모양. <em>"파라미터는 되도록 작게"</em>라는 믿음을 손실의 λ‖w‖² 항으로 넣은 것.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[58:55]</span>
+  <div class="english">"...and it is maximum likelihood, because this term is MSE. Here we are going to talk about something called regularization. We have one more term here, as you can see — there's one more term here. So what is the meaning of this term? What's the meaning of this term? We have two terms. The first term is MSE, and what is the meaning of the second term?"</div>
+  <div class="korean">"…그리고 이건 maximum likelihood예요. 이 항이 MSE니까요. 여기서 regularization(정규화)이라는 걸 이야기할 거예요. 보다시피 항이 하나 더 있어요 — 여기 항이 하나 더요. 이 항의 의미가 뭘까요? 두 항이 있어요. 첫째 항은 MSE이고, 둘째 항의 의미는 뭘까요?"</div>
+  <span class="interpret">💬 풀어쓰면: 손실 = MSE + (새 항). 첫 항은 MLE(likelihood). 새 항의 정체가 무엇인지 묻는다 — 답은 prior.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[59:41]</span>
+  <div class="english">"We want to minimize this one — this is MSE. Then what is the meaning of this? Okay, so this is the same as the negative log likelihood. What is the meaning of...?"</div>
+  <div class="korean">"이걸 최소화하고 싶어요 — 이건 MSE예요. 그럼 이건 무슨 의미일까요? 이건 negative log likelihood와 같아요. 그럼 이건 무슨 의미일까요?"</div>
+  <span class="interpret">💬 풀어쓰면: MSE = NLL임을 재확인하고, 추가된 둘째 항의 의미로 다시 초점을 옮긴다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:00:05]</span>
+  <div class="english">"Again, this is negative log likelihood — we want to minimize this. Actually, our objective is now the negative log posterior. We want to maximize the posterior. So this term is negative... this term is negative posterior. Then what is the meaning of this term?"</div>
+  <div class="korean">"다시, 이건 negative log likelihood예요 — 이걸 최소화하고 싶어요. 사실 이제 우리 목적함수는 negative log posterior예요. posterior를 최대화하고 싶은 거죠. 그러니 이 항은 음의 posterior고요. 그럼 이 (둘째) 항의 의미는 뭘까요?"</div>
+  <span class="interpret">💬 풀어쓰면: 두 항의 합 = negative log posterior. 즉 이제 우리가 푸는 건 MAP. 둘째 항이 prior 역할을 한다는 결론으로 향한다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[01:00:43]</span>
+  <div class="english">"So this term is the negative of a prior, which means that our prior is exp(−this term). Actually it is proportional to this — which means that if our w has a large magnitude, then the prior is low. If our w is close to zero, the origin, then the prior is high. So this is our prior. So you may plug in some prior like this, then we do the maximum a posteriori. There is one good reason for doing this. If you add this term, then our equation becomes something like this."</div>
+  <div class="korean">"그래서 이 항은 prior의 음수예요. 즉 우리 prior는 exp(−이 항)이에요. 사실 이것에 비례하죠 — w의 크기(magnitude)가 크면 prior가 낮고, w가 0(원점)에 가까우면 prior가 높다는 뜻이에요. 이게 우리 prior예요. 이런 prior를 넣고 maximum a posteriori(MAP)를 하는 거죠. 이렇게 하는 데에는 좋은 이유가 하나 있어요. 이 항을 더하면 우리 방정식이 이렇게 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: λ‖w‖² 항 = −log prior. prior ∝ exp(−λ‖w‖²)는 "w는 작을수록 좋다"는 믿음. 이걸 넣으면 MAP가 되고, 보너스로 해가 유일해진다.</span>
+</div>
+
+<div class="formula-block">
+  L(w) = ‖Xw − y‖²  +  λ‖w‖² &nbsp;&nbsp;=&nbsp;&nbsp; (−log likelihood) + (−log prior)<br><br>
+  prior:  p(w) ∝ exp(−λ‖w‖²) &nbsp;→&nbsp; 작은 ‖w‖ 선호
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:01:46]</span>
+  <div class="english">"Then we take a derivative. Then this one becomes — the derivative of this is XᵀXw, the derivative of this one is −Xᵀy, and the derivative of this term is λw. So you have to add these three terms. Then (XᵀX + λI)w = Xᵀy. We want to solve this problem compared to the previous one. Let's compare the two terms here. This is called the normal equation. We want to find the w that satisfies this one."</div>
+  <div class="korean">"그리고 미분을 해요. 그러면 이건 — 이것의 미분은 XᵀXw, 이것의 미분은 −Xᵀy, 그리고 이 (정규화) 항의 미분은 λw예요. 이 세 항을 더해야 해요. 그러면 (XᵀX + λI)w = Xᵀy 예요. 이전 것과 비교해서 이 문제를 풀고 싶어요. 두 항을 비교해 봅시다. 이건 normal equation이라고 해요. 이걸 만족하는 w를 찾고 싶어요."</div>
+  <span class="interpret">💬 풀어쓰면: 정규화된 손실을 미분하면 <code>(XᵀX + λI)w = Xᵀy</code>. 원래 normal equation에 λI가 더해진 형태 — 이 λI가 결정적 차이를 만든다.</span>
+</div>
+
+<!-- ============ SECTION 21 ============ -->
+<h2 id="sec21">21. Ridge Normal Equation — Unique Solution <span class="timestamp">01:02:42</span></h2>
+
+<p>원래 <code>XᵀXw = Xᵀy</code>는 해가 무수히 많을 수 있었다. 그런데 정규화 항 덕분에 <code>(XᵀX + λI)w = Xᵀy</code>가 되면, <code>XᵀX + λI</code>가 항상 역행렬을 가져 <strong>해가 항상 유일</strong>하다: <code>w* = (XᵀX + λI)⁻¹Xᵀy</code>. 단 하나의 차이(λI 항)가 "무수히 많은 해" 문제를 "유일한 해"로 바꾼다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 22: Normal Equation vs Ridge — λI 한 항의 차이</div>
+  <svg viewBox="0 0 760 240">
+    <rect x="30" y="55" width="330" height="150" rx="10" fill="#fdeee6" stroke="#e67e22" stroke-width="2"/>
+    <text x="195" y="85" text-anchor="middle" font-size="13" fill="#d35400" font-weight="bold">기본 Normal Equation</text>
+    <text x="195" y="120" text-anchor="middle" font-size="15" fill="#2c3e50">XᵀX w = Xᵀy</text>
+    <text x="195" y="152" text-anchor="middle" font-size="12" fill="#7f8c8d">XᵀX 가 특이(singular)할 수 있음</text>
+    <text x="195" y="178" text-anchor="middle" font-size="12" fill="#c0392b">→ 유일 또는 ∞ 해</text>
+    <text x="395" y="135" text-anchor="middle" font-size="22" fill="#7f8c8d">→</text>
+    <rect x="425" y="55" width="310" height="150" rx="10" fill="#e8f6f0" stroke="#16a085" stroke-width="2"/>
+    <text x="580" y="85" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">Ridge (정규화)</text>
+    <text x="580" y="120" text-anchor="middle" font-size="15" fill="#2c3e50">(XᵀX + λI) w = Xᵀy</text>
+    <text x="580" y="152" text-anchor="middle" font-size="12" fill="#7f8c8d">XᵀX+λI 는 항상 역행렬 존재</text>
+    <text x="580" y="178" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">→ 항상 유일 해</text>
+  </svg>
+  <div class="figure-caption">유일한 차이는 <code>+ λI</code>. 이 한 항이 행렬을 항상 가역(invertible)으로 만들어 해를 하나로 확정한다.</div>
+</div>
+
+<div class="key">
+정규화 항 <code>λ‖w‖²</code> 하나가 두 가지를 동시에 해결한다 — ① 목표를 MLE에서 <strong>MAP</strong>로 바꾸고, ② <code>XᵀX + λI</code>를 항상 가역으로 만들어 <strong>해를 유일</strong>하게 한다.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[01:02:42]</span>
+  <div class="english">"As I said, this one always has a solution, either it is unique or infinitely many. It depends on the rank of this matrix. Anyway, it is infinitely many or unique. But if you want to solve this problem — this problem — there is only one difference between the two. There is a λ term here. Because of this term, you can easily solve this problem. This problem always has a unique solution. So the best w* is (XᵀX + λI)⁻¹ Xᵀy. This is the solution."</div>
+  <div class="korean">"말했듯이 이건 항상 해가 있어요, 유일하거나 무수히 많거나. 이 행렬의 rank에 따라 달라지죠. 어쨌든 무수히 많거나 유일해요. 그런데 이 문제(ridge)를 풀고 싶다면 — 두 식의 차이는 딱 하나예요. 여기 λ 항이 있다는 거죠. 이 항 덕분에 이 문제를 쉽게 풀 수 있어요. 이 문제는 항상 유일한 해를 가져요. 그래서 최선의 w*는 (XᵀX + λI)⁻¹ Xᵀy 예요. 이게 해예요."</div>
+  <span class="interpret">💬 풀어쓰면: 두 식의 차이는 λI 하나뿐. 그 한 항이 행렬을 가역으로 만들어 해가 유일해진다 — <code>w* = (XᵀX + λI)⁻¹Xᵀy</code>.</span>
+</div>
+
+<div class="formula-block">
+  w* = (XᵀX + λI)<sup>−1</sup> Xᵀy &nbsp;&nbsp;←&nbsp; ridge regression의 유일한 닫힌 해
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:03:34]</span>
+  <div class="english">"There is only one solution for this problem. So again..."</div>
+  <div class="korean">"이 문제엔 해가 딱 하나예요. 그러니 다시…"</div>
+  <span class="interpret">💬 풀어쓰면: ridge는 유일해. 이제 전체 그림을 한 번 더 정리하려 한다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[01:03:50]</span>
+  <div class="english">"These three are data — X and y, they are data. We are given this. And then this is the negative log likelihood. So we want to minimize this with respect to w, which is called the parameter. This represents the function — the linear function that maps x to xᵀw. So for a given linear function, there is a corresponding vector called the parameter, which is w. So we want to find the best w. However, the best w needs to satisfy the following equation: XᵀXw — the derivative of..."</div>
+  <div class="korean">"이 셋은 데이터예요 — X와 y, 데이터죠. 이건 주어진 거예요. 그리고 이건 negative log likelihood예요. 우리는 이걸 w(=parameter)에 대해 최소화하고 싶어요. 이 w가 함수를 나타내요 — x를 xᵀw로 보내는 선형 함수죠. 주어진 선형 함수마다 대응하는 벡터(parameter) w가 있어요. 그래서 최선의 w를 찾고 싶어요. 다만, 최선의 w는 다음 방정식을 만족해야 해요: XᵀXw — 이것의 미분이…"</div>
+  <span class="interpret">💬 풀어쓰면: 전체 구조 재정리 — (X,y)=데이터, w=parameter(=함수), NLL을 w로 최소화 → normal equation을 만족하는 w가 답.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:04:46]</span>
+  <div class="english">"...this one, XᵀXw − Xᵀy = 0. This is called the normal equation — the normal equation. But we know that this one always has a solution, unique or infinitely many. I just showed you the example that the solution has infinitely many possible solutions. But if you add one more term — the normal term here, the regularization term, which represents the negative log prior — then you can obtain a unique solution. This is the solution: the best parameter. But there is some problem..."</div>
+  <div class="korean">"…이것, XᵀXw − Xᵀy = 0. 이걸 normal equation이라고 해요. 그런데 이건 항상 해가 있죠, 유일하거나 무수히 많거나. 방금 예에서 해가 무수히 많을 수 있다는 걸 보여줬어요. 하지만 항을 하나 더 더하면 — 여기 정규화 항, 음의 log prior를 나타내는 항 — 유일한 해를 얻을 수 있어요. 이게 해예요: 최선의 parameter죠. 그런데 문제가 좀 있어요…"</div>
+  <span class="interpret">💬 풀어쓰면: 무한 해 → 정규화(음의 log prior) 추가 → 유일 해. ridge가 under-determined를 해결하는 메커니즘.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:05:45]</span>
+  <div class="english">"There are some more, but I'm not going to — don't worry about this."</div>
+  <div class="korean">"더 있긴 한데, 다루진 않을게요 — 이건 신경 안 써도 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 추가 세부사항은 시험·범위 밖이니 넘어간다. 핵심(ridge=유일해)만 가져가면 된다.</span>
+</div>
+
+<!-- ============ SECTION 22 ============ -->
+<h2 id="sec22">22. 정리 — Hard Prior + Soft Prior <span class="timestamp">01:05:58</span></h2>
+
+<p>오늘의 회귀 문제를 prior 관점에서 한 번에 정리한다. 타깃이 연속값이라 손실은 MSE. 거기에 두 가지 prior가 들어간다: ① <strong>hard prior</strong> = "선형 함수만 고려한다"(=linear regression 그 자체), ② <strong>soft prior</strong> = "w는 작을수록 좋다", <code>p(w) ∝ exp(−λ‖w‖²)</code>(=regularization). 이 둘을 합쳐 normal equation을 풀면 유일한 최적 가설 h*를 얻는다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 23: 회귀에 들어가는 두 종류의 Prior</div>
+  <svg viewBox="0 0 760 230">
+    <rect x="40" y="55" width="320" height="140" rx="10" fill="#fdeee6" stroke="#e67e22" stroke-width="2"/>
+    <text x="200" y="85" text-anchor="middle" font-size="13" fill="#d35400" font-weight="bold">① Hard Prior</text>
+    <text x="200" y="115" text-anchor="middle" font-size="12" fill="#2c3e50">"선형 함수만 고려한다"</text>
+    <text x="200" y="140" text-anchor="middle" font-size="12" fill="#2c3e50">f(x) = xᵀw 로 가설 제한</text>
+    <text x="200" y="168" text-anchor="middle" font-size="12" fill="#7f8c8d">= linear regression</text>
+    <rect x="420" y="55" width="320" height="140" rx="10" fill="#e8f6f0" stroke="#16a085" stroke-width="2"/>
+    <text x="580" y="85" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">② Soft Prior</text>
+    <text x="580" y="115" text-anchor="middle" font-size="12" fill="#2c3e50">"w는 작을수록 좋다"</text>
+    <text x="580" y="140" text-anchor="middle" font-size="12" fill="#2c3e50">p(w) ∝ exp(−λ‖w‖²)</text>
+    <text x="580" y="168" text-anchor="middle" font-size="12" fill="#7f8c8d">= regularization (ridge)</text>
+  </svg>
+  <div class="figure-caption">linear regression은 "선형"이라는 hard prior + "작은 w"라는 soft prior의 조합. 둘을 합쳐 normal equation으로 푼다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[01:05:58]</span>
+  <div class="english">"So let's go back to here again. So today we talked about the regression problem. The target type is continuous, so we use the MSE as a loss. Consider the prior — the hard prior. One of the hard priors is: we only consider the linear function. You can see here, this hard prior — the second one is the hard prior, this one. Yes, we only consider the linear function, which is called linear regression. Then one more thing — we can also include the soft prior."</div>
+  <div class="korean">"여기로 다시 돌아가죠. 오늘 우리는 회귀 문제를 다뤘어요. 타깃 타입이 연속(continuous)이라 손실로 MSE를 써요. prior를 생각해 봅시다 — hard prior요. hard prior 중 하나는: 우리가 선형 함수만 고려한다는 거예요. 여기 보면 이게 hard prior죠. 그래요, 선형 함수만 고려하는 게 바로 linear regression이에요. 그리고 하나 더 — soft prior도 넣을 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 연속 타깃 → MSE. "선형만 본다"는 강한 가정이 hard prior(=linear regression). 거기에 soft prior(정규화)를 추가로 얹는다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:07:06]</span>
+  <div class="english">"This kind of prior is proportional to the exponential of the norm of w squared. So we prefer some w — this is a soft prior. So we can compute the best h star using [the normal equation]."</div>
+  <div class="korean">"이런 종류의 prior는 exp(−‖w‖²)에 비례해요. 그래서 어떤 w를 선호하는 거죠 — 이게 soft prior예요. 그러면 최선의 h*를 (normal equation으로) 계산할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: soft prior ∝ exp(−‖w‖²)는 작은 w 선호. hard(선형) + soft(작은 w)를 합쳐 최적 가설 h*를 구한다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:07:48]</span>
+  <div class="english">"If you solve this so-called normal equation, you can compute the best w."</div>
+  <div class="korean">"이 normal equation을 풀면 최선의 w를 계산할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 결국 모든 게 normal equation 한 줄로 귀결 — 그걸 풀면 최적 파라미터가 나온다.</span>
+</div>
+
+<!-- ============ SECTION 23 ============ -->
+<h2 id="sec23">23. Linear Function의 한계 — XOR Problem <span class="timestamp">01:08:12</span></h2>
+
+<p>선형 함수 <code>f(x)=xᵀw</code>는 첫걸음으로 훌륭하지만 <strong>제한적(restricted)</strong>이다. 대표적 한계가 <strong>XOR 문제</strong> — 네 점 (0,0),(1,1)이 한 클래스(○), (0,1),(1,0)이 다른 클래스(✕)일 때, <strong>직선 하나로는 두 클래스를 절대 못 가른다</strong>. 이 한계가 비선형 방법으로 넘어가는 동기가 된다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 24: XOR — 직선 하나로 분리 불가능</div>
+  <svg viewBox="0 0 760 300">
+    <rect x="240" y="40" width="280" height="240" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="240" y1="280" x2="520" y2="280" stroke="#2c3e50" stroke-width="1.2"/>
+    <line x1="240" y1="40" x2="240" y2="280" stroke="#2c3e50" stroke-width="1.2"/>
+    <text x="232" y="295" font-size="11" fill="#7f8c8d">0</text>
+    <text x="512" y="295" font-size="11" fill="#7f8c8d">1 (x₁)</text>
+    <text x="222" y="50" font-size="11" fill="#7f8c8d">1 (x₂)</text>
+    <!-- points: (0,0)=circle, (1,1)=circle, (0,1)=X, (1,0)=X -->
+    <circle cx="270" cy="250" r="10" fill="none" stroke="#3498db" stroke-width="3"/><text x="270" y="272" text-anchor="middle" font-size="10" fill="#2980b9">(0,0)</text>
+    <circle cx="490" cy="70" r="10" fill="none" stroke="#3498db" stroke-width="3"/><text x="490" y="62" text-anchor="middle" font-size="10" fill="#2980b9">(1,1)</text>
+    <text x="270" y="76" text-anchor="middle" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="270" y="92" text-anchor="middle" font-size="10" fill="#c0392b">(0,1)</text>
+    <text x="490" y="256" text-anchor="middle" font-size="22" fill="#e74c3c" font-weight="bold">✕</text><text x="490" y="272" text-anchor="middle" font-size="10" fill="#c0392b">(1,0)</text>
+    <!-- attempted lines (fail) -->
+    <line x1="250" y1="160" x2="510" y2="160" stroke="#7f8c8d" stroke-dasharray="5,3"/>
+    <line x1="380" y1="50" x2="380" y2="270" stroke="#7f8c8d" stroke-dasharray="5,3"/>
+    <text x="610" y="150" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">어떤 직선도</text>
+    <text x="610" y="172" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">○와 ✕를 못 가름</text>
+    <text x="380" y="30" text-anchor="middle" font-size="12" fill="#2c3e50">○ = class A &nbsp;&nbsp; ✕ = class B</text>
+  </svg>
+  <div class="figure-caption">XOR: 같은 클래스 점들이 대각선으로 마주 본다. <em>직선(선형 분류기)으로는 절대 분리 불가</em> — 선형의 본질적 한계.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:08:12]</span>
+  <div class="english">"So we want to find the best function, but this is very complex. So we start with the linear function, but our function is xᵀw. This is our first step. Actually this is restricted. So for example, we want to classify the following things. Let's say we have two points here. This is called the exclusive-or problem: (0,0), (0,1)..."</div>
+  <div class="korean">"우리는 최선의 함수를 찾고 싶지만, 그건 아주 복잡해요. 그래서 선형 함수로 시작하는데, 우리 함수는 xᵀw예요. 이게 첫걸음이죠. 사실 이건 제한적이에요. 예를 들어 다음을 분류하고 싶다고 합시다. 여기 점들이 있어요. 이걸 exclusive-or(XOR) 문제라고 해요: (0,0), (0,1)…"</div>
+  <span class="interpret">💬 풀어쓰면: 선형 함수 xᵀw는 첫걸음이지만 제한적. 그 한계를 보여주는 고전 예제가 XOR.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[01:09:04]</span>
+  <div class="english">"So we want to classify these four points with a linear function. Can you do that? Can you classify these four points with a single line? So we want to separate the X's and the circles using a single line — which is impossible. You cannot draw a line that separates the X's and the circles in 2D. Because of this problem, we develop a new method: wᵀφ(x). Instead of considering just a normal x, we consider a non-linear..."</div>
+  <div class="korean">"이 네 점을 선형 함수로 분류하고 싶어요. 할 수 있을까요? 직선 하나로 이 네 점을 분류할 수 있나요? ✕와 ○를 직선 하나로 가르고 싶은데 — 불가능해요. 2D에서 ✕와 ○를 가르는 직선은 그릴 수 없어요. 이 문제 때문에 새로운 방법을 만들어요: wᵀφ(x). 그냥 일반 x를 쓰는 대신, 비선형(non-linear)…을 생각해요."</div>
+  <span class="interpret">💬 풀어쓰면: 직선으로 XOR 분리는 불가능. 해법 = 입력을 비선형 변환 φ(x)한 뒤 선형 모델을 적용 → wᵀφ(x).</span>
+</div>
+
+<!-- ============ SECTION 24 ============ -->
+<h2 id="sec24">24. Non-linear Basis Function φ(x) <span class="timestamp">01:10:00</span></h2>
+
+<p>해결책: 입력 <code>(x₁, x₂)</code>를 비선형 <strong>basis function φ</strong>로 더 높은 차원으로 보낸다 — 예: <code>φ(x) = (x₁², x₂², x₁x₂, x₁, x₂)</code>. 이 변환된 공간에서 선형 모델 <code>wᵀφ(x)</code>를 쓰면 원래 공간에서는 <strong>타원(ellipse)</strong> 같은 곡선 경계를 그릴 수 있어 XOR도 분리된다. 이게 <strong>두 번째 단계</strong>. 다만 φ를 사람이 직접 정해야 하는 부담이 있어, <strong>세 번째 단계</strong>에서는 φ마저 또 다른 파라미터 w′로 학습한다 — 즉 <code>wᵀφ_{w′}(x)</code>. 놀랍게도 이 형태(=2층 신경망)는 임의의 함수를 근사할 수 있다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 25: φ(x)로 비선형 변환 → 타원 경계로 분리</div>
+  <svg viewBox="0 0 760 280">
+    <text x="180" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">원래 공간 (x₁, x₂)</text>
+    <rect x="60" y="45" width="240" height="210" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <circle cx="100" cy="215" r="9" fill="none" stroke="#3498db" stroke-width="3"/>
+    <circle cx="260" cy="80" r="9" fill="none" stroke="#3498db" stroke-width="3"/>
+    <text x="100" y="85" text-anchor="middle" font-size="18" fill="#e74c3c" font-weight="bold">✕</text>
+    <text x="260" y="225" text-anchor="middle" font-size="18" fill="#e74c3c" font-weight="bold">✕</text>
+    <ellipse cx="180" cy="150" rx="95" ry="55" fill="none" stroke="#16a085" stroke-width="2.5" transform="rotate(-40 180 150)"/>
+    <text x="180" y="270" text-anchor="middle" font-size="11" fill="#16a085">타원으로 ✕와 ○ 분리 가능</text>
+    <text x="350" y="150" text-anchor="middle" font-size="12" fill="#7f8c8d">φ(x)</text>
+    <text x="350" y="170" text-anchor="middle" font-size="20" fill="#7f8c8d">→</text>
+    <text x="580" y="30" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">변환 공간 (고차원)</text>
+    <rect x="440" y="45" width="280" height="210" fill="#eef5fb" stroke="#3498db"/>
+    <text x="580" y="110" text-anchor="middle" font-size="13" fill="#2c3e50">φ(x)=(x₁², x₂², x₁x₂, x₁, x₂)</text>
+    <line x1="470" y1="200" x2="690" y2="120" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="6,3"/>
+    <text x="580" y="230" text-anchor="middle" font-size="12" fill="#c0392b">여기선 직선(선형)으로 분리 ✓</text>
+  </svg>
+  <div class="figure-caption">비선형 basis φ로 차원을 올리면, 변환 공간의 직선이 원래 공간에서는 <em>곡선(타원) 경계</em>가 되어 XOR을 푼다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:10:00]</span>
+  <div class="english">"...a non-linear function here. For example, let's say x₁ and x₂. We have a vector x₁ and x₂. Instead of this, we use x₁², x₂², x₁x₂, x₁, x₂."</div>
+  <div class="korean">"…여기 비선형 함수예요. 예를 들어 x₁, x₂가 있다고 합시다. 벡터 (x₁, x₂)가 있죠. 이것 대신 x₁², x₂², x₁x₂, x₁, x₂ 를 써요."</div>
+  <span class="interpret">💬 풀어쓰면: 입력을 제곱·교차항까지 포함해 확장 — φ(x)=(x₁², x₂², x₁x₂, x₁, x₂). 차원을 늘려 표현력을 키운다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:10:21]</span>
+  <div class="english">"We map this (x₁, x₂) into some non-linear function using this non-linear [basis] function. After that, we use the linear function, and we can represent an ellipse. So for example, you can represent something like this, so that we can separate the circles and the X's. So this is the second step. And then, because the problem of this non-linear parameterization is that we have to specify this φ(x) — we have to pick the so-called basis function. So our next step is..."</div>
+  <div class="korean">"이 (x₁, x₂)를 비선형 basis 함수로 어떤 비선형 공간에 매핑해요. 그다음 선형 함수를 쓰면 타원(ellipse)을 표현할 수 있어요. 예를 들어 이런 걸 표현해서 ○와 ✕를 분리할 수 있죠. 이게 두 번째 단계예요. 그런데 이 비선형 parameterization의 문제는 φ(x)를 우리가 직접 지정해야 한다는 거예요 — basis 함수를 골라야 하죠. 그래서 다음 단계는…"</div>
+  <span class="interpret">💬 풀어쓰면: φ로 매핑 후 선형 모델 → 타원 경계로 XOR 해결(2단계). 단, φ를 사람이 골라야 하는 게 약점 → 3단계로.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[01:11:08]</span>
+  <div class="english">"wᵀφ_{w′}(x). Okay, so instead of a human-specified non-linear basis, we also parameterize this φ with another parameter w′. This is our third step. But surprisingly, after this, this function can approximate any function. Actually, intelligence can be represented by this function. So our first step was the linear function, which is very restricted, but we can generalize this with the non-linear..."</div>
+  <div class="korean">"wᵀφ_{w′}(x)예요. 사람이 지정한 비선형 basis 대신, 이 φ도 또 다른 파라미터 w′로 매개변수화해요. 이게 세 번째 단계예요. 그런데 놀랍게도, 이렇게 하면 이 함수는 어떤 함수든 근사할 수 있어요. 사실 지능도 이 함수로 표현될 수 있어요. 첫 단계는 아주 제한적인 선형 함수였지만, 비선형으로 일반화할 수 있는 거죠…"</div>
+  <span class="interpret">💬 풀어쓰면: φ까지 학습(w′) = 3단계 = 2층 신경망. 이 형태는 임의의 함수(지능 포함)를 근사 — universal approximation.</span>
+</div>
+
+<div class="formula-block">
+  ① f(x) = xᵀw &nbsp;→&nbsp; ② f(x) = wᵀφ(x) &nbsp;→&nbsp; ③ f(x) = wᵀφ<sub>w′</sub>(x) &nbsp;(= 2-layer NN)
+</div>
+
+<!-- ============ SECTION 25 ============ -->
+<h2 id="sec25">25. 3단계 — Linear → Basis → Two-layer NN (Universal Approximation) <span class="timestamp">01:11:57</span></h2>
+
+<p>세 단계로 가설 공간(hypothesis space)이 점점 커진다: ① 선형(가장 작음) → ② 고정 basis φ → ③ 학습되는 basis(=2층 신경망, 가장 큼). 선형은 XOR도 못 풀 만큼 작지만, 3단계의 <strong>two-layer neural network는 어떤 함수든 근사</strong>할 수 있다(universal approximation). 다만 현실에선 2층만 쓰지 않고 <strong>아주 큰(deep/large) 모델</strong>로 지능을 근사한다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 26: 3단계로 커지는 가설 공간</div>
+  <svg viewBox="0 0 760 280">
+    <defs>
+      <marker id="arr3s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+    </defs>
+    <circle cx="140" cy="140" r="40" fill="#fdeee6" stroke="#e67e22" stroke-width="2"/>
+    <text x="140" y="135" text-anchor="middle" font-size="12" fill="#d35400" font-weight="bold">① Linear</text>
+    <text x="140" y="153" text-anchor="middle" font-size="10" fill="#7f8c8d">xᵀw</text>
+    <text x="140" y="205" text-anchor="middle" font-size="11" fill="#2c3e50">가장 작음</text>
+    <text x="140" y="222" text-anchor="middle" font-size="10" fill="#c0392b">XOR 못 풂</text>
+    <line x1="185" y1="140" x2="215" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr3s)"/>
+    <circle cx="290" cy="140" r="60" fill="#fef9e7" stroke="#f1c40f" stroke-width="2"/>
+    <text x="290" y="135" text-anchor="middle" font-size="12" fill="#7f6000" font-weight="bold">② Fixed basis</text>
+    <text x="290" y="153" text-anchor="middle" font-size="10" fill="#7f8c8d">wᵀφ(x)</text>
+    <text x="290" y="218" text-anchor="middle" font-size="10" fill="#2c3e50">φ를 사람이 지정</text>
+    <line x1="355" y1="140" x2="385" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr3s)"/>
+    <circle cx="500" cy="140" r="95" fill="#e8f6f0" stroke="#16a085" stroke-width="2.5"/>
+    <text x="500" y="130" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">③ Learned basis</text>
+    <text x="500" y="150" text-anchor="middle" font-size="11" fill="#7f8c8d">wᵀφ_{w′}(x) = 2-layer NN</text>
+    <text x="500" y="172" text-anchor="middle" font-size="11" fill="#2c3e50">어떤 함수든 근사 (universal)</text>
+    <text x="660" y="135" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">가설 공간</text>
+    <text x="660" y="155" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">점점 커짐 →</text>
+  </svg>
+  <div class="figure-caption">선형(작음) → 고정 basis → 학습 basis(2층 NN, 가장 큼). 마지막 단계가 <em>universal approximator</em> — 지능까지 근사.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:11:57]</span>
+  <div class="english">"...basis function. Because this one is restricted, it cannot solve this XOR problem. So we relax this — we can relax this — and then we further relax this to this. Then our hypothesis space — the restricted hypothesis space, H number three — is very [large]. We all know that for the linear function, the hypothesis space is very small. But the third one — we can approximate any function using this so-called two-layer [neural network]."</div>
+  <div class="korean">"…basis 함수요. 이건(선형) 제한적이라 XOR 문제를 못 풀어요. 그래서 이걸 완화(relax)하고 — 완화할 수 있죠 — 거기서 한 번 더 완화해 이것(3단계)으로 가요. 그러면 우리 가설 공간 — H 세 번째 — 가 아주 커져요. 선형 함수의 가설 공간은 아주 작다는 걸 다들 알죠. 그런데 세 번째는 — 이른바 two-layer (neural network)로 어떤 함수든 근사할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 단계를 거칠수록 가설 공간↑. 선형은 작아서 XOR도 못 풀지만, 2층 NN(3단계)은 임의 함수 근사 가능.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[01:12:45]</span>
+  <div class="english">"So what I want to say is: a two-layer neural network can represent any function, including intelligence. However, we know that we don't use [just a small] network — we use many, large models to approximate intelligence. So what is the meaning of the large hypothesis space and the small hypothesis space? Which one has the strong prior? Which one has a strong prior? Comparing these two — the orange one — we put a strong prior here; we think that the function should be linear."</div>
+  <div class="korean">"제가 하고 싶은 말은: two-layer neural network는 지능을 포함한 어떤 함수든 표현할 수 있다는 거예요. 하지만 우리는 (작은) 네트워크만 쓰지 않고, 아주 큰 모델들을 써서 지능을 근사한다는 걸 알죠. 그럼 큰 가설 공간과 작은 가설 공간의 의미는 뭘까요? 어느 쪽이 strong prior일까요? 이 둘을 비교하면 — 주황색(선형) 쪽 — 여기에 강한 prior를 둔 거예요. 함수가 선형이어야 한다고 믿는 거죠."</div>
+  <span class="interpret">💬 풀어쓰면: 2층 NN = universal approximator(이론), 실제론 거대 모델 사용. 그리고 "가설 공간 크기 = prior 세기"라는 관점 제시 — 작은 공간(선형)일수록 강한 prior.</span>
+</div>
+
+<!-- ============ SECTION 26 ============ -->
+<h2 id="sec26">26. Strong Prior vs Weak Prior — 데이터 양에 따라 <span class="timestamp">01:13:40</span></h2>
+
+<p>가설 공간이 <strong>작다 = strong prior</strong>(예: "선형이어야 한다"는 강한 믿음), <strong>크다 = weak prior</strong>(거의 가정 없음, 예: 거대 신경망). 어느 쪽이 유리한가는 <strong>데이터 양</strong>이 결정한다: <strong>데이터가 적으면 strong prior</strong>(선형 같은 강한 가정)가 유리하고, <strong>데이터가 많으면 weak prior</strong>(큰 모델)가 유리하다. 그래서 모든 것의 첫걸음인 선형 함수가 그토록 중요하다 — 단 세 단계면 임의의 함수에 도달한다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 27: Strong Prior vs Weak Prior — 데이터 양과의 궁합</div>
+  <svg viewBox="0 0 760 240">
+    <rect x="40" y="50" width="320" height="150" rx="10" fill="#fdeee6" stroke="#e67e22" stroke-width="2"/>
+    <text x="200" y="80" text-anchor="middle" font-size="13" fill="#d35400" font-weight="bold">Strong Prior (작은 가설공간)</text>
+    <text x="200" y="108" text-anchor="middle" font-size="12" fill="#2c3e50">예: 선형 함수 가정</text>
+    <text x="200" y="134" text-anchor="middle" font-size="12" fill="#2c3e50">가정이 강함 / 유연성 낮음</text>
+    <text x="200" y="166" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">✓ 데이터 적을 때 유리</text>
+    <rect x="420" y="50" width="320" height="150" rx="10" fill="#e8f6f0" stroke="#16a085" stroke-width="2"/>
+    <text x="580" y="80" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">Weak Prior (큰 가설공간)</text>
+    <text x="580" y="108" text-anchor="middle" font-size="12" fill="#2c3e50">예: 거대 신경망</text>
+    <text x="580" y="134" text-anchor="middle" font-size="12" fill="#2c3e50">가정 거의 없음 / 유연성 높음</text>
+    <text x="580" y="166" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">✓ 데이터 많을 때 유리</text>
+  </svg>
+  <div class="figure-caption">데이터가 적으면 강한 가정(strong prior)이 과적합을 막아 유리하고, 데이터가 많으면 약한 가정(weak prior=큰 모델)이 더 잘 맞는다.</div>
+</div>
+
+<div class="key">
+<strong>모델 크기는 데이터 양에 맞춰 고른다</strong> — 데이터가 적으면 강한 가정(선형)으로 과적합을 막고, 데이터가 많으면 약한 가정(큰 모델)으로 표현력을 살린다.
+</div>
+
+<table>
+  <tr><th>구분</th><th>Strong Prior</th><th>Weak Prior</th></tr>
+  <tr><td><strong>가설 공간</strong></td><td>작음 (선형 등)</td><td>큼 (2층/거대 NN)</td></tr>
+  <tr><td><strong>가정의 세기</strong></td><td>강함 ("선형이어야")</td><td>약함 (거의 없음)</td></tr>
+  <tr><td><strong>유리한 상황</strong></td><td>데이터 적을 때</td><td>데이터 많을 때</td></tr>
+  <tr><td><strong>대표 예</strong></td><td>linear regression</td><td>deep learning / LLM</td></tr>
+</table>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[01:13:40]</span>
+  <div class="english">"...and here the later one is a very weak prior — almost there is no prior. So what is the advantage of using a weak prior and a strong prior? Small number of data — it is good to use a strong prior. If you have a large number of data, it is good to use a weak prior."</div>
+  <div class="korean">"…그리고 여기 뒤쪽(큰 모델)은 아주 weak prior예요 — 거의 prior가 없죠. 그럼 weak prior와 strong prior를 쓰는 장점이 뭘까요? 데이터가 적으면 — strong prior를 쓰는 게 좋아요. 데이터가 많으면 weak prior를 쓰는 게 좋고요."</div>
+  <span class="interpret">💬 풀어쓰면: 데이터 적음 → 강한 가정(선형)으로 보완. 데이터 많음 → 약한 가정(큰 모델)이 더 자유롭게 학습. 이게 모델 선택의 핵심 직관.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[01:14:18]</span>
+  <div class="english">"So this is the reason why we start from the linear function. The linear function is the first step. Actually we only have three steps, and that's it: first step, second step, third step — and then we can approximate any function. So this first step is very important. That's it for today. Tomorrow we are going to talk about logistic regression, which is not a regression."</div>
+  <div class="korean">"그래서 우리가 선형 함수에서 시작하는 거예요. 선형 함수가 첫걸음이에요. 사실 단계는 셋뿐이에요: 첫 단계, 둘째 단계, 셋째 단계 — 그러면 어떤 함수든 근사할 수 있어요. 그러니 이 첫 단계가 아주 중요해요. 오늘은 여기까지예요. 내일은 logistic regression을 다룰 텐데, 그건 회귀가 아니에요."</div>
+  <span class="interpret">💬 풀어쓰면: 선형(1단계)이 모든 것의 출발이라 중요. 단 3단계면 임의 함수에 도달. 다음 시간 예고 — logistic regression(이름과 달리 분류).</span>
+</div>
+
+<div class="quote">
+다음 강의 예고: <strong>Logistic Regression</strong> — 이름엔 "regression"이 있지만 실제로는 <strong>분류(classification)</strong>다. (§10에서 미리 짚은 내용의 본편.)
+</div>
+
+
+
+<h2 id="summary">📝 최종 요약 — Linear Regression 한 장 정리 <span class="timestamp">1:14:18</span></h2>
+<p>오늘 강의는 "지능은 함수다 → 모든 함수의 첫걸음은 선형 근사다 → 그 가장 단순한 형태가 linear regression이다 → 그리고 단 3단계면 임의의 함수까지 일반화된다"는 하나의 큰 흐름이었다. 아래 한 장으로 전체를 정리한다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 28: 오늘 강의 전체 흐름 한 장 정리</div>
+  <svg viewBox="0 0 820 460">
+    <defs>
+      <marker id="arrSum" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/></marker>
+    </defs>
+    <rect x="40" y="20" width="740" height="50" rx="8" fill="#3498db"/>
+    <text x="410" y="42" text-anchor="middle" fill="white" font-weight="bold" font-size="14">① 지능 = 함수 (input → output) · 모든 함수의 첫걸음 = 선형 근사 (Newton's method √7)</text>
+    <text x="410" y="60" text-anchor="middle" fill="#eaf2f8" font-size="11">calculus(미분) & linear algebra(행렬=선형변환)이 그 두 기둥</text>
+    <line x1="410" y1="72" x2="410" y2="92" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+    <rect x="40" y="95" width="740" height="50" rx="8" fill="#9b59b6"/>
+    <text x="410" y="117" text-anchor="middle" fill="white" font-weight="bold" font-size="14">② 함수를 직접 못 찾는다 → 함수 = 벡터(parameter)로 환원 (parameterized function)</text>
+    <text x="410" y="135" text-anchor="middle" fill="#f4ecf7" font-size="11">직선 y=ax+b ↔ 점 (a,b) · 모델 f_w(x) = xᵀw (bias는 더미 1로 흡수)</text>
+    <line x1="410" y1="147" x2="410" y2="167" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+    <rect x="40" y="170" width="740" height="60" rx="8" fill="#16a085"/>
+    <text x="410" y="195" text-anchor="middle" fill="white" font-weight="bold" font-size="14">③ Linear Regression = MSE 최소화 → Normal Equation: XᵀX w = Xᵀy</text>
+    <text x="410" y="216" text-anchor="middle" fill="#d1f2eb" font-size="11">손실 ‖Xw−y‖² 를 w로 미분=0 · 항상 해 존재 (유일 또는 무한히 많음)</text>
+    <line x1="410" y1="232" x2="410" y2="252" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+    <rect x="40" y="255" width="360" height="75" rx="8" fill="#e67e22"/>
+    <text x="220" y="280" text-anchor="middle" fill="white" font-weight="bold" font-size="13">④ Under-determined (n &lt; p)</text>
+    <text x="220" y="300" text-anchor="middle" fill="#fdebd0" font-size="11">해 무한대 = 현재 AI(LLM) 상황</text>
+    <text x="220" y="318" text-anchor="middle" fill="#fdebd0" font-size="11">MLE만으론 하나를 못 고름</text>
+    <rect x="420" y="255" width="360" height="75" rx="8" fill="#c0392b"/>
+    <text x="600" y="280" text-anchor="middle" fill="white" font-weight="bold" font-size="13">⑤ Ridge (Regularization)</text>
+    <text x="600" y="300" text-anchor="middle" fill="#fadbd8" font-size="11">+λ‖w‖² = soft prior → MAP</text>
+    <text x="600" y="318" text-anchor="middle" fill="#fadbd8" font-size="11">(XᵀX+λI)w=Xᵀy → 유일 해</text>
+    <line x1="410" y1="332" x2="410" y2="352" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+    <rect x="40" y="355" width="740" height="85" rx="8" fill="#2c3e50"/>
+    <text x="410" y="380" text-anchor="middle" fill="white" font-weight="bold" font-size="14">⑥ 일반화 3단계: ① xᵀw → ② wᵀφ(x) → ③ wᵀφ_{w′}(x) = 2-layer NN</text>
+    <text x="410" y="402" text-anchor="middle" fill="#bdc3c7" font-size="11">선형은 XOR도 못 풂 → 비선형 basis(타원) → basis까지 학습 = 임의 함수 근사(universal)</text>
+    <text x="410" y="424" text-anchor="middle" fill="#f1c40f" font-size="11">가설공간 작음=strong prior(데이터 적을 때) · 큼=weak prior(데이터 많을 때)</text>
+  </svg>
+  <div class="figure-caption">지능=함수에서 출발해 linear regression(MSE·normal equation·ridge)을 지나, 단 3단계로 임의의 함수(2층 NN)에 도달하는 오늘 강의의 전체 지도.</div>
+</div>
+
+<div class="summary-box">
+  <h3>🎯 Linear Regression 핵심 정리</h3>
+
+  <h4>1. 왜 선형부터 배우나</h4>
+  <ul>
+    <li><strong>지능 = 함수</strong> (입력→출력). 모든 함수는 복잡하고, 그 <strong>첫걸음은 항상 선형 근사</strong>다 (Newton's method √7 예시).</li>
+    <li>선형 근사를 다루는 두 과목 = <strong>calculus(미분)</strong> + <strong>linear algebra(행렬=선형변환)</strong>. 함수의 미분은 곧 행렬.</li>
+  </ul>
+
+  <h4>2. 함수를 벡터로 — Parameterized Function</h4>
+  <ul>
+    <li>최선의 함수를 직접 찾기 어렵다 → 함수마다 <strong>parameter 벡터 w</strong>를 대응(직선 y=ax+b ↔ 점 (a,b)).</li>
+    <li>모델 <code>f_w(x) = xᵀw</code>. bias b는 입력에 더미 1을 붙여 흡수.</li>
+  </ul>
+
+  <h4>3. Linear Regression의 풀이</h4>
+  <ul>
+    <li>데이터 생성 모델 <code>y = Xθ + ε</code>. 손실 = MSE = <code>‖Xw − y‖²</code>.</li>
+    <li>미분=0 → <strong>Normal Equation <code>XᵀXw = Xᵀy</code></strong>. 선형 회귀에선 항상 해가 있다(유일 또는 무한히 많음).</li>
+  </ul>
+
+  <h4>4. Under-determined & Regularization</h4>
+  <ul>
+    <li>데이터&lt;파라미터(n&lt;p)면 최적해 무한대 — <strong>현대 AI(LLM)와 같은 상황</strong>. MSE 최소화(MLE)만으론 하나를 못 고른다.</li>
+    <li>진짜 목표는 <strong>MAP(posterior 최대화)</strong>. soft prior <code>p(w)∝exp(−λ‖w‖²)</code>를 더하면 <strong>Ridge</strong>: <code>(XᵀX+λI)w = Xᵀy</code> → 항상 <strong>유일 해</strong> <code>w*=(XᵀX+λI)⁻¹Xᵀy</code>.</li>
+  </ul>
+
+  <h4>5. Prior 관점 + 일반화 3단계</h4>
+  <ul>
+    <li>linear regression = <strong>hard prior</strong>("선형만") + <strong>soft prior</strong>("작은 w").</li>
+    <li>선형은 <strong>XOR도 못 푼다</strong> → 비선형 basis φ(x)(타원 경계) → basis까지 학습 = <strong>2-layer NN(universal approximator)</strong>.</li>
+    <li>가설공간 작음=<strong>strong prior</strong>(데이터 적을 때 유리) · 큼=<strong>weak prior</strong>(데이터 많을 때 유리).</li>
+  </ul>
+
+  <h4>6. 다음 강의</h4>
+  <ul>
+    <li><strong>Logistic Regression</strong> — 이름과 달리 회귀가 아니라 <strong>분류(classification)</strong>.</li>
+  </ul>
+</div>
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+  <p>📚 강의 정리: 5_19 확률통계론 (확률통계론) | 강의자: 이성윤 교수님 | 강의일: 2026.05.19 (화)</p>
+  <p>📜 자료 출처: 강의 녹음 transcript — 교수님 전 발화 블록(89개)을 한 마디도 빼지 않고 인용 박스로 수록.</p>
+  <p>💡 이 노트는 녹취의 완전 수록 + 해설. 발화 블록 89개 ↔ 인용 박스 89개(누락 0 검증) + 인라인 SVG 도식 28개 포함.</p>
+</footer>
+
+</body>
+</html>

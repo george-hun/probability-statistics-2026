@@ -1,0 +1,570 @@
+
+참석자 1 02:20
+Today we are going to talk about multi-variate distribution especially a multi normal distribution.
+So multiple distribution means that you got we consider multivariate random variable multivariate random variable which means that our random variable x was a function from sample space to we align this is, this is random variable.
+Now we are calling it UN variable and let's say our x is now
+
+참석자 1 03:26
+vector over a functions.
+This is a function from s to rn.
+This is a multi-bit
+
+참석자 1 03:52
+e x1 XI they are a unit varied radom value in this x
+
+참석자 1 04:12
+expected value of x okay here SM in the multi-variate random variable.
+So each element in the vector is a random variable
+
+참석자 1 04:42
+so it takes outcomes as an input and then the output is a n-dimensional vector.
+This is multivariate variable and we define the expected value for this vector.
+
+참석자 1 05:18
+So we take the expectation for each element.
+This is the expectation of this vector.
+O is a function from s to you may consider similar thing.
+Let's say our x is also something random function.
+Let's say our c domain is n by n matrix so this is matrix it looks like x1 x, x1 x n1 x n2 and so on.
+So each element is random variable the unit variable random variable.
+In this case the expected value is similarly defined x1, x12, x1 n.
+
+참석자 1 06:49
+So this is in the r this is in the r n by n.
+This is called a multi-bri random variable.
+This is called A and matrix this is also called endom vector.
+
+참석자 1 07:25
+We define the expected value, expected value for the random vector and we want to consider something like a variance of this vector.
+What is the variance of the random vector covariance matrix or also called variance covariance so our random vector x is n-dimensional vector, t-dimensional vector and our covariance or variance covariance matrix contains values like this.
+So all the values are variance or some covariance.
+Dibonal terms are variance and O diabonal terms are covariance
+
+참석자 1 08:24
+before that What is this covariance?
+Do you remember what covariance is?
+Patrick Do you remember what covariance is?
+
+참석자 1 08:42
+So here x1, x2 they are random variables they are unri random variables.
+We define the covariance for these two random variables.
+Do you remember how we defined it?
+Let's go back to the slide where we define the covariance here we define the covariance for the two random variables here.
+So we got x and y. The covariance is defined this way we multiply the difference between difference
+
+참석자 1 09:28
+from the expected value for the x and difference from the expectation for the yay.
+And then we multiply these two and then take expectation over x and y Okay we this in the integration notation so expectation over x and y and then we use the joint distribution.
+We write down the x minus x times y this small y minus ey Okay
+
+참석자 1 10:13
+so if you plug in the same random vector, I mean random value over here this is expected value of x minus x squared.
+So this is just a variance of x this is just a variance of x and we talked about the uncorelatedness.
+These two are x and y are called to be uncorrelated if the covariance of these two is zero.
+In other words, let me revisit this covariance of x and y is by definition
+
+참석자 1 11:03
+we take an expectation over two random variables x and y.
+So this should be averaged over the joint distribution and we multiply two values x minus ex, y minus y.
+Okay so this is the expected value for XY minus y times ex minus x times ey.
+
+참석자 1 11:44
+The first time is going to be this and the second time this e of x is a constant.
+So this is e of x. We only have to integrate this over this y minus similarly XY.
+This is just a constant x times by we can cancel out this two.
+So this is XY minus x times y.
+So we said x and y are correlated if and only if so this is the same exy is the same as ex times ey by definition this is the covariance of x, y is 0..
+And we talk about one more thing.
+x and y are independent.
+
+참석자 1 13:01
+So do you remember which one implies the other?
+Independence implies correlation, unrelated, unrelated or uncorelatedness implies independence.
+
+참석자 1 13:24
+So independence implies some correlativeness.
+So because if you think of this term, okay think of this term this is x, y times joint decision.
+If we assume the independence, then this can be written as XXX t1, t1.
+So this is x okay so we can prove that independence implies the uncorelatedness.
+So we just revisit this concept.
+So this is the definition of the covariance between two random variables.
+
+참석자 1 14:22
+Now we are going to talk about covariance matrix, covariance matrix.
+So covariance was the real value.
+Covariance was the real value car matrix is a matrix it's a matrix it contains many values here.
+Variance and diagonal terms are variance op diagonal terms are covariance for the two random variables.
+So you can think of it in this way.
+So covariance x is a matrix covariance We consider j element ij element is covariance of XI xjay.
+
+참석자 1 15:16
+If i and j is same then this is just a covariance of XI, XI which is just a variance of XI.
+So this is why we got variance in the diagonal elements.
+Okay and the off diagonal terms are this covariance of XI xj.
+We define the covariance of ndom vector x as follows as you can see here What is this?
+What is this? Is it a vector or a scar?
+This value so let's say our x is a vector then is it a vector or current
+
+참석자 1 16:16
+dimensional vector? That's this.
+So this is a vector this is a vector so x is a random vector ex is a vector.
+So this is a vector actually this is by one vectors vector n by one vex same how about this vector transpose this is 1 by n matrix, 1 by n matrix.
+So if we multiply these, we can obtain n by n matrix okay n by n matrix.
+And then we consider variance of x was minus x minus ex times x minus ex transpose.
+This is x is in n and by 1 this is one by n.
+We consider
+
+참석자 1 17:28
+IJ term in the covariance matrix then this is just a same we have to plug in this one here.
+This is the same as expectation of the element item.
+So this is going to be
+
+참석자 1 18:02
+so what is the IJ element of this matrix?
+
+참석자 1 18:16
+So you are given a matrix A how can you compute the ijate element of the matrix a?
+
+참석자 1 18:32
+But if we are given vector B, how can you compute the eight element of the b?
+
+참석자 1 18:46
+I don't know how to compute this by doing some operation on the vector B by doing some operation on the vector a.
+Do you know how to compute?
+To compute this vector element, we have to multiply EI transpose
+
+참석자 1 19:19
+where EI is a vector with the one at the eposition all the other elements are zero.
+So if we multiply these two then we can obtain the ID element of the vector b.
+How can you compute the ijt element of matrix A?
+
+참석자 1 19:53
+Did you guys take the V argebar course right?
+Are you taking the course or did you already?
+
+참석자 1 20:23
+So metrix okay this so let's say our a is MBN matrix so this is MBN metrix.
+Then we have to multiply on the left one by n matrix on the left you have to multiply 1 n by one matrix.
+So this is just a column vector.
+This is a row vector 1 by n n by one.
+We have to multiply this to obtain the scalar value one by one scalar value.
+This is how we compute the ij element.
+So this is so we compute this by EI 1 for x minus ex times x minus ex e.
+So here the first term is just x minus x
+
+참석자 1 21:27
+i the i element of the x minus x and the second term is x minus x the j term of the x minus x.
+Okay so we know that the right element of x is XI and the it element of ex is exi.
+Similarly, xj minus x j we multiply these two and take the expectation for this okay what is this?
+So they are all scar now they are all color.
+This is color this is color.
+You take the expectation this is by definition the covariance of XI and xj.
+This is just the definition.
+So again,
+
+참석자 1 22:28
+the igent element of covariance matrix is covariance for the element for the elements i element and j element.
+So we can have the covariance matrix as follows.
+
+참석자 1 22:56
+Then you can prove something like this.
+So you may think of it as a variance.
+I mean the vector version of the variance version of the variance okay so if this x is a, this is a, a vector version of the variance.
+So we have a similar equation.
+Let me write down in here.
+Covariance of x can be written as expected value of xx transplus minus expected value for x expected value for x transpose.
+This one looks very similar
+
+참석자 1 23:53
+to the equation very similar to the variance equation.
+Variance of x is the expected value for x squared minus expected value squared.
+This is very similar to this here Instead instead of multiplying the scalar value, we multiply this two vectors row vector vector.
+So vector here current vector vector.
+So they are n by 1, 1 by n. This is n by 1, 1 by n netrix.
+So we can obtain n by n netx, n by NTX
+
+참석자 1 24:47
+and there are some other ins.
+
+참석자 1 25:06
+One more thing so that was a covariance matrix
+
+참석자 1 25:18
+of multivariate and variable x.
+Now we are going to consider cross covariance.
+
+참석자 1 25:44
+Our x is x1 over to xn our y is y1.
+
+참석자 1 26:01
+Then cross-covariance matrix is covariance for these two is defined as x minus x, y minus y transpose.
+Okay so the first one is n by 1 matrix and the second one is 1 by n matrix.
+So this is going to be n by n here covariance of x is defined as x minus x, x minus x plus NN by one.
+This is 1 by n. So this is in the n by n matrix.
+
+참석자 1 27:10
+Usually we are going to talk about this covariance matrix for a single random vector.
+This definition line this is very similar to the variance of the unit value of the random variable but we define this for the random vector.
+
+참석자 1 27:42
+Now we are going to talk about this artiivate do
+
+참석자 1 27:54
+in short multi-bed normal and distribution similar to the UNIV normal distribution we have this kind of a PDF function.
+This is a PDF function. So this is a,
+
+참석자 1 28:19
+this is a scullar this is a scar.
+So here we have to remember three things expectation negation and this two vectors, two vectors if our sigma is identity, then this one becomes just a this is identity and this is y minus plus y minus which is the distance between the two long squares.
+So in scar notation, y minus squared in the square mutation.
+So we got expectation, deviation and square
+
+참석자 1 29:20
+and there are some complex notation here.
+Actually this is one over square root of 2 PI sigma
+
+참석자 1 29:35
+determinant of this matrix.
+So the square version of this is 1 over square root of 2..
+
+참석자 1 29:51
+So this is the PDF function for the verbal distribution.
+So let's say our y, y is some vector with two parts the first part is y1 second part is y2..
+So two can be real value or two can be some vectors.
+It doesn't matter just take the so for example, if y is in r2, y1 and y2 can be real value if y is r4.
+Let's see r5. y1 maybe in r2 r2 can be in r3 something like that.
+It doesn't matter. You can think of any vector concatenation.
+
+참석자 1 30:56
+Let's say our y looks like this and our mu also look like mu.
+Our matrix sigma looks something like this.
+It means that our matrix
+
+참석자 1 31:33
+in that case we have two random vectors y1 and y2, two random variables.
+We are given joint distributions so this is a joint distribution for the two random variable.
+If we are given joint decision, we can compute the marginal distribution we can compute the marginal distribution and also we can compute the conditional distribution.
+So for example, y1, you can compute the marginal distribution by taking so you can compute the PY1 by computing this
+
+참석자 1 32:31
+You can compute this then you can obtain that y1 also follows the normal distribution.
+And we know that the meaning of the y1 is going to be this part and variance covariance matrix for y1 is this part for y2.
+Similarly we obtained the mu2.
+Is the beam of the random vector y2.
+Sigma 22 this part represent the covalent symmetrics for random vector y2.
+And it is hard to compute this part conditional distribution.
+You can compute this by p y1 given me 2.
+Is p y2 divided by py2.
+
+참석자 1 33:38
+We already compute this marginal distribution and we know the joint distribution so we divide this by this then we can obtain this marginal distribution.
+Conditional distribution is also normal distribution with the view conditional expectation of this and conditional variance like this prove how you can obtain these two.
+But let's focus on this.
+
+참석자 1 34:14
+Let me say something very important in here.
+So let's say y1 and y2 they are uncorrelated and y1 and y2 they are independent.
+So which one implies the other
+
+참석자 1 34:46
+implies the independence.
+No independence implies uncrelatedness.
+There are some counterexamples for this.
+We already talked about this.
+However, if y1 and y2 are jointly normal distribution, then these two are the same okay we can prove this part too if y1 and y2 okay so y was this vector is multi- value normal then these two is the same.
+We are going to prove this to do so we only need to prove this part.
+
+참석자 1 35:39
+Left one implies the right one because the right one always implies the left one.
+So what does it mean this these two are uncorelated?
+What is the definition? These two are uncorelated.
+
+참석자 1 36:07
+So what is the definition?
+y1 and y2 are uncorelated by definition this one satisfies some equation.
+E y1, y2 is okay e y1, y2, y2.
+ey1y1.y2. y2. Betting clothes but our y1 and y2 they can be a vector they can be vectors.
+So in that case we cannot multiply vectors like this.
+Okay so can you elaborate more again?
+So actual definition is not this but the covariance of y1 and y2 is zero.
+Covariance of y1, y2 is 0.
+And this implies this one is the same as expected value for y1, y2 transpose
+
+참석자 1 37:20
+same as y1, y2 transpose.
+Okay this is the vector version of the covariance.
+So let's go back cross-covariance matrix.
+This is the one so we say x and y they are on quarter to.
+This is by definition covariance of x, y is zero but here our covariance looks like this.
+So x y transpose minus ex y transpose minus x ey transpose plus ex ey transpose you have to take expectation of this okay so this one goes to e, XY transpose minus XY transpose is equal to.
+
+참석자 1 38:38
+So here these two are the same if they are uncorrelated this is the vector version of the uncorrelatedness.
+So again by definition we obtain this operations of this.
+So what is the covariance of these two here?
+So we have y1 part y2 parts here y1 part y2 parts here.
+Then the covariance matrix is this.
+The covariance matrix is sigma 12..
+This is our covariance matrix.
+So actually this sigma 21 is just a transpose of this sigma 12.
+They are transposed
+
+참석자 1 39:28
+anyway if we assume the, if we assume this they are uncorelated, then these two metrics becomes zero they are zero.
+Then we plug in these two into here.
+Sigma 12 is 0. So we can ignore this term sigma 12 or sigma 21 they are zero.
+We can ignore this term. In that case v1 given 2 is just v1.
+Sigma 1 given 2 is just sigma 11..
+It means that it means that the probability of y1 given y2.
+Okay y1 given y2, y1 given y2 is a nal distribution of the u1 given 2, sigma 1 given 2..
+
+참석자 1 40:25
+This is just a norm u1 sigma 11 which is the same as py1.
+This probability is same as py1.
+By definition, this is py1, y2 divided by py2..
+So we have this two from this two py1, y2 same as py1, py2..
+In other words, y1, y2 are independent okay so again, independence always implies the unco-relatedness but here if they are multi- normal, the uncoorrelatedness also implies the independence.
+So these two are the same thing when this y1 and y2 are jointly multi-varied lower.
+
+참석자 1 41:29
+So in that case we can say that a coin is the same as the independence okay so actually it is hard to remember this kind of complex equation.
+So you don't have to remember this but from this equation you can compute the you can prove that uncorelatedness and the independence they are the same.
+Let's move on to the next topic.
+Okay two more things. So x, let's say our x follows the normal distribution with the mean vector mu covariance matrix sigma then this is same as x can be written as
+
+참석자 1 42:22
+sigma squared times g plus mu where g follows standard
+
+참석자 1 42:42
+and normal. If x follows normal distribution, the mean vector mu and cover is sigma the AX plus b follows also ltulate normal distribution.
+What is the mean vector here?
+I think
+
+참석자 1 43:13
+what do you think the vector should be?
+Okay A the mean vector of x is mu.
+Then what is the mean vector of AX plus b
+
+참석자 1 43:39
+a plus b? So you just plug in the mean vector here and to compute the covariance matrix for the covariance matrix this kind of constant vvector does not affect the new covariance.
+So we only consider this part.
+This is a sigma
+
+참석자 1 44:27
+okay let me prove this. So x follows the normal distribution normal distribution mu sigma.
+This can be written as proportional to minus 1 over 2 x minus transpose sigma inverse x minus kay AX plus b AX plus b
+
+참석자 1 45:23
+Okay say our as plus b follows you prime sigma prime then this one satisfy y minus prime this inverse minus let's say this is y then this is same as value for 2 y AX plus b minus.
+
+참석자 1 46:36
+So here view prime If you plug in view plus
+
+참석자 1 47:14
+and sigma prime is a sigma
+
+참석자 1 47:28
+then this is
+
+참석자 1 47:47
+this can be a x minus
+
+참석자 1 48:06
+this value of minus over 2 x minus transports a transport sigma prime inverse a x minus and this is just a sigma.
+So we can obtain that
+
+참석자 1 48:33
+our new random variable AX plus b follows alterated normal with the in vector and covariance x like this.
+
+참석자 1 48:51
+Let me skip this Can you skip this for a moment?
+Go to here and there up some time
+
+참석자 1 49:15
+Okay now we are going to prove something like this.
+So we are given a vertibly numer random variable y.
+Then we know that the expected value of y is mu and then we define this we will transpose as we can compute the expected value for the yy transpose.
+How can you compute this value?
+
+참석자 1 49:55
+So why do you want to do something like this?
+For the unit variate normal distribution let's say our x follows normal 01.
+Do you remember what is ex?
+What is ex?
+
+참석자 1 50:14
+This is zero How about e of x squared
+
+참석자 1 50:30
+before that what is variance of x?
+Variance of x is 1. And then what is the ex squared?
+This is also a 1 because variance of x is x squared minus x square.
+But here this time is zero.
+So these two are the same.
+What about e x two?
+
+참석자 1 51:05
+This is zero because xq is our add function and we also compute ex4 and so on.
+This was three. If you remember this, something like this actually you can compute this If this value is not zero but mu what is the expected value?
+Then this is mu. What about the variance?
+Variance is the same one.
+How about this x squared square by using this equation es squared minus.
+Now this is not zero minus v squared.
+So ex squared is 1 plus mu squared.
+If we have some
+
+참석자 1 52:09
+expected value which is non-zero, then ex squared is increased by mu squared.
+What about eq? Sorry what about eq ex cubed?
+
+참석자 1 52:32
+How can you compute this?
+I think we should first do this okay ex where x follows normal distribution with the mu and 1..
+So here instead of x, we consider x minus mu.
+Let's say this is g and g follows normal distribution 01 normal distribution which is also called the standard normal distribution.
+In this case instead of x, you plug in g plus mu then this is expected value for g plus 3g, 3g squared.
+
+참석자 1 53:36
+So far so good and we know that the expected value for this expected value for this expected value for this What is the expected value for gq?
+
+참석자 1 53:56
+We already compute this value.
+Yeah for the standard normal distribution we already compute this value for the g squared.
+This is one for the ER. If we add this together then son 3 mu plus mu is the answer.
+You can easily show that if mu is zero, this one is zero.
+If mu is zero but mu is non-zero, then this x cubed the expected value is non-zero.
+How about the old order term x4.
+Similarly gg plus
+
+참석자 1 55:13
+okay so this number is for just one This number is for just two three one.
+So you can compute that this one is three This one is zero This one is 1 This one was zero.
+So the answer is 3 plus 6 mu squared plus mu power 4.
+As you can see here, if the view is 0, then this becomes 3.
+And so on. So you can compute the any x to the power of k.
+In this case similarly we can do the same thing for the vector.
+
+참석자 1 56:05
+So here if the y follows this distribution, what is the expected value for this?
+How can you compute this before that we compute the variance covariance of what is the covariance of?
+So this is the first one. Second, we compute the covariance.
+Covariance of y is sigma from the definition.
+This is our second one and we have an equation for the covariance.
+Covariance is for y minus y y minus y transpose.
+In other words, this is expected value for yy transpose minus
+
+참석자 1 56:56
+ey ey transpose okay so ey transpose minus mu transpose.
+So third, we can compute this value the yy transpose here is covariance of y plus mums plus in other words, sigma plus mus.
+So this is very similar to here 1 plus.
+If our sigma is identity matrix, then this is something like 1 plus mu squared very similar.
+And then how about this? How about the so there are two similar things.
+How about this y?
+
+참석자 1 57:57
+So here there is some difference between these two these two they are y squared in some sense but this one is matrix but this one is a scholar.
+You may write this one e y transpose y this is y transpose y this is y y transpose.
+What is the variable for this?
+
+참석자 1 58:33
+So we are going to use some linear algebra treatment.
+What is the trace of a? About this matrix
+
+참석자 1 58:47
+trace? Do you remember what trace is 1 plus 2?
+Because trace is by definition the summation of all the diagon arguments.
+This is 1 plus 2.. The odagonal element doesn't matter.
+How about this trace of scalar value one scolar is just a one by one matrix.
+What is the trace of one just one?
+This value is itself diagonal element.
+So trace of this is just one.
+So here from this we may write this one as trace of y transpose y
+
+참석자 1 59:38
+because this y transfer y is just a Scarar variable.
+So you can write in this way.
+And one more important trick from the trace and trace of AB is same as trace of BA.
+So you may change the position for a and b to compute the tricks okay in that so this one can be changed into expected value for trace of yy transpose.
+So this one is scholar but this one is vector I mean metrix.
+Now trace expectation We can change the order of this two trace of expected value of yy transport.
+
+참석자 1 01:00:28
+Now we know this What is this?
+We already compute this previously is I mean sigma plus mum squared So plug in that sigma plus mum squared okay so this is trace sigma plus trace of m square mumun transpose.
+And one more how can you compute this again trace of sigma plus You may change the order of this trace of mu transpose mu.
+Now this is color value so this is trace of sigma plus
+
+참석자 1 01:01:24
+this is the expected value for the norm.
+Let's say if our view is zero then this one the expected value is the trace.
+If our sigma is large then the expected value for the is large.
+This is our fourth one. Finally, this one is the last one okay so let me slide Give you a hint for this y y plus o this is same as y transpos yy.
+Okay let me write it in this way.
+You can think of it as vrix times vector or you can think of this one as vector times scar.
+They are same anyway. First
+
+참석자 1 01:02:34
+you plug in new random vector g which is y minus mu follows normal
+
+참석자 1 01:03:06
+just g here okay then this is the expected value for y is a g plus mu gg plus mu gg plus mu transpose gg plus mu.
+Okay you can write this one as g transpos g plus some other terms t plus plus 3 times plus g t plus times plus
+
+참석자 1 01:03:45
+two times You check with two times
+
+참석자 1 01:04:09
+here We can take these some constants
+
+참석자 1 01:05:01
+times here so we can compute some of them Okay for example, this one is just a victor view okay?
+Victor view How about this this term?
+How can you compute this here?
+This can be as e mu times mu transpose EG.
+So this is also 2 mu mu transpose mu.
+How about this one? This one is quite difficult.
+How can you copy this? You can change the order of this two or you can change the order of this two.
+So expected value of new ch for g
+
+참석자 1 01:05:55
+we can just write down this one.
+These two are vectors. We can change the order of these two g transpose mu times g this is color and this is vector.
+We can change the order of this two so this is g times.
+So they are just the metrics.
+You can change the order of the multiplication the we take expectation for this is expectation of this which is expected value for gg transpose times.
+We know this, we know this we know this is sigma this is sigma okay?
+So this term is two sigma.
+
+참석자 1 01:06:52
+So two sigma here cube mu cubed mu cubed 4 mu cube
+
+참석자 1 01:07:49
+2 sigma plus how many are you?
+
+참석자 1 01:08:11
+So our follows this distribution.
+So this is zero this one is zero and this one is also zero.
+This is zero okay so not four this should be.
+
+참석자 1 01:08:34
+So all you have to do is compute this then you can f this term.
+We've got three terms one, two, three.
+
+참석자 1 01:08:56
+We already compute the two terms.
+
+참석자 1 01:09:18
+So if you compute this term then you can obtain that this is the trace of sigma times
+
+참석자 1 01:09:40
+okay? So if you plug in some simple sigma like let's say our, our sigma is identity matrix with the dimension of n then this one is equal to 2 i mu plus trace of i plus mu no mu times mu.
+So this is 2 mu plus trace of n is just n plus mu norm squared.
+So this is n plus 2 plus square.
+
+참석자 1 01:10:42
+Actually this was the originally
+
+참석자 1 01:10:54
+okay the remaining one Let's just skip this part okay let's skip this part and so on.
+Next week we are going to talk about function of random variables.
+For example, we are given x we want to consider something like.

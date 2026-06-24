@@ -1,0 +1,623 @@
+참석자 1 03:06
+Today we are going to talk about the linear regression
+
+참석자 1 03:16
+for the claim I highly recommend you to attend the claim.
+
+참석자 1 03:35
+So today we are going to talk about the linear regression.
+So linear regression is a regression problem.
+So what is the negative rule I created for the linear regression?
+I mean regression.
+
+참석자 1 04:02
+We are going to talk about the MSE because linear regression is a regression problem.
+And another thing, why do you care about the linear functions?
+We are going to talk about the two important concepts.
+Before that let's go back to the first slide.
+I guess our first slide look something else.
+We talked about the function we talked about function.
+So what is a function and what is a vector?
+So my definition,
+
+참석자 1 05:16
+you may have some mathematical definition but for me, vector is anything anything is a vector function.
+What is a function? So vector is an object.
+If you consider anything is a vector then what is a function?
+Okay actually relationship is a set function is manipulations.
+
+참석자 1 06:06
+So vector is an object the function is doing something with that object.
+So you can think of it as an algorithm because I think you guys are all familiar with the concept of algorithm you can think of it as a function algorithm or manification.
+So let's think of intelligence.
+So we all have intelligence.
+Maybe we have intelligence they have some functions.
+For example, I see some images like this classroom and I made some decisions.
+This is what images I mean intelligence do.
+
+참석자 1 07:01
+So we take some input and then we produce some outputs.
+So intelligence is a function.
+How can you define intelligence as a function?
+
+참석자 1 07:22
+So is it simple or complex?
+It's very complex. How about this?
+Let's consider the following problem.
+How can you compute the square root of 7?
+Do you know how calculator compute the square root of?
+
+참석자 1 07:51
+What is the definition of the script
+
+참석자 1 07:57
+such that it square is 7 and it's positive x this is the definition of the square root of 7..
+How can you compute this value?
+How can you find the x positive x such that x squared is Newton method.
+Okay Newton methods I'd like to talk about the Newton method.
+So the definition is x squared minus 7 equals zero.
+We want to find the zero for this function f of x.
+We ought to find the zero for this function x squared minus 7 but
+
+참석자 1 08:42
+in some sense this function is a complex function just like the intelligence.
+So we want to find the zero for this function but it is complex in we cannot find the zero director.
+The definition is square root of 7 but we need an exact value or approximated value.
+It is hard to compute it directly.
+How can you compute this?
+How humans compute this way?
+What is the what is any possible approach?
+We want to find the approxated value from I think you may plug in two first or three.
+
+참석자 1 09:42
+Two is too small three is too large.
+I think the solution is between two and three Okay what is the next step?
+2.5 which is called the binary search then the error becomes
+
+참석자 1 10:07
+efficient method in some sense but there is a more efficient method I'd like to talk about that.
+This is the function x squared minus 7..
+We want to find this value right?
+This point okay let me start from three at the point three what is the function FX the value of FX at the 0 32.
+If you plug in 3 then the 2.
+So 3.2. However, this is a positive value so three is too large so we need to use a better value instead of three.
+What is a possible choice?
+
+참석자 1 11:08
+What is? So there is a better method than the binary search because this quadratic function is too complex.
+We apply the linear approximation here.
+So we draw a function linear function.
+What is this linear function?
+So what is the slope for this linear function?
+It is to this function. So the slope at the point x3.
+Is f prime 3 which is 3. The slope is this okay and then it 3.2 the 03.2 is on the right the function this function is y 6 times x minus 3 plus 2..
+This is our new function which is
+
+참석자 1 12:23
+linear function. And then what is the next step?
+We find the zero for this function which is EAS because we just solve this equation.
+What is the solution then this point?
+Okay this point is 6x minus 16.
+So the next point 16 over 6 okay 8 over three y which is 2.
+r which is somewhat closer to the square root of zer.
+And what is the next step?
+We do the same thing for this 8 over 3 okay compute the value here.
+So here this point is 8 over 3.
+
+참석자 1 13:41
+Over 64 minus 7 which is
+
+참석자 1 13:59
+1 over 9.. So this point is 8 over 3, 1 over 9.
+Which is still positive but closer to zero.
+And then what is the next step?
+Again use the linear approximation at this point.
+So the slope is 2x prime made of 3 which is 16 over 3..
+So the function y is ing 3 x minus 3 plus number 9 kay and then the next step is solve the zero for this function then the x something we repeat this then this method is much faster than the binary search.
+Let me show you the answer
+
+참석자 1 15:12
+Okay here is the answer. First we use three and then the next is 16 over 6 which is 2.666 and so on.
+The that's x2, x3 and we repeat then the answer is this number but after the one, two, three, four iteration, the value is very close to the square root of 7.
+So so again we compute this as follows.
+So at the point xt, we first compute the value so this point xt, f xt.
+At this point we compute the linear approximation
+
+참석자 1 16:07
+which is y equals f prime xt x minus FT plus f xt.
+This is the linear approimation and then we compute this the zero for this function this x becomes the next x t xt plus 1..
+So xt plus 1 is xt minus xt over f prime xt.
+And for the f of x x squared minus 7, f prime x is 2x.
+So if you're plugging this one in here, then this one becomes xt plus 1 equals xt minus xt squared minus 7 divided by 2xt
+
+참석자 1 17:09
+xt minus xt over 2 plus 2xt and 7 over 2xt, this plus 7..
+So first we plugging in 3 here and then we repeat this process to approximate the square root of zero.
+Okay so here what I want to say is every function is complex except for the linear function.
+So even the intelligence is a function but our first step is always approximated with the linear function.
+It is always important to understand the linear function or linear approximation.
+What is the study of linear approximation code?
+
+참석자 1 18:09
+When do you run the linear approumation calculus?
+So the main object of the calculus is to compute the linear appresumption.
+And actually it is not the only class that you run the linear approximation.
+There's one more important class
+
+참석자 1 18:36
+linear algebra linear algebra you guys are already taking the linear algebra.
+What is the main object of the linear algebra?
+Vector and matrix? What is the matrix?
+Linear transformation?
+Matrix is linear transformation in other word linear function.
+So the definition is matrix A.
+There is a corresponding linear function or linear transformation that maps x to AX.
+This is a linear function from r to r.
+So if you think of a
+
+참석자 1 19:26
+two vectors input vector and output vector and then you think of any functions which is complex, then your first step is to approximate the linear function which is a matrix.
+So again, we are given a function.
+This function is from one domain to the codomain.
+We deal with some objects usually they are vector so we always deal with the vector so we can consider to.
+So in this function, the linear approciation is matrix.
+In other words, the derivative
+
+참석자 1 20:19
+of this function is a matrix.
+So it is the reason why we learn about the linear algebra.
+I think Korean high school did not teach metrics in, which is very wrong in this sense we need to run about metrics because this is the first step to understand the function and function is intelligence.
+To build the artificial intelligence, we need to understand the function and linear function matrix.
+That is why you run all the calculus and linear stuff okay so this is called the Newton method
+
+참석자 1 21:17
+okay just okay there is a some concept called grandmother Sam or also called Jens.
+It doesn't matter the name doesn't matter.
+This is a neuron or cell. It is called a grandmother cell because when you see the word grandmother or harmony or when you hear a word grandmother or when you think of grandmother, when you smell something related to grandmother, then this cell fires.
+This is how perception works.
+So there is a cell
+
+참석자 1 22:02
+that is related to any concept or like a dog or cat or linear algebra or whatever.
+So this is a function if you think of something, some cell fires or not so you can think of it as a function from some something it can be a domain of image domain or some speech domain or whatever.
+The codomain is 0 or 1. It fires or not.
+So you can think of it as a function.
+Anyway, intelligence is a function and to understand the intelligence, you need to understand the linear function first.
+
+참석자 1 22:49
+So this is why we learn about the linear regression first.
+There is one more reason we talked about the Bayesian probability starting from the Bayesian probability is the important concept in the Basian probability is a hypothesis.
+What is the first hypothesis we talked about?
+We first consider the full surching problem.
+We consider the scar and then we also consider the Gaussian data biting pro.
+
+참석자 1 23:31
+So we have to pick two values.
+So we have to find the vector, the optimal vector, the best hypotheses and then we consider the function
+
+참석자 1 24:05
+and then we move on to function.
+Here we consider classification and regression.
+But as I said, function is very complex.
+Function is very complex.
+So instead of function, we consider vector again.
+So vector there are many definitions of vector.
+One definition is an element in a vector space.
+So you can imagine a vector in a vector space.
+For example, a data point in R2 can be a claim.
+You can imagine their trajectory or something like that.
+However, it is hard to imagine a function.
+
+참석자 1 25:06
+If you want to find the best function it is hard to imagine how to find the best function function f.
+And let's say, let's say L is m.
+We want to compute the best f.
+So we want to compute the minimize the l over f.
+We want to find the best app that minimize the negative log likele but this is very difficult.
+For example, if we want to find when you here if you want to find this, you want to find the best setup, best scar hypothesis
+
+참석자 1 25:49
+to minimize the negative log right?
+We take the derivative with respect to that scholar but here we need to compute something like this.
+Can you take a derivative with respect to a function?
+It's hard to imagine something like that.
+So instead of thinking of a function, we consider something called parameterized function.
+So there is a corresponding vector that explains the function.
+For example, here we have a function
+
+참석자 1 26:32
+this is a function x plus b this is a function.
+There are many such functions a prime x, b prime.
+There are many such functions and there is a corresponding vector for this function which is ab r2 for this one, a prime b prime in r2..
+So in this sense we can, this is y equals x this is y equals 1..
+How about this y equals 2 minus 6.
+Okay so you can draw this function on a 2D play for example, this one goes to 1.0.
+This one goes to 0.1. This one goes to negative 1.2.g 1.2..
+
+참석자 1 27:50
+So you can think of a function as a vector in a 2D whatever the vector space.
+So this is what we try to do.
+We are going to consider a function as a vector and then we want to find the best vector again starting from the vector and then goes to function.
+But it is hard to find the best function.
+So we use the so-called parameterized function and then we optimize the negative road liquid with respect to the so-called parameter which is a vector.
+
+참석자 1 28:43
+So we are going to talk about the linear regression and mean logistic regression Okay there is two functions linear regression, function, logistic regression but here logistic regression has a name regression here but this is not a regression.
+This is for the classification but it has a regression in it because this one predicts the probability probability from 0 to 1.
+Somehow the probability is a continuous value but using that probability, it made a decision
+
+참석자 1 29:29
+binary classification here.
+So this is the decision boundary.
+If the point is on one side, then it made a decision let's say class two here or class one here.
+So logistic regression is not a regression it is a classification anyway we are going to talk about this maybe tomorrow today we are going to about the linear regression.
+So here the function is from x to, from x to this is good.
+This is an output we want to predict this linear function.
+So last week
+
+참석자 1 30:14
+we want to find the best function for the regression problem.
+We want to find the best relative log like clear or MSC which also constant for the hypothesis plus over summation from 1 to n XI minus YI squared
+
+참석자 1 30:56
+to minimize this mse to minimize this mse, this hxi should be YI for or XI.
+So regression is actually for any point x.
+We want to do the Gaussian fitting for any x this is but there is no relationship between this x and another x prime.
+We do this two independently this two problem is independent but if we assume this hypothesis is linear linear, then this point hx and h of prime should be on line.
+This is what the linear regression is.
+Apply some prior knowledge here.
+
+참석자 1 32:10
+Our prior knowledge here is x and y x and they are somewhat linearly related.
+We have some prior knowledge then we are going to use that with this linear function.
+So the example was the the size of the house and the price of the house.
+In this sense, we know that if the size is getting bigger than the price gets higher it might not be a linear relationship, maybe an exponential function or whatever but our first step is to use the linear function to fit the relationship.
+
+참석자 1 33:02
+So this is the motor. So our functional is a parameterized order with the parameter w here here w this w is a parameter so this w is a vector.
+Let's say let me use the RP here.
+So this is a linear function so we can write it as x transpose w plus b here in a product.
+This is just a sc but we don't write this notation so we don't write this so-called bias.
+We don't want to use this one.
+So instead of using x, w and b together,
+
+참석자 1 33:48
+we integrate them into single vector w transports.
+So the previous w together with the d okay in other words, this is w1, w2.
+We have to wp and then bokay so our uw becomes a p plus 1-dimensional vector and then our new x also has another dummy variable one here so that we can take an inner product between these two become the original x transpose w plus p.
+Okay this is the reason I mean we do this because we don't want to write b okay so we are going to use this notation.
+FWX is x transpose w.
+
+참석자 1 34:51
+We are given data, we are given data always we are given data and then we want to find the best hypothesis.
+The data we are given is x1, x2 order x to xn.
+We are given n data they are p or p plus 1 dimensional vector, p- dimensional vector.
+This x is given this x is given and then we want to find the best w.
+So here this is this w is our hypothesis we want to find the best function.
+In other words, we have to find the best parameter.
+
+참석자 1 35:40
+So our goal is to find the best regulation function.
+So we use the MSC there. So here is our data.
+First we are given x capital x here this x is matrix x1 transpose to transport to n transfer.
+So we have n rows and then they are all p-dimensional vectors.
+So this is a matrix and by p matrix then we also given the corresponding target value wy y is also a vector is also a vector y1, y2 or 2 yn.
+So y1 is the corresponding target for this x1.
+
+참석자 1 36:38
+y2 is corresponding target for x2.
+yn is corresponding target for xn and so on.
+So for example, they are, let's say housing price y1, y2 order to yn they are all housing price for the end houses.
+And here this is the feature for the first house this is the feature for the second house and so on.
+We have a p-dimensional feature for the house.
+So each dimension represents for example, a location or size or
+
+참석자 1 37:24
+so this is our setting. So our observation or data is these two x and y x and y they are given and then our true function is from this deptop.
+Then YI is generated with this equation just XI transfer vector here this beta is true value and then some noise.
+So YI,
+
+참석자 1 38:08
+this is color this is color value.
+And then we use this location x1 transposed theta plus 1.
+y2 equals x2 transpos plus 2.
+All the way to yn equals xn transport theta plus n.
+So we write down this in a vector notation.
+Okay y1, y2 to yn equals x1 transpos x2 transpose all the xn transpose.
+
+참석자 1 38:55
+This is a matrix vector notation for this equations.
+So this vector is y and this matrix is capital x and this vector is epsilon.
+So y equals plus. This is a matrix vector notation for the equations.
+Y is generated from a linear function blossom noise.
+This is very similar to the regression problem, right?
+And we want to find this better.
+So we use the part as Model FWX here in other words, the MSE or the fw by definition all over n squared.
+Some of these values YI minus fw XI
+
+참석자 1 40:12
+of the vector y1 minus fw x 1, y2 minus f 2 yn minus minus n again.
+So this is a vector. We compute the dome, which is a square root of the sum of all squares of these and then we take a square then this is the sum of squares.
+This is the Mse. So we use the vector notation here 1 over n this is y minus x w.
+Again, this is our objective.
+We want to minimize this we want to find the best w
+
+참석자 1 41:07
+to minimize this one. We want to minimize this over w.
+We want to find the best w that minimize this.
+So we use the following lost function.
+The constants doesn't matter be 1 over n or one over two it doesn't matter it's just a constant.
+It is important to note here we have a norm of xw minus y squared.
+This is the objective we want to find the best do to minimize this
+
+참석자 1 41:47
+let me write down here. x w is norm of xw minus what is the definition of the norm?
+What is the norm of this? We can compute it 31 squared plus 32 squared plus 3 n square of 2 squared.
+So we can as follows. So there is a square there is another expression for this the vector v transposed b.
+
+참석자 1 42:35
+So to compute this, 1 over 2 xw minus 5, 1 plus xw minus 5.
+To compute this here, double transpose x transpose minus y transpose x do minus y.
+Okay this is w transpose x transpos x w minus 2 times y transpose xw plus y transposed y.
+
+참석자 1 43:11
+So now we want to find the best w.
+How can you find the best w?
+
+참석자 1 43:23
+Okay you can think of it as a negative lu with some constant multiplication.
+How can you compute the rest w that minimizes negative v?
+We compute the derivative so we compute the derivative but here this l is a scholar and this w is a vector.
+This is a scholar vector derivative okay so I'm not going to talk about this in detail but the answer is very similar to the quadratic differentiation.
+So here you can think of it as x plus n plus y x0.
+So the first term
+
+참석자 1 44:19
+it's from here a quadratic term.
+So I think it is easier for you to think of it AX plus aw squared plus bw plus c.
+This is a scholar equation.
+What is the derivative of this function with respect to w t w plus p, right?
+So we use this coefficient two times of the coefficient here here ww the coefficient is x transpose x.
+This one goes to here because here it is 1 over two we get this one and here we have just write transport y transport w.
+We multiply these two vectors so we have x transfer y.
+
+참석자 1 45:12
+So we want to find the w to satisfy this equation which is a linear equation.
+If you find w that satisfy this, then you can find the best hypothesis.
+So let me give you an example.
+I think this example was given previously.
+So let's say our x is
+
+참석자 1 45:56
+x is 11 and y is 1.. We want to find that the w then minimize this again we are given x which is just 11..
+So this is this is n by p matrix.
+We only have one data point which is 11.
+And the corresponding neighbor is also one.
+We have only one data point and then we want to find the w that minimize this here.
+What is the dimension for the w one by one?
+What is the dimension of x by 2.?
+So w should be 2 by 1. That is the two-dimensional vector
+
+참석자 1 47:00
+that b minus this last function.
+Okay let me give you a five minute just what this point
+
+참석자 1 47:58
+let's see our dome is AP so find the best amb
+
+참석자 1 51:23
+Okay what is the solution?
+What is the best AD?
+
+참석자 1 51:33
+Okay let's sort this together.
+So let's just directly plugging in amv here.
+So we have a 11 for the x AD for the w and 1 for the y.
+Okay this is two the vector is a plus b minus 1.
+Actually it is a s curve. So what is the best a and b?
+There are infinitely many such a and b if you think of 01.
+Is also the best w one zero is also the best w.
+1 over 2 one over 2 is also the best w.
+In other words, let's draw the a and b here.
+All the values on this line a plus b equals 1.
+
+참석자 1 52:41
+They are all best hypothesis.
+Actually this represents the current AI status.
+So all the points, all the points on this line they are the minimizer they are all minimizers.
+In other words, here we have n equals 1.
+We have n equals 1. But we have a p equals 2 which means that we have a data point, a single data point but we need to find two parameters.
+We have more parameters than data You know what I mean
+
+참석자 1 53:42
+in this case please call the under-determined problem.
+You cannot determine the best parameter.
+This is very similar to the current AI because n is the number of data p is parameter.
+And you may have heard of a simul
+
+참석자 1 54:18
+that is very similar concept in these two tongues DES this is called deep running.
+It is also called large NG Model because the number of parameters is very large it's like a millions, billions trillions.
+The number of parameters is very large compared to the number of data.
+So in this sense, our deep learning is under-determined problem.
+There are many possible hypotheses they are all best hypothesis.
+So here as you can see here all the points on this line they are all best Model.
+
+참석자 1 55:13
+For example, let's say this one over two, 1 over 2.
+Represents the linear Model.
+y equals this 1 over 2 x plus over 2.
+Here let's say this is 0.1.
+This point represents y equals 1..
+Okay so any Model on this line, they are best Model.
+So for the deep learning, this is very similar to Mning.
+There are many best types but actually when you use the Model, all the models on this slide they are not the best Model when you use the Model because what we did is minimizing the negative log likelihood.
+
+참석자 1 56:26
+So minimizing the negative low likeliod is the maximizing likelihood.
+So what it is is maximum likelihood which is not our goal.
+What is our goal? Our goal is maximizing posterior actually.
+So maximizing likelihood is not our goal.
+So all these points they maximize the right period but we want to find the points then maximize the.
+
+참석자 1 57:08
+So this is called the normal equation.
+This one always has a solution.
+Sometimes there are immediately main solutions but there is no case.
+This equation has no solution.
+So there are two cases. First, there is no solution there is no such case for the linear regation problem okay so this is our case.
+So it is either this equation has a unique solution or it has an infinitely main solution.
+There are only two cases.
+
+참석자 1 57:59
+So let me skip why. This is why this normal equation has always a solution.
+You don't have to read this part.
+
+참석자 1 58:22
+Let's move to here. Normal equation looks this.
+So we want to find pro that satisfies this.
+There are always a solution.
+It is either unique or infinitely many
+
+참석자 1 58:55
+and it is maximum likelihood because this to this term is MSC.
+Here we are going to talk about something called the rigation rgation.
+We have one more term here as you can see here there's one more time here.
+So what is the meaning of this term?
+What's the meaning of this term?
+We have two terms. The first term is MSC and what is the meaning of the second term?
+
+참석자 1 59:41
+We want to minimize this one this is msve then what is the meaning of this?
+Okay so this is the same as native rule create what is the meaning of
+
+참석자 1 01:00:05
+again, this is negative output like we want to minimize this.
+Actually our objective is now negative ro sterial.
+We want to maximize the posterior.
+So this term is negative this term is negative posterior.
+Then what is the meaning of this term?
+
+참석자 1 01:00:43
+So this term is notative of a prior which means that our prior is exponential minus this term.
+Actually it is proportional to this which means that if our w has a large magnitude, then the prior is low.
+If our w is close to zero the origin, then the prior is high.
+So this is our prior. So you may plug in some prior like this then we do the maximum a poster.
+There is one good reason for doing this.
+If you add this tongue then our equation becomes something like this.
+
+참석자 1 01:01:46
+Then we take a derivative then this one becomes here this one derivative of this and this derivative of this one x transports xw derivative of this one is minus x transports and then derivative of this term is lambda w.
+So you have to add these three terms.
+Then x transports x plus lambda i w equals x transposed y.
+We want to solve this problem compared to the previous one.
+Let's compare the two terms here.
+This is called the normal equation.
+We want to find the vetch w and satisfy this one.
+
+참석자 1 01:02:42
+As I said, this song always has a solution either it is unique or infinitely manu.
+It depends on the length of this matrix anyway, it is infinitely many or unique.
+But if you want to solve this problem, this problem, there is only one difference between the threes.
+There is a lambda item here because of this term, you can easily solve this problem.
+This problem always has a unique solution.
+So the best order prime of w is x transpos x plus lambda inverse x transpose y.
+This is the solution.
+
+참석자 1 01:03:34
+There is only one solution for this problem.
+So again,
+
+참석자 1 01:03:50
+these three are data x and y they are data.
+We are given this and then this is negative over likelihood.
+So we want to minimize this with respect to w which is called parameter.
+This represents the function linear function the maps x2 w.
+So for a given linear function there is a corresponding vector called parameter which is w.
+So we want to find the best w.
+However, the best w need to satisfy the following equation.
+x transports xw some derivative of
+
+참석자 1 01:04:46
+this one x transports xw minus x transposs y equals zero.
+This is called the normal equation, normal equation but we know that this one always has a solution unique or infinitely.
+I just showed you the example that the solution has an immediately main possible solution.
+But if you add one more ton, the normal term normal term here which represents the relative low prior, then you can obtain a unique solution.
+This is the solution. This is the best parameter for that there is some problem
+
+참석자 1 01:05:45
+there are some more but I'm not gonna don't worry about this.
+
+참석자 1 01:05:58
+So let's go back to here again.
+So today we talked about the regression problem regression problem the target type is continuous so we use the MSC MSC as a delta.
+Consider the prior, the hard prior.
+One of the hard prior is we only consider linear function.
+You can see here this hard prior sorry the second one is the hot prior this one Yes, we only consider linear function which is called a linear regression.
+Then one more thing, we also can include the soft prior to pri.
+
+참석자 1 01:07:06
+This is our kind of prior is proportional to exponential the norm of w squared.
+So we prepare some w this is a soft prim so we can compute the best h star using fashion.
+
+참석자 1 01:07:48
+If you solve this so-called normal equation, you can compute the best w.
+
+참석자 1 01:08:12
+So we want to find the best function but this is very complex.
+So we start with the linear function but our function is NEP to double transpose x.
+This is our first step. Actually this is restricted.
+So for example, we want to classify the following things.
+Let's say we have a two points here.
+This is called exclusive or problem 00 2..
+
+참석자 1 01:09:04
+So we want to classify these four points with a linear function.
+Can you do that? Can you classify these four points with a single line?
+So we can separate the axis and the circles using a single line which is impossible.
+You cannot draw a line that separates this axis and the circles in 60s okay 60s because of this problem, we develop a new method transpose PI of x instead of considering just a normal x, we consider a non-linear
+
+참석자 1 01:10:00
+function here. For example, let's say x1 and x2, x1, x2.
+We have a vector x1 and x2..
+Instead of this, we use our x1 squared, x2 squared x1, x2, x1, x2..
+
+참석자 1 01:10:21
+We map this x1, x2 into some non-linear function using this non-linear function.
+After that we use the linear function and we can represent the ellipse.
+So for example, you can represent something like this so that we can separate the circles and the axis.
+So this is the second step.
+And then because the problem of this non-linear parameterization is that we have to specify this PI of x, we have to pick the linear so-called basis function.
+So our next step is
+
+참석자 1 01:11:08
+w transport PI w prime. Okay so instead of human space by the non-linear basis, we also parameterize this PI with another parameter w parameter.
+This is our third step but surprisingly after this, this function can approximate any function.
+Actually intelligence can be represented by this function.
+So our first step was the linear function, which is very restricted but we can generalize this with the non-linear
+
+참석자 1 01:11:57
+basis function because this one is restricted, it cannot solve this XORR problem.
+So we relax this can relax this and then we further relax this to this.
+Then our hypothesis space restricted hypothesis space age number three is very close.
+We all know that the linear function, the hypothesis base is very small but the third one, we can approximate any function using this so-called two layer journey.
+
+참석자 1 01:12:45
+So what I want to say is two Laser neural network can represent any function including intelligence.
+However, we know that we all know that we don't use ER network.
+We use MNY large manageel to approximate the intelligence.
+So what is the meaning of the large hypothesis space and the small hypothesis space?
+Which one has the strong prior, large which one has a strong priors?
+Comparing this two, the orange one, we put strong priority here we think that the function should be linear
+
+참석자 1 01:13:40
+and here the late ones a very weak primer almost there is no primer.
+So what is the advantage of using weak prior and strong prior?
+Small number of data It is good to use strong prior if you have a large number of data, it is good to use a weak primeter.
+
+참석자 1 01:14:18
+So this is the reason why start from the linear function.
+Linear function is the first step.
+Actually we only have three steps and that's it first step, second step, third step and then we can approximate any function.
+So this first step is very important.
+That's it for today. Tomorrow we are going to talk about the logistic regression, which is not a regression.

@@ -1,0 +1,255 @@
+00:49 Speaker 1
+Okay. Today we are going to review the yesterday's lecture. Hyunjin, Hyunjin. What is our goal? What is our goal? Space. Let me be more clear. 
+
+01:45 Speaker 1
+There are two concepts of probability. First one is frequentist probability. And the other is Bayesian probability. Frequentist measure relative frequency. How about the Bayesian? Asian measures something else. Kiwan. Okay, then let me give you some more. 
+
+02:46 Speaker 1
+So, frequency measure, relative frequency over event. On the other hand, Bayesian measure some concept of some event. So, what concept of Bayesian probability measure? Sorry, t -shirt. Actually, predict the future is our goal. We want to predict the future. And Bayesian probability, we want to measure something else. Jihoon? 
+
+04:19 Speaker 1
+what goes into here. So frequencies are considered events. On the other hand, Bayesian consider something else. What is this? Hypothesis, okay? Bayesian measure degree of belief in a given hypothesis. Our goal is to predict the future based on something. How can you predict the future? So we want to predict the future. So we are given something. 
+
+05:20 Speaker 1
+We are given data. So we are given data. We want to measure something. Probability when we are given data. Probability of something. We want to measure minyak. So we want to measure probability of something. It is called posterior. going to be called posterior, which is probability of a hypothesis. 
+
+06:16 Speaker 1
+This is hypothesis when experience or data or observation is given. So we are given data and we measure the degree of belief for each hypothesis. And then we want to predict the future. How can you predict the future? Let's say we computed this posterior. Then what should we do? So we are given posterior. 
+
+07:21 Speaker 1
+Seungwon. Very soon. see ya Actually, best hypothesis, I guess. We are given data. This E is given. This posterior is a function with respect to hypothesis. So if we are given this function, and using this function, we can predict the future. How can you predict the future? We maximize this function or find the best hypothesis, then maximize this posterior. 
+
+08:19 Speaker 1
+That hypothesis can predict the future. So this is posterior. How can you write down the posterior? We want to write down this posterior in some other form. How can you write down? There is one important theorem. I want you to name the theorem. What is the theorem? It is called Bayesian probability because this is named after Thomas Bayes. So there is one important theorem to compute the posterior which is called Bayes theorem or also called Bayes rule. 
+
+09:20 Speaker 1
+Bayes theorem. This is left hand side. What is the right hand side? Right hand side there is a numerator and denominator. What is the numerator? Joint priority. That is not a Bayes theorem. After... Okay, so this is... Okay. The definition of the conditional probability is joint probability over given probability. But this joint probability can be factorized. What is the numerator? multiplication of the two. 
+
+10:11 Speaker 1
+t event times Let me give you more time. So we have another conditionalist probability, p e which can be written as joint probability divided by p So this joint probability is multiplication of these two. So the numerator is Okay, let me... Chae -an, what is the numerator in the Bayes theorem? Not 24. 
+
+11:11 Speaker 1
+Multiplication of the two. I mean... E given H pH. This is the numerator in the Bayes' theorem because the joint probability is the multiplication of these two. So the numerator is this one. And what is the denominator? Chn. What is the denominator? Yeah, you can. and char. so, our goal is to find the best hypothesis. okay, so let me highlight the hypothesis. h, h, h. okay, among these three on the right hand side, there are three terms here. 
+
+12:10 Speaker 1
+which one is the least important term? POV, why? Why POV is not that important? The goal is to maximize this one. Yes, it does not depend on h. Pe is a constant with respect to h. So in other words, this is proportional to, because Pe is constant with respect to h. So this is proportional to Pe given h, To understand this posterior or to maximize this posterior, it is important to understand these two concepts. There is a name for this one. 
+
+13:13 Speaker 1
+What is the name for this p So, this P of H given E, when E is given, the degree of belief for this hypothesis when data is given after observing data, this is called posterior. What is the name for this? P H. The degree of belief in a hypothesis H before observing data. It is probability, but it has other meaning. Because this probability is before observing data, so it is called prior. 
+
+14:12 Speaker 1
+And one more thing, what is the name for this one? no. ian? no. william? no. william. no. no. No Kyungmin. Likely would. This is called likely would. Among these three, one concept is weird for Bayesian. 
+
+15:10 Speaker 1
+Bayesian measure degree of belief in a hypothesis. In that sense, one concept does not make sense for a Bayesian. Which one doesn't make sense for a Bayesian? We measure degree of belief for a hypothesis. In that sense, likelihood does not make sense. Likelihood measures probability for a data. This one doesn't make sense. But yesterday, what we did is to maximize the likelihood. We did likelihood maximization. Today we are going to consider likelihood as a posterior. Actually likelihood is a posterior. We are going to talk about that. Likelihood is a special case of the posterior. Before that, we are going to review what it did yesterday. So you remember this example. Let me show you this one again. 
+
+16:11 Speaker 1
+So maximum likelihood we are given data x1 order to xn. So they are all the we are we did a n point twisting okay. We observe n and head or tails. Among them, there are k -heads. And our hypothesis, which is represented by theta, is a hypothesis that our data are drawn independently from the same binary distribution with p -head equals to theta. This is written as theta, scalar value theta. And we want to maximize the likelihood. Let me review. So, start from the likelihood. Likelihood is p given h. 
+
+17:09 Speaker 1
+Intuitively, this is a... When... If we assume the hypothesis h is true, then how likely the data e is? is to occur. This is the intuitive concept of the recluse. This is probability of x1, x2, xn when h is given. 
+
+17:36 Speaker 1
+this is just by definition and we apply something here independence okay we apply an independence here then x1 given h p x2 given h and so on p x n given h we multiply all this number okay and how many has do we have how many has we have k has in other words we have n minus k tails okay so we can write this one So there are K has and M has K tails. So what is the K set up? 
+
+18:42 Speaker 1
+Okay, we have to multiply k has. We have to multiply. So let's say this x1 is head, then this number is zeta. If x1 is t, then this number is on my zeta. Okay, we have to multiply all these numbers. Okay, so the answer is? Joochan, can you hear me? we have to multiply theta. How many times do we have to multiply theta? k times n minus theta, n minus 2. This is the likelihood. So let's say we did three coin tossing and observed three heads. What is the likelihood? 
+
+19:45 Speaker 1
+Where is the likelihood? Zeta cube. This is the likelihood if we did a 3 -point torsion and observe 3. has. So after that we take a logarithm of the likelihood. This is called log likelihood. Log likelihood is k log theta plus n minus k log 1 minus theta. And then we want to maximize this because maximizing the log likelihood is same as the maximizing the likelihood. So we take a derivative with respect to zeta and we want to find which zeta make the derivative zero. We want to do this. 
+
+20:42 Speaker 1
+So the derivative of log likelihood is k times 1 over theta plus n minus k times 1 minus theta over 1 minus 1. So this is theta times 1 minus theta k 1 minus theta plus, sorry, minus n minus k theta, which is theta 1 minus theta a minus n zeta. So when zeta is k over n, this derivative becomes 0, which is the maximum. So this hypothesis maximizes the likelihood or log likelihood. So we consider the following three cases. 
+
+21:36 Speaker 1
+First, if they are both 1, what is the zeta star? 1, 1 over 1. Second, what if both of them are 3? Zeta star is 3 over 3, which is 1. What if they are both 1 million? So this is the best hypothesis, which means that this coin will be always has. Is it okay to say that in the first case? No. Why do you think so? Why is it not okay to say setA star is 1 for this case? 
+
+22:41 Speaker 1
+or the second case. We don't have enough data. From these two, we are doing the so -called maximum likelihood estimation. Based on the likelihood, we find the best hypothesis, which is k over n. Maximal likelihood is bad when we don't have enough data. You have a question? Why do we care about this one? This is not zero. We want to find center that makes this zero. to maximize the log likelihood. 
+
+23:38 Speaker 1
+So as you can see in here, if zeta is smaller than this value, then the derivative is positive, which means the value increases. At this point, the derivative becomes zero. And then if zeta is larger than this value, then this value is negative, so it decreases. is the maximum at k over n. This is the best hypothesis. So again, when you have not enough data, we have a problem in this approach. So we need a better approach. We are going to Again, our goal is to predict the future based on posterior, not likelihood. We are going to consider posterior. 
+
+24:39 Speaker 1
+What is the posterior? Ju -chan? Ji -yoon? What is the posterior? p h -gibboni This is the posterior. Using Bayes' theorem, what is the posterior? 
+
+25:12 Speaker 1
+So the numerator p e -gibbon h times p h or it's a denominator p e okay so with this we take a logarithm on the both side log p h given e is log p e given h plus log p h minus log But this term is a constant. So we can write down as Let me write down. 
+
+26:09 Speaker 1
+So this is log posterior is log likelihood plus log prior. And we want to maximize the log posterior, not log likelihood. And we know what log likelihood is. Now, if we know the log prior, then we can maximize the log posterior. What is the root prior? What is the prior? Do we have a function for pH? What is our prior? So as you can see in the previous lecture, Our pH, which is prior, may vary. 
+
+27:08 Speaker 1
+So different students have different prior. So we have to pick one prior to maximize the posterior. We have to pick any prior. So let me consider one prior first. I'm gonna start with this prior. So our setup or H always in this interval during one. So first prior is going to be uniform prior. Psetup is one if sepa is in the interval, 0 otherwise. In that case, what is the log prior? 
+
+28:10 Speaker 1
+It is zero and it is important to note that the prior is a constant. Prior is constant which means that maximizing the posterior is same as maximizing the likelihood. In other words, likelihood is a posterior when we have a uniform prior. So what is the intuition of the uniform prior? Let's say an alien comes to you and shows their coin. What is your prior for that coin? You don't have any prior. You don't have any preference between, let's say, zeta is 0 .4 or zeta becomes 0 .9. You don't have any preference. So you have a uniform prior. 
+
+29:04 Speaker 1
+You think any set high is possible and you don't have any idea which one is better than the other hypothesis. So if you have uniform prior or you have no prior, then likelihood is same as the posterior. However, let's consider the following example. So between 0 and 1, I want to consider something like this. which is quadratic. I consider this prior because I think it is a better hypothesis when zeta is around 0 .5, which makes sense. So this is p zeta is proportional to Zeta times 1 minus Zeta. In other words, PZeta is C times Zeta times 1 minus Zeta. 
+
+30:04 Speaker 1
+So now I'm going to give you two minutes to compute the C value. And how can you compute this c -value? To compute this c -value, we integrate this p -zeta over the interval. And this should be 1 to compute the c. Let me see. 
+
+31:53 Speaker 1
+you can easily get the answer. C is 6. But actually, you don't need to compute the C to maximize the posterior. We are going to see why you don't need C value. So we know this prior is proportional to this one. What is the log likelihood? log likelihood, I'm sorry, log prior. What is the log of this? Log P theta is log theta plus log omega theta plus some constant, log 6. There are these two terms we have to consider. 
+
+32:53 Speaker 1
+So let's go back to here. If we change this one, into the log posterior, then we have to consider log prior. Log posterior, we have to consider log prior, which is log theta plus log 1 minus theta. Okay? Then we can compute this log posterior. This one plus this one plus log zeta plus log of my zeta. Then we can compute the derivative of log posterior. And then we can find the zeta that make this zero. So I'm going to give you five minutes to compute this value. So again, so plug in this one to here. 
+
+33:51 Speaker 1
+This k becomes k plus 1. This m minus k becomes m minus k plus 1. And then compute the derivative, and then when it becomes zero. 
+
+34:23 Speaker 1
+I want you to start from the likelihood If you are done with this problem, please consider the three cases. 
+
+35:25 Speaker 1
+Please get the answers for each case. 
+
+37:53 Speaker 1
+- Mm -hmm. Let's solve this one together. 
+
+38:52 Speaker 1
+So again, we are considering log posterior now. So we have to consider log prior addition to the log likelihood. So we have to add this log theta plus log 1 minus theta. So this one becomes k plus 1. And this one becomes n minus k plus 1. Okay, so if you take a derivative, then this one becomes k plus one, this one becomes n minus k plus one. So this term k plus one times this n minus k plus one times zeta. So this one becomes k plus one minus n plus two zeta. Because we got zeta here, zeta another zeta here. 
+
+39:41 Speaker 1
+So the answer for the Answer is k +1 over n +2. So in other words, here what happens when we observe one head after one coin toss? Our zeta star is 2 over 3. What happens when we observe 3 from the 3 -pointer scene? It is 4 over 5. What happens with this one? It is 1 million plus 2, 1 million plus 1, which is basically almost 1. So, what happens? 
+
+40:38 Speaker 1
+Previously, our prediction was too extreme. It only depends on the data. If you observe one has based on one point of scene, it totally relies on that observation. But now, we have a prior knowledge. Using the prior knowledge, our set of stars is not extreme, but 2 /3. If our observation is 3, then So the style is 4 over 5. Let me explain this one again. So we start with the prior distribution. Let me explain in the figure. We start with the prior distribution. 
+
+41:37 Speaker 1
+What is our prior distribution? Our prior distribution is... What was our prior distribution? We have to pick one prior distribution. What was the prior distribution? okay the quadratic function okay let's draw it here so let's say y equals x times one minus x okay so the constant doesn't matter okay so okay let's okay it doesn't matter but let's draw this one okay uh y that's one Okay. 
+
+42:40 Speaker 1
+So in the interval 0 and 1, our prior looks like this. This is our prior. So let me throw it here. So our prior P is proportional to which looks like this. And then we observe, let's say, one has. In other words, let's say n and k both are one. What is our likelihood then? What is our likelihood? p e given h or p e given theta. What is our likelihood? which is theta. We have to multiply theta once. 
+
+43:41 Speaker 1
+So, we have to multiply theta one more here to obtain the posterior. Posterior is proportional to P times P So this is a theta times ohm -i -theta. This is just theta. So we have to multiply this to theta square ohm -i -theta. You have to compute this now. The constant doesn't matter. I just ignore this term, 2. Let's zoom in here. OK. Great. As you can see in here, on the interval 0 and 1, what is the maximum value? 
+
+44:40 Speaker 1
+So this is our new, after this is belief update, we update our belief from the prior to posterior. So we obtain new belief which looks something like this with the set of star of 2 over 3. If this is the value, so zeta star was m plus 2 over, I mean k plus 1 over m plus 2, when you apply n and k one, then this becomes two over three, which is 0 .667 here. 
+
+45:25 Speaker 1
+okay and keep uh let's say we observe uh n k three okay in the case our posterior posterior is sorry proportional to p given set time for p theta this is set on my set and this is zeta cubed. We observed three halves, so this is zeta cubed. So we multiply these two to observe zeta fourth and all minus. So it's complete. graph for this. So what is the maximum value? The maximum value becomes 0 .8. So our zeta star was n -th. 
+
+46:23 Speaker 1
+If you apply 3, 3 here, it becomes 4 over 5. So now our best hypothesis is 4 over 5. So what happens here is it was too extreme. When we don't have enough data, maximum likelihood is not good. But if we use the prior knowledge, then we can obtain better solution. So this is when you apply this quadratic shape prior. When you use this prior. We can think of other priors other than this one. Let's think of other priors. Here. So here, I draw some priors. 
+
+47:23 Speaker 1
+So this blue one, when m equals 1. these values are m. So when m is 1, then the prior is proportional to zeta times omega zeta. I drew other graphs for other m's. And so here, when m is 1, then we have this kind of a quadratic prior. 
+
+47:48 Speaker 1
+If we increase the value of m, it becomes much narrower and it gives some higher value around 0 .5 if we increase the m value much higher than as shown in here if we increase the m value to near 1000 then our prior is very narrow okay and it put most of the weight around 0 .5 okay which means that we highly believe that this coin is of quite fair okay Let's say we have a strong belief. Our belief is this one. Let's say our M is infinite. 
+
+48:42 Speaker 1
+If we take M to the infinite, our prior becomes very narrow. So before that, With this prior, compute the log prior and compute the log posterior and take a derivative and get the best hypothesis. Let me explain what I mean. Sorry. Okay, now here, okay, now we are going to change our prior. Okay, our log prior becomes proportional to setup to the power m, on my setup to the power m. So our log prior is m log theta, m log on my theta. 
+
+49:40 Speaker 1
+m log zeta plus m log of minus m. So this log posterior becomes k plus m, n minus k plus m here. So let me give you five more minutes to get the best hypothesis. So please compute the best hypothesis with respect to m and then get the limit when m goes to infinity. 
+
+51:11 Speaker 1
+So first compute the best hypothesis, and then consider the three cases. And then k, both are 1, both are 3, both are 1 million. And then take a limit that m goes to infinity. 
+
+54:01 Speaker 1
+Thank you. Let's solve this together. If you already solved the previous two, then it is not that difficult. So this one becomes m, this becomes m, m, m, then m, this one becomes 2m. 
+
+55:00 Speaker 1
+So the answer is k plus m over n plus 2m. You get the answer? Okay. So based on this answer, let's consider the following three cases. Sorry. First one, when seta. When n and k, both of them are 1, then seta becomes 1 +m over 1 +2m. This one becomes 3 +m, 3 +2m. 1 million plus m, 1 million plus 2m. So if you take a limit of m goes to infinity, Then all the limit is 1 /2. What does it mean? 
+
+56:01 Speaker 1
+What does it mean that our best hypothesis is 1 /2? And why did we get this answer? What does it mean? The coin is fair. You think the coin is fair. Why did you get the answer that coin is fair? So why? So it starts from the prior. What was your prior? Your prior looks like this. And if you increase m to the infinity, then your prior is delta function. 
+
+57:03 Speaker 1
+which means that you strongly believe that this coin is fair. With this prior knowledge, after observing any data, your belief does not change. So as you can see here, So even after observing 1 million has, even after observing this data, you still believe that the coin is fair. So here, let's compare these two. Let's compare this one and this one. Here, When you don't have enough data, maximum likelihood has a very extreme belief. 
+
+58:01 Speaker 1
+Because it only depends on the data. But here we have a strong prior. When we have a strong prior, we don't care about the data. Even after observing 1 million has, we don't care about the data. We still believe that the coin is fair. There are two perspectives. The first one has a uniform prior or also called no prior. In this case, is m equals zero. So we think of a following case. So we think of a-- p is proportional to the set up to the power of m or my set up to the m. 
+
+58:59 Speaker 1
+But if our m is 0, then this one becomes a constant or a uniform prior or there is no prior. In this case, if we don't have enough data, this one is not good because it only depends on the data. And on the other hand, here, number 3, it has a strong prior. m is infinite. In this case, If you have a large number of data, it is not good. So here it is good when you have a large number of data. It's not good when you don't have enough data. Here it is not good if you have enough data. 
+
+01:00:15 Speaker 1
+So why is this so important? We are going to talk about something like this. So which one is better? Which one is better? Number one or number three? Which one is better? Number one. Or number three. Number three. It depends on how much data you have. If you have enough data, then you should use the number one. If you don't have enough data, you should utilize your prior knowledge. 
+
+01:01:13 Speaker 1
+For example, if you only observe one half, then It is better to utilize your prior knowledge. Don't depend on the small number of data. I'm gonna explain why we talked about this. There are many AI models. Actually, let's talk about something like this. There is something called a linear model. If your data looks something like this, try to fit this data with a linear function. This is a linear model. many other AI models like something called a neural network. 
+
+01:02:13 Speaker 1
+You may have heard of neural network or something called a convolutional neural network. Maybe you may have heard of this or transformer. Anyone have heard of transformer? No? Yes. How about GPT? or Chachapiti? Do you know what Chachapiti is? In sensitivity, this T stands for the transformer. Let's consider the following four AI models. Some models have a strong prior and some models have a weak prior. For example, let's consider the linear model and neural network. So, linear model. 
+
+01:03:09 Speaker 1
+Linear model assumes that your data follows some linear relationship. That is our prior knowledge. 
+
+01:03:17 Speaker 2
+Okay. 
+
+01:03:18 Speaker 1
+But neural network does not have that kind of a prior knowledge. 
+
+01:03:21 Speaker 2
+Okay. 
+
+01:03:25 Speaker 1
+So actually, this number 1 is called the maximum likelihood. And this one is called the-- you may give something-- strong maximum A posteriori. 
+
+01:03:41 Speaker 2
+Okay. 
+
+01:03:42 Speaker 1
+We maximize the posterior but with a very strong prior here. 
+
+01:03:48 Speaker 2
+Okay. 
+
+01:03:50 Speaker 1
+Here, we maximize the posterior, but there is no prior. In other words, we maximize the likelihood. linear model and neural network. So one is the maximum likelihood and the other is a strong MAP. Which one is which? Which one do you think has a strong prior? Strong human knowledge? Neural network or linear network? Which one has a strong assumption? For example, here we strongly believe that this coin is fair from the beginning, before observing the error. 
+
+01:04:35 Speaker 2
+Okay. 
+
+01:04:36 Speaker 1
+So, linear model assumes that our data will be linear. 
+
+01:04:43 Speaker 2
+Okay. 
+
+01:04:44 Speaker 1
+X and y, they have a linear relationship. is strong prior knowledge. This one has a strong prior. This one has a relatively weak prior. 
+
+01:04:57 Speaker 2
+Yeah. 
+
+01:04:58 Speaker 1
+Which one is better? It depends. It depends on how much data we have. Next, convolutional neural network and transformer. Let's consider the following two. Convolutional neural network is designed to process image data. 
+
+01:05:26 Speaker 2
+Okay. 
+
+01:05:27 Speaker 1
+So conversion neural network have some bias that the input is going to be image. 
+
+01:05:36 Speaker 2
+Okay. 
+
+01:05:37 Speaker 1
+But transformer, it does not. In this case, we turn about strong prior. Conversion neural network has a strong prior. Because we put some human prior knowledge that your input is going to be image. So this one has a strong prior. Transformer has a weak prior. So which one is better? It depends, but starting from linear model, the history flow from linear model to neural network to conversion neural network to transformer. 
+
+01:06:27 Speaker 2
+Okay. 
+
+01:06:28 Speaker 1
+Why? Why we start from the linear model? Sorry? You don't have data. At that time, we don't have enough data. So we need to use our prior knowledge. So at that time, linear model is the best model. But we have many data. We can obtain some data. We obtained data from the world. So we have a bunch of data. After that, we have to weaken our prior. So neural network becomes better. But after that, we can solve many difficult problems. 
+
+01:07:24 Speaker 1
+So our problem becomes more difficult So, for this coin flipping problem, three data points is small, one million points is large, right? One million points is enough. But for some problem, for some difficult difficult problem, 1 million points is not enough. So from here to here, after obtaining many data points, we can solve some difficult problem. 
+
+01:08:12 Speaker 1
+So the problem becomes difficult For example, we want to solve something like we are given some image like a cat and we want to predict what our label for this image is. In this kind of a problem, we need we need lots of data to solve this kind of a difficult problem. At that time, in this sense, we don't have enough data because the problem is too difficult. So we don't have enough data. So from the neural network to conversion neural network, we need to put some human knowledge. So from here to here, we put some human knowledge. human knowledge, strong prior to the model. 
+
+01:09:07 Speaker 1
+And then now we move on to the transformer from the conversion to the node 2. Why? Because we have lots of data. This is the history of the AR model. And actually, we can explain this history only using the Bernoulli model. So this Bernoulli model, the coin tossing, it only have two outcomes. But it can explain the strong prior and no prior. Let me finish it here. 
+
+01:10:06 Speaker 1
+See you next week. 
+

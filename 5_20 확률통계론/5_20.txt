@@ -1,0 +1,505 @@
+참석자 1 04:18
+So today we are going to talk about logistic regression.
+
+참석자 1 04:47
+So yesterday we talked about linear regression, which is for regression problem.
+Today we are going to talk about logistic regression but this is not for regression this is for classification but it has the name regression in this logistic regression because we want to predict the probability probability there is a value between 0 and 1 which is continuous so you want to predict the probability so it is called logistic regulation.
+However, based on the probability,
+
+참석자 1 05:36
+we can determine the class for the given input.
+So if the probability so our input is going to be x okay and then we take the inner product with the Model parameter wok then this value can be any real number from negative infinity to ink.
+And then we consider the following function non-linear function sigma then this f wx becomes a value between 0 and 1..
+So this value fw x represents a probability.
+This is the conditional probability.
+
+참석자 1 06:35
+So we want to Model the probability when x is given the probability of y equals 1 is modeled by this function Fw.
+And then naturally the probability for the y equals 0 is 1 minus the FWX.
+So this is for the binary classification.
+We have two classes either zero or one.
+And then we want to Model the probability of y equals to 1 using Fw.
+It is important to note that we use this sigma function which is called the logistic function or also called the sigma in function.
+
+참석자 1 07:20
+Using this function, we can Model the conditional probability.
+So it is called regression because the probability is ordered by this hypothesis function.
+After compared to the linear regression, we use this non-linear function sigma to represent the probability that lies between 0 and 1..
+This is the only difference for the logistic regression linear regression we only use this part transpose W but the only difference is from this nonlinear function sigma.
+This is called the logistic function.
+
+참석자 1 08:27
+So using this Model, we want to predict the best Model parameter W.
+How can you find the best for the parmeter W?
+What is the objective that we want to minimize or maximize so that we can find the best for the parameter?
+
+참석자 1 08:55
+This is just a hypothesis.
+We build a Model and then we want to find the best Model, best hypothesis, best Model p.
+
+참석자 1 09:10
+Always the answer is map but we first consider rational likelihood
+
+참석자 1 09:29
+minimizing something what is this?
+It's going to be cross- entropy for this problem because it is classification problem but more naturally, more generally this is minimizing the negative G and this is same as the minimizing cross-entry.
+
+참석자 1 09:55
+So we are going to minimize the cross- entropy for this Model.
+This is the binary equation binary classification our output I mean outcomes can be only and one there are only two possible outcomes.
+So this is, this can be modeled by veterinary distribution for the boundary distribution What is the cross- entropy?
+So we want to compute the cross- entropy p and Q okay p and q one is data and the other is going to be the hypothesis.
+So we are going to use this PFO data.
+
+참석자 1 10:52
+This Q is Model by the Baterinary distribution.
+So we want to find the best ternary distribution.
+
+참석자 1 11:12
+Any questions of that
+
+참석자 1 11:19
+so how can you write down this one?
+What is the definition of the cross entropy?
+
+참석자 1 11:38
+The random variable x follows p then q x.
+
+참석자 1 11:53
+So this probability I mean this q of x x is going to be the y when x is given when x is given, the probability y follows the boundary distribution.
+Boundary distribution ordered by this pw okay so this q is going to be finally, sorry we have to add in some value here and change is it doesn't have wx.
+I think this let me write down this one.
+
+참석자 1 13:02
+So this y condition on x follows the vari distribution.
+This is the so we have data when x is given we know some value is zero some x belongs to class 0 or some x belongs to class and this q of x is boundary distribution.
+So this log q of x is including this nation p's plug in here nviation log qx is minus log.
+
+참석자 1 15:06
+This starts from the cross- entropy loos.
+We want to minimize the cross- entropy Pq.
+This is defined as where x so this x is.
+So let me use a notation g g follows p and then we want to compute the expected value for this one.
+And this g is actually the pair of x and y and we know that this.
+So q of x and y can be bothered by q of y given x, q x by definition.
+And then this one we don't have to care about the SA because it does not depend on the function.
+So this is just a y given x
+
+참석자 1 16:07
+x and y follows the probability p.
+This is from the beta. And then we want to compute the expected value q y given x.
+This is hypothesis. So in other words, this can be summation the average for each data point x i YI.
+So we compute this row q YI given mix i.
+And then this hypothesis we use the binary distribution.
+So if YI is zero, the probability becomes 1 minus w XI.
+If YI is 1, we Model like w XI
+
+참석자 1 17:15
+this w you can think of it as just q.
+So the conditional probability is Model by the function.
+If y is 1, then we use this fw.
+If y is 0, then we use this 1 minus fw.
+So this is the occasion we sum all the eyes where why I go through we sum all load on my plus sum all i that y 1 negative.
+
+참석자 1 18:14
+So this is very similar to the coin tohing problem coin tosing problem.
+We use a single constant fwxi.
+It does not depend on XI parameter.
+Theta is always constant it does not depend on any value x i.
+So we use theta for this one or theta for this one and then we only count number of heads, number of tails.
+So this was a case for coin toching problem.
+But now we are going to use this one.
+This is called the cross- entropy.
+How can you find the best sigma?
+I mean w
+
+참석자 1 19:06
+equals 0 negative g 1 minus sigma double transpose x plus
+
+참석자 1 19:24
+how can you find the best Model parameter of W?
+
+참석자 1 19:32
+So far we always take a derivative with respect to w and then when it is this center with respect to w at the point w equals w star this one becomes zero.
+We want to find w star and make the derivative equals to zero.
+However, it is difficult for this case for the linear regression problem.
+For the linear you guys a problem.
+I think you guys remember the eation or let's say MSD
+
+참석자 1 20:25
+if you take a derivative of mse with respect to w, this one is x transport xw minus x transport y.
+So we can easily find this w just solving the linear equation.
+This is called the rmar equation.
+This one always has a solution.
+However, it is difficult to solve this problem by using this critical point.
+So we need another approach.
+So far, we can compute the derivative but now it is hard to compute the derivative.
+So we use a method for grading this one
+
+참석자 1 21:27
+to create let's say our objective is L error is a function with respect to w and then we want to minimize error over w.
+Then the previous approach was we compute the,
+
+참석자 1 21:52
+the critical point. However, usually this area is hard to compute this derivative.
+It is hard to find all the deals for this derivative function
+
+참석자 1 22:16
+the unique case usually it's hard to compute the critical points use something called the gradient descent.
+So starting from w, let's say w 0 equals some 0.
+Starting from zero, we update our w as follows starting from wt, we update our wt plus 1 using using the gradient at the current point wt.
+Then we update our wt by moving it using the negative gradient.
+So do you remember anything similar to this update equation?
+Okay it is very similar to the DS method.
+
+참석자 1 23:38
+There is Newton method so this is a function f let's say fw.
+Starting from wt, we first compute the linear approximation which is f prime wt w minus wt plus FWT.
+This is linear approximation and then we find the zero.
+This point is going to be the next w
+
+참석자 1 24:22
+do this step by step. We want to compute this w.
+So f prime wt wus w0 is negative FWT w minus wt equals f t over f prime to t.
+So our ww say wt plus 1 is wt minus FWT over f prime wt.
+Why do you think this is similar to the gradient descent?
+Here we update our wt to wt plus 1.
+By moving it a little bit.
+Why this two is similar?
+
+참석자 1 25:23
+Let me write down this one here wt minus some constant value this is just a constant for example, 0.
+Then prime of
+
+참석자 1 25:52
+the two have a different objective.
+What is the objective for this one?
+What is our goal in this program?
+We want to find the We want to find the zero for the function f but here finding zero is not our goal.
+What is our goal?
+
+참석자 1 26:19
+We want to minimize this objective we want to minimize this objective.
+In other words, we want to find a critical point.
+We want to find critical points.
+We want to find double star that make the derivative equals to zero.
+So what is the connection between these two?
+
+참석자 1 26:56
+Due to methods we want to find a zero here gradient descent.
+We want to find a critical point which is zero for the derivative function We have a del function l prime
+
+참석자 1 27:27
+here this lpron is going to be our f in the Newton method.
+So let's plugging in f equals L prime in the new method.
+So if you plug in the L prime to the fay, this is going to be l prime wt over l2 prime wt.
+So now it looks much similar to the gradient descent as you can see here This one updates our w by moving the dial direction to the gradient.
+So this is gradient. This is gradient because of this, it is called gradient dissent because it moves to the negative direction to the gradient
+
+참석자 1 28:25
+here very similar if you only look at this part, we move our wt using the derivative gradient direction but we multiply this number
+
+참석자 1 28:48
+1 over L2 prime double t. What does it mean?
+
+참석자 1 28:58
+Okay let's talk about this.
+So this is our f here f is L prime.
+So for this f, you may want to draw the graph for the loss function L.
+This is a quadratic function.
+
+참석자 1 29:30
+This is our two geos so it increases and then increases.
+So this is n and this f is n prime
+
+참석자 1 29:54
+and then this is. So this is the critical point that we want to find.
+So starting from Wt, what we do is at this point we use the quadratic approximation.
+So here this linear approximation is in this space quadratic approximation
+
+참석자 1 30:37
+at this point and then what we do is same as here.
+Here we find the zero. Here we find the critical point for the quality approximation.
+This is the same as wt plus.
+So using this quadratic approximation, we update our w to find the critical points.
+This is the same as the finding zero using the linear approximation in the space of f.
+Then what is the meaning of this part?
+What is the meaning of this part?
+
+참석자 1 31:37
+So this quadratic approximation is different for each point they are different.
+So sometimes it is very sharp, sometimes it is very flat.
+So if it is sharp, we only move this bunch.
+If let's say our productity operation is this flat, then we have to move more we have to go.
+So this one, let's say our function is quadratic.
+What is the second derivative of this function?
+
+참석자 1 32:24
+Just 2. This is just 2.. So this second derivative means that the order of the quadratic coefficient so a or it doesn't matter.
+So if it is sharp, which means that we have a large number of a.
+So if it is flat, the a is very small.
+If A is small, then we need larger step.
+We need larger step because this is small that's one over this becomes large.
+So we control the step size using the curvature.
+If curvature is sharp, then our step size is very small.
+
+참석자 1 33:14
+If curvature, we have a flat coductive function then we use a large step size to find the critical point.
+
+참석자 1 33:27
+Any questions so far. So from now on we are going to use gradient descent to optimize the objective.
+So this is the usual method that we used to minimize the.
+So this Lw, we usually use this negative log like or negative log posterior it doesn't matter.
+So our objective is negative log like period and then we want to minimize it but it is hard to find the critical point.
+So we use something called the gradients.
+
+참석자 1 34:19
+The meaning of this is to update our w a little bit to the negative direction of the gradient.
+So for example, if our function error of
+
+참석자 1 34:47
+okay, then this is for the prime squared minus.
+For this function starting from x0 equals 3 we want to use a gradient descent to update our x.
+So xt plus 1 is xt minus some step size and prime ST minus some step side x squared minus 7..
+
+참석자 1 35:28
+So we plug in 3 here then x1 is 3 minus lepta minus 3 minus 2..
+So if you use 0.01, then x1 is going to be 2.8.
+You do this reply to find the solution.
+This is called a gradient.
+Let's go back to the slide.
+So we are given data x again x is from x1, x2 order to xn our y is y1, y2 order to yn.
+Here we have a classification problem so why is either zero and zero one?
+So our conditional probability can be written as follows because they are independent
+
+참석자 1 36:33
+this can be written as product of these two parts.
+So the row of log probability or log likely is can be written as follows.
+So I think this is better rotation here.
+If y is 1, we add this term so this can be written as s over all we multiply
+
+참석자 1 37:19
+this y is summed over all i equals 1 to.
+So if y is 1, then we add this number.
+If YI is 0, then we can ignore this term in this form.
+And also for this term, this term is only summed for YI equals to zero okay so we may multiply 1 minus YI log 1 minus sigma and the integration this is another expression for the cross-enropuls log probability multiplied by the YI log 1 minus probability multiplied by 1 minus YI.
+So this term is true if YI is 1 this term is 1 if YI is true.
+
+참석자 1 38:34
+On the other hand, this term is true if YI is true this term is 1 if YI is 1.
+We may use this notation for the cross and to PS.
+
+참석자 1 38:53
+So our objective can be as follows.
+However, it is difficult to compute the derivative I mean the critical point.
+So we use the, we use the numerical server to find the optimal water parameter w.
+So this is for the binary classification.
+We can also extend this to the multi-class program.
+This is called a logistic.
+You can extend this to the multi-class program which is called a multi-class logistic relation.
+So this is for the binary classification.
+This is for the multi class logistic re.
+
+참석자 1 39:54
+Here our sigma maps g into another scholar value.
+
+참석자 1 40:07
+So we are given a color value g this is value and then actually the baseline is zero, baseline is zero.
+So this two value we compute the exponential for the two value
+
+참석자 1 40:32
+and then we normalize this vector using the sum of the two divided by exponential g plus exponential 0.
+Okay and this is exponential 0 or exponential g plus exponential.
+So the first term is called the sigma in the logistic function sigma z
+
+참석자 1 41:18
+probability y equals 1. Given x, some pals given x.
+Naturally, this one plus p y equals 0 and given x sometimes we use a different order here because this one is for the class 2..
+This one is for the class one.
+Okay this to represent the probability
+
+참석자 1 42:17
+similar to this binary classification we want to build a Model for this probability but now we have multiple clashes binary classification, we only have two outcomes but for the multi-class classification, we have three outcomes so we use categorical distribution.
+We are going to use a categorical distribution.
+Now our g is c-dimensional vector so g is g1, g2 GC.
+First we compute the exponential
+
+참석자 1 43:01
+and then we normalize this by summation.
+
+참석자 1 43:28
+So this vector becomes a probability vector.
+So we use the notation data.
+This is a subset of the zeron to the c.
+This is a subset to the C.
+
+참석자 1 44:02
+For example, for the c equals 3 case,
+
+참석자 1 44:10
+the delta 2 plus delta 3 minus 1.
+Is defined as the probability vector in the R3.
+That satisfy follows they are all non-negative and p1 plus p2 plus p3 should be 1..
+So what is this? Sigma 2 on the plane?
+You can easily draw this on the plane.
+
+참석자 1 44:56
+This is the sigma 2.. We use two instead of three because this triangle is two-dimensional object.
+Sigma 2 is in the R3. It is two-dimensional object so we use this two.
+This is a subset of 013 which is a subset of r2..
+So only probability can take a value on this triangle.
+So this is the data c minus 1..
+
+참석자 1 45:39
+So we just defined a function from RC to delta c minus 1 which is called soft mix.
+G is equal to extension G1 time expansion.
+
+참석자 1 46:09
+This is called the soft mass function so it's output this value.
+Let's say this is p represents the parameter for the categorical distribution.
+So if you take an input x, then this x mapped to g and then this x mapped to p.
+So this p is a function with respect to x.
+So this p is going to be a function with respect to x.
+So for a given x we can compute the A parameter for the categorical decision.
+This determines which class this x belongs to.
+
+참석자 1 46:56
+Again, our soft mass function is a function from RC to delta c minus 1..
+This is a c minus one- dimensional object.
+We map g to this vector so we can Model a function like this.
+This is an example. Let's say our x is -dimensional object then we multiply our matrix w to make it to the three-dimensional vector.
+W is in c by d matrix so we multiply this w to x.
+So wx is in RC c-dimensional vector.
+So then we take a softimize function to obtain
+
+참석자 1 47:56
+p-dimensional c-dimensional vector which belongs to this delta sigma.
+For that probability, we compute the y-it element and then take a negative log which becomes a, our objective sometimes or rain but it doesn't matter.
+This is called a cross-ntroplus.
+So these two are very similar.
+For the binary classification, we use the veronary for the multi-class classification we use the categorical distribution.
+
+참석자 1 48:40
+Some definition some difference between the two is here we use an index from zero here we use the index from 1, which is a very small difference.
+So the final equation as you can see here is very similar because they are both cross and tropurs.
+
+참석자 1 49:12
+So this is called the classic.
+Go back to this one again.
+So there are two things. First, consider the regression and then now we consider the classification.
+For the regression problem, we can easily compute the critical points.
+So by using the normal equation, normal equation but sometimes this normal equation has infinitely many solutions.
+For example, our example was x equals 11, y equals 1.
+Then our objective was xw minus y squared.
+This is AV then over 2, this is a plus d minus 1 squared.
+
+참석자 1 50:17
+So this one has an infinite main solution.
+All the points on this line a plus b equals 1..
+They can be the best order parameter.
+After this we consider the so called lips regression.
+Here we use the map. So our objective negative log reclear which is MSC and we moved to negative posterior okay which is MSC plus relative prior okay so it was over 2 x minus squared plus 2 lambda w.
+Don't scare this is our due objective.
+If our x is 1 1 and y is 1, lambda is also 1, then we can find our w,
+
+참석자 1 51:26
+the optimal w. So find the best w
+
+참석자 1 51:40
+negative posterior you can find the best s which should be unique.
+Now this is a unique solution.
+This one has a unique solution compared to the previous linear equation.
+This may have a multiple solution in solution
+
+참석자 1 52:14
+but now this a and b has to be unique.
+So let me give you four minutes to solve this problem.
+
+참석자 1 52:40
+So again compute the derivative of this function and then find the best mo.
+
+참석자 1 58:17
+What is the optimal water parameter?
+
+참석자 1 58:34
+If you plug in 1 over 2, 1 over 2, then 1 2 the relative of posterior is 1 over four.
+But if you plug in 1 over three, it becomes smaller 1 over three, 1 over three and this becomes negative 1 over 3 square 9 18, 18.
+This one 9.
+
+참석자 1 59:08
+O she's smaller. Let's solve this together.
+So our objective is simple.
+So the first term is the same as before xw 11.
+Multiply with ab, which becomes a plus b and y is just one.
+So here we get the equation 1 over 2 times a plus b minus squared and second, 1 over 2 lambda times w m squared.
+Here we use lambda equals 1..
+So the equation is 2 times a squared plus b squared okay so we compute the derivative with respect to a.
+So this one becomes a plus b minus 1 and this one becomes just acation
+
+참석자 1 01:00:02
+2 a plus b minus 1.. So this should be zero.
+Similarly, you compute the derivative with respect to b you can compute this as 2 plus a minus 1..
+So this two should be zero.
+So this two should be 0 is equivalent to saying that this linear system holds for a and b.
+So we have to compute the inverse for this matrix and multiply this 11..
+So here the slide right so you can see in here.
+So the derivative with respect to the w OK which is with respect to a and b becomes something like this.
+
+참석자 1 01:00:57
+So we can find the best Model parameter best Model parameter this is the best Model parameter this matrix inverse times xchange plus y but we have a super form.
+This is same as this linear equation.
+So the answer is unique a and b both are one or three okay so the previously linear regression just ordinary linear regression all the abs on this line they are all the optimal Model parameter.
+But now at this point 1 over 3 come 1 over 3.
+A plus b plus 5..
+
+참석자 1 01:01:53
+This new point is the optimal point for the ridge regression.
+Use our prior knowledge that W with a smaller dome is more likely.
+Using that prior knowledge, our best Model parameter changes.
+Similarly we can do the similar thing with the larger lambda.
+If you use a tool instead of one this value is just 1.
+So this is 2. So this is 3 3..
+So this value becomes 3 3.
+Then what is the optimal value for A and b?
+10 4. So AB becomes smaller.
+So if you increase this rambda value, write 100 100.
+
+참석자 1 01:02:55
+This value is 100 over 2..
+So this value becomes 100.
+Okay this value becomes 100 won.
+This is 1001, 101 10. The answer becomes A and b.
+They are both one over 102.
+They become smaller and smaller as we increase the value of lambda.
+So again, the meaning of the lambda meaning of the lambda is in our prior.
+This is our prior negative log prior is this our prior is proportional to exponential minus 1 over 2 lambda double long squared.
+
+참석자 1 01:03:42
+If our lambda gets large, then we have a strong prior that w is very close to zero.
+So this is something like A is
+
+참석자 1 01:04:11
+again, large lambda means that we have a small variance Small lambda means that we have a large variance.
+So this is actually the Gaussian distribution.
+Gaussian distribution is minus square over 2 lambda inverse.
+So this lambda inverse is the inverse of the variance.
+So lambda lambda inverse is the variance.
+Lambda inverse is the variance.
+If you have a small lambda, it means that we have a large variance in the triangle.
+If lambda is
+
+참석자 1 01:04:56
+large, then we have a small variance which means that we, our belief prior belief is that WD to be close to zero.
+That's
+
+참석자 1 01:05:12
+okay so let me summarize today's lecture again.
+So for this, these three problems.
+For these three problems, you can easily the best Model parameter like this one, this one, this one for the linear regression we can easily compute these three by computing the derivative.
+But for the clarification here, we need to use some numerical method.
+And actually these three are special tissues.
+We usually need to apply gradient descent to minimize the negative log likeli.
+
+참석자 1 01:06:06
+These three are some special cases that we can compute the best Model parameter using just a gradient but we need a gradient descent for general hypothesis.
+Okay so that's it for today and next week we are going to talk about some different concepts.

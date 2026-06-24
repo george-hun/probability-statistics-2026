@@ -1,0 +1,509 @@
+
+참석자 1 03:09
+Last week we run about some distributions especially to talk about this one geometric distribution geometric distribution.
+We computed the mean and variance of the geometric distribution.
+So what is the geometric distribution?
+Geometric distribution is a discrete distribution with a PMF function like this.
+Okay this indicates the number of PS.
+This is for a head to come up for the first time, for a head to come up for the first time.
+
+참석자 1 04:00
+So the definition here is very similar to the exponential function the amount of time, the number of tosses and the amount of time an incidental interest take place.
+I had to come for the first time incident of interest.
+So this UN incident of interest is he the only difference is the number of tosses which is discrete here the amount of time is continuous Okay so these two distributions is very similar and we
+
+참석자 1 04:51
+compute the mean and variance of this geometric distribution.
+Do you remember how we compute this geometric distributions mean and variance?
+There are some laws we apply some laws to compute the mean and variance.
+Let me go back to that slide for here we compute the mean and variance mean and variance for this random variable which is geometric random variable.
+So we computeed all these variance to compute the mean and variance of the geometric and vari.
+
+참석자 1 05:46
+For example, here to compute the raw of total variance to compute the variance of the random variable x, we apply the low total variance.
+So what is the row of total variance?
+So we can write variance of x Some of the two numbers do you remember the two numbers?
+
+참석자 1 06:23
+So what is the total variance?
+Variance of x can be written as
+
+참석자 1 06:37
+e y
+
+참석자 1 06:59
+Actually you don't have to memorize the equation.
+What is the equation? You can get up so the two so we took the total variance is the variance of x can be written with the conditional variance and the conditional expectation.
+That is the thing you have to remember.
+So what is the first term?
+So let's go back to the slide here.
+So variance of x can be written with the conditional variance here and the conditional expectation okay variance of x is expected value for the conditional variance plus
+
+참석자 1 08:01
+variance of the conditional expectation.
+
+참석자 1 08:12
+So today to review this, we will start with the quiz.
+You may need this graph so let me write down the test and then you're going to solve that problem
+
+참석자 1 09:00
+any independent
+
+참석자 1 09:15
+okay here biased coin means that the probability of getting head may not B1 over 2..
+Okay bias this bias coin.
+So we have to specify the probability of getting hands whose probability
+
+참석자 1 09:44
+of is denoted by random variable y.
+And this is uniformly.
+
+참석자 1 10:07
+So with x I think the number of
+
+참석자 1 10:27
+given y. Second, we need variance x given y and third, what is the balance of x?
+Okay we're going to do this one.
+So here y is infly distributed over 01..
+So first if we are given this y, then this x is the number of paths.
+When we did the N independence binary trier it means that this is just the expected value for the binomial distribution.
+If you fix the y also the second problem if you fix the y, the variance of x is just the variance of the binomial distribution.
+And third, here
+
+참석자 1 11:23
+y is not given. So these two are functions of y random variable y.
+So you can write it as a function of y then you can compute this one by using the of total variance.
+Okay so let me give you six minutes to solve these three problems.
+
+참석자 1 11:55
+Actually you can easily.
+So this from if you have any questions, please raise your hands.
+
+참석자 1 15:02
+It seems like you don't get the answer for the person
+
+참석자 1 15:14
+the first one so y is fixed and this is just the expected value for the binomial distribution.
+What is the expected value for the binomial distribution?
+So the answer is quite simple
+
+참석자 1 15:43
+Did you get the answer for this?
+No so y is given y is the probability of pay.
+So if y is, let's say if y is 1 over 2, it means that your coin is a biased coin with the priority of path of 1 over 2..
+If your y is 1 over 3, it means that your coin is a biased coin with a probability of of 1 over 2..
+So if y is given, your coin is fixed and then you do the and independent barary trial and x is the number of heads which means that x follows the binomial distribution.
+So what is this expected?
+
+참석자 1 16:46
+So y determines the property of coin and then we do the learning trial NY this is NY so x is x follows the binomial distribution.
+We did an independent variable retrial.
+The expected value of x is n times the expected value of the ternary distribution which is y.
+So this is n times y. So here so finally this vision with the probability of he is p the mean is 0.
+So we replace this p with y.
+The answer is y.
+
+참석자 1 17:48
+How about the variance conditional variance of x when y is given when y is given, this is the same.
+This is also binomial random variable.
+What is the variable?
+
+참석자 1 18:06
+NP is the expected value what is the variance for the binomial variable variance?
+So let's look at the table here.
+So for the binomial and the variable mean is MP variance is yes NP or minus p okay?
+And what is the p here? What is the p here?
+So the answer is and p1 minus p what is the p?
+P is the probability of so we are given y so you, you plug in y here okay so the answer is and y1 minus y.
+So here this two is not just a scalar value.
+This two
+
+참석자 1 19:06
+is a function with respect to y okay?
+So we can compute the expected value for these two or variance of these two with respect to y.
+So for example, we may compute the variance of the first one with respect to y or expected value for the second one with respect to y Okay and then if you add these two number, that becomes the variance of x.
+So again these two are functions of y and then we take the variance or the expected value for that function then this becomes a constant.
+This variance of x
+
+참석자 1 19:59
+is a constant. So let me give you two more minutes to compute this value to compute this third one
+
+참석자 1 22:51
+What is this first term? What is the variance of y?
+How can you compute this?
+So you can write this with the variance of y times some constant multiply with some constant Why is the constant?
+
+참석자 1 23:25
+So what is the definition of the variance?
+So in the definition variance is weighted sum of some value.
+The value is squared difference, squared difference.
+So if you multiply n to the y, then the squared difference is multiplied with the n squared.
+So this is n squared times variance of y.
+And what is the variance of y?
+So we define y as a uniform random variable over the interval 01..
+So what is the variance of y?
+Kay 1 over 12 Okay this is 1 over 12
+
+참석자 1 24:16
+Here you can get the answer from here the continuous uniform random variable the over ab.
+So in our case is 01. The mean is 1 over 2 and the variance is 1 over 12.
+Plug in that value here 1 over 12..
+So this variance is n squared over 12..
+And what is this next term?
+Next term plus expected value of y nny minus let's say y squared
+
+참석자 1 24:57
+You can write it as y y minus y.
+
+참석자 1 25:08
+What is this term? So we have to compute these two terms.
+What is this term? How can you compute this term?
+This is n times and what is the ey 1 over 2 because it is uniformly distributed over 0 n1.
+So we just compute this this value Okay next let this last term mar.
+So what about this term the last term expected value of n times y squared Okay Step by step What is the first step to compute this to?
+Okay n times y y squared right?
+And then
+
+참석자 1 26:21
+eyy y squared This is the same as this they are different so they are different and they are related with some other value which value these two?
+How can you compute this one?
+So as Marri said, this value is 1 over 4.
+1 over 4. Because the expected value is 1 over 2, square is 1 over 4 right?
+We know this value. How can you compute this eyy square from this?
+Actually you can compute this by definition so you have to integrate over AD y squared with the probability of y
+
+참석자 1 27:23
+the probability of y. This is 1 over b minus y.
+You can compute this in this way o You can compute this one from the variance variance is expected value of y squared minus expected value of y.
+In other words, is the sum of these two number this one can be it an variance of y plus expected value squared.
+So we know the two value this is 1 over 4 and the variance of i 1 over 12..
+So the answer is not 1 over four we have to add this number 1 over 12..
+So if you add these two number
+
+참석자 1 28:28
+12 over 4, one third this is n over 3..
+So the answer is n over 3..
+So we have to add these three numbers n squared over 2, n over 2, n over 3..
+So if you add these two number, this is no, no we have to subtract this number the 6 over n, n over 6..
+So the answer is final answer is variance of x is n squared over 12 plus and over 6.
+Okay
+
+참석자 1 29:25
+this is just to review the mean and variance and the conditional mean and variance and some distributions like a uniform distribution and binomial distribution and so on.
+So I hope you guys I can solve this problem if I change this random variable y with some other random variable.
+So for example, I may change this into some other continuous random variable over this interval.
+The, in the case we can also solve this problem.
+
+참석자 1 30:15
+Let's move on to the next topic.
+So here again we just add, review, the review, the binomial distribution and the uniform distribution.
+Then I'd like to move on to relationship between geometric distribution,
+
+참석자 1 30:59
+exponential distribution.
+So as I said earlier today, the geometric distribution is discrete distribution and exponential distribution is continuous distribution.
+But these two are very close to each other.
+So we are going to show that I'm sorry not this two, this one pause on this
+
+참석자 1 31:43
+later. We are going to see before thatsong disbusion is very similar to the binomial distribution with a very small p which means that the event is very rare event with a very large n.
+So we're going to show that this cosong distribution is some binomial distribution.
+So in other words, we're going to show something like this.
+So we are given the binomial distribution.
+What is the binary distribution?
+So if we did independent veterinary trier, what is the probability of x is equal to k?
+
+참석자 1 32:32
+What is the probability of x is equal to k for the binomial distribution
+
+참석자 1 32:55
+k, c and times
+
+참석자 1 33:34
+what is c and k and choose k how can you write it with the factorial rotation?
+
+참석자 1 33:51
+Okay factorial factactorial in the numerator
+
+참석자 1 34:10
+o minus t minus k. So this is binomial distribution and we want to show that if we increase the n to the infinity and if we decrease the p to 0 and together NP is fixed with some constant lambda so n increases, p decreases to zero but their multiplication is just constant.
+In that case, what is the distribution?
+So we are going to show that this one is distribution which is e to the minus lambda lambda vectorial.
+Yes okay let me give you a five minutes to,
+
+참석자 1 35:09
+for you to try to solve this problem.
+It is not that easy. So please try to solve this problem.
+There are some steps here.
+Let me give you five minutes.
+I know this is not easy problem but please try to solve this problem especially by taking this end to the infinity.
+
+참석자 1 40:56
+So here from here we said that our p times n is equal to lambda.
+So instead of p, we use lambda over n.
+Here we plug in lambda over n employing lambda over n in the position of p and then we write this n factorial factorial divided by n-sk factorial by this term how many numbers here?
+
+참석자 1 41:35
+How many numbers do you have here?
+How many multiplication?
+Okay we've got k numbers.
+So the first term of this polynomial with respect to n is n to the power of k.
+So this is n to the power of k plus something n to the power of k minus 1.
+And so on. So as a polynomial with respect to this is polynomial and we can divide this into these four terms.
+This over k picflier n to the power k over I mean
+
+참석자 1 42:37
+so first, what is the limit of this term
+
+참석자 1 42:50
+when n goes to e? Okay the limit is e to the minus lambda.
+
+참석자 1 43:39
+How about the last one?
+
+참석자 1 43:46
+What if we take a limit n goes to infinity?
+The other values are just the constant lambda limited they are all constants.
+
+참석자 1 44:15
+What is the limit of this?
+Okay the limit is just one okay because this term goes to zero and then the other terms are just a constant.
+So this is one and then the remaining terms this is just a constant the remains this yellow tone.
+What is the limit of this?
+
+참석자 1 44:55
+This is one. So this is m to the power of k.
+This is a polynomial with the highest order is n to the power of k.
+So if you take the NN goes to infinity and this one, the limit of this is 1..
+So finally we get the answer, the total limit.
+So this one goes to k over lambda, k to the minus 1..
+
+참석자 1 45:33
+So let's go okay here soong distribution is binomial very similar to the binomial distribution with a very small p and very large n okay with the NP equal to lambda Okay we just show that
+
+참석자 1 46:00
+actually you can similarly show this to are very similar.
+Let's skip this pro let's move on to the next topic.
+So we so far we pronounce many distributions like bar distribution, binary distribution, geometric distribution, qua distribution, uniform distribution, consum distribution explanation distribution ki distribution, ki square distribution and I'd like to introduce one more distribution actually two more distributions and those distributions are very important in the field of
+
+참석자 1 46:40
+A. So let me introduce what it is.
+It is called the empirical distribution.
+Empirical discussion this is decision that explains some data.
+So you are given some data data points then this distribution explains that point.
+So let me explain what it is define what empirical diffusion is.
+We need to first define the direct data function.
+This is delta xlta function.
+It is hard to define this concept
+
+참석자 1 47:23
+but intuitively you can think of it in this way.
+As you can see, this is just approximation.
+It is hard to rigorously define this concept.
+But anyway, the data function is a function that takes zero if x is not zero and if x is 0, take the variable of infinity which does not make sense as you said.
+So at zero, x is 0 this one takes an infinity value and then otherwise it's just zero okay so we use the notation we use the notation like this this arrow
+
+참석자 1 48:12
+notation to indicate that it takes a value of infinity at the point.
+
+참석자 1 48:23
+So this is a function direct function which has zero everywhere except at the origin point zero.
+And we apply one more constraint that if we take the integral of this function then the value is just one.
+This is to make it a probability distribution.
+So if you are uncomfortable with this definition, we are going to introduce in this way.
+So let's think of some distribution uniform distribution.
+
+참석자 1 49:11
+So what is the PDF for this function in the interval or outside the interval
+
+참석자 1 49:29
+what is the PDF function in the interval?
+
+참석자 1 49:36
+What is the height of this?
+So the width is 2a what is the height?
+So the area under this curve should be 1..
+So what is the height? 1 over 2.
+1 over and it takes outside the interval this is our PF and then we take a limit a goes to zero then the width goes to zero, width goes to zero and the height goes to infinity r.
+So this one goes to infinity this one goes, it goes to ns I mean minus a equal to minus zero a equals to plus zero.
+
+참석자 1 50:40
+So the interval goes to minus 0, 2 plus 0..
+So this PDF goes to delta function.
+Take infinity at x is equal to 0.
+If x is not zero, the value is 0.
+This is a PDF function and this is also a PDF function.
+It takes infinite value at the point x okay okay then what is this x minus a for some a What is this delta function?
+When does this delta function take infinity value
+
+참석자 1 51:35
+when this value is zero when x minus a is zero in other words, when x is a, this is infinity otherwise this is zero.
+So this function, let's say this is apple x apple x can be this notation at point a.
+This function has an infinity value at point a.
+So this is also a property distribution function.
+So we just introduced the direct delta function.
+You can think of it as a uniform dis regionsion over negative a to a and then you take the limit a goes to zero.
+The limit is just a delta function.
+
+참석자 1 52:37
+So we're going to take consider the CDF for this PDF.
+So what is the CDF for this function?
+
+참석자 1 52:56
+Is infinity if x is 0 zero if x is not true, what is the CDF?
+Okay please PDF then what is the CDF by definition?
+This is the probability of x less than or equal to small x.
+This is the integral from negative infinity to small x for the PDF function.
+So let's this
+
+참석자 1 53:41
+then this is just a delta function delta is this so what is the CDF function?
+If our x is smaller than 0.
+
+참석자 1 54:12
+And one okay this is zero okay because if x is smaller than zero, x is smaller than zero all the value for this delta function is just a zero delta function by definition.
+If x is not zero so x is, x is smaller than zero then in the interval from negative to x, this delta function is always zero.
+So the TDF function for x smaller than 0 is just zero.
+But if this x is greater than or equal to zero, then what is the CD function which is not infinity?
+
+참석자 1 55:06
+No okay so if x is greater than or equal to zero, then this one is greater than or equal to zero.
+Then we take, we contain some value that make this function infinity but it said that it takes the value of infinity.
+But if you take the integral over the real line, then this value is 1.
+
+참석자 1 55:53
+TS minus x to infinity deltas.
+
+참석자 1 56:21
+So this way, this is just a zero.
+Delta function is always zero in this interval.
+So you can ignore this term.
+This term is just one by definition.
+So this is one actually CDF function can take value between 0 and 1..
+So there is no in value for the CD.
+So if x is less than less than zero, the CDF function is zero, x is greater than or equal to then this is just 1..
+So this is a CDF function for the delta.
+So here is the graph for the delta function.
+This is delta x delta x
+
+참석자 1 57:16
+at zero it takes infinity value otherwise it takes 0.
+This is the CDF function okay if x is less than or I mean less than zero, then if this is the value is 0 and x is greater than or equal to zero, then it takes 1..
+
+참석자 1 57:57
+By using this delta function, we are going to define the empirical distribution
+
+참석자 1 58:06
+okay empirical empirical division of a sample s.
+So we are given some data s is some data s is some data containing x1, x2.
+Let's say we have n data they are all real numbers.
+This is some data we want to define some distribution that explain that data.
+The only thing we know is n data points.
+Then we define the empirical distribution as follows.
+So this is the PDF function for the empirical distribution.
+
+참석자 1 58:50
+This is one over the size of the samples.
+So it means that this is just n here and then we take the summation for the this delta function.
+This delta function takes the value of infinity at the point of XI.
+So we can draw this empirical distribution.
+How can you draw this? This one take the inmate value at some point.
+Which points do this empirical disecution have in PV?
+
+참석자 1 59:35
+So this function sum of this delta function when this function okay so if we plug in XI to the x okay so for example, for example, if we plug in some x1 here there are many delta functions but for one delta function, this function takes the value of infinity.
+If you plug in x2, then this delta function is infinity for the i equals 2..
+So you can draw this, draw this empirical distribution as follows.
+So this is the,
+
+참석자 1 01:00:31
+so there are some points here here actually there are five points.
+This is our empirical distribution.
+PS of x is summation of from i to 5 delta x minus x doesn't matter and 1 over five Okay so this function takes the value of infinity at these five points at all the data points five data points.
+Otherwise this function is just zero.
+Then we divide this number by 5..
+Why do we divide this by 5?
+
+참석자 1 01:01:24
+Why do we the pin? We divide this by the size of the sample size of the data y.
+
+참석자 1 01:01:43
+Okay to make this PDF function so to make the PDF function, we have to satisfy the integration of PX over the real line should be 1..
+Okay so if you just let's say this is just the summation of this XI from 1 to n let's say this is just the delta x minus XI summation I phone to n tx this is just an iPhone to n delta x minus xix and then this is 1.
+Okay so this is just n. So we have to divide this number by.
+
+참석자 1 01:02:42
+So we have to divide this function by the size of the sample.
+This is the distribution that explains the data points.
+So if you are given some data then this is the distribution that explains the data points.
+So we may think of something like this What is the expected value of f over x?
+x follows the empirical distribution.
+So what is this? So as I said, this p ofs is empirical distribution.
+The thing is empirical distribution and this one explains the data, explains data s.
+
+참석자 1 01:03:42
+What is the expected value of f of x?
+x follows this empirical distribution Okay let's write down the definitions first.
+This is by definition righted sum over f of x rated sum of this What is the rate?
+What is the rate? Right? Is going to be the PDF function PS of x.
+Then we plug in the definitions here f of x this one is just s XI is in the same delta x minus XY DX Okay this is just a We take this out of the integral to x delta x minus XI DX Okay so we have to compute this value
+
+참석자 1 01:04:56
+but you may think this is quite difficult to compute.
+Let's first think of it as a discrete summation.
+So let's think of it as a discrete summation x delta x minus XI over.
+Instead of this, let's think of something else
+
+참석자 1 01:05:34
+okay here with some, some values and this value is, I'm not sure this value is zero if x is not XI.
+So this summation we only have to consider at the point of XI.
+So this one is just f of XI times delta DX and this value, we can think of it as 1.
+Because the integration of the delta function is just 1..
+So this is just the f of XI.
+So here you can plug in f of XI at the position of this integral.
+So in other words, the answer of this is just the summation from i to n over n f of x i.
+
+참석자 1 01:06:42
+In other words, if we change the just the x here, which is the expected value of x, it becomes
+
+참석자 1 01:06:56
+this empirical expectation.
+We have data points and data points take the summation of the end points and then divide by n.
+
+참석자 1 01:07:45
+So later we are going to do something like this.
+So for example, we are given these five points.
+Sometimes we want to approximate this data using Gaussian distribution.
+So if you want to find some Gaussian distribution, then es these five data points the best what is the best Gaussian decision that explains these five points?
+Something like that why do we do that?
+So we are given some, we do something like this.
+So we are given data we want to distribution.
+So this is XY.
+
+참석자 1 01:08:34
+The empirical distribution is p of s p.
+We know this this is just a summation of the delta function.
+However, this only explains it has a value at the XI's and we want to understand how this distribution behave outside of those points, five points and so on.
+And we want to find some other distribution that best explains this empirical distribution okay so why do you do that?
+So for example, there are some, there are many,
+
+참석자 1 01:09:22
+many applications. For example, we are given only this black box as a data point but we want to Model black dots with some PDF function.
+We can use the empirical distribution the delta functions summation of the delta function however, that does not explain outside of those points.
+So we need some data points to generate the concept.
+If we do that, then we can generate some images that is not in the training data.
+So we are given some data and we want to do something
+
+참석자 1 01:10:07
+then we need to Model the PDF function which also explains outside of the data points.
+So we are going to do that in after the Vitter exam.
+So for example here okay this is some examples.
+So what is the best culture and distribution that is explaining these five points and something like that?
+This is the same as finding the best Chatbook Model that explains the humans text data so we are given, we provide some data we want some arborithm
+
+참석자 1 01:10:59
+usually AI here we provide some data and what is the algorithm?
+What is the AI border that best explains this data?
+This is what we want to do to do.
+So we need to understand this ELIC distribution first and then we are going to move on to this process.
+Okay let me stop here.

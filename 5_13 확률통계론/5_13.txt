@@ -1,0 +1,507 @@
+참석자 1 03:01
+Let me first summarize what we learned yesterday.
+So we talked about two tasks two tasks one is classification and the other is regression.
+What is the difference between the two?
+
+참석자 1 03:50
+Are difference between the classification and reversion.
+
+참석자 1 04:03
+So our goal is to run a function
+
+참석자 1 04:11
+from data. This function f, let's say f is from x to y.
+So what is the difference between classification and regression?
+
+참석자 1 04:41
+So you want to run a function
+
+참석자 1 05:21
+there is a difference in the domain.
+So classification discrete regression is continuous in other word usually this one is just a bar line financing.
+So we've done two tasks and for each task we computed the negative log likelihood, negative log likeli.
+So first we computed the negative log likely for the regression do you remember the negative over for the regression?
+
+참석자 1 06:22
+So from the definition let's start from the definition negative row right?
+Our e was the set of pairs.
+So this is the negative summation from y1 to n low probability for this i YI distribution.
+And then this can be conditional distribution, conal distribution plus some constant.
+So we are the same up to here
+
+참석자 1 07:15
+after that for regression, we assume that this probability, this probability is normal distribution.
+So here YI given XI is normal distribution where the center expected value is XI and variance isma squared.
+You may use some other notation.
+Same colon notation is some a exponential minus YI minus hxi squared over the sigma squared.
+If you're plugging in this one into here, you can obtain that of the this one log a
+
+참석자 1 08:27
+and constant then this can be written as log a n times it's just a constant.
+So exponential log so exponsion and log they are cancer and this sign they are cancelled out.
+So the answer is summation of YI minus XI squared divided by qma squared plus some constant.
+So this can be written as 2 squared n over 2 squared times the number n from i to n II minus i squared plus some constant.
+What is the name for this tongue in?
+What is the name for this ton
+
+참석자 1 09:47
+squared error? So it is called x.
+So as you can see here, this term is just a constant multiplier some constant here this is just a constant.
+Minimizing this negative minimizing the negative log like field is same as minimizing the MSC for the regression task.
+So let me provide an example here.
+So for example, we are given some data let's say our data is 0011.
+So x1, x1, x x1 y1 x2 y2. We have two pairs and 11.
+On the real plane, we got two points, two points
+
+참석자 1 10:58
+and then we want to find the best hypothesis.
+But let's think about linear classifier.
+Let's say our is in this set that maps x into AX plus b.
+So we want to find the best linear function.
+So this from this negative sorry from this negative robo like yield is some constant times MSC plus some constant.
+So we only consider this MSC term
+
+참석자 1 11:53
+1 YI minus. So we consider this linear function axi minus b okay and we got two points here.
+So you may plugging in these two points to compute this one you can explicitly write the equation and then find the best a and b by taking the derivative with respect to a and b.
+So let me give you five minute sort problem
+
+참석자 1 12:39
+again I gave you the theta 0011.
+So x1, y1, x2 y2 with two points so n equals 2, n equals 2 and we have a value for x1 y1, x2 y2.
+So you can plug in those two values here and this one becomes a function with respect to a and b.
+So you can easily solve this one five minutes.
+
+참석자 1 16:48
+If you are done with this, then please solve the problem with this one we only got
+
+참석자 1 17:30
+if you are done with the first problem.
+And PS
+
+참석자 1 18:26
+for the first problem, our MSC has mean squared error.
+And then if you plugging in the two data 0, 0 and 1, so it becomes 1 over 2 and the summation is a squared error for 00.
+Squared error for 11. The squared for 00 is just if you plug in 00 here it becomes bv squared.
+If you plug in 11 here it becomes 1 minus a minus b squared.
+So if you take the derivative with respect to a, you should satisfy this one.
+If you take a derivative with respect to b, you also need to satisfy this one.
+
+참석자 1 19:24
+So this one is zero this one is also zero so b should be zero.
+
+참석자 1 19:33
+If you're plugging in B0 here, then a should be 1..
+In other words, our best linear Model is this one y equals x.
+This is the best linear Mo.
+You can easily solve this problem too but there is no unique solution for this second problem.
+There are many solutions.
+Let me skip this for the moment.
+Okay so anyway, we consider two tests classification and regression for regression our negative low right field is just MSC with some constants.
+Now how about the classification?
+
+참석자 1 20:41
+What is this conditional distribution for the classification?
+For the regression it was normal distribution
+
+참석자 1 21:09
+so it should be discrete.
+This region
+
+참석자 1 21:38
+is categorical distribution with the h s here.
+So now this XI is three-dimensional vector.
+Actually it was all value.
+They are from 0 to 1.. This is three-dimensional vector.
+Each represents the probability for each class.
+So for this categorical distribution, the probability of getting YI is h XI the YI element of
+
+참석자 1 22:32
+if you're plugging on this into the here here the sound comes of summation and log XI YI plus some constant.
+So XI is again a vector, three-dimensional vector and then we choose the YI element and then take the organthm and then take a summation.
+So this term is also n times
+
+참석자 1 23:21
+this tongue. It's called.
+What is the name for the this tongue?
+
+참석자 1 23:41
+What's the name for this?
+For the classification for the regression minimizing relative low activity is same as the minimizing mse for the CS fiation.
+Minimizing relative log likeity is same as minimizing this term.
+What is the name for this term?
+
+참석자 1 24:11
+So this term is going to be a trispic.
+So this is called cross entropy.
+
+참석자 1 24:29
+And let me introduce another expression for this.
+Do you remember what e1 is yonjong?
+What is e1?
+
+참석자 1 24:48
+Which is a vector? What is e1?
+What is e1? e2 is e
+
+참석자 1 25:05
+You've never known this one y1 is a victor the first element of 1 and all the other elements are zero.
+We are going to use this mutation e1.
+So naturally e2 is 01 002.
+So only the second element is 12..
+So we may introduce another notation for the cross- entropy loos.
+So this is n times on summation of this.
+So blog Hxi. So XI is a vector.
+hxi is a vector log hxi is also a vector.
+We take logarithm for all elements in the vector x Okay so this one is a vector This is a vector in the
+
+참석자 1 26:08
+three- dimensional vector the to compute the YI element, we want to multiply some vectors.
+We want to take an inner product with what is this vector?
+We want the YI element what is this vector?
+So again this is a vector we want the, let's say we want the first elements What vector should we multiply?
+
+참석자 1 26:56
+Okay so here to get the y-it element we need e YI.
+If the label is 2, then we need a second element.
+So we multiply the e2 to get the second element.
+So let's say this is e2. Okay e2 multiply with the vector b and b is v1, v2, vn okay then then e2 transpose b is just a v2.
+You can compute the second element of the v similarly this e YI transpose this vector, extract the YI amount of the log XI okay so this is the expression
+
+참석자 1 28:18
+okay so let's go to the slides.
+So today we are going to talk about some concepts from information theory.
+As you can see here we have a cross- entropy here and one more thing KL divergence these two concepts is very important.
+Let me introduce what they are starting from the entropy hop.
+So usually
+
+참석자 1 28:56
+so for the moment you can think of it as a you can think of p as some categorical distribution
+
+참석자 1 29:24
+something like this. So hop is negation of some expected value log of PX and this x is sampled from the same p.
+For example, if your p there is this categorical distribution, this is the expected value of x sample from this PX the of PX.
+So the definition by negation of the here this is the discrete distribution.
+So we have to sum all the values from i12 we got three elements.
+So for the first second third okay we got three value one, two, three.
+
+참석자 1 30:29
+So we have to sum 1 log 0.1, 2 log 0.2, 3 log 0.7.
+If you add all these numbers, you can get the entropy.
+This is the definition of the entropy.
+Similarly cross entropy, we need two distributions p and q.
+Here same as entropy, we take an expected value that are sampled from p but here we have different q of x.
+
+참석자 1 31:11
+So plus entropy pq is defined as eation of x sample from p but we can compute the log of qx.
+Let's say our q q is categorical distribution 0.1, 0.2, 0.7.
+Okay but this t t x is just a delta distribution.
+You know, this is, let's use this categorical decision but zero 01 okay which means that our x is always 3..
+
+참석자 1 32:05
+So you have these two what is the cross-entrops?
+
+참석자 1 32:15
+Let me give you one minute to solve this problem.
+This is very simple. So again, we sample x from this distribution.
+x is always single value and for that x we compute this one.
+What is this?
+
+참석자 1 33:23
+This should be a PX we have to sum this with the weight of PX.
+
+참석자 1 33:39
+I'm sorry
+
+참석자 1 34:18
+okay so pxi is one non-zero only for the third.
+So the answer is deviation of x3 which is 1 q x3..
+So the answer is negation of log q x3.
+Okay so x3 was 7. This is the answer.
+So here you can also write this one as follows.
+This can be written as negation of let's say this vector is VP and this vector is v.
+This is VP transposed load cube.
+So CDs entropy is inner product of these two vectors.
+
+참석자 1 35:37
+So let's go back to the previous slides
+
+참석자 1 35:43
+here we have this time this time, this time is cross- entropy rows for the YI.
+
+참석자 1 36:14
+So here the answer is always YI always YI.
+Here it follows the categorical distribution.
+So we have to take an inner product between these two vectors.
+So this is called the cross-stroplus.
+
+참석자 1 36:43
+The next one is called KL divergence KL divergence KL is some name of statistician.
+So definition is as follows.
+So also X is sampled from the P and then we take an expected value for this log PX over qx.
+Then you can usually show that value xple from P load PX minus load qx.
+The first term, first term is negation of the entropy.
+The second term is cross- entropy Q.
+So the K dibundance is cross- entropy minus just entropy.
+
+참석자 1 37:50
+And usually we are going to fix this P and then we want to find the best queue.
+We want to find the best queue.
+I will explain this in a minute.
+So we are going to fix P. Then we are going to find the best Q in this sense here which term is constant we are going to fix P and then we are going to find the best Q in that sense this HP is just a constant so we are going to ignore this term.
+We are going to ignore this term because Q is a variable
+
+참석자 1 38:30
+so we are going to minimizing the cross- entroplus which is the same as minimizing the KL diversions.
+So again, minimizing the negative low liquid is same as minimizing the cross- entropy los and cross- entropy it's the same as the cle divergence when we fix the P I'm gonna explain the intuition of this tale diverse.
+To do so, you have to solve this problem.
+I think this is somewhat difficult.
+So let's solve this one first let me
+
+참석자 1 39:14
+sigma square root just the unit variance normal distribution.
+We are given two normal distributions they have a different expected value V1 and v2.
+For these two PDF function okay please compute the L levels.
+Okay let me again explain what l levels for p q.
+This p is normal distribution with the u1 and sigma squared is just 1.
+q is also normal distribution m2 squared is we got two normal distribution they have the same variance but different expected value mu.
+
+참석자 1 39:59
+We want to compute this L divers KL divers.
+The definition is expected value for x sample from p okay x separate from this normal distribution and compute the log of x over qx.
+In other words, you have to compute this p
+
+참석자 1 40:29
+divided by x x for all their line you have to plot in pets and QS here exponential 2 squared x minus u1 squared in the PX and here
+
+참석자 1 41:03
+for the q is exponential times x minus 2 squared.
+Let me give you six minutes to solve this problem.
+You can easily solve this problem.
+You don't have to explicitly plugging in this into here.
+First consider this time first, consider this down log PX over qx many terms are will be cancelled out.
+So compute this one first for the
+
+참석자 1 45:47
+so let me give you some hints first you are going compute the expected value for this term.
+So we first compute this one PX over qx, PX over qx.
+They are normal distribution with the same variance.
+So this ae is same with the same variance expected exponential function exponential can be written as an exponential function of this plus this.
+So you can take a longarithm then you can obtain this one, this one and you can easily write down this one as.
+So this is ation of x1 and x
+
+참석자 1 46:42
+squared minus 2 mu1 x plus mu1 squared plus 2 x squared 22 x plus mu2 squared.
+So this is the x cancer law.
+So this is the mu1 minus mu2.
+x plus mu2 square minus n square over 2..
+
+참석자 1 47:17
+So for this one, you have to compute the expected value
+
+참석자 1 47:33
+first. This term is just a constant so it's just a constant expected value for this one.
+So expected value for some constant times x y, which is just a constant times the expected value for this distribution which is what is this is the expectation.
+
+참석자 1 48:14
+So what is the expected value for the distribution p
+
+참석자 1 48:24
+our p is this normal distribution this is just a mu 1.
+Okay if you compute this u1 squared minus muon2.
+Plus mu2 squared minus mu1 square t mu2 square minus 2 mu2 plus mu2 squared squared.
+In other words, this is to minus squared.
+So this is the ER divergence between the two distributions.
+We have two distributions same variance but it's a different expected value when these S dirivs become zero when they have the same expected value
+
+참석자 1 49:19
+B1 and B2 is the same. So B1 and B2 they are far from each other then the KL divergence increases.
+The KL divergence is in some sense they measure the distance between the distribution.
+We use the L dibalance to measure the distance between two distributions, two distribution.
+And then we want to measure the distance between the two distributions by using the L Es.
+So using the ker diags we want to do something like this.
+So do you remember the Gogan pitting?
+
+참석자 1 50:04
+So do you remember the data fitting with Galgian?
+So let's say we are given the data.
+Let's say this orange points are the data we are given this five points S is our data.
+Then we consider the t of s here t of s is an empirical distribution.
+This is the empirical diffusion the number N summation delta ditbution.
+
+참석자 1 50:45
+This is our distribution for the data.
+So this PS is given. We fix this data distribution empirical distribution and then we want to find the best type of dash is Q.
+We want to find the Q to be as close as possible to the empirical decision using the KL diagrams.
+In other words, we want to minimize the L divergence with respect to Q.
+We want to find the best Q to minimize the L divergence,
+
+참석자 1 51:21
+minimize the distance between the data and the hypothesis.
+We want to move this hypothesis as close as possible to the empirical distribution but we know that KL divergence is the summation of the cross- entropy loss minus the entropy.
+This is cross- entropy P sorry psm2 minus PS.
+And then we want to minimize this over q in this sense this time it's just a constant q q here but there is no q here.
+So minimizing the ER divergence is same as minimizing the cross-entroplus.
+
+참석자 1 52:07
+Minimizing the K divalance is we want to find the best hypothesis that is the nearest distribution with the empirical distribution.
+This is what we want to do.
+So we have to minimize this cross interpulence.
+So let's go back to the slides before that.
+We already know that for the regulation maximum likelihood estimator with the Gaussian assumption y is h plus pilon is normal distribution with the Gaussian assumption is same as minimizing the
+
+참석자 1 53:02
+MNC. In other words, it is same as the ris square.
+This is the reason why Gaussian distribution is named after Gauss.
+So minimizing the negative low likely is the same as minimizing the MSC.
+For the classification classification, it doesn't matter the classification or the regression.
+We link from the negative log likelihood to the this CS or MSE or action likelihood and we can also link this NLL to the LS because LS can be
+
+참석자 1 53:51
+as follows and then we're plugging in PS this empirical distribution here then the scales is some constant times the relative long liquation.
+So I think this is the cross entropy loss.
+Let me write down the cross entropylus cross entropy loss PS and q is the by definition the of the value x is sample from empirical distribution and we want to compute the log qx because it is sample from the empirical distribution.
+You can compute this one as one over summation
+
+참석자 1 54:38
+or value LO q XI. So if you move this negation into here, this is just the mean value of this negative row qx and here q is our hypothesis.
+So we want to find the q q with this value then we want to minimize this value for the data XI.
+This is what we want to do.
+So sometimes this term is called the Ross.
+This is called the loss and then you take the average of the loss then we want to minimize the loss.
+This is for the empirical distribution.
+This is also called the empirical risk.
+
+참석자 1 55:42
+Minimizing this empirical risk is also called empirical risk minimization.
+This is the basis of the machine learning.
+We want to minimize the empirical risk which is the expected value of the loss average of the loss and loss is just a negative q of XI.
+So we link all the things here.
+Let me summarize this again.
+So if you want to do the
+
+참석자 1 56:28
+minimizing the negative of likelihood, this is same as maximizing likelihood.
+
+참석자 1 56:48
+This is minimizing MSC for the regression.
+This is minimizing cross- entroplus for the classification
+
+참석자 1 57:18
+and then minimizing the q with respect to k values under the q.
+So this is,
+
+참석자 1 57:44
+it's the same as minimizing the q cross entropy PS and q.
+This is the same as minimizing q that the sample from PS deviation of q.
+
+참석자 1 58:12
+Okay let me use g here
+
+참석자 1 58:49
+likelihood PH this is summation from 1 to n minus p.
+So XI YI this is equal to i GI given kay.
+And actually this term is the same as so okay let me just these two is the same and minimizing the k values same as the minimizing the relative low.
+
+참석자 1 59:41
+So we are going to use another notation for this just we use the LGI and this is called the loss function.
+We take a average of the loss function.
+This is called the empirical risk.
+We want to minimize it so it is called empirical disk minims.
+ER. So for the regression, this loss function was squared error squared, error YI minus XI squared.
+This is the loss function i.
+And for the classification, GI was minus log XR YI
+
+참석자 1 01:00:53
+and you can pick any loss function and then you minimize it to find the best hypothesis.
+But for the regression, we use the squared.
+For the classification, we use this so-called cross- entropy loos.
+We link all these concepts.
+So for the remaining 10 minutes, I'd like to summarize all the topics we've learn after the literal exam.
+First we learn about this two this two is we want to find the best hypothesis.
+The hypothesis was a scholar or vectors and for these two, the hypothesis was function
+
+참석자 1 01:01:55
+start from the coin tosing problem.
+Our data was just head or tail data which was discrete.
+Then our hypothesis was that our sample YI follows the boundary distribution with the parameter setta and IID.
+So we want to find the best set in the interval from 0 to 1..
+And then actually in this case, the negative low likelihood was also cross-entropous.
+I didn't talk about this but this is the same as the cross-entroplus.
+Do you remember the equation the log likelihood equation was this one
+
+참석자 1 01:02:42
+deviation of k log sta minus m minus k log 1 minus sta.
+Do you remember this? This is same as the cross-centrps so you may consider some prior distribution like this or something like this.
+So this is soft prior this is some hard prior we cannot so this hard prior with this hard prior, you cannot have the best hypotheses outside of this interval from 0.4 to 0.6.
+If you use the maximal likelihood estimation, your setup stock is k over n.
+
+참석자 1 01:03:31
+This is for the coining problem and for the Gaussian data pitting our data YI is just the real numbers they are real numbers so they are continuous and our hypothesis was that our data are all from the normal distribution and they are IID and we want to find the best mu and sigma squared.
+Actually the negative log like rate was MSE here.
+So it is important to note that continuous case the delta road likeclid is MSE discrete case
+
+참석자 1 01:04:06
+the delta log is cross entropy.
+This is the same as the function case.
+So to find the best view only view you want to find a view.
+Our equation was as follows.
+This is because of the property of the normal distribution.
+There are three concepts exponential negation, squared because of the negative log, the negation and the exponential they are cancelled out and we only have the squared here okay so it is mean squared error.
+So you may consider something like the prior, something like this or
+
+참석자 1 01:04:56
+and the maximum likelihood estimator was just a sample mean of the y.
+This is for the Gaussian data feeding and for the regression the example was house pricing data.
+We are given this XI YI the set of pairs and YI is in the real line same as the Gaussian computing.
+So continuous and YI given XI follows the Gaussian distribution.
+And then we want to find this the best H.
+The hypothesis variable is function, not the squar value or vector and the continuous case
+
+참석자 1 01:05:47
+our negative G requi is mse.
+So the equation is the same with some constant then we may consider some prior here what kind of prior we can consider?
+We may consider some hard prior for example we may only consider the linear functions.
+So in that case it is somewhat similar to the hard constant in the case.
+So there are H is oral function but we consider the constraint set of linear functions.
+
+참석자 1 01:06:40
+Lastly, for the classic we have an example of IS data there are three classes so YI is, this is just a notation from 12 to c.
+So our y is discrete so the conditional distribution is categorical distribution.
+So our h is from x to 01. power of c.
+So our negative low likely cross- entropy.
+And then we can write it as follows.
+
+참석자 1 01:07:22
+There are one more thing I'd like to talk to you so I told you H is from x to y for the regression task.
+For the regression task, this y was just r but for the clash scan test, it is this space not this wire.
+So let me talk about this.
+So there is something x from r to c to c
+
+참석자 1 01:08:09
+with the input x, this x is mapped to c-dimensional vector g c-dimensional vector.
+It's just a vector. It can be negative, it can be positive it doesn't matter.
+And then this one is mapped into probability.
+Let's say P. Here we use the function called soft mix okay subs okay so again, G sub months is one two we take the expected exponential function
+
+참석자 1 01:08:51
+and then we normalize this by
+
+참석자 1 01:09:02
+the formation of expectation of g.
+Then this p satisfied that p1 plus p2.
+PC equals 1. And they are all positive, non-negative because we take a exponential function.
+Then with this p, we pick the y label y.
+This is for example, if our p is 0.1, 0.2, 0.7, then our y is 3 because it is the index for the largest element.
+So here we use the soft max.
+Here is the arguments anyway, we know these two functions.
+So all you have to do is to find the best function from x to RC.
+So we use some
+
+참석자 1 01:10:10
+linear Model or neural network or whatever to find this function.
+This is what we do for the classification
+
+참석자 1 01:10:35
+we are almost done. So please check this slides too then also this slides I don't have enough time to explain this.
+See you next week.

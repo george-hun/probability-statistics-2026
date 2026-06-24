@@ -1,0 +1,502 @@
+
+참석자 1 03:58
+Last time we stop it here.
+So our problem is we are given a coin.
+The probability of getting head is p then you p a point until you get the head the it's the number of trials to get the head and y is the first trigger outcome.
+It is either zero or one. The question is what is the mean of the random variables?
+So the first problem is find the PMF of the x equals k.
+So for example, the first prior is okay let me throw some let me throw some graph here.
+Okay
+
+참석자 1 04:57
+if our first trial is head, then our x is going to be 1.
+If not, then you should toss again and second trial, second trial is head then your x is 2.
+If not, you should try again and third trial is head.
+And
+
+참석자 1 05:32
+so this is our first trial.
+So we give number this is y equals.
+
+참석자 1 06:11
+So we want to compute the first PMF of x.
+Okay so as you can see here, the x p of x equals k means that we need k tries to get the head which means that we observe we got k minus 1 and then we observe so this becomes 1 minus p to the power of k minus 1 times.
+So by using this PMF, we may compute the expectation.
+
+참석자 1 07:10
+You can compute this by the pinion by the pinion this is summation of all k in the real number kk times p x equals k.
+Plug in this number here and k actually takes the value from 1 to infinity k minus p to the power of k minus 1 times p.
+If you can compute this value, then you can compute the expected value.
+
+참석자 1 07:53
+However, we use another approach.
+First, we compute square y is 1.
+This is conditional expectation when y is 1, what is the expected value for x?
+So in this case our y is 1. So here we already observed the head at the first trial.
+So our x is always 1. So you don't have to compute the expectation it is always one so it is just one.
+Third problem is expected value when y is zero.
+So when y is zero you miss one time you have to try one more time.
+
+참석자 1 08:48
+And then this blue area compared to the red one blue area s but with the different value of x.
+So we require one more trial compared to this.
+So in other words, this is one plus expected value of x when nothing is given this we start from the red dot this we start from the blue do require one trial here.
+So the conditional expectation for y is zero is 1 plus just the expected value okay so by using these two we can compute the expected value for this conditional expectation.
+
+참석자 1 09:57
+Okay so here we take expectation over y here we take our expectation over x.
+So let's say what is this?
+Is it a function with respect to y or x
+
+참석자 1 10:29
+this term in yellow is it a function with respect to y or x?
+So this is an expectation over x.
+So the random variable x is deleted.
+This is a function with respect to y so this is fle y.
+So by definition this is the expectation of this function okay before that, let me summarize something.
+So we studied expected value.
+So by definition this is a summation of s like this.
+This is the definition for the discrete random variable.
+And if you take the integral over
+
+참석자 1 11:32
+real line and this is for the continuous variable and for the variance it's very similar.
+It's a square distance and also we use this this is our weight this is our weight.
+And then the third one, what is the expected value of f of xx?
+And this is very similar.
+It's over real line f of x p x over x based x this is our w okay so far so good how about this for two random variable we are given random variable with respect to two random variables
+
+참석자 1 12:38
+and we take an expectation over two random variable then this is summation over x and y.
+Both of them are in the real number f x, y.
+And then what is our weight?
+
+참석자 1 13:01
+We have a two random variable we should write the PDF or two random variable which is joint, joint and then if we want to integrate this over, then you should compute it over real plane
+
+참석자 1 13:39
+okay and then the next one what is this expected the value?
+Let's say y is equal to y and this is summation over x okay y is given then our function is just x here and what is our weight?
+
+참석자 1 14:42
+You should put some PDF
+
+참석자 1 14:59
+okay
+
+참석자 1 15:08
+okay for the conditional expectation, this should be x given y, x given OK and then you have to integrate over x.
+So again, this is a function with respect to y.
+If you change the value of y, then this value changes.
+Okay let's go back here. So this is a function this is a function to random variable y.
+So we can take an expectation over this function by definition.
+So this is an opinion sum over all possible ys, all possible ys f of y tims p y equals 1
+
+참석자 1 16:14
+because our y is discrete actually y can take a po zero and one to the sample space.
+So this is just a f0 py plus vector 1 py plus 1.
+
+참석자 1 16:47
+y is 0. This y 0 F1 is x. What is the probability of y equal 0.
+This is 1 minus p and this is p okay first trial we observe one must be first trier we observe f p and we know these two terms from the previous examples.
+So this is one plus expected value of x from this is just the one okay okay number five using the row of total expectations.
+Now we can compute the expected value.
+What is the total expectation?
+Total fixation says that this is the same as the expected value of x.
+
+참석자 1 18:08
+This is the same as e of x. So we have this equation e of x equal to this.
+So we can write down x is 1 plus x minus p plus p okay then x this to the times p is equal to 1..
+So you can conclude that.
+
+참석자 1 18:51
+So for example, let's say our p is 1 over 100.
+Which means that it is very unlikely to observe a f.
+Then what is the expected value of x for this p?
+ex is 100, right? Which means that if our coin is very UN to be a head, then we take many trial to get the heady.
+What if our p is very close to one like a 99 over 100.
+In that case in this case our e is 100 over 99 which is very close to 1..
+So on average you may requires one
+
+참석자 1 19:57
+it may require trial very close to one.
+So as you can see here, our p is always smaller than or equal to 1.
+So this value should be always larger than or equal to 1..
+So this is how you compute this expected value.
+So you may compute this value by using the definition or you may compute this value using the total expectation.
+Okay let's move on to the next topic covariance.
+So covariance so we have two random variable x and y.
+We define the covariance as follows
+
+참석자 1 20:54
+the expected value of this multiplication.
+So we say that x and y, they are uncorrelated if this covariance term is zero.
+In other words, you can easily compute this compute this if the value of x minus ex, y minus e this is expected value of XY minus y x minus XY plus ese.
+So this is first time for this this is a constant constant.
+So this is just a y times x this is just a es times ey.
+
+참석자 1 21:59
+You may cancel out if two we can conclude that.
+
+참석자 1 22:11
+So covariance this time.
+So in other words, you can say that x and y they are uncorelated if the covariance is zero or in other words,
+
+참석자 1 22:30
+this equality goals
+
+참석자 1 22:37
+this is a covariance and third, if two random variables is the same, then you can see that becomes x minus squared.
+So it becomes a variance and covariance satisfy the following linearity.
+This is called a correlation coefficient.
+This is just a covariance over square root of each variance.
+This is always in this range negative 1 to 1.
+
+참석자 1 23:31
+Last time we said that so the probe this is the definition for the uncorelatedness.
+This is the definition for the independent independence.
+Yesterday I said that one implies the other one implies the other which one implies the other so there's two arrow here which one is that
+
+참석자 1 24:27
+independence implies uncorelatedness but uncorelatedness does not necessarily lead to independence.
+Here you can easily compute this
+
+참석자 1 24:54
+okay remember this expected value over some function with respect to two random variables then your weight should be joint to this regiontion Okay we just from here okay expected value our function with respect to two random variables our weight is joint for example, x times y.
+So this is our rate and then because they are independent, it's y x of x, y over y x dy.
+
+참석자 1 25:59
+Okay so here this is the same as this uncorrelated when we assume they are independent.
+So this error is true but this error is not true.
+This is the counter example for the
+
+참석자 1 26:28
+let's move on to here we have some similar allow for the variance here here we have some similar law for the variance.
+So variance of x can be also computed in this way.
+So we are going to solve this problem the same problem the same problem we just solve these five problem to compute the expected value of x.
+Now we are going to solve this following five problems to get the variance of x.
+So let me give you a. So we need to this problem let me get some.
+
+참석자 1 35:24
+So the first one, what is the variance of x when y is 1.?
+This is zero because when y is 0, I mean y is 1 then x is always 1..
+Let's try over here
+
+참석자 1 35:47
+and y is 1, x is always 1.. Okay then the second problem what is the variance of x and y is 0.
+When y is zero, variance of x is same as when nothing is given only the value of x increased by 1 and the variance is the same.
+
+참석자 1 36:18
+If you know these two, then you can compute this expected value p times 0 when y is 1.
+The probability times 0 and then the probability of y is 0 times this variance.
+This is this term. The next term is the expected value of this function.
+Let's say this function is f of y then this is
+
+참석자 1 36:54
+p1 F1 plus p0 f0. p1 is p p0 is 1 minus p and F1 is 1 square.
+As you can see here, this square is 1 squared.
+This is one plus expected value of x and we just show that this is 1 over p is 1 plus 1 over p squared.
+The main part is to compute the variance the variance by using the total variance of total variance variance can be written with the summation of these two.
+The first term we know the first term this this term this is just this term.
+
+참석자 1 37:44
+The second term is the variance of this function.
+This is a function f of y variance of is expected value of f y squared minus expected value of squared.
+In other words, the expected value of y exx given y squared minus infective value over y y f y the value of x given y.
+We just compute this first time which is here the first time this is p plus 1 minus p 1 plus 1 over p squared.
+The last term last term is expected value expected value and this term is just the expected value of x e value of x.
+
+참석자 1 39:00
+This is minus or p squared.
+So you have to solve this equation y you may move to here and PV is equal to plus 1 minus 2.
+
+참석자 1 39:45
+Minus 2 p
+
+참석자 1 40:14
+minus squared squar 1 minus p.
+Therefore the variance is 1 minus p over p.
+
+참석자 1 40:32
+So for example, if our p is 1, what does it mean if our p is 1, then our first trial it is always head and the our x is just 1..
+In that case our variance is zero.
+If our p is very small, then this variance becomes very large.
+When our p is small, then it's very unlikely to observe a hand.
+So the number of trier to get a hand may have very large variance
+
+참석자 1 41:13
+p over minus.
+
+참석자 1 41:22
+Sorry.
+
+참석자 1 41:42
+So the answer is one might p over p squared
+
+참석자 1 41:54
+to summarize last time and we found some expected value and some variances.
+And we also run some other stuffs like expected value, conditional expectation and some
+
+참석자 1 42:23
+like this or some total variance total variance variance of x can be written as some other form.
+So you can compute the expected value or variance by using this laws.
+Now we are going to move on to some other topics.
+We are going to talk about quantile, quartile quantile and quartile quantile is a defined as follows.
+So we are given a CDF function CDF function CDF function from zero to 1 is increasing function.
+So for the CDF c sub x of random variable x, we have q q
+
+참석자 1 43:22
+is a c function output then this is a inverse function of CDs function.
+So here we may give some value between 0 and 1.
+Which is true here then the output is this value.
+So we know that in this case we have to
+
+참석자 1 43:55
+this is for the monotonically increasing function.
+
+참석자 1 44:06
+For the monotonically increasing function, our c of x have a inverse function which is called a quantity function.
+So if you plug in some number q
+
+참석자 1 44:40
+and for the standard version distribution, we give the name for this the CDF PI and PI inverse is called the probit function.
+
+참석자 1 44:57
+So actually there is a table for this this is the table for the pie.
+So for example,
+
+참석자 1 45:23
+this is the CTF function.
+
+참석자 1 45:31
+CDF function is by definition pro capital g is less than or equal to this.
+So for example, there are some important th so these values are first few digits for example, this one okay this two means that 0.0 00.
+
+참석자 1 46:10
+So at this point our probability here is high of 0.00.
+This is the probability of g is less than or equal to 0.2 0.
+This is 1 over 2. For the standard GAN distribution.
+
+참석자 1 46:40
+And there are some other important variers for example, this one when g is 1.00.
+Okay in this case
+
+참석자 1 47:01
+the PDF for the one. So we compute this area this area is 0.84134 the next one here 2.000.
+O g is 2.000. In this case this area is 0.
+9, 7, 7, 25. And so so you may compute some values like this.
+For example, this value means that pile 1 is this area this area, the probability of standard random variable is less than or equal to 1.
+Negative this value what does it mean?
+
+참석자 1 48:25
+This area
+
+참석자 1 48:35
+this area is PI negative 1..
+So here TAI1 is probability of g less than or equal to 1..
+This is probability of less than or equal to negative 1..
+So pi1 minus PI negative 1 is probability of g between negative 1 and 1..
+So this means that the probability of getting random variable away from center with the variance of 1.
+The area of this curve, this curve so the area of this curve we may compute this value actually what is this hh negative one?
+
+참석자 1 49:42
+So you are only given this positive values in this table.
+How can you compute this high negative one using symmetry?
+Okay using symmetry why is this VA 1 minus p1.
+1 minus q1. Okay so because this area, it's the same as this area because of the symmetry you can obtain this is the same as this.
+So you can compute this value by 2 times PI 1 minus 1..
+So we just compute this value 1.
+Here one point 84,134. Okay 8413 then this value is about 0.68.
+It means that
+
+참석자 1 50:53
+your random variable is within the standard deviation plus my standard deviation in 68%.
+For example, if you, if you are a random variable, let's say x y follows the standard normal distribution and it is you may observe the value between minus 1 and 1 in 68%.
+What if we increase this value 1 two other values like two okay and two value this is two two instead minus two two the area increases what is the PI of 2 PI of two here it's 97,725.
+So this is 97,725. This value is zero point and
+
+참석자 1 52:17
+so let me obtain this value and one more for the three for three 99,865, 99,865.
+3 two
+
+참석자 1 52:40
+the area under this curve it's about
+
+참석자 1 53:07
+which is 0.9973.
+
+참석자 1 53:25
+So it's very likely to rise within the three times of the standard deviation is almost 99.7%.
+You can observe the data inside this area plus minus 3 times of the standard deviation okay this is the definition.
+This PI is CDF function and because of this there's one more thing PI inverse.
+You may compute the PI inverse by using this table.
+How can you compute this value PI inverse for 0.975.
+How can you compute this way by using the table
+
+참석자 1 54:23
+to 975 in this table find this value in the table in the table.
+So the cross is point here you can observe it here this is the value
+
+참석자 1 54:43
+This value is 0.9975 is PI of this two 1.9 and 06 which means that this 0.975 is tio 1.060.
+Okay this is not I'm sorry this is number this is 0.0, 0.0.
+
+참석자 1 55:40
+This value instead 1.96..
+
+참석자 1 55:57
+Okay
+
+참석자 1 56:09
+this is about the quantile quanti.
+Now we are going to talk about the following qurtile quartile.
+So this is a, we use rn here which means that one fourth.
+So we may use some notation like q1, q2, q3.
+Q q1, q2, q3 Okay there are only three.
+So for example, let's say we are given a standard domain distribution okay
+
+참석자 1 56:53
+the q one means that q1 means that quantile for 1 over 4.
+1 4 which means that what is the x value?
+This is the area 1 over 4. This is q1 so this x is q1.
+By using the symmetry, this location is q3, which is 3 or 4.
+q3 and always q2 quantile function for 1 over 2 which is here zero for the standard normal distribution.
+Usually this is called this is media
+
+참석자 1 58:14
+quartile is called lower quartile or q1.
+Lower cortex q1. Upper quartile is also called q3.
+And q2 is always usually called a medium and this iqr is the gap between these two q3 and q1.
+This is called incorporates.
+So let me give you some one minute I think please okay we need to compute this value.
+Why is a q3 for the standard normal distribution You can also compute the q1.
+What is the q3 for the standard of
+
+참석자 1 59:12
+here's the binsan for q3.
+
+참석자 1 59:48
+You should check the table.
+
+참석자 1 01:00:51
+Naturally this q1 is 0.327.
+Minus 0..
+
+참석자 1 01:01:15
+Now let's move on to the next topic.
+So actually we already talked about many of these.
+There are many other distributions we talked about the Bateronary distribution and binomial distribution or categorical distribution normal distribution uniform distribution they are some important distributions but we already talked about some other distributions.
+These are some distributions we already talked about and actually the previous quiz problem was
+
+참석자 1 01:01:53
+geometric random variable.
+Geometric random variable.
+Our random variable is the number of touches you need to for a head to come up for the first time.
+So the PMF looks like this as we and we already compute the mean and variance for this.
+This is called the geometric distribution.
+And we also talked about the cosm distribution distribution which is very similar to the binomial distribution.
+Binomial distribution but if our event is very rare and with a very large,
+
+참석자 1 01:02:35
+very M distribution as you can see poum distribution, these two are discrete they are discrete and the other two are continuous.
+Poon distribution is very similar to the binomial distribution when the p is very small and n is very large.
+For example, web server traffic within a specific time interval.
+So the event is very unlikely event is very unlikely but there are many trials.
+So in this case our random variable
+
+참석자 1 01:03:24
+follows somewhat similar to the Casal distribution and this distribution is very similar to the binomial distribution.
+The next one is called the exponential distribution.
+Exponential distribution if you compute this kind of value, you may observe this is exponential value decreases exponentially.
+That is why the name of this distribution.
+
+참석자 1 01:03:53
+This is the reason why it has name exponential distribution.
+For example, the amount of time until an incident of interest takes place.
+This is very similar to the geometric distribution right?
+The amount of time, the number of tosses until an incident of interest take place.
+Okay it will have to come up for the first time.
+They are very similar but geometric random variable is discrete.
+However, here exponential function the amount of time is continuous the amount of time, the number of doses
+
+참석자 1 01:04:31
+this is discrete this is continuous.
+So this exponential function exponential distribution is closely connected to geometric random variable.
+So these two are very similar geometry geometry and exponential they are very similar.
+And the binomial distribution and the Poson distribution they are very similar.
+And one more chi square distribution sum of k independent standard normal random variable.
+Sorry sorry, this is not the definition this is just description actually.
+
+참석자 1 01:05:22
+So this is this t follows the chi square distribution
+
+참석자 1 01:05:34
+where this XI they follows standard normal distribution.
+They are all IID. This value follows chi-square distribution okay so you have to take square here
+
+참석자 1 01:06:03
+square root of. So so I gave you many distributions.
+We can actually compute all the mean and variance for all these distributions.
+Actually we already did some of them.
+This is the summary of the mean and variance for the Baterenary distribution.
+The mean is p and the variance was p or minus p.
+And finally, distribution from here to here binary distribution x is x1 plus over to xn where XI is bly.
+This is binomial distribution.
+x is sum of n random variable.
+So b becomes n times p
+
+참석자 1 01:06:55
+and variance also becomes n times this because each of them are independent to each other.
+And the third one geometric distribution we just computed this value b is 1 over p and variance is 1 over p over p squared distribution
+
+참석자 1 01:07:32
+this is the person distribution we compute this mean and variance.
+You may remember this so the value was both lambda and here we compute the meaning variance for some gamma distribution.
+The first one and second one, second one is called exponential distribution.
+
+참석자 1 01:08:03
+So distion and gamma distribution we didn't talk about this we didn't talk about this but we observed some special cases like this for exponential exponential distribution is gamma distribution with alpha 1 and beta is lambda.
+
+참석자 1 01:08:32
+And we also talked about the uniform distribution over this interval.
+The mean is a plus d over 2 and the variance was b minus a square or 12..
+We already talked about all this stuff except for the high square squared and the gamma distribution.
+So let's go back to the chi square case.
+This is the chi squared distribution.
+So now you can compute this mean and variance for the chi square distribution g for this
+
+참석자 1 01:09:22
+you can easily compute this because this is sum of some random variables.
+Then you may apply some laws like expectation of x1 squared, x k squared.
+If they are all independent, you can say this is k times this data of x1 squared.
+This is because of the, they are all IID for the variance
+
+참석자 1 01:10:00
+this is the same for the because they are all ia You may compute this value.
+What is this value? What is the expectation of x squared
+
+참석자 1 01:10:21
+for the standard normal variable?
+This is the variance this is just one This is one.
+What is the variance of x1 squared?
+So our random value with standard standard doma just 0 and 1.
+This is the same as expected value of x to the power of 4..
+Do you remember this value for the standard normal distribution?
+Last time we compute this value we use some integration by parts to compute this value
+
+참석자 1 01:11:15
+for the expected value of x to the power of 2n may be observed here 2n minus 1 times this We know this expectation of x squared is 1..
+So this you plug in equals 2.
+And cane that this is 3.. This is a variance of y this is just three so the answer is 3..
+So here variance is 3 k and the expected value is just k.
+
+참석자 1 01:12:28
+I'm sorry okay so this is three but okay variance of x squared as expected value of x squared squared minus expected value of x squared squared You know that this is 3.
+And this is the variance which is 1, 3 minus 1..
+This is
+
+참석자 1 01:12:58
+sorry so you can compute all the meanum variance for those distributions.
+Don't worry about this trying gamma distribution.
+We didn't compute this value but all other values you have to compute this value by yourself.
+That's it for today. See you next week.

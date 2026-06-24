@@ -1,0 +1,524 @@
+참석자 1 02:44
+Okay let me start the
+
+참석자 1 03:01
+named after GUSS called Guss Prize Med.
+On the back side we have the meller.
+You can see the two circle and the square, the two circle and the square.
+This circle represents Sus which is a dwarf planet and this square represents a method called risk square.
+So this risk square this is one of the reasons why GOS is so famous and actually the GUSS distribution The normal distribution is named after Gauss because of this method actually this discovery of the Cerus
+
+참석자 1 03:58
+it's one of the most important thing that GOS did.
+So let me explain what happened about 2200 years ago.
+So in 1801 January 1st, Fiazi discover and check the Satus.
+At that time he thought that Satus is a planet.
+Actually it is not a planet.
+Anyway he discovered and checked the status for 40 days, 40 days he checked the cells and he observed 19 observations.
+So it is important to look at this observation is data or its variance.
+So we use the notation E for the data observation.
+Right
+
+참석자 1 05:03
+after this 19 observation cells is lost in the glamer of the Sun.
+He cannot keep track of the S after 40 days.
+And at that time Goals was 24 years old and he calculated the orbit observes using only this 19 observation.
+He predicted the orbit using only this 19 observation.
+This is one of our goals. We want to predict the future and he predicted the position for the services at the end of the year 31st of December.
+He actually very accurately calculate the position at the end of the year.
+
+참석자 1 05:58
+Actually this is the table this is the actual observation and this is the GUSS prediction as you can see in the here diff which is the difference between these two.
+One is the actual observation and this is the prediction and it measures the difference with the degree second which is the one second is one over okay 30.
+3600 degrees which is very small.
+So 302 degree is 1 over 120 degree which is very small.
+As you can see in here,
+
+참석자 1 06:58
+the difference between these two is about 30 seconds degree which is very small error in the GUSS prediction.
+So we use the color to represent the two things observation observation is our data and orbit is going to be
+
+참석자 1 07:28
+what is a good name for this?
+
+참석자 1 07:38
+From the Baysan viewpoint?
+One orbit is going to be a hypothesis.
+There are many hypothesis and we want to find the best hypothesis and also find the good hypothesis with a very small error.
+So as you can see in this figure, this is not the exact figure for the Guss discovery but anyway so you can see some red dots, red dos they are data, data or observation or experiment blue curve there are many possible blue curves.
+This can be possible can be there are many possible hypothesis.
+
+참석자 1 08:38
+Use the notation H to represent the hypothesis and there are other names for the hypothesis which is a Model.
+
+참석자 1 08:54
+So there are many possible models and we want to find the best Model that, that predict the future data which is our goal.
+
+참석자 1 09:09
+So here I's calculate the Obit, which is a hypothesis using observations which is data.
+So this is what GOS did. And then we want to understand how we did using the maximum likeliad.
+Actually the maximum likely is the method GUSS used to compute this OB.
+So let's go back to the
+
+참석자 1 09:50
+so there are two perspectives on the probability.
+One is the Bayesian probability and the other is frequentist probability.
+And Beij used the probability to measure quantification of the degree of belief in a hypothesis.
+This H is going to be a hypothesis.
+This P measure degree of belief.
+So we want to, this is what we think this is a set.
+So script, this is not hypothesis this is a hypothesis space and each element is hypothesis.
+There are many hypothesis
+
+참석자 1 10:53
+there are many elements in the hypothesis space.
+So for example, do you remember the cointosing problem in the coin tosing problem?
+What is the hypothesis space?
+The set of all possible hypothesis?
+What is the hypothesis space for the coin to 0.
+Yes for the Cointos problem we consider here here this set top is our hypothesis.
+Then we want to find the best hypothesis in the hypothesis space and the hypothesis space
+
+참석자 1 11:45
+which is script h is interval between 0 and 1..
+This is our hypothesis space and we want to pick on hypothesis in this hypothesis space or you may use the notation set time or h it doesn't matter.
+So hypothesis is an element in the hypothesis phase and we want to find the best hypothesis in the hypothesis phase.
+So I draw a set like this but you can think of it as an interval 0 and 1.
+And then we also find the
+
+참석자 1 12:25
+scholar value, which is the best hypothesis for the coin tossing problem.
+But generally this hypothesis or this hypothesis is going to be a function.
+Okay actually the previous example set previous example in the interval, we may pick the setta 1 or setta 2..
+Here this setta 1 or setta 2 they are not a function they are just a scalar value but generally we want to think of it as a function.
+Each hypothesis will be a function.
+So the previous example, the Guss tried to find the orbit right?
+
+참석자 1 13:25
+I can try to find this orbit obit.
+This orbit is going to be a function.
+As you can see in this plot this blue curve is a function with respect to this x-axis.
+In other words, we want to find the best hypothesis for every x, for every x we want to find the best hypothesis.
+We want to find the best current value for each input so we can think of it as a function
+
+참석자 1 14:07
+but you don't have to worry too much because understanding coin tohing problem is very similar to understanding this function space problem.
+First if you first understand this point tosing problem, then it will be fine.
+One important concept is restriction.
+For example, in this hypothesis space, we don't want to consider all the hypothesis in this hypothesis space but we want to consider a subset of the hypothesis space.
+
+참석자 1 14:52
+Let's say this is a script H prime this is a subset of the large hypothesis space.
+For example, here this hypothesis let's say our hypothesis space is a set of all function from r to r.
+It means that it contains all the functions from real line to real line.
+But now let's restrict our hypothesis space like this O restricted hypothesis space hypothesis space is going to be something like f4 a, b which map x2, x plus b.
+In other words, we only consider a linear function,
+
+참석자 1 15:52
+linear function instead of all function.
+What restricted the hypothesis space?
+Similarly, we can consider similar thing in this hypothesis space.
+For example, we may consider a subset in this hypothesis space.
+So let's say by hypothesis I want to restrict my hypothesis like 0.4 to 0.6, something like this which means that I think this coin is quite fair.
+So the probability of getting head, the probability of getting head which is represented by STA will be inside this interval.
+
+참석자 1 16:48
+I think this style is not outside, not larger than 0.6 or smaller than 0.4.
+You may have this kind of a prior distribution.
+Let's say this is our prior distribution.
+Then we can do the same thing with the maximum likelihood or map that we did last week.
+So let me first review what we did last week.
+So what is the first thing we did in the last week?
+So to find the best hypothesis, there are many methods.
+What was the first thing we did?
+
+참석자 1 18:22
+So to find the best hypothesis, we always need to consider posterior, posterior, posterior but we first consider mature of likelihood because likelihood is also a posterior,
+
+참석자 1 18:50
+uniform prior. So we always consider posterior and as a special case, if our prior its uniform, in this case, our posterer is proportional to likelihood times prior.
+If this is uniform, then this is a constant with respect to hypothesis H.
+So we don't have to worry about this term so we have to maximize the likelihood.
+So it is also called a uniform prior or there is no prior.
+You don't have any preference between the hypothesis.
+This is going to be a likelihood
+
+참석자 1 19:51
+and then we consider another prior.
+Do you remember any prior that we considered?
+
+참석자 1 20:21
+So we use the notation p setta.
+We use some prime setta
+
+참석자 1 20:36
+when setta is proportional to setta 1 mita we consider this kind of a prior in this case.
+
+참석자 1 20:57
+Now this PH is not a constant anymore.
+
+참석자 1 21:09
+So let's see what happened in this prior.
+So we start with the base theorem PH given e is PE given h p-h divided by p which is proportional to PH.
+In other words, if you take a logarithm of this one, this is a log p equal plus log of PH plus some constant.
+This is just a negative of p.
+And then we know what this term is p e given which is our right lode we can compute this right lode x1 xn hypothesis is true can be written as product of this probability.
+
+참석자 1 22:18
+This is either zta or zta.
+If XI is head, then this is zta.
+If XI is TA, this becomes all my set time.
+So this was set up to the power of k and my set up to the power of m minus k.
+If you take a load of this, then this one becomes logta times k plus 1 minus k times log 1 minus theta.
+Okay what is the prior? Prior is proportional to this one so the prior is log setta plus log 1 mita plus some constant.
+We're going to ignore all the constant.
+
+참석자 1 23:03
+So if you add these two tongues, then g posterior as g rec plus prior which is k plus 1..
+
+참석자 1 23:29
+Then what is our goal? Again we want to maximize the posterior.
+To maximize the posterior we can maximize the log posterior because log is increasing function.
+So we take a derivative of the posteria with respect to setta k plus 1 over zta plus k plus 1 over my setta
+
+참석자 1 23:58
+kk plus 1 ormata minus mmas k plus 1 timesta.
+Okay so the numerator is plus 1 minus k square minus n plus 1s.
+So this becomes k plus 1 minus.
+
+참석자 1 25:06
+So the, the best hypothesis that star is going to be and cable 1 over n plus 2..
+And then we consider the third prior.
+Do you remember what third prior is?
+
+참석자 1 25:31
+P theta is proportional to theta, theta to the power of m.
+In this case, the prior is may be 0 near the 0.5.
+So if we use this prior, then we can slightly modify the derivation.
+So here this is only m times.
+So we put more weight on the road prior.
+In this case, you can take all derivative here.
+This becomes this becomes m this is m this is 2m.
+So the answer is plus k plus m over and plus 2m.
+And then if you consider
+
+참석자 1 26:38
+the limit of m goes to infinity, then this function set to the m z to the m actually converges to the delta distribution.
+
+참석자 1 27:02
+We think that before observing the data, we think that that time is 1 over 2.
+And all the other values are not possible.
+This is our prior. In that case our setta star is just 1 over 2 because we only consider this term.
+In other words, we ignore the data we ignore the observations.
+This is our result. And lastly, we are going to consider set is reform distribution.
+
+참석자 1 27:57
+Let's say this is our trial.
+Then now we want to find the setup star.
+
+참석자 1 28:08
+Let me give you a five minute to find this.
+
+참석자 1 33:56
+Let me give you some hints.
+I think this is quite difficult I guess.
+So posterior by using base theorem which can be written as follows and here the likelihood is the same as the previous examples and then p is also always a constant.
+So we don't have to worry about these two tons and this PH changes for each programs and we usually take a logarithm for computing the load post here but we have to be careful two things.
+
+참석자 1 34:43
+We compute the log posterior in other words, we compute the log likelihood or log posterior.
+In this case we ignore seta 0 or setta 1 cases.
+You cannot take a log for theta zero or theta 1..
+So for example, if our, let's say n and k, they are one or they are both three.
+In this case, we may not say that our best set t is 1.
+Because you cannot define this rule of Mysta at the position setta equals 1..
+However, if our n and k are both one, let's say in this case our likelihood
+
+참석자 1 35:40
+becomes over here. If and k are the same and they are let's say three and this one becomes theta then you can take a logarithm for this one.
+
+참석자 1 36:07
+This is one thing you have to remember and the other thing is that if we just found that this when seta makes this derivative equals zero actually that is not it for solving this problem because we just found the critical point which may not be the maximum or minimum point.
+To solve the optimization problem, we have to consider the many things.
+I think
+
+참석자 1 37:05
+the definition of the critical point or so-called star point is x that makes the derivative equal zero.
+We just found all the critical points which may not be the measure points and there is one theorem called interior extreme theorem or paramos theorem.
+This is if we are given an open set and the x is a local optimum.
+If we assume this then is a critical point.
+So this is optimum implies the critical point premise is true.
+It does not mean the critical point is local.
+
+참석자 1 38:02
+So to become a local point, if one point is a local optimum, then it needs to be a critical point.
+This is what the Perma's theorem is.
+However, to find the over Xtra, we need to do something like this.
+We need to explore all these three things.
+We need to compute the boundary points and all the non-differential points and critical points.
+Then the external function is always one of these two.
+So if you want to find the maximum point, then you have to search all these three things.
+For example,
+
+참석자 1 38:51
+if you want to find the extrima for this function x to the x minus 3x plus 1, then you may compute the derivative 3x squared minus 3 equals 0.
+x is plus 1, x is minus 1.. So if this is plus 1, then this is negative 1.
+x is minus 1 then this becomes 3..
+So you may conclude that maximum value is three or minimum value is negative 1 or something like that.
+But actually this is not true.
+You have to
+
+참석자 1 39:29
+search also explore for the boundary points negative 1.5 act if you plug in three here if you plug in three here, it becomes a three two 19 which is larger than 3 here negative 1.5 are neg to
+
+참석자 1 40:25
+negative 2.125 I guess okay
+
+참석자 1 40:47
+okay so we have to compute all this number then all extrema should be one of these.
+So we can conclude that this 19 is the maximum number and this negative one is the minimum number.
+So we found this two minimum and maximum and the next problem you want to find this end of you want to find the old extrema for this function actually you can draw it then you can easily find the all extrema minimum at x equals 0 and maximum at plus minus 1..
+However,
+
+참석자 1 41:33
+if you try to find it by differentiating it, then you cannot compute the derivative for this function at the 0.
+So you have to always consider the one differential points okay so non-deepional points and there is no critical point for this function.
+So there is no trick point non-differential point x is zero.
+You have to consider that number and the boundary plus minus 1..
+You have to consider those three points to compute the extreme.
+Okay so let's go back to the
+
+참석자 1 42:18
+what we did is finding critical which may not be the local optimal or optimal points.
+So we have to consider all the possible cases.
+Actually our prior is uniform five if h is in between 0.4 and 0.6 or zero otherwise in other words, this posterior is five times likely divided by p over 0 otherwise.
+
+참석자 1 43:14
+And here this is just a constant and this is a constant so you may consider this likely.
+We know that the right return is depta to the power of k minus to the power of minus k.
+All we have to do is compare three values 0.4 and 6.
+And then the critical point for this one.
+So we know that the critical point of the seta is n over k n over k.
+Plug in this number and plug in 0.4 and 0.6.
+Then you can compute the
+
+참석자 1 43:58
+maximum points or you can compute the robo right here which is K robo setta plus minus kg or my setta.
+If you take a derivative of this
+
+참석자 1 44:37
+this one is negative or positive larger than one because this is
+
+참석자 1 44:53
+or this one becomes positive style is smaller than so for example, 0.4 and 0.6.
+Let's say our k over n is less than 0.4 then what happened
+
+참석자 1 45:27
+this log likelihood on this interval is it increase does it increase or decrease?
+
+참석자 1 45:41
+Because our center in this interval is always larger than this center star always larger than center star.
+So in other words,
+
+참석자 1 45:56
+so our sta is always larger than sta star.
+So in other words, the function always decreases.
+
+참석자 1 46:10
+In this case the next one the best hypothesis will be 0.4..
+So in other words, if k over n is less than 0.4, our best hypothesis is 0.4.
+What happens if our k over n is larger than 0.6.
+
+참석자 1 46:41
+If this is larger than 0.6, the function always increases.
+In other words, the best hypothesis is geophysis.
+So if our over k lies between 0.2 and 0.6, then what happens?
+The right cub increases and then decreases, increases and then decreases and themesion point is going to be k over.
+So there is an intuitive explanation on this if our prior is this interval which means that we think L all other value is not possible we only consider this interval.
+Then
+
+참석자 1 47:41
+if our best value is outside of the interval, then we pick the 0.4 or 0.6.
+Here if setta stock which is k over and is less than 0.4, we picked the realest point which is 0.4.
+Let's say our n and k are 3..
+In this case our k over n is just 1.
+Then we pick the 0.6. So we only consider this internal and pick the best hypothesis in the internal.
+This is the pat and you consider this.
+So the reason we did this we want to consider hypothesis space and restricted hypothesis space.
+
+참석자 1 48:44
+Previously our hypothesis space is the interval between 0 and 1..
+Now our new hypothesis space, you restricted hypothesis space is interval between 0.4 and 0.6.
+If you restrict the hypothesis space, then our best hypothesis is always in the interval.
+In other words, if you restrict the hypothesis, we only consider the linear functions then we find the best linear function that explains the data.
+So this is very important.
+What is the meaning of restricting the hypothesis?
+
+참석자 1 49:37
+You can think of it any domain ord.
+So for example, we're gonna consider something like this.
+So for example, okay I think next week we're going to do something like this.
+We are going to consider function in the hypothesis space.
+This function is a function from x to y.
+x is a set this is a set this is another domain is x codomain is y.
+The first example shown here our input is going to be an image.
+Image can be represented by a vector.
+Let's say our image is, can be represented as a
+
+참석자 1 50:37
+100 by 100 pixels and each pixel can be represented by three value.
+Do you know what that three value is a value?
+Okay then this x space is going to be 003.
+Okay you can take any vector in this domain or you may think of the bottom example.
+We want to predict the housing price based on the size of the house.
+This is another problem.
+In this case our x and y our x is going to be this real line, real line for the size of the house.
+This is some domains and you can also think of
+
+참석자 1 51:35
+actually it is important to understand the codomain actually.
+So what is the codomain for the first example in this example, these are is flower.
+We want to classify there are three classes of ISIS.
+So we want to classify which one is which.
+In that case our y is class 1, class 2 plus 3..
+So we want to predict the class when given an image this is called classification.
+On the other hand, what is the codmain here?
+When you predict the price of the house
+
+참석자 1 52:31
+in this case, the y is going to be a real line or the positive real line it doesn't matter anyway the important difference between these two is here the domain is discrete here the codmain is continuous.
+This is the only difference between the two.
+Anyway, you can think of any functions, any functions.
+So as I said earlier, intelligence is a function.
+Intelligence is a function.
+You take some input and then you produce some output.
+
+참석자 1 53:09
+Anything is a function. We collect all the functions or some restricted function and then we want to find the best function.
+This is what we are going to do in the next week.
+Lastly, we are going to do this one here we are given data shown in this black dot.
+So we are given data blacks.
+Then we want to find the best Cussian distribution.
+So there are many possible hypothesis.
+This is let's say a hypothesis there are many possible hypothesis.
+For example, this is another hypothesis
+
+참석자 1 53:55
+many hypotheses there are many possible Gaussias.
+Which one is the best? Gulja that explains this data points this is our goal.
+First, we are going to use the maximum likelihood.
+So first we are given data here.
+These data are now not the header data.
+The previous example point tohing example XS are either head or tail but here XI's are the real numbers x1, 0.1, x2, negative 0.5, x3 and so on.
+They are all real numbers.
+And then our hypothesis is something like this.
+Our hypothesis is
+
+참석자 1 54:50
+M sigma squared hypothesis can be represented by these two numbers.
+The hypothesis that our data are drawn independently from the same distribution of this normal distribution.
+So there are many hypothesis that we want to find the best hypothesis we first compute the likelihood
+
+참석자 1 55:30
+because of the independence you can write.
+
+참석자 1 55:40
+Then we compute the local, which is summation of log probability
+
+참석자 1 55:59
+our hypothesis they are all Gaussian distribution.
+Let's say our hypothesis squared.
+What is this pxi given H this is a Gaussian distribution.
+We know that Gaussian distribution is some constant times exponential minus something squared.
+I told you these three things exponential, negative squared.
+First, what we want to do is to maximize the log like yield.
+In other words, this is same as minimize the negative log likelihood.
+
+참석자 1 56:59
+So negative room like this is negation of this one, then negation of this one.
+So starting from this probability, the first thing we do is taking the logarithm.
+If you take the logarithm of this, this one becomes log of some constant minus something squared divided by some constant.
+Then we take the negation of this.
+Then this is just another constant okay it doesn't matter.
+Some constant plus some constant means squared over some constant.
+And then we take the summation of this
+
+참석자 1 57:47
+then this is just a constant.
+So this is n times some constant plus one over sum constant this square.
+So all you have to know is to compute this one.
+What is this square for the probability of XI given this is going to be XI minus mu squared okay so plugging in i minus view here all the other values are constant with respect to actually view.
+Let me write down all the constants here.
+Actually it is not that important
+
+참석자 1 58:43
+okay so this is going to be a
+
+참석자 1 58:53
+okay so the final answer is n times this one and this constant is going to be 21 squared 1 over 2 squared.
+
+참석자 1 59:24
+So we want to find the best hypothesis that now minimize this one, minimize this one.
+So what is the best view that minimizes this negative?
+How can you compute the best mu that minimizes the negative?
+
+참석자 1 59:54
+We compute the derivative with respect to mu take a derivative with respect to mu then this is just constant.
+This is just a constant this one if you take a derivative of this function then 2 times XI minus mu times negative 1..
+So when it becomes true tigma squared over plus 2, this is just we sum okay let's negative 2.
+If we sum all the xis and then we have to sum new enzymes, this is one ton.
+This is the other term make this derivative zero when mu is equal to sample mean.
+
+참석자 1 01:00:52
+So in other words, if we pick standard deviation, then the best view is going to be the sample mean of these points.
+Let's say this is our sample mean this is our sample mean.
+Then the Gaussian distribution with this sample mean as a expected value is the best Gaussian distribution.
+This is how you compute the view.
+
+참석자 1 01:01:35
+Then let's say, let's say our s is going to sigma squared then the final equation here
+
+참석자 1 01:01:55
+what is the best best variance?
+So we have to compute the derivative with respect to s.
+
+참석자 1 01:02:39
+Yes yes here you too
+
+참석자 1 01:02:45
+let me give you four minutes to compute the best test here using the sication let me write down this one
+
+참석자 1 01:03:13
+find the best.
+
+참석자 1 01:07:28
+So as you can see here, if you compute this negative to apply this to the power of negative 1 over 2..
+So you can take this out of the you can compute this is just a constant plus n over 2 times log of x.
+We know that the derivative of global LS is 1 over s.
+So we express this one as 1 over 2 times this one.
+If you take a derivative of the logs is one of gras take a derivative of the one ags is 10 square
+
+참석자 1 01:08:18
+minus 1 over squared. So you compute the derivative of the negative log IP is n over 2 times 1 over s minus 1 over s squared times this ST.
+So the best s is going to be this top which is the, the sample mean of the squared difference which makes sense.
+So if you are given this data, first compute the sample mean which is the best view and then compute the square, the difference or the square difference and then take the separate mean for that to compute the
+
+참석자 1 01:09:10
+standard deviation or the variance of the distribution.
+This is how you compute the, how you find the best cul and distribution when the s the next thing that we can do is find the best hypothesis.
+That's distribution when we have some prior knowledge when we have some prior knowledge for example, let's say we have some prior knowledge
+
+참석자 1 01:09:45
+okay let me just explain it here.
+Let's say we have a prior knowledge like a probability of mu is inversely proportional to the,
+
+참석자 1 01:10:11
+if you think of this one as a prior knowledge, we know that our m is around zero this is our prior.
+In that case we may have some different.
+
+참석자 1 01:10:47
+In other words, this means that we think that our view is not that big.
+V is not that big, not far from the zero.
+If you have some that kind of prior urge then you can find some different UML.
+Please find the new map for this project.
+That's it for today. Next week, we are going to consider the function as a hypothesis.

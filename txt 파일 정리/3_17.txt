@@ -1,0 +1,557 @@
+
+참석자 1 03:41
+Let's summarize what you've learned before.
+So there are some sets we've run so far.
+So one example center script
+
+참석자 1 04:12
+it's power s.
+
+참석자 1 04:29
+What is the power set p ofs for the set s
+
+참석자 1 04:43
+set of all subset of this.
+So it contains or subset.
+
+참석자 1 05:11
+What is the name for a sub-set of s?
+We call a sub-set of s subset of a sample space thats a that subset.
+
+참석자 1 05:56
+So e is a subset of sample space.
+What is the name for that
+
+참석자 1 06:07
+event? So even is a subset of s or another notation it is an element of subset.
+What is this POW of POW set of s?
+Okay we can write it is a subset of s or it is an element of a.
+And one more important step before that we start talking about a function function.
+We run some functions for example, probability measure
+
+참석자 1 07:05
+function f is defined from one set to the other b this is, this is domain.
+
+참석자 1 07:33
+What is the domain of the probability measure?
+Yes power cell of s and what is the codomin c?
+
+참석자 1 07:58
+So you don't need to memorize this.
+So the goal of the property measure or the purpose of the probability measure is to measure how likely an event is to occur.
+So you are given an event and you want to measure.
+What do you mean by measuring something?
+
+참석자 1 08:25
+What is the codomain of this function?
+
+참석자 1 08:40
+So our example of the output can you name any example of the output for the probability measurement example any example
+
+참석자 1 09:07
+so 01 can be an example of the output.
+The codmain is real value or you can also prove that the problage output should be in 0.
+So let's just put it this way.
+
+참석자 1 09:46
+What is an element of this set?
+What is the name for this?
+
+참석자 1 09:56
+So you pick one element in the domain and then you assign a value in the codmain right?
+What is sorry event? Yes so we are given an event for the function.
+We are given an event, give a number to that event.
+So goal of this function probability measure is to measure how likely an event.
+
+참석자 1 10:41
+So you are given an event and you measure how likely an event is the event is for Can you not talk to each other
+
+참석자 1 11:06
+Do? What is the inverse image?
+It's a set it is a set. Yes let's say f inverse of let's say a c.
+Yes what is the definition of this?
+It's
+
+참석자 2 11:37
+the sets from which the function
+
+참석자 1 11:49
+before that is it a subset of domain or codomin
+
+참석자 3 11:56
+of joining
+
+참석자 1 11:58
+domain Okay where this c comes from is, is a subset of a or B domain or codomain
+
+참석자 1 12:13
+c is a subset of codomain.
+So you pick the subset of codomain and then this inverse image is a subset of domain.
+Le's say A such that FA is in the set C.
+This is the definition.
+
+참석자 1 12:52
+This is the definition of the inverse image.
+Inverse image or also called pre-image, pre-image inverse image is a set.
+
+참석자 1 13:13
+What is the name for this element?
+Element for the sample space What is the name for?
+No it is not event. Event is a subset it is a set it is an element.
+What's the name for the element?
+
+참석자 1 13:46
+It is called outcome called outcome and subset is called an event and probability measure gives a number to event not for an element, not for an outcome.
+Okay today we are going to run about another function called random variable.
+
+참석자 1 14:21
+Before getting into the details, we have one more thing.
+We've got C team
+
+참석자 1 14:32
+there are some notation and choose k or may the same notation then you can prove something like this.
+
+참석자 1 15:04
+Okay for example, n is equal to let's say three, two, three three is they chose 0 they chose one they chose two they chose 3.
+Patrick What's the number?
+What is this 320. What is it?
+How many possible choices to choose general element from three?
+There are only one way to choose nothing.
+
+참석자 1 15:52
+How about this 3 chose 3. There's only one way to choose three among three elements do you choose one?
+How many way to choose one element from three elements three and you can either choose a, b or c.
+There are three possible choices.
+How about this three? So you can think of it as you can either not choose a or not choose b or not choose C.
+So these two numbers are the same.
+So if you add all these numbers, you can obtain 2 which is the same.
+
+참석자 3 16:55
+This is one thing I'd like to talk about today.
+
+참석자 1 17:15
+What is the name for the experiment that has sample space with the number of two there are only two elements.
+Bernary Trier, Breenary Trier.
+
+참석자 1 17:39
+I think we are good to move on to today's topic and the variable.
+So random variable is a function function.
+So we have to define the domain and codomain variable.
+We usually use the capital x or y or g for the random variable domain and codomain
+
+참석자 1 18:14
+for random variable, the domain is sample space to real number.
+Random variable is a function from sample space to the set of variables.
+This is a definition. So what is the goal of this?
+What is the goal of the random variable?
+Probability measure is to measure how likely an event is to occur.
+How about the random variable?
+rndom variable want to indicate a number to an.
+So what is an input for this random variable?
+
+참석자 1 19:06
+What is an input for the NDOM value is the input for the so the input for the proity measure is an event.
+What is an input for the random variable?
+
+참석자 1 19:40
+The result the domain is power set.
+So each element is called an event but random variable the domain is sample space, not the power set of sample space.
+It's sample space. What is an element of a sample space?
+
+참석자 1 20:02
+It is an outcome outcome small as okay so we assign a real value to an outcome, not to an event.
+We assign a real value to an outcome.
+So we want to consider to
+
+참석자 1 20:29
+an outcome is a real number
+
+참석자 1 20:42
+okay so here property measure we want to measure how likely an event is to occur.
+And for the random variable, we want to consider an outcome as a real number.
+Sometimes outcome is too complex so we want to consider it as a real number.
+Let me give you an example.
+This is very simple example.
+Let me here let's say you did three colopping, coin flipping.
+What is the outcome? What is the sample space for this experiment?
+Sample space or you can name one outcome for this
+
+참석자 1 21:39
+This is an outcome for this experiment an example Actually there are eight outcomes in this sample space right?
+So each outcome is not a number okay?
+So it is hard to deal with this because this is not a number.
+We want to consider each outcome as a number.
+For example, you want to consider something like this number of pas for this Okay So I think you guys remember the first problem to solve Okay for example, this problem
+
+참석자 1 22:20
+we did 100 coin flipping and then what is the chance of getting exactly 50 tails or 50 hats?
+Here there are many outcomes that correspond to this event, this case.
+
+참석자 1 22:48
+So each outcome, we want to consider it as a number.
+For example, for this outcome he, what is the number the corresponding number for this If you want to consider the number of heads as a number
+
+참석자 1 23:17
+so I think let's consider something like this.
+So we did quickly so we got coin.
+It is 3.15. The sample space we have eight elements which is two to the power of three.
+And then we want to consider a function from the sample space function from the sample space.
+This is sample space.
+
+참석자 1 24:02
+This is our function from the sample space to a real number.
+What is the image for this function?
+Let's say, what is all possible output of this function?
+Can you name all the possible outcomes?
+I mean outputs for this function this x I say x is number of halfs.
+What are the possible outputs for this function?
+If we did three coin flipping, what are the possible number of paths?
+
+참석자 1 25:07
+No, no, no that's an outcome.
+So we want to consider number of paths.
+For all the outcomes we assign a number number of paths.
+What are the possible number of paths?
+ER one, two, okay zero one.
+There are only four possible outputs for this function and we want to consider something like this.
+We want to consider the inverse image for each number.
+Let me give you I think 10 minutes Okay let me give you 10 minutes
+
+참석자 1 25:54
+to compute all the inverse images for each number 0, 1, 2, 3..
+So there are eight elements some of them are mapped to zero some of them are map to 1.
+Some of them are mapped to two, some of them are mapped to three right?
+So please compute all the inverse image process
+
+참석자 1 26:34
+10%.
+
+참석자 1 28:00
+Before that, let's write some our s
+
+참석자 1 28:26
+and so on. S is a set and all elements are triples.
+The order matters in the set.
+And we want to consider the inverse image for the set.
+Let's say zero it's a subset of sample space subset of the set s is a set and it also contains some TS
+
+참석자 1 30:21
+okay so in the sample space, we want to compute the inverse image.
+Inverse image is a subset of sample space so it is called an event.
+They are all events. These sets are in the sample space they are a subset of sample space so they are called events okay e of them are events.
+So for example, this set is a inverse image for this number zero.
+So what is this
+
+참석자 1 31:24
+inverse image of this set?
+
+참석자 1 31:38
+I gave you five minutes.
+
+참석자 1 31:45
+So actually it is a set with one element, not the tripper itself.
+It is a set containing one element because it is an event if you write it TTT, this is wrong this is, it is an important concept because we want to do something with this concept.
+This is a inverse image inverse image is an event it is an event.
+So we can measure the probability measure.
+We want to give some number to this set.
+If it is element, then we cannot measure something for this.
+
+참석자 1 33:09
+So the answer is one thing.
+The answer is the set containing these two elements not these three.
+These three elements are not the answer.
+Your answer should be the set containing these three elements.
+
+참석자 1 33:34
+This one nu is in the inverse of 0.
+Three elements are in the,
+
+참석자 1 33:50
+these three elements are in the x inverse of 2.
+This one elements are in the x inverse of 3..
+
+참석자 1 34:06
+So here how many elements are in this c one, y
+
+참석자 1 34:23
+3e choose zero choose 0..
+So there are three positions we want to choose zero positions for half.
+So we have one element in this set.
+For this, we want to choose one position for the heads among there are three positions first second, third.
+We want to choose one position for the head this position, this position, this position.
+
+참석자 1 34:53
+So there are three elements three choose one this one you want to choose two positions for the hands second, third or first third or first second.
+There are three possible choices okay and then this one for the three choose three.
+Okay we want to choose three positions for the hands among three positions.
+Okay so more generally, let's say we did -coin flipping how many possible outcomes for this experiment?
+What is the number of this sample?
+If you did the nut,
+
+참석자 1 35:42
+the number of this sample space is two to the power of because for each anything there are two possible choices L and take we multiply all the numbers to the power of.
+We want to consider the case that we have k has plus
+
+참석자 1 36:24
+how many outcomes satisfy this
+
+참석자 1 36:38
+Okay so let me aphrase this again.
+So if we did three coin flipping, how many outcomes shows three two heads
+
+참석자 1 37:08
+we have eight outcomes in the sample space among them.
+How many outcomes shows two heads among these eight?
+How many of them are two heads with two heads?
+Three? Why
+
+참석자 1 37:40
+three is three combination three choose two okay for this again, how many outcomes satisfy this?
+Entruk okay entrusk why and choose k you have to choose k among n which k among which n
+
+참석자 1 38:17
+and it's total okay so for each outcome we can either like a head, tail, tail head and so something like this.
+It's a sequence of N hazard TAs right?
+And we want to choose k position for health so there are n possible positions for health and we choose K positions for health.
+That is why we have anxious k.
+So this is inverse of R. What is this is inverse of this set if we consider the whole codomain, what is the inverse image?
+
+참석자 1 39:20
+No, no, no this is a set this is a set inverse image which is a set What is this set
+
+참석자 1 39:35
+sample space okay or inverse of for this case, zero one, two, three all the way to n is also a sample space, right?
+Because all the elements in the sample space are mapped to 0 1, 2, 3, 02 this is the definition and it's inverse.
+Let's say 0, 1, 2, 3. Let's consider the n is equal to 3..
+We did three coining and this is x inverse
+
+참석자 1 40:44
+inverse of 3. And this is a sample space.
+Then we can think of them disjoint union.
+They are all disjoints because one element cannot be mapped to two other values.
+They are all disjoint. If we take the union of them then they become the whole CYP space.
+In other words, our sample space can be divided into four parts four events x inverse zero inverse 1., x inverse 2, x inverse 3..
+Okay so generally speaking, what if there are one or two we have n plus one event
+
+참석자 1 42:23
+so you can write it as distant union for k is 0 to n x inverse k for each event x inverse of k.
+How many arguments do we have for this
+
+참석자 1 42:50
+inverse image? For this single element how many elements do you have?
+This is a subset of s. How many elements do you have in this set?
+So I kept asking the same questions in a different words
+
+참석자 1 43:25
+before that tell me how many elements are in the sample space
+
+참석자 1 43:36
+so our sample space we have a sequence of heads and tails.
+How many elements are it's two to the power of ka how about this?
+How many outcomes have?
+
+참석자 1 44:08
+Yes I think you just guess the and choose again.
+In other words, this set is sample space.
+Sample space can be divided into plus one set of each event has the number of anious.
+In other words, our sample space the number of sample space to the end is the number of disjoint union inverse of k k from 0 to n which means that summ
+
+참석자 1 44:58
+this number this number is and choose k in other word 0 and 1 and if we add all these numbers, it becomes 2 to the power of n.
+For example, if we did
+
+참석자 1 45:38
+so for example and is 3. If you did three coin flipping, there are four possible four possible numbers 0, 1, 2, 3.
+For each number you can consider the event which is a pre-image.
+
+참석자 1 46:09
+So this is the, this sample space can be divided into four parts inverse 0, inverse 1, inverse 2, inverse 3.
+And each of them has a number switches zero switches one switches two switches 3..
+Okay this is the concept of again, random variable is a function.
+So we can think of inverse image.
+Inverse image is a subset of sample space so it is called an event it is an event so we can measure the probability measure probability of an event.
+
+참석자 1 46:57
+We want to do something like that.
+So one example is number of hats or you can think about the sum of the two rows of dice.
+If you did two rows of dice, then for example, the output is three and two.
+The sum of the two number is five.
+So in this case, how many outcomes in the sample space?
+In this case
+
+참석자 1 47:39
+dice number one and dice number two they are distinct.
+Then how many outcomes do you have?
+Yes 366 squared kay because there are six traces for TAs number one and another six traces for TAs number two.
+We multiply those two numbers in that sample space.
+How many outcomes satisfy the number of I mean the sum of the number becomes f
+
+참석자 1 48:49
+among 36. Only these four outcomes are in the cell.
+So again here this, this is our sample space.
+We want to consider a random variable that are left to r.
+Let's say this is the sum of the two the, what is the image of this?
+X of this
+
+참석자 1 49:30
+it starts from 2., 3, 4, 4, 2, 60.
+So we have 11 possible outputs for each output.
+You can consider the inverse images.
+For example, x inverse of five.
+This is a set. This is a set south side of the sample space.
+Let me give you two minutes to fill in this.
+I think I already gave you the answer Me
+
+참석자 1 50:24
+I think some of you don't understand the definitions.
+If you have questions, please raise your hands.
+
+참석자 1 52:39
+I think the concept for this inverse image is very important.
+This is an inverse image.
+Inverse image is a set, a subset of sample space so it is an event.
+So this is inverse image.
+So this is set containing file this is not inverse file something like this but this okay so how about we can also consider something like x inverse of let's say two, three, four, five.
+We can also think of something like this.
+This is an inverse image of this
+
+참석자 1 53:29
+okay 2345. This 2345 is a subset of the set of real numbers.
+So you can think of the inverse image.
+You can actually write down anything in here.
+For example, let's say negative 1 to 1.
+Or you can think of negative 1 to 5..
+If this is a subset of the real line, then you can always think of something like this.
+Or you can think of relative infinity.
+This is the set containing all the numbers, all the real numbers that are less than or equal to 5..
+What is this sector?
+
+참석자 1 54:24
+How many elements do you have in this?
+S? The concept is one No, no, no how many elements are in this?
+So the concept is if we roll out two dice, the sum of the two number becomes less than or equal to 5..
+So what are the possible outcomes?
+How many outcomes satisfy the sum of two numbers are less than or equal to 5.?
+It is 10.. So there are, you can actually name all the numbers in here.
+
+참석자 1 55:21
+There are 10 numbers 1, 2, 3, 4, 5, 6, 7, 8, 10.
+They are all the accounts that the sum of the two is less than or equal to.
+
+참석자 1 55:44
+Anyway you can name the elements here.
+So again, random variable if you give a outcomes from the sample space outcome for each out, you can give a number to that outcome.
+This is a random variable probability measure.
+You give a number to an event random variable you give a number to an outcome that's the pro
+
+참석자 1 56:22
+okay so I'm gonna show you some definitions.
+Let's say something like this something like this notation.
+This notation is much more easier.
+As I said, this notation is too ugly.
+So we want to simplify this notation like this notation is x equal to k.
+We want to simplify this into this.
+This means an event that satisfies the output of the random variable x is k this and this is the same notation.
+So
+
+참석자 1 57:15
+here we introduced the following notations.
+They are all the same. For example, x equals x means that this is a inverse image for this one.
+So it contains all the outcomes that are map to x, x.
+In other words, the outcomes that x is equal
+
+참석자 1 57:47
+equals 2 let's say from the 3.15.
+Okay number has what is this event x equals 2.
+So this notation is for event event x inverse of 2.
+This is,
+
+참석자 1 58:26
+this is a notation for this event so is a subset of seists.
+You can either write some other notation like that.
+Let's say you did two dice rules and you take the sum of the two then what is the event x is less than or equal to 5.
+This is an event x inverse of infinity to f the inverse image of this cell.
+So this is one
+
+참석자 1 59:31
+okay I think there are 10 elements.
+This is a notation simple notation so this is an event.
+So there are also other notations like this x is larger than 3 and smaller than 5 something like this o x is a subset of 3, 4, 5 for other lots, you can either choose any of these notations.
+They all make sense. They are all events they are all sets and we want to give a number to an event.
+What is a function that gives number to an event
+
+참석자 1 01:00:27
+probity measure? So for example, we write a notation we write a notation like p probability of x equals 2.
+This is a notation this is an event okay and then we give a number to the event.
+
+참석자 1 01:00:55
+This is done. So in notation, this is a probability for a okay I think we are good to go back to the concept of the binomial distribution.
+Do you remember the bariary trial vernal trial we only have two possible outcomes head and tails zero and ones and so on.
+There are only two possible outcomes.
+In that case if you give one number for example, PH setta, then that's it.
+This is our binomial distribution and then we did this entimes that is called binomial distribution.
+
+참석자 1 01:01:44
+Anyway, we did an independent batter trier.
+They are all independent I think i
+
+참석자 1 01:02:00
+so this is better neutral.
+Let's say the probability of getting is p.
+Obviously the probability of getting t is 1 minus p.
+Let's say we did this n times independently and we obtain a khe.
+So our sample space is a set of all sequences of length n.
+Each element is either h or t.
+So we got 2 to the n elements in this set.
+In this set, we want to consider the number of paths.
+
+참석자 1 01:02:55
+So from this s, we assign a number.
+This is called random variable for each element for each outcome we give a number.
+For example, this sample space not sample space.
+This is an outcome is a sequence which is very complex.
+So we want to think of it as a number for example, number of paths for example this is an outcome complex but we want to consider it as three because it has three has.
+This is our random variable.
+
+참석자 1 01:03:40
+For this random variable, we want to consider something like this probability of getting three heads.
+So here x equals 3 is an event x inverse image of 3.
+This probability we use the coss definition of this probability to explain it again let's say we did five coin flipping then we obtained three heads.
+How many outcomes for these cases how many outcomes choose three?
+Okay because for these five positions we choose three position for he.
+So there are
+
+참석자 1 01:04:38
+five choose three elements which is 10 and we got 10 elements.
+Each element have a probability okay so let's say probability of getting HHHTT.
+What is the probability of this?
+
+참석자 1 01:05:10
+No this is a single element.
+What is the probability of this?
+No this is not a fair coin p cubed and minus p squared Yes okay because we, our coin may not be fair.
+The probability of getting head is p and probability of getting TA is 1 minus p.
+P may not be 1 over 2. Not necessarily a fair coin.
+So this is the probability for each outcome.
+So this event is this we've got 10 elements in this event and we apply the COS definition here.
+
+참석자 1 01:06:10
+Do you remember the presence definition presence definition The probability of an event is the probability distribution some of the OR probability disttion C.
+Look at this okay probability of events is some of the OR value okay so for each outcome we compute this value and then we add all the numbers Okay So distribution, we have 10 elements each element have the same probability which is p cubed or minus p squared.
+So we add 10 numbers
+
+참석자 1 01:06:58
+they are all equal. So we got 523 multiplied by p cubed 1 minus p squared.
+More generally, if you have n point flipping and then obtain k has, then then just p to the power of k q to the power of n minus k.
+This is the probability for getting k has.
+So we use the notation like this tk or p x equals k.
+So this binary distribution we did N independent bar trial.
+The possible output is from 0 to n.
+The probability of getting k has is something like this.
+
+참석자 1 01:07:54
+Why do we multiply these numbers because they are independent Remember when it is independent, we multiply the numbers where this number come from c.
+And because the events have anxious elements, each element have the same probability this probability we apply the persons definitions to obtain this one.
+
+참석자 1 01:08:36
+Okay that's it for.

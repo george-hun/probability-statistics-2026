@@ -1,0 +1,360 @@
+
+
+참석자 1 02:13
+independence and I think some discrete random variables.
+So before explaining conditional probability let me summarize what you've learned yesterday the concepts first
+
+참석자 1 04:02
+어디서? 아웃컴 먼 엘리먼트 스모레스 에서는 엘리먼트로 샘플스페이스 캐라이스 그래 지문 지금 단 와이 이벤트 서브 스페이스
+
+참석자 1 05:25
+넥스트 원 어디 있어? 프로모빌리티 내줘
+
+참석자 1 05:34
+오케이 지혁 지혁 어디서프ority 매저 So there are many concepts like e리먼트
+
+참석자 1 05:54
+what 에서 프로어티 매절
+
+참석자 1 06:00
+is it the function set number vector is the function so probity measure is a function Let's say p 지훈 현수 현수하게 현수 The priority measure is a function so you have to name 도메인엔 코 도메인 오케이 Do you know?
+애니 오빠야 와디에서 도메인 오더 proverty매ure 와디서 코 도메인 오더 프로티
+
+참석자 1 06:45
+케유 네임 애니 없다 도메인 없고 도메인
+
+참석자 1 07:00
+민준 네 민준 키니네임 메뉴 리스트
+
+참석자 2 07:06
+원 공간의 파워 셋이 정역이고 취업은
+
+참석자 1 07:11
+yes okay So here d answer power set of the sample space okay the domain of the priority measure is power set of the sample space okay which means that you are given an element of this domain you can give some number Okay that is the dependent of the function.
+So if you are given actually an element of this set we usually use the data e because E can be written as an element of the this power set these two notation is the same Okay So we are given an element of the power set in other words
+
+참석자 1 08:00
+it is a subset of S that we give some number
+
+참석자 1 08:10
+원주 원주 맛있어 코도 메인 없다 프로티 매장
+
+참석자 1 08:51
+subset e you give some number to that this is provty measure.
+Probity measure
+
+참석자 1 09:09
+is to occur or to measure measure how likely an event is to occur.
+They want to measure this okay this is some concepts we run yesterday.
+
+참석자 1 09:33
+We want to do something like this Okay we are given partial information Okay for example in this example we are only given this kind of a shape or sad of a character You are only given a partial information You want to do some rhyming Okay This is an example of the conditional probability There are many other examples we talked about yesterday for example Yes this example is also a conditional probability so we are only given these four words
+
+참석자 1 10:08
+I have such there are only four words Okay and we want to predict what the next word would be.
+So this is an example of a reasoning based on partial information Okay So the definition is as follows So we are given two events e and fkay We are given two events and 여기 자 주면 되겠어요 probability of f is ER the con디itional probability of 이 기분 f Okay so this matters so f is given okay the event f is given and the prob condition probability of e
+
+참석자 1 10:53
+it is denoted by this 오케이 probability of e given f Okay this bond notation is
+
+참석자 1 11:11
+it is defined as follows Okay this is just a definition P2 기분 f is P
+
+참석자 1 11:30
+Let me show you what it means Okay So this is what we what a conditional division is so we are we have something like this this is our sample space okay whole space and then we have two events right a and b or emf There are two events but we want to consider conditional probability where b is given Okay when b is given then we don't have to worry about
+
+참석자 1 12:17
+We don't care about the outside of B We 언니 care about this set b 오케이 here b A the part of a is only this part a intersect with b Okay So the probability of a given b is
+
+참석자 1 12:49
+b is our new sample space So with respect to this new sample space we want to measure the priority of part of a
+
+참석자 1 13:16
+app is our new restricted sample space This is our new sample space We don't care outside of the new sample space app
+
+참석자 1 13:55
+승원 승원하게 What is the definition of two events are independent Have you ever heard of the independence between two events?
+
+참석자 1 14:24
+Did you guys learn this in high school?
+No no Yes No
+
+참석자 1 14:52
+Explain the concept of independence by using some words Okay try to explain it but the definition is very simple definition is just this one Okay So if you are asked that what is the pro independence then your answer should be something like product Okay So in other words two events ef are independent it means that the probability of this intersection is product of the two numbers PM PM Okay this is the definition Okay if you want to explain it by using words like
+
+참석자 1 15:40
+one event does not correlate with other events it is wrong Okay You have to answer with the product Okay the probability of intersection is a product of its probability Okay this is the definition 오케이 You have to remember it is about the product 오
+
+참석자 1 16:23
+our new sample spaces F then if they are independent then the numerator becomes P times PF over PF This PF is cered up so this answer is p 오케이 So you can say that the probability E doesn't matter whether EP is given or not 오케이 You may want to explain it in this way one event the priority of one event is independent of the other events F Okay but actual definition is this Okay probability of e 인터섹션이 에 is product of this 2 number PM PM This is the definition
+
+참석자 1 17:21
+I'm gonna ask this question in the later lecture.
+If I ask you again then you should answer with the one words just say product okay or multiplication 오케이 not the other words 오케이
+
+참석자 1 17:48
+Prove this first one This is very important It is called base theorem Okay you want to prove this by using the definition of the conditional prod
+
+참석자 1 18:22
+This is very simple You just need to apply the definition
+
+참석자 3 18:43
+We need to write it on the paper and give it to you
+
+참석자 1 18:47
+Yeah rise it on the paper and then give it to me in the thirteenth
+
+참석자 1 18:56
+So you have to keep pus
+
+참석자 1 20:13
+So if you are done with this then please first approve the second statement
+
+참석자 1 21:09
+Write down the reason why you get the answer Okay for each step please explain why you get to be
+
+참석자 1 24:24
+So here we just use the definition of the condition probability
+
+참석자 1 25:01
+That's okay So this is how you prove the base during and base during is very important Okay You are going to see this in the later lecture and this is the fundamental of human reasoning
+
+참석자 1 25:23
+Next part Okay So we just talked about the independence Okay two events are independent when the probability of
+
+참석자 1 26:23
+if these two are independent then the proority of enf is written as PPM This is what independent is okay we can extend this to a set of events So let's say we have end events E1 e2 or to E we have end events and when you say these end events are independent
+
+참석자 1 27:22
+actually you don't have to understand this concept but this I think it is much more important.
+So these two are the same thing Okay these two are just the same thing with the different notation probability of
+
+참석자 1 27:55
+so this is the same as this notation Okay So when you say these end events are independent this probability is written as the product of all the probability of each event 오케이 This is just a definition and later we are going to take a rogue of this log of this probability 2번
+
+참석자 1 28:36
+rewrite This is product If you take a rogue of this then you can obtain
+
+참석자 1 28:57
+later We are going to talk about this time Okay anyway independence the only thing you have to remember is the product
+
+참석자 1 29:15
+because it is a product if you take a log of this then you can obtain summ메이션 오케이 Anyway This is the definition of the independence Okay so we just run the conditional property and then independence Let's skip this part and then move on to some discrete distribution Okay so
+
+참석자 1 30:15
+rear number set of rear number I think it is too difficult too complex met mty set is the simplest set.
+However when you say we do some experiment mt set iman set so we do some experiment so we do some experiment and the outcome there is no outcome if our sample space is empty So it is simple but there's nothing to say about this case okay so what is the next sperest case
+
+참석자 1 30:59
+Okay Oh natural number is also very difficult so let's think of it in this way.
+So we want to consider the size of this set Okay what is the smallest number for this set for this number which is zero okay which is empty set and then the next step to be 1 Okay So the next simplest case is when you only have one outcome okay which means that if you do some experiment the outcome is always the same always the same
+
+참석자 1 31:36
+Okay in this case what is the priority?
+Let's say this is smalls What is the priority of this What is the priority of this?
+
+참석자 1 31:55
+Hormal groups definitions Right do you remember what it is?
+Actually I think it was it second one So the property of sample space is 1 Okay so in this case it is too simple So there is no randomness Okay we always observe the same outcome here
+
+참석자 1 32:35
+two outcomes Okay So let's say the two outcome is 0 1
+
+참석자 1 32:57
+What is this? 1 마이너스 1 오케이 1 마이너스 p1 What is this?
+p 1 is this
+
+참석자 1 33:21
+It is under determined We need to give some number for this To understand this experiment Okay For example this is the simplest case Okay we don't the first two We don't care about these two okay because they are too simple Okay So the first thing we want to consider is the two outcomes in the sample space 오 In this case we need to give 1 number 1 number to understand this probability OK So let's give a number to p2 or let's say p1 first okay I think it is better Okay Let's give any number
+
+참석자 1 35:03
+to 1 오케이 You can give any numbers between zero and 1 Okay if you give any number
+
+참석자 1 35:24
+if you give a number a to p1 then what is the p21마이너스 a?
+So to explain this experiment we need one number a we need one number this so the coinossing is one example of the experiment with two outcomes okay only the outcome is so this is singer 권토 So the outcome is either head or 대 It is also called veterinary trier Veternary tri ternary trial is an experiment with two possible outcomes So there are only two possible outcomes success or a failure
+
+참석자 1 36:21
+and this is called betternary trier Okay so we use some notation like this sample space only
+
+참석자 1 36:39
+we say that the probability follows the boundary distribution 오케 ND distribution is the simplest distribution and it can be Model by single number entp or a doesn't matter
+
+참석자 1 37:11
+Okay So to understand this distribution we need one number set up or a 다섯 매를 그렇죠 We need 1 a rear number lies between 0 and 1 Okay to explain this burnary distribution Okay this is the simplest distribution okay
+
+참석자 1 37:52
+single quintus is an example of the burner trier here binomial diffusion is we do the closing and times okay and here we say that binary decision is from an experimental and independent bernary trier Okay this we did this bernary tries and times but it is independent okay independent so we need to
+
+참석자 1 38:44
+apply the product rule Here we are going to apply the product role So let me first consider the sample space for this case Okay here the probability of exk successes Okay here the k is our outcomes 오케이 So we did 코인 플리핑 Then how many heads can you have Okay so k is the our outcomes What are the possible outcomes
+
+참석자 1 39:45
+configuration of the coing 오케이 number of paths are our outcomes You can also think of it as a sequence of the coin but let's think of it in this okay number of times
+
+참석자 1 40:09
+okay okay okay okay I think it is better to understand it
+
+참석자 1 42:00
+okay I think it is better to this set as a sample space Okay
+
+참석자 1 42:31
+okay I think we need to understand random barrier First to understand this binary decision
+
+참석자 1 42:51
+I tried to explain it without explaining the random variable Okay anyway our sample space is as f So we have many sequence of heads and tastes Okay how many elements are in this set How many outcomes do you have?
+30 okay y thirty two 해야 되는 데가 있는 2개 총 5개 Yes it is
+
+참석자 1 43:29
+you can choose either 도태 헤돌테 헤도태 헤돌테 헤돌태 So we apply the product to obtain 22d product and in here probability of exactly k soesses Okay So what is our event for this?
+
+참석자 1 43:58
+What are the events What is the event for the k success 3 successes
+
+참석자 1 44:18
+This is another exemper and there are many exemplers How many exemplers do you have?
+How can you count this number?
+
+참석자 1 44:50
+So you have to choose three from five yy three and five which three you choose from which five
+
+참석자 1 45:07
+So Okay So let's give some number for each position 이 number one number two number three number four number Okay for these 5 position we need to choose 3 position for the heads Okay this is why we get the this number 5 choose 3 such configurations Okay so this is a
+
+참석자 1 45:46
+such outcomes in here okay so for each outcome for each outcome what is the priority of getting this what is the priority of getting this?
+서 What is the problem of getting this exact configuration?
+Head head pay pay
+
+참석자 2 46:11
+32분의
+
+참석자 1 46:23
+because okay now our veterinary trial is not fair may not be fair okay so here we consider this okay p1 we give some number okay it can be p or A or seta we use just the this is just an arpait We don't need to it doesn't matter can be any numbers So if p1 is p What is the probability of getting this configuration?
+It is not thirty two 1 over thirty two HHHP TT 오케이 This one is HPH 피타임스 비타이스 비타이스 피타이스 오피스 스피 타임스 피 타임스 피 스 마인스피 타임스 마인스피 Why did you multiply all those numbers?
+그 스위치 이벤트
+
+참석자 1 47:28
+They are independent Okay because of the independence we multiply these numbers Okay
+
+참석자 1 47:40
+if they are not independent then you cannot multiply all those numbers Okay because they are independent You can multiply all those so you can obtain p2d power of 3 or my p2d power of 2 오케이 And for each outcome we have this probability Okay what is the probority of e?
+
+참석자 1 48:25
+And the oldest definition is the from 라플러스 오케 라플러스 What is the definition of 플스 라플러스 just count the number so 플러스 대표니까 is this this is 오 the number of e divided by the number of sample space.
+However this assume that all or outcomes have the same probability right however this is not the case right because you know HHHHH For example the property of this is p2 d of 5 right So this number and this number may be different
+
+참석자 1 49:15
+Okay so you cannot apply the raps definition This is not the case How about the 포화성스 definitions 포화성스 definition remember와 포아성스 definiions포아성 definion is summation of all PS as is in the set e Okay so we add all number for these 10 outcomes However they are all the same They are all the same p2d power of 3 마이스 p2d power of 2 Okay 그래서 우리가 10 such element okay so this is 10 This is p to the power three This is 1 minus p to the power 5 minus 3 Okay generally
+
+참석자 1 50:00
+if you have if you did an independent coinosing and the probability of getting exact 3k has first count the number 어 first count the number okay how many outcomes are in the event okay 우리가 and choose k such outcomes and then for each outcome they all have the same probability okay p2d power k 1마이너스 p2d m이스 k So here we apply the independence okay because all trials are independent we can multiply all those numbers
+
+참석자 1 50:46
+okay and this number is because of the definition here Okay we need to add all those numbers all those same numbers okay let me explain this on here this is visual explanation here we only have two outcomes head and pay This is baronary trior but now we did n independent such trior okay
+
+참석자 1 51:22
+five tri trier then we may obtain three heads and two tails Okay there are many possible outcomes here HHHTT and so on there are many such outcomes here so here
+
+참석자 1 51:50
+okay for this element so we need to we obtain this c 5 choose 3 because we need to choose 위치 포지션 h
+
+참석자 1 52:14
+for the test and so on so we got 10 elements for each outcome for each outcome they all have the same probability 데이아 오 리콜리 라이클리 which is p to the power three and 1마이스 p Okay we just used the lotation 1마스 p is q 오케이 It doesn't matter and to understand this part we need to understand the random variable Okay we are going to talk about this in the i think next ure okay Don't worry about this part okay now let's move on to the next one Okay
+
+참석자 1 52:53
+So we just talked about the simplest case okay zero one two zer
+
+참석자 1 53:11
+So this is our first distribution very learning
+
+참석자 1 53:28
+six possible outcomes right so there are more than two outcomes and we are going to talk about this okay so for example dur there are six possible outcomes so this is also called the generalized ernary trier Okay eronary trier You only have two outcomes but generalized bery trial have c outcomes Okay there are many outcomes Okay so our
+
+참석자 1 54:04
+OK this is our sample space For example if we consider a dice rolling then the c should be six
+
+참석자 1 54:24
+This distribution How many numbers do you need to explain this generalized burnary tri How many numbers do you need?
+네 for the previous case 베르리 distribution How many numbers do you need?
+
+참석자 1 54:53
+How many numbers do you need to understand the veterinary distribution one two
+
+참석자 1 55:26
+understand the veterinary distribution to explain the ternary disribution So there are two outcomes right let's say head and pay
+
+참석자 1 55:47
+you want to explain PH and PT two numbers but we only need one number to explain these two 오케이 If you put the number seta then this number is naturally 원마 세터 We only need one number set기오케이 to explain this probability decision you only need one number 오케이 How about this case what if we have six outcomes How many numbers do you need
+
+참석자 1 56:34
+okay so for example um so if you have five numbers 포인 1 포인 2 주포인 3 오케이 위가 5 numbers 1 2 3 4 5 오케이 then the last one is naturally drived Okay so this one should be 4 because the sum of all these numbers should sum up to 1 Okay So we only need five number to define to explain this this vision Okay However anyway we can also use this sixth number together to explain this.
+So here it says that we can fully explain this trial If we have following c values 오케이 PS 1 오 옆에 ps3
+
+참석자 1 57:30
+Okay for each c outcomes we give the number that we can explain this trial Okay for example
+
+참석자 1 57:57
+if you give six numbers then you can explain the distribution fully okay We don't need six number We only need five number But anyway if you have six numbers then we can explain this probability fo
+
+참석자 1 58:40
+sample space is to 카테고리 션 샘플 space 우리가 C.
+So if we do the and independent betternary trier then it is called binomial discussion.
+If we do the and independent catgorical trial I mean the general veterinary trial then it is called multinomial distribution Okay so for example
+
+참석자 1 59:20
+we are 나코나토커버 멀티노메 디스피션 We are going to 포커선 벨루노리 디스비션 카페고리터 디스피션 바이노밀 디스비션
+
+참석자 1 59:52
+Okay we have two DS dice number 1 and dice number two 's say they are equally like
+
+참석자 1 01:00:10
+You want to compute all these numbers Okay So
+
+참석자 1 01:00:48
+and so Okay So what is the size of the sample space?
+In this case
+
+참석자 1 01:01:07
+we have six possible choices Okay and then we want to answer the following questions Let me give you a 6 minute
+
+참석자 1 01:04:05
+They are all equally likely The outcomes are all equally likely So we just apply the plus
+
+참석자 1 01:04:22
+over 30 Okay so the last one conditional probability is one over 36 over 1 over 6 over 36 which is 1 over 6 Okay So in this case so we are given that no 1 1 dice number 1 is 1 What is the probability of the dice number two getting one Okay So we get this number What can you say about this?
+
+참석자 1 01:05:06
+제 퍼센 These two number if you multiply these two number you get this number So what can you say about they are independent Okay they are independent so this number is the same as this p2 Okay they are both 1 over 6 So dice number one dice number two They are independent which makes sense Okay they are independent 다스
+
+참석자 1 01:05:44
+So we just talked about the condition of probability 컨디션 proority and the 카테고리ical dvision Why do we need categorical dispion?
+I want to explain why do you need catgorical dpusion So this is this is 모델 or aik or you can think of it as a function or hypothesis There are many the names for this Anyway This is a function If you give some input to this function it returns some output Okay the input 에서 data point as you can see here this is a vector for example this 이미지
+
+참석자 1 01:06:39
+This kind of part of the sentence can be a data Okay this is our input Okay this input goes into the AI or function The output is this kind of a vector output is also a vector Okay let's say we have a vector with the for numbers 오케이 4 디멘션을 오케이 Each number 1 5 5 5 2 5 5 These four numbers Let's say this is a vector 세터 These four numbers a distribution Okay what distribution?
+This numbers represent
+
+참석자 1 01:07:29
+four numbers
+
+참석자 1 01:07:37
+오케이 So I just explained this so here for the 카테고리 컬 디스리션 c카테orical distribution we need for example dice rolling we need six number to explain this categorical distribution okay so for example here you can think of this is an 이미지 classication problem so you are given image then you want to classify what is the labor for this okay it can be dog or cat or truck or anything okay so so one example is 이미지 net 이미지 클래스케이션 테스크 오 it is called 이미지 net It has thousands classes.
+
+참석자 1 01:08:30
+So for example, this 이미지 show you that this data point belongs to the class B Okay there are four classes 근데 this number represent the probability 카테고리고 probability 오케이
+
+참석자 1 01:08:58
+is a categorical distribution and there are four possible y's here so the sample space for y is abcd there are four possible outcomes and then the priority is 0.5
+
+참석자 1 01:09:24
+Okay so for example if you put this image into the AI that are thousands of classes and then the class word is the has the highest number 오케이 so this image is classified as adult Okay this example if you put this I have 썼죠 as an input then your output is 카테고리컬 distribution Okay there are many numbers
+
+참석자 1 01:10:07
+2 hundred thousand possible treates okay your next words can be one of these 2 hundreds a 200 thousand token Okay so this is why we need to learn about the 카테고리 컬 discretion 오케이 오케이 카테고리 컬 디스리션
+
+참석자 1 01:10:34
+Our sample space is finite if the size of sample space is to this is called a bettern.
+
+참석자 1 01:10:48
+Next time we are going to run about the random variable this is very important and then we are going to go back to the here.

@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23fbeae6' stroke='%23823e2b' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23e06b4a'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>5</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23823e2b' text-anchor='middle'>20</text></svg>">
+<title>5_20 확률통계론 강의 노트 — Logistic Regression · Gradient Descent · Newton · Softmax · Ridge</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.toggle-close-wrap { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #d5dbdb; }
+.toggle-close-btn { background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); border: 1px solid #d5dbdb; color: #6c3483; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: bold; transition: all 0.2s ease; font-family: inherit; user-select: none; }
+.toggle-close-btn:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.toggle-close-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+</style>
+<script>
+function closeToggle(btn) {
+  const details = btn.closest('details');
+  if (!details) return;
+  const anchor = details.nextElementSibling;
+  if (!anchor) { details.open = false; return; }
+  const before = anchor.getBoundingClientRect().top;
+  details.open = false;
+  const after = anchor.getBoundingClientRect().top;
+  window.scrollBy({top: after - before, left: 0, behavior: 'instant'});
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>📚 확률통계론 강의 노트 — Logistic Regression · Cross-Entropy · Gradient Descent · Newton · Softmax · Ridge</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.05.20 (수) | <strong>교수:</strong> 이성윤 | <strong>강의 시간:</strong> 약 62분<br>
+    <strong>학생:</strong> 조지훈<br>
+    <strong>주제:</strong> 분류 문제의 시작 — Logistic Regression으로 시작해 cross-entropy loss 유도, gradient descent와 Newton's method의 관계, multi-class softmax, 그리고 회귀 3종(Linear / Ridge / Logistic) 비교로 마무리<br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript (Clova Note)<br>
+    <strong>📊 다이어그램 15종 포함</strong> — Sigmoid 곡선, P(y|x) 모델링 흐름, Cross-Entropy 두 분포 비교, Binary CE 손실 표면, Normal Equation 해의 다중성, Gradient Descent 진행 도식, Newton's Method 선형 근사, Newton↔GD 2차 근사 비교, 곡률과 step size, x²−7 예시 trace, Softmax ℝ³ → Δ², Simplex Δ², Ridge 해 시각화 (선 vs 점), λ에 따른 Prior 분산, 최종 회귀 3종 정리
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">Logistic Regression 도입 — Sigmoid와 "왜 regression인가" <span class="timestamp">04:18</span></a></li>
+    <li><a href="#sec2">조건부 확률 모델링 — Bernoulli + Sigmoid로 P(y|x) 표현 <span class="timestamp">06:35</span></a></li>
+    <li><a href="#sec3">최적 W 찾기 — MLE/MAP과 Cross-Entropy로의 환원 <span class="timestamp">08:27</span></a></li>
+    <li><a href="#sec4">Cross-Entropy 정의와 유도 — 분포 사이의 거리 <span class="timestamp">09:55</span></a></li>
+    <li><a href="#sec5">Logistic Regression의 Loss Function 한 줄로 <span class="timestamp">15:06</span></a></li>
+    <li><a href="#sec6">Normal Equation의 한계 — 왜 수치적 최적화로 가는가 <span class="timestamp">19:06</span></a></li>
+    <li><a href="#sec7">Gradient Descent — 음의 gradient 방향으로 한 걸음 <span class="timestamp">22:16</span></a></li>
+    <li><a href="#sec8">Newton's Method — 선형 근사로 0 찾기 <span class="timestamp">23:38</span></a></li>
+    <li><a href="#sec9">Newton ↔ Gradient Descent — 2차 근사로 보는 관계 <span class="timestamp">27:27</span></a></li>
+    <li><a href="#sec10">Step Size의 직관 — 곡률 1/L'' <span class="timestamp">28:48</span></a></li>
+    <li><a href="#sec11">Gradient Descent 예시 — f(x) = x² − 7 <span class="timestamp">33:14</span></a></li>
+    <li><a href="#sec12">Logistic Regression 목적함수 다시 보기 <span class="timestamp">35:28</span></a></li>
+    <li><a href="#sec13">Multi-class 분류 — Softmax 도입 <span class="timestamp">38:53</span></a></li>
+    <li><a href="#sec14">Categorical Distribution과 Simplex Δ<sup>C−1</sup> <span class="timestamp">42:17</span></a></li>
+    <li><a href="#sec15">Multi-class Cross-Entropy Loss <span class="timestamp">46:09</span></a></li>
+    <li><a href="#sec16">회귀 vs 분류 비교 — Linear / Ridge / Logistic <span class="timestamp">49:12</span></a></li>
+    <li><a href="#sec17">Ridge Regression 예제 풀이 — 유일해 (1/3, 1/3) <span class="timestamp">52:14</span></a></li>
+    <li><a href="#sec18">λ의 의미 — Prior의 강도와 분산 <span class="timestamp">1:01:53</span></a></li>
+    <li><a href="#summary">최종 요약</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. Logistic Regression 도입 — Sigmoid와 "왜 regression인가" <span class="timestamp">04:18</span></h2>
+
+<p>오늘 강의는 어제 다룬 <strong>linear regression</strong>(회귀 문제)의 연장선 위에 시작한다. 단, 오늘 다루는 <strong>logistic regression</strong>은 이름과 달리 회귀 문제가 아니라 <strong>분류</strong>(classification) 문제다. 그런데 왜 "regression"이라는 이름이 붙어 있을까? — 이 첫 질문이 강의의 시작이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[04:18]</span>
+  <div class="english">"So today we are going to talk about logistic regression. Yesterday we talked about linear regression, which is for regression problem. Today we are going to talk about logistic regression but this is not for regression, this is for classification. But it has the name regression in this logistic regression because we want to predict the probability — probability is a value between 0 and 1, which is continuous. So you want to predict the probability, so it is called logistic regression. However, based on the probability, we can determine the class for the given input."</div>
+  <div class="korean">"오늘은 logistic regression에 대해 얘기할 거예요. 어제 한 linear regression은 회귀 문제였죠. 오늘 하는 logistic regression은 회귀가 아니라 분류 문제예요. 그런데 왜 이름에 regression이 붙어 있냐면, 우리가 <strong>확률을 예측</strong>하기 때문이에요. 확률은 0과 1 사이의 연속값이라서, 그 연속값을 예측한다는 의미에서 regression이라고 부르는 거예요. 그 확률을 가지고 최종적으로 클래스를 결정하면 분류가 되는 거고요."</div>
+  <span class="interpret">💬 풀어쓰면: "분류"인데 "회귀"라는 이름이 붙은 이유는 → 모델 자체가 출력하는 건 <strong>확률(continuous 값)</strong>이기 때문. 0/1 라벨은 그 확률을 임계값으로 자른 결과일 뿐.</span>
+</div>
+
+<div class="key">
+Logistic regression = "<strong>확률을 예측</strong>하는 회귀" + "확률 → 클래스로 변환하는 분류 단계". 두 단계가 합쳐진 구조라 이름이 헷갈리지만, 본질은 분류기다.
+</div>
+
+<h3>1-1. Sigmoid 함수가 등장하는 이유</h3>
+
+<p>입력 <code>x</code>를 받아 모델 파라미터 <code>w</code>와 내적하면 <code>wᵀx</code>는 임의의 실수(−∞ ~ +∞)가 된다. 그런데 우리가 원하는 출력은 <strong>확률</strong> — 즉 0과 1 사이의 값이다. 그래서 비선형 함수 <code>σ</code>(sigmoid)를 한 번 통과시켜 값을 (0, 1) 구간으로 짓눌러 준다.</p>
+
+<div class="formula-block">
+  f<sub>w</sub>(x) = σ(wᵀx),  &nbsp;&nbsp;&nbsp;&nbsp; σ(z) = 1 / (1 + e<sup>−z</sup>)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: Sigmoid 함수 σ(z) — ℝ을 (0, 1)로 짓누른다</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arrSig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 좌표축 -->
+    <line x1="80" y1="250" x2="720" y2="250" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSig)"/>
+    <line x1="400" y1="280" x2="400" y2="40" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSig)"/>
+    <text x="730" y="255" font-size="13" fill="#2c3e50">z = wᵀx</text>
+    <text x="410" y="40" font-size="13" fill="#2c3e50">σ(z)</text>
+    <!-- y 격자 (0, 0.5, 1) -->
+    <line x1="80" y1="55" x2="720" y2="55" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="65" y="60" text-anchor="end" font-size="11" fill="#7f8c8d">1</text>
+    <line x1="80" y1="152" x2="720" y2="152" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="65" y="156" text-anchor="end" font-size="11" fill="#7f8c8d">0.5</text>
+    <text x="395" y="265" text-anchor="end" font-size="11" fill="#7f8c8d">0</text>
+    <!-- 시그모이드 곡선: σ(z) -->
+    <path d="M 80 247 Q 200 245 280 235 Q 340 220 380 180 Q 400 152 420 124 Q 460 85 520 68 Q 600 58 720 56" stroke="#3498db" stroke-width="3" fill="none"/>
+    <!-- 점선 안내: z=0에서 σ=0.5 -->
+    <circle cx="400" cy="152" r="5" fill="#e67e22"/>
+    <text x="412" y="148" font-size="11" fill="#e67e22">σ(0) = 0.5</text>
+    <!-- 양 끝 라벨 -->
+    <text x="120" y="240" font-size="11" fill="#1f4e79" font-style="italic">z → −∞ ⇒ σ → 0</text>
+    <text x="540" y="76" font-size="11" fill="#1f4e79" font-style="italic">z → +∞ ⇒ σ → 1</text>
+  </svg>
+  <div class="figure-caption">선형 결합 <em>wᵀx</em>가 출력하는 임의의 실수를 (0, 1) 구간으로 매핑한다. 결과는 <em>확률</em>로 해석 가능.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[04:47 ~ 05:36]</span>
+  <div class="english">"Our input is going to be x, and then we take the inner product with the model parameter w. Then this value can be any real number from negative infinity to infinity. And then we consider the following non-linear function sigma, then this f_w(x) becomes a value between 0 and 1. So this value f_w(x) represents a probability. This is the conditional probability."</div>
+  <div class="korean">"입력 x와 모델 파라미터 w를 내적하면 음의 무한대부터 양의 무한대까지 어떤 실수든 나올 수 있어요. 거기에 비선형 함수 σ(sigma)를 씌우면 f<sub>w</sub>(x)가 0과 1 사이 값이 되죠. 이 값이 확률을 나타내요. <strong>조건부 확률</strong>이에요."</div>
+  <span class="interpret">💬 풀어쓰면: <code>wᵀx</code>는 그냥 점수(score)일 뿐, 확률이 아니다. σ가 그 점수를 확률로 "정상화"하는 다리 역할.</span>
+</div>
+
+<div class="warning">
+이름이 헷갈린다. <strong>logistic function = sigmoid function</strong>이며, 강의에서는 두 용어가 같은 함수를 가리킨다. "logistic regression"이라는 알고리즘 이름은 이 함수를 가져다 회귀 식 위에 얹은 데서 유래.
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. 조건부 확률 모델링 — Bernoulli + Sigmoid로 P(y|x) 표현 <span class="timestamp">06:35</span></h2>
+
+<p>이제 sigmoid의 출력값을 <strong>"x가 주어졌을 때 y=1일 확률"</strong>로 해석한다. 클래스가 두 개(0과 1)뿐인 binary classification이므로 자연스럽게 베르누이 분포(Bernoulli distribution)가 모델이 된다.</p>
+
+<div class="formula-block">
+  P(y = 1 | x) = f<sub>w</sub>(x) = σ(wᵀx)<br><br>
+  P(y = 0 | x) = 1 − f<sub>w</sub>(x)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[06:35]</span>
+  <div class="english">"So we want to model the probability when x is given. The probability of y equals 1 is modeled by this function F_w. And then naturally the probability for y equals 0 is 1 minus the F_w(x). So this is for the binary classification. We have two classes either zero or one. And then we want to model the probability of y equals to 1 using F_w. It is important to note that we use this sigma function which is called the logistic function or also called the sigmoid function."</div>
+  <div class="korean">"x가 주어졌을 때의 확률을 모델링하려는 거예요. y=1일 확률을 F<sub>w</sub>로 표현하고, 자연스럽게 y=0일 확률은 1 − F<sub>w</sub>(x)가 되죠. 이게 binary classification 세팅이에요 — 클래스는 0 아니면 1 두 개. y=1의 확률을 F<sub>w</sub>로 모델링하고, 이때 쓰는 σ 함수가 logistic function 혹은 sigmoid function이라고 불려요."</div>
+  <span class="interpret">💬 풀어쓰면: 분류 문제를 <em>"확률 한 개를 맞히는 문제"</em>로 환원시킨 것. y=0 확률은 자동으로 1에서 빼면 되므로 모델이 학습할 게 단 하나의 확률뿐.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: 입력 x에서 클래스 확률까지의 흐름</div>
+  <svg viewBox="0 0 800 240">
+    <defs>
+      <marker id="arrFlow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- x 입력 박스 -->
+    <rect x="30" y="90" width="100" height="60" fill="#ecf0f1" stroke="#2c3e50" stroke-width="2" rx="6"/>
+    <text x="80" y="115" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">입력 x</text>
+    <text x="80" y="135" text-anchor="middle" font-size="11" fill="#7f8c8d">∈ ℝᴰ</text>
+    <!-- 화살표 1 -->
+    <line x1="135" y1="120" x2="180" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow)"/>
+    <text x="155" y="110" text-anchor="middle" font-size="10" fill="#7f8c8d">내적</text>
+    <!-- wᵀx 박스 -->
+    <rect x="190" y="90" width="130" height="60" fill="#3498db" rx="6"/>
+    <text x="255" y="115" text-anchor="middle" font-size="13" fill="white" font-weight="bold">z = wᵀx</text>
+    <text x="255" y="135" text-anchor="middle" font-size="11" fill="#eaf2f8">∈ ℝ (−∞,+∞)</text>
+    <!-- 화살표 2 -->
+    <line x1="325" y1="120" x2="370" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow)"/>
+    <text x="345" y="110" text-anchor="middle" font-size="10" fill="#7f8c8d">σ</text>
+    <!-- f_w(x) 박스 -->
+    <rect x="380" y="90" width="140" height="60" fill="#e67e22" rx="6"/>
+    <text x="450" y="115" text-anchor="middle" font-size="13" fill="white" font-weight="bold">f<tspan baseline-shift="sub" font-size="0.72em">w</tspan>(x) = σ(z)</text>
+    <text x="450" y="135" text-anchor="middle" font-size="11" fill="#fdebd0">∈ (0, 1)</text>
+    <!-- 화살표 3 -->
+    <line x1="525" y1="120" x2="570" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow)"/>
+    <text x="547" y="110" text-anchor="middle" font-size="10" fill="#7f8c8d">해석</text>
+    <!-- 확률 박스 -->
+    <rect x="580" y="50" width="180" height="60" fill="#16a085" rx="6"/>
+    <text x="670" y="75" text-anchor="middle" font-size="12" fill="white" font-weight="bold">P(y = 1 | x) = f<tspan baseline-shift="sub" font-size="0.72em">w</tspan>(x)</text>
+    <text x="670" y="95" text-anchor="middle" font-size="11" fill="#d1f2eb">"클래스 1일 확률"</text>
+    <rect x="580" y="130" width="180" height="60" fill="#c0392b" rx="6"/>
+    <text x="670" y="155" text-anchor="middle" font-size="12" fill="white" font-weight="bold">P(y = 0 | x) = 1 − f<tspan baseline-shift="sub" font-size="0.72em">w</tspan>(x)</text>
+    <text x="670" y="175" text-anchor="middle" font-size="11" fill="#fadbd8">자동 결정 (합 = 1)</text>
+    <!-- 부가 설명 -->
+    <text x="400" y="220" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">선형 결합 → 비선형 squash → 확률 두 개</text>
+  </svg>
+  <div class="figure-caption">Logistic regression은 결국 두 단계: <em>선형 결합 + 비선형 σ</em>. 모델이 학습할 건 오직 w 뿐.</div>
+</div>
+
+<h3>2-1. Linear regression과의 단 하나의 차이</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[07:20]</span>
+  <div class="english">"It is called regression because the probability is ordered by this hypothesis function. After compared to the linear regression, we use this non-linear function sigma to represent the probability that lies between 0 and 1. This is the only difference for the logistic regression vs linear regression. We only use this xᵀw — but the only difference is from this non-linear function sigma. This is called the logistic function."</div>
+  <div class="korean">"확률이 hypothesis 함수로 정렬된다는 점에서 regression이라고 부르고, linear regression과 비교했을 때 단 하나 차이가 <strong>비선형 함수 σ</strong>를 추가한다는 점이에요. 둘 다 xᵀw로 시작하는데, logistic은 거기에 σ를 한 번 더 씌우는 거죠. 그 σ가 logistic function이에요."</div>
+  <span class="interpret">💬 풀어쓰면: linear regression = <code>wᵀx</code>를 그대로 출력 / logistic regression = <code>σ(wᵀx)</code>로 한 번 더 짓누름. 모델 구조의 차이는 σ 하나뿐.</span>
+</div>
+
+<table>
+  <tr><th>관점</th><th>Linear Regression</th><th>Logistic Regression</th></tr>
+  <tr><td><strong>출력</strong></td><td><code>wᵀx ∈ ℝ</code></td><td><code>σ(wᵀx) ∈ (0, 1)</code></td></tr>
+  <tr><td><strong>의미</strong></td><td>실수 예측값</td><td>P(y=1|x), 확률</td></tr>
+  <tr><td><strong>문제 유형</strong></td><td>회귀</td><td>분류 (내부적으로 확률 회귀)</td></tr>
+  <tr><td><strong>모델링 분포</strong></td><td>Gaussian (MSE)</td><td>Bernoulli (cross-entropy)</td></tr>
+</table>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. 최적 W 찾기 — MLE/MAP과 Cross-Entropy로의 환원 <span class="timestamp">08:27</span></h2>
+
+<p>모델 형태를 정했으니 이제 <strong>"가장 좋은" w</strong>를 찾는 단계로 넘어간다. 무엇이 "좋은"가? — 학습 목표(objective)를 어떻게 잡느냐에 따라 답이 달라진다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[08:27]</span>
+  <div class="english">"So using this model, we want to predict the best model parameter W. How can you find the best parameter W? What is the objective that we want to minimize or maximize so that we can find the best parameter? This is just a hypothesis. We build a model and then we want to find the best model, best hypothesis, best model parameter."</div>
+  <div class="korean">"이 모델로 가장 좋은 파라미터 W를 어떻게 찾을까요? 우리가 무엇을 최소화/최대화해야 베스트 W를 얻을 수 있을지, 그 objective를 정해야 해요. 지금 우리가 짠 건 그냥 hypothesis(가설)일 뿐이에요. 그걸 데이터에 맞춰서 베스트 모델로 만들어야죠."</div>
+  <span class="interpret">💬 풀어쓰면: 모델 구조(σ(wᵀx))만 정한 상태. <strong>w를 데이터로 학습</strong>하는 단계는 별도의 최적화 문제로 풀어야 함.</span>
+</div>
+
+<h3>3-1. 답은 항상 같다 — MAP, 그 전에 MLE</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[09:10 ~ 09:29]</span>
+  <div class="english">"Always the answer is MAP, but we first consider rationale likelihood — minimizing something, what is this? It's going to be cross-entropy for this problem because it is a classification problem. But more naturally, more generally this is minimizing the negative log likelihood, and this is the same as minimizing cross-entropy."</div>
+  <div class="korean">"답은 항상 MAP인데, 일단 likelihood부터 보죠. 뭘 minimize하느냐 — 분류 문제니까 <strong>cross-entropy</strong>가 되고, 좀 더 일반적으로는 <strong>negative log-likelihood</strong>를 최소화하는 거예요. 그리고 그게 cross-entropy 최소화와 같아요."</div>
+  <span class="interpret">💬 풀어쓰면: MLE의 negative log-likelihood ≡ cross-entropy. 이름만 다를 뿐 같은 양. MAP는 거기에 prior 항(regularizer)을 더한 것.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: 학습 목표(objective)의 계보 — MLE → MAP, NLL ≡ Cross-Entropy</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrObj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- Data -->
+    <rect x="40" y="120" width="120" height="70" fill="#ecf0f1" stroke="#2c3e50" stroke-width="2" rx="6"/>
+    <text x="100" y="148" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">데이터</text>
+    <text x="100" y="170" text-anchor="middle" font-size="11" fill="#7f8c8d">{(xᵢ, yᵢ)}</text>
+    <!-- arrow -->
+    <line x1="165" y1="155" x2="205" y2="155" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrObj)"/>
+    <!-- MLE -->
+    <rect x="215" y="90" width="180" height="60" fill="#3498db" rx="6"/>
+    <text x="305" y="115" text-anchor="middle" font-size="13" fill="white" font-weight="bold">MLE</text>
+    <text x="305" y="135" text-anchor="middle" font-size="11" fill="#eaf2f8">max log P(D|w)</text>
+    <!-- MAP -->
+    <rect x="215" y="170" width="180" height="60" fill="#e67e22" rx="6"/>
+    <text x="305" y="195" text-anchor="middle" font-size="13" fill="white" font-weight="bold">MAP</text>
+    <text x="305" y="215" text-anchor="middle" font-size="11" fill="#fdebd0">max log P(D|w) + log P(w)</text>
+    <!-- arrow -->
+    <line x1="400" y1="155" x2="440" y2="155" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrObj)"/>
+    <text x="420" y="148" text-anchor="middle" font-size="10" fill="#7f8c8d">부호 뒤집기</text>
+    <!-- NLL -->
+    <rect x="450" y="90" width="180" height="60" fill="#16a085" rx="6"/>
+    <text x="540" y="115" text-anchor="middle" font-size="13" fill="white" font-weight="bold">Neg Log Likelihood</text>
+    <text x="540" y="135" text-anchor="middle" font-size="11" fill="#d1f2eb">min −log P(D|w)</text>
+    <!-- = sign -->
+    <text x="650" y="125" font-size="20" fill="#c0392b" font-weight="bold">≡</text>
+    <!-- Cross-Entropy -->
+    <rect x="660" y="90" width="120" height="60" fill="#9b59b6" rx="6"/>
+    <text x="720" y="115" text-anchor="middle" font-size="13" fill="white" font-weight="bold">Cross-Entropy</text>
+    <text x="720" y="135" text-anchor="middle" font-size="11" fill="#f4ecf7">H(p, q)</text>
+    <!-- MAP -> NLL + prior -->
+    <line x1="400" y1="200" x2="440" y2="200" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrObj)"/>
+    <rect x="450" y="170" width="330" height="60" fill="#c0392b" rx="6"/>
+    <text x="615" y="195" text-anchor="middle" font-size="13" fill="white" font-weight="bold">NLL + Prior 항(λ·R(w))</text>
+    <text x="615" y="215" text-anchor="middle" font-size="11" fill="#fadbd8">= 정규화된 손실 (예: Ridge)</text>
+    <!-- 설명 -->
+    <text x="400" y="280" text-anchor="middle" font-size="12" fill="#2c3e50" font-style="italic">분류 문제에서는 NLL ≡ Cross-Entropy. MAP는 거기에 prior 항을 더하는 것뿐.</text>
+  </svg>
+  <div class="figure-caption">"답은 항상 MAP"이라는 교수님 말씀의 의미: NLL을 최소화하되, prior를 추가하면 그게 MAP. Cross-entropy는 분류 NLL의 다른 이름.</div>
+</div>
+
+<div class="key">
+Negative Log-Likelihood (NLL) ≡ Cross-Entropy. 둘은 같은 양에 붙은 두 이름. Logistic regression은 이 한 식을 최소화하는 문제.
+</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. Cross-Entropy 정의와 유도 — 분포 사이의 거리 <span class="timestamp">09:55</span></h2>
+
+<p>Cross-entropy가 무엇인지부터 짚는다. 두 분포 <code>p</code>(데이터의 진짜 분포)와 <code>q</code>(모델이 만든 분포) 사이를 재는 양.</p>
+
+<div class="formula-block">
+  H(p, q) = − 𝔼<sub>x ~ p</sub> [ log q(x) ] = − Σ<sub>x</sub> p(x) log q(x)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[09:55 ~ 11:12]</span>
+  <div class="english">"So we are going to minimize the cross-entropy for this model. This is the binary classification — our outcomes can be only zero and one, there are only two possible outcomes. So this can be modeled by Bernoulli distribution. What is the cross-entropy? So we want to compute the cross-entropy of p and q. One is data and the other is going to be the hypothesis. So we are going to use this p for data. This q is modeled by the Bernoulli distribution."</div>
+  <div class="korean">"이 모델에서 cross-entropy를 minimize할 거예요. 결과(outcome)가 0과 1 두 개뿐이니까 Bernoulli distribution으로 모델링 가능해요. Cross-entropy란? p와 q의 cross-entropy를 계산하는 건데, <strong>p는 데이터(real)의 분포</strong>, <strong>q는 우리 hypothesis(model)</strong>예요. q를 Bernoulli로 두는 거고요."</div>
+  <span class="interpret">💬 풀어쓰면: cross-entropy를 외울 게 아니라 <strong>"두 분포가 얼마나 다른지 재는 도구"</strong>라고 직관을 잡는 게 먼저. p = 데이터의 truth, q = 우리 모델의 추정.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: Cross-Entropy — 두 분포 p (데이터)와 q (모델)의 차이를 잰다</div>
+  <svg viewBox="0 0 800 280">
+    <defs>
+      <marker id="arrCE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- p 분포 -->
+    <rect x="30" y="40" width="220" height="200" fill="#fdfdfd" stroke="#bdc3c7" rx="6"/>
+    <text x="140" y="25" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">p (데이터의 분포)</text>
+    <line x1="50" y1="200" x2="230" y2="200" stroke="#2c3e50" stroke-width="1.5"/>
+    <rect x="80" y="100" width="35" height="100" fill="#3498db"/>
+    <rect x="150" y="60" width="35" height="140" fill="#3498db"/>
+    <text x="97" y="220" text-anchor="middle" font-size="11" fill="#7f8c8d">y=0</text>
+    <text x="167" y="220" text-anchor="middle" font-size="11" fill="#7f8c8d">y=1</text>
+    <text x="140" y="250" text-anchor="middle" font-size="11" fill="#2c3e50" font-style="italic">진짜 정답 (one-hot 같은)</text>
+    <!-- 가운데 화살표 -->
+    <text x="400" y="120" text-anchor="middle" font-size="20" fill="#c0392b">⇆</text>
+    <text x="400" y="150" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">H(p, q)</text>
+    <text x="400" y="170" text-anchor="middle" font-size="11" fill="#7f8c8d">두 분포의 "거리"</text>
+    <!-- q 분포 -->
+    <rect x="550" y="40" width="220" height="200" fill="#fdfdfd" stroke="#bdc3c7" rx="6"/>
+    <text x="660" y="25" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">q (모델의 hypothesis)</text>
+    <line x1="570" y1="200" x2="750" y2="200" stroke="#2c3e50" stroke-width="1.5"/>
+    <rect x="600" y="120" width="35" height="80" fill="#e67e22"/>
+    <rect x="670" y="80" width="35" height="120" fill="#e67e22"/>
+    <text x="617" y="220" text-anchor="middle" font-size="11" fill="#7f8c8d">1−f<tspan baseline-shift="sub" font-size="0.72em">w</tspan>(x)</text>
+    <text x="687" y="220" text-anchor="middle" font-size="11" fill="#7f8c8d">f<tspan baseline-shift="sub" font-size="0.72em">w</tspan>(x)</text>
+    <text x="660" y="250" text-anchor="middle" font-size="11" fill="#2c3e50" font-style="italic">σ(wᵀx)로 만든 Bernoulli</text>
+    <!-- 식 -->
+    <rect x="120" y="260" width="560" height="15" fill="none"/>
+  </svg>
+  <div class="figure-caption">학습 목적: <em>q를 p에 최대한 가깝게</em> 만들기. Cross-entropy H(p,q)를 최소화한다는 건 두 분포를 일치시키는 방향.</div>
+</div>
+
+<h3>4-1. 정의 풀어 쓰기</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[15:06 ~ 16:07]</span>
+  <div class="english">"This starts from the cross-entropy loss. We want to minimize cross-entropy of p and q. This is defined as expected value where x — so let me use a notation g. g follows p, and then we want to compute the expected value for this one. And this g is actually the pair of x and y, and we know that this q of x and y can be factored by q of y given x times q of x by definition. And then this one — we don't have to care about the q(x) part because it does not depend on the function. So this is just q(y|x)."</div>
+  <div class="korean">"Cross-entropy loss에서 시작해요. p, q의 cross-entropy를 minimize하려는 건데, expected value로 정의돼요. x를 어떤 변수 g로 놓으면, g는 p를 따르고, 그걸로 expected value를 계산하는 거죠. 이 g는 실은 (x, y)의 쌍이에요. q(x, y) = q(y|x) · q(x)로 정의상 쪼개지는데, <strong>q(x) 부분은 우리 함수에 의존하지 않으니까 무시</strong>해도 돼요. 그래서 결국 q(y|x)만 남아요."</div>
+  <span class="interpret">💬 풀어쓰면: joint q(x,y)를 쪼개고 → x의 분포는 모델 파라미터 w와 무관하므로 → 학습 관점에선 <code>q(y|x)</code>만 남는다. 이게 결국 σ(wᵀx)로 모델링한 부분.</span>
+</div>
+
+<div class="formula-block">
+  Cross-Entropy 정의:<br>
+  H(p, q) = − 𝔼<sub>(x,y) ~ p</sub> [ log q(y|x) ]<br><br>
+  ≈ − (1/N) Σ<sub>i=1</sub><sup>N</sup> log q(y<sub>i</sub> | x<sub>i</sub>)
+</div>
+
+<div class="example">
+직관: 데이터 한 점 (xᵢ, yᵢ)에 대해 모델이 그 정답 yᵢ에 부여한 확률 q(yᵢ|xᵢ)이 작으면 −log가 커진다. 즉 <strong>"정답에 낮은 확률을 준 만큼 손해"</strong>를 평균낸 것.
+</div>
+
+<h3>4-2. Bernoulli 분포 대입</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[16:07 ~ 17:15]</span>
+  <div class="english">"This hypothesis we use the Bernoulli distribution. So if yᵢ is zero, the probability becomes 1 minus f_w(xᵢ). If yᵢ is 1, we model like f_w(xᵢ). This w you can think of it as just q. So the conditional probability is modeled by the function. If y is 1, then we use this f_w. If y is 0, then we use this 1 minus f_w."</div>
+  <div class="korean">"hypothesis로 Bernoulli를 쓰는데, yᵢ가 0이면 확률이 1 − f<sub>w</sub>(xᵢ)이고, yᵢ가 1이면 f<sub>w</sub>(xᵢ)예요. 여기서 w는 q의 모수라고 생각해도 돼요. y=1일 땐 f<sub>w</sub>, y=0일 땐 1 − f<sub>w</sub>를 쓰는 거죠."</div>
+  <span class="interpret">💬 풀어쓰면: 라벨에 따라 다른 식을 쓴다는 건 결국 두 case로 나뉜 indicator notation. 한 식으로 합치면 그게 binary cross-entropy.</span>
+</div>
+
+<div class="warning">
+이 시점에 교수님은 동전 던지기(coin tossing)와 비교한다. 동전 던지기는 <code>θ</code>가 입력 <code>x</code>에 무관한 단일 상수였지만, logistic regression은 <code>θ</code> = <code>f<sub>w</sub>(xᵢ)</code>로 <strong>입력에 따라 달라지는</strong> 분포. 그래서 단순 평균이 아닌 합 형태로 나옴.
+</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. Logistic Regression의 Loss Function 한 줄로 <span class="timestamp">17:15</span></h2>
+
+<p>위에서 두 case로 나뉘어 있던 식을 indicator 곱셈 형태로 합치면, logistic regression의 표준 손실 함수가 완성된다.</p>
+
+<div class="formula-block">
+  L(w) = − Σ<sub>i=1</sub><sup>N</sup> [ y<sub>i</sub> · log f<sub>w</sub>(x<sub>i</sub>)  +  (1 − y<sub>i</sub>) · log (1 − f<sub>w</sub>(x<sub>i</sub>)) ]<br><br>
+  여기서 f<sub>w</sub>(x<sub>i</sub>) = σ(wᵀx<sub>i</sub>)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[17:15 ~ 18:14]</span>
+  <div class="english">"So this is the equation: we sum all the i's where yᵢ go through, we sum all yᵢ log f_w(xᵢ) plus sum all i where (1 − yᵢ) log (1 − f_w(xᵢ)). So this is the cross-entropy. How can you find the best sigma — I mean w?"</div>
+  <div class="korean">"식은 이거예요 — yᵢ=1인 i들에 대해서 log f<sub>w</sub>(xᵢ)를 더하고, yᵢ=0인 i들에 대해서 log (1 − f<sub>w</sub>(xᵢ))를 더한 거. 이게 cross-entropy예요. 이제 어떻게 best w를 찾을까?"</div>
+  <span class="interpret">💬 풀어쓰면: yᵢ가 0 또는 1이므로 두 항 중 항상 하나만 살아남는다. indicator 곱셈으로 한 줄로 묶은 형태가 표준 binary cross-entropy.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: Binary Cross-Entropy 손실 — 정답에 부여한 확률이 작을수록 폭발</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrBCE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 축 -->
+    <line x1="70" y1="270" x2="730" y2="270" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBCE)"/>
+    <line x1="80" y1="290" x2="80" y2="40" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBCE)"/>
+    <text x="740" y="278" font-size="12" fill="#2c3e50">f<tspan baseline-shift="sub" font-size="0.72em">w</tspan>(x)</text>
+    <text x="40" y="50" font-size="12" fill="#2c3e50">loss</text>
+    <text x="80" y="285" text-anchor="middle" font-size="11" fill="#7f8c8d">0</text>
+    <text x="400" y="285" text-anchor="middle" font-size="11" fill="#7f8c8d">0.5</text>
+    <text x="720" y="285" text-anchor="middle" font-size="11" fill="#7f8c8d">1</text>
+    <!-- y=1: -log(f) -->
+    <path d="M 720 268 Q 600 263 480 250 Q 380 232 320 210 Q 240 165 180 110 Q 120 60 90 50" stroke="#3498db" stroke-width="3" fill="none"/>
+    <text x="200" y="80" font-size="12" fill="#3498db" font-weight="bold">y=1: −log f<tspan baseline-shift="sub" font-size="0.72em">w</tspan>(x)</text>
+    <!-- y=0: -log(1-f) -->
+    <path d="M 80 268 Q 200 263 320 250 Q 420 232 480 210 Q 560 165 620 110 Q 680 60 720 50" stroke="#e74c3c" stroke-width="3" fill="none"/>
+    <text x="510" y="80" font-size="12" fill="#e74c3c" font-weight="bold">y=0: −log(1 − f<tspan baseline-shift="sub" font-size="0.72em">w</tspan>(x))</text>
+    <!-- 가운데 만남점 -->
+    <line x1="400" y1="270" x2="400" y2="190" stroke="#bdc3c7" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="400" cy="190" r="4" fill="#16a085"/>
+    <text x="400" y="180" text-anchor="middle" font-size="10" fill="#16a085">두 손실이 같은 점 (불확실)</text>
+  </svg>
+  <div class="figure-caption">정답이 1일 때 모델이 f → 0을 출력하면 손실 폭발, f → 1이면 손실 0. 라벨 y=0이면 반대. 그래서 <em>학습이 모델을 정답 쪽으로 끌어당김</em>.</div>
+</div>
+
+<div class="key">
+Binary Cross-Entropy의 핵심: <strong>정답 라벨에 모델이 부여한 확률의 −log</strong>의 평균. 정답 확률을 1에 가깝게 끌어올리는 것이 학습의 본질.
+</div>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. Normal Equation의 한계 — 왜 수치적 최적화로 가는가 <span class="timestamp">19:06</span></h2>
+
+<p>Linear regression(MSE 최소화)에서는 도함수를 0으로 두는 critical point 조건이 깔끔한 선형 시스템(<strong>Normal Equation</strong>)으로 풀렸다. 그런데 logistic regression은 그렇게 못 푼다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[19:06 ~ 20:25]</span>
+  <div class="english">"So far we always take a derivative with respect to w, and then we want to find w_star and make the derivative equals to zero. However, it is difficult for this case. For the linear regression problem, you remember the equation — let's say MSE. If you take a derivative of MSE with respect to w, this one is XᵀXw − Xᵀy. So we can easily find w just by solving the linear equation. This is called the normal equation. This one always has a solution. However, it is difficult to solve this problem by using this critical point. So we need another approach. So far, we can compute the derivative, but now it is hard to compute the derivative. So we use a method called gradient descent."</div>
+  <div class="korean">"여태까지는 w에 대해 미분해서 = 0으로 두고 w*를 찾았어요. Linear regression(MSE)이라면, MSE를 w로 미분하면 XᵀXw − Xᵀy가 돼서, 그냥 선형 방정식 한 번 풀면 끝. 이게 <strong>Normal Equation</strong>이에요. 항상 해를 가져요. 그런데 logistic regression은 critical point 조건으로 푸는 게 어려워요. 다른 접근이 필요한 거죠. 여태까지는 도함수를 닫힌 형태로 풀 수 있었는데, 이제는 불가능하니까 <strong>gradient descent</strong>를 써요."</div>
+  <span class="interpret">💬 풀어쓰면: MSE는 2차식이라 도함수가 선형 → 한 번에 풀림. Cross-entropy는 σ가 들어가 비선형 → 도함수=0이 닫힌 형태로 안 풀림. 그래서 반복적 수치 알고리즘이 필요.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: Normal Equation — 풀 수 있는 경우 vs 풀 수 없는 경우</div>
+  <svg viewBox="0 0 800 280">
+    <defs>
+      <marker id="arrNE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- Linear regression case -->
+    <rect x="30" y="40" width="350" height="200" fill="#d1f2eb" stroke="#16a085" stroke-width="2" rx="8"/>
+    <text x="205" y="68" text-anchor="middle" font-size="14" fill="#16a085" font-weight="bold">✅ Linear Regression (MSE)</text>
+    <text x="205" y="100" text-anchor="middle" font-size="12" fill="#2c3e50" font-family="SF Mono">∂L/∂w = XᵀXw − Xᵀy = 0</text>
+    <text x="205" y="125" text-anchor="middle" font-size="12" fill="#2c3e50" font-family="SF Mono">⇒ w = (XᵀX)⁻¹ Xᵀy</text>
+    <text x="205" y="160" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">Normal Equation</text>
+    <text x="205" y="180" text-anchor="middle" font-size="11" fill="#2c3e50" font-style="italic">선형 시스템 → 항상 닫힌 해</text>
+    <text x="205" y="215" text-anchor="middle" font-size="11" fill="#7f8c8d">("쉬운" 케이스)</text>
+    <!-- Logistic regression case -->
+    <rect x="420" y="40" width="350" height="200" fill="#fadbd8" stroke="#c0392b" stroke-width="2" rx="8"/>
+    <text x="595" y="68" text-anchor="middle" font-size="14" fill="#c0392b" font-weight="bold">❌ Logistic Regression (CE)</text>
+    <text x="595" y="100" text-anchor="middle" font-size="12" fill="#2c3e50" font-family="SF Mono">∂L/∂w = Σᵢ (σ(wᵀxᵢ) − yᵢ) xᵢ</text>
+    <text x="595" y="125" text-anchor="middle" font-size="12" fill="#2c3e50" font-family="SF Mono">= 0  ⇒  ?? (닫힌 해 ✗)</text>
+    <text x="595" y="160" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">σ가 비선형 → 분리 안 됨</text>
+    <text x="595" y="180" text-anchor="middle" font-size="11" fill="#2c3e50" font-style="italic">반복 수치 알고리즘이 필요</text>
+    <text x="595" y="215" text-anchor="middle" font-size="11" fill="#7f8c8d">→ Gradient Descent</text>
+  </svg>
+  <div class="figure-caption">MSE의 도함수는 w에 대해 선형 → 한 번에 풀림. Cross-entropy의 도함수는 σ 때문에 w에 대해 비선형 → 반복적 풀이.</div>
+</div>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. Gradient Descent — 음의 gradient 방향으로 한 걸음 <span class="timestamp">22:16</span></h2>
+
+<p>가장 기본적인 수치 최적화 알고리즘. 현재 위치에서 <strong>gradient의 반대 방향</strong>으로 작은 한 걸음을 옮긴다. 충분히 반복하면 critical point(보통 local minimum)에 도달.</p>
+
+<div class="formula-block">
+  Gradient Descent 업데이트:<br>
+  w<sub>t+1</sub> = w<sub>t</sub> − η · ∇L(w<sub>t</sub>)<br><br>
+  (η: learning rate, step size)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[22:16 ~ 23:38]</span>
+  <div class="english">"The unique case usually it's hard to compute the critical points, use something called gradient descent. So starting from w₀ = some 0, we update our w as follows. Starting from w_t, we update our w_{t+1} using the gradient at the current point w_t. Then we update our w_t by moving it using the negative gradient. Do you remember anything similar to this update equation? Okay, it is very similar to the DS method... I mean Newton's method."</div>
+  <div class="korean">"보통은 critical point를 직접 풀기 어렵죠. 그럴 때 쓰는 게 <strong>gradient descent</strong>예요. w₀ = 0 같은 곳에서 시작해서, 매 단계마다 현재 w<sub>t</sub>에서의 gradient를 가지고 w<sub>t+1</sub>로 업데이트해요. 그냥 negative gradient 방향으로 살짝 움직이는 거죠. 어디서 비슷한 업데이트 식 본 적 없어요? 그래요, Newton's method랑 비슷하죠."</div>
+  <span class="interpret">💬 풀어쓰면: 닫힌 해가 없으니 "한 걸음씩 내려가자"는 전략. 방향은 gradient의 반대, 크기는 step size η로 통제. 다음 섹션에서 Newton's method와 연결됨.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: Gradient Descent — 손실 표면을 따라 내려가기</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrGD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#c0392b"/>
+      </marker>
+    </defs>
+    <!-- 축 -->
+    <line x1="60" y1="280" x2="760" y2="280" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="80" y1="290" x2="80" y2="40" stroke="#2c3e50" stroke-width="2"/>
+    <text x="770" y="285" font-size="12" fill="#2c3e50">w</text>
+    <text x="50" y="50" font-size="12" fill="#2c3e50">L(w)</text>
+    <!-- 손실 곡선 (quadratic-ish) -->
+    <path d="M 100 60 Q 200 180 350 240 Q 450 260 550 235 Q 650 180 740 60" stroke="#3498db" stroke-width="3" fill="none"/>
+    <!-- 점들과 화살표 -->
+    <circle cx="150" cy="118" r="6" fill="#e67e22"/>
+    <text x="135" y="108" font-size="12" fill="#e67e22" font-weight="bold">w₀</text>
+    <line x1="158" y1="125" x2="215" y2="170" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrGD)"/>
+    <circle cx="225" cy="178" r="6" fill="#e67e22"/>
+    <text x="210" y="168" font-size="12" fill="#e67e22" font-weight="bold">w₁</text>
+    <line x1="233" y1="184" x2="295" y2="218" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrGD)"/>
+    <circle cx="305" cy="224" r="6" fill="#e67e22"/>
+    <text x="290" y="217" font-size="12" fill="#e67e22" font-weight="bold">w₂</text>
+    <line x1="313" y1="228" x2="375" y2="245" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrGD)"/>
+    <circle cx="385" cy="247" r="6" fill="#e67e22"/>
+    <text x="370" y="241" font-size="12" fill="#e67e22" font-weight="bold">w₃</text>
+    <line x1="393" y1="250" x2="445" y2="256" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrGD)"/>
+    <circle cx="460" cy="258" r="7" fill="#16a085" stroke="#0e6655" stroke-width="2"/>
+    <text x="455" y="277" font-size="12" fill="#16a085" font-weight="bold">w*</text>
+    <!-- 설명 -->
+    <text x="600" y="100" font-size="12" fill="#2c3e50" font-weight="bold">w<tspan baseline-shift="sub" font-size="0.72em">t+1</tspan> = w<tspan baseline-shift="sub" font-size="0.72em">t</tspan> − η · L'(w<tspan baseline-shift="sub" font-size="0.72em">t</tspan>)</text>
+    <text x="600" y="125" font-size="11" fill="#7f8c8d">한 번에 못 풀면</text>
+    <text x="600" y="143" font-size="11" fill="#7f8c8d">한 걸음씩 내려간다</text>
+  </svg>
+  <div class="figure-caption">매 스텝마다 음의 gradient 방향으로 η만큼 이동. 손실 표면의 minimum w*로 점진 수렴.</div>
+</div>
+
+<div class="warning">
+한국어 transcript에 "DS method"라고 적혀 있는 부분은 <strong>Newton's method</strong>의 음성 인식 오류로 추정. 강의 흐름상 다음 섹션에서 Newton's method를 도입한다.
+</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. Newton's Method — 선형 근사로 0 찾기 <span class="timestamp">23:38</span></h2>
+
+<p>잠깐 옆길로 가서 <strong>Newton's method</strong>를 복습한다. 본래 Newton's method는 "함수의 영점(zero)을 찾는" 알고리즘이다. 여기서 함수 <code>f</code>를 한 점 <code>w<sub>t</sub></code>에서 1차 선형 근사(접선)으로 대체하고, 그 직선이 0과 만나는 점을 다음 <code>w<sub>t+1</sub></code>로 삼는다.</p>
+
+<div class="formula-block">
+  Newton's Method (영점 찾기):<br>
+  접선: f'(w<sub>t</sub>)(w − w<sub>t</sub>) + f(w<sub>t</sub>) = 0<br><br>
+  ⇒ w<sub>t+1</sub> = w<sub>t</sub> − f(w<sub>t</sub>) / f'(w<sub>t</sub>)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[23:38 ~ 24:22]</span>
+  <div class="english">"There is Newton's method. So this is a function f, let's say f(w). Starting from w_t, we first compute the linear approximation, which is f'(w_t)(w − w_t) + f(w_t). This is the linear approximation, and then we find the zero. This point is going to be the next w."</div>
+  <div class="korean">"Newton's method가 있어요. 함수 f(w)가 있고, w<sub>t</sub>에서 시작해서 먼저 <strong>linear approximation</strong>(선형 근사 = 접선)을 계산해요. f'(w<sub>t</sub>)(w − w<sub>t</sub>) + f(w<sub>t</sub>)가 접선이고, 이 직선의 0을 찾으면 그게 다음 w가 되는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 곡선의 영점을 직접 못 찾으니 → 접선의 영점으로 근사. 그 점에서 다시 접선을 그어 반복. 빠르게 진짜 영점으로 수렴.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: Newton's Method — 접선의 영점을 따라가기</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrNewt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 축 -->
+    <line x1="60" y1="180" x2="760" y2="180" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="80" y1="290" x2="80" y2="40" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="770" y="185" font-size="12" fill="#2c3e50">w</text>
+    <text x="50" y="50" font-size="12" fill="#2c3e50">f(w)</text>
+    <!-- 곡선 (f(w) = 영점 하나) -->
+    <path d="M 90 70 Q 200 120 320 160 Q 400 178 480 195 Q 580 225 720 280" stroke="#3498db" stroke-width="2.5" fill="none"/>
+    <!-- w_t와 그 접선 -->
+    <circle cx="140" cy="92" r="5" fill="#e67e22"/>
+    <text x="145" y="80" font-size="11" fill="#e67e22" font-weight="bold">w<tspan baseline-shift="sub" font-size="0.72em">t</tspan></text>
+    <line x1="100" y1="62" x2="350" y2="180" stroke="#e67e22" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <text x="220" y="115" font-size="10" fill="#e67e22" font-style="italic">접선 (1차 근사)</text>
+    <!-- 접선이 0과 만남 -->
+    <circle cx="350" cy="180" r="5" fill="#c0392b"/>
+    <text x="345" y="205" font-size="11" fill="#c0392b" font-weight="bold">w<tspan baseline-shift="sub" font-size="0.72em">t+1</tspan></text>
+    <!-- 다음 점 위로 점선 -->
+    <line x1="350" y1="180" x2="350" y2="167" stroke="#7f8c8d" stroke-width="1" stroke-dasharray="2,2"/>
+    <circle cx="350" cy="167" r="4" fill="#3498db"/>
+    <!-- 그 다음 접선 (요약) -->
+    <line x1="320" y1="155" x2="500" y2="200" stroke="#16a085" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <circle cx="500" cy="200" r="4" fill="#16a085"/>
+    <text x="500" y="220" font-size="11" fill="#16a085" font-weight="bold">w<tspan baseline-shift="sub" font-size="0.72em">t+2</tspan></text>
+    <!-- 진짜 영점 -->
+    <circle cx="630" cy="245" r="6" fill="#9b59b6"/>
+    <line x1="630" y1="180" x2="630" y2="245" stroke="#9b59b6" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="615" y="270" font-size="11" fill="#9b59b6" font-weight="bold">w* (진짜 영점)</text>
+    <!-- 설명 -->
+    <text x="610" y="80" font-size="12" fill="#2c3e50" font-weight="bold">w<tspan baseline-shift="sub" font-size="0.72em">t+1</tspan> = w<tspan baseline-shift="sub" font-size="0.72em">t</tspan> − f(w<tspan baseline-shift="sub" font-size="0.72em">t</tspan>) / f'(w<tspan baseline-shift="sub" font-size="0.72em">t</tspan>)</text>
+    <text x="610" y="105" font-size="11" fill="#7f8c8d">접선 ↘ x축과 만나는 점 = 다음 w</text>
+  </svg>
+  <div class="figure-caption">곡선의 영점을 직접 못 찾으니, 접선의 영점으로 갈음. 한 스텝마다 진짜 영점에 빠르게 가까워진다.</div>
+</div>
+
+<details class="toggle-section">
+  <summary>📐 [심화] Newton's Method 업데이트 식 유도 한 줄 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>w<sub>t</sub>에서의 1차 Taylor 전개(접선)은:</p>
+    <div class="formula-block">
+      f(w) ≈ f(w<sub>t</sub>) + f'(w<sub>t</sub>) · (w − w<sub>t</sub>)
+    </div>
+    <p>이 접선의 영점을 찾으려면 우변 = 0:</p>
+    <div class="formula-block">
+      f(w<sub>t</sub>) + f'(w<sub>t</sub>) · (w − w<sub>t</sub>) = 0<br><br>
+      w − w<sub>t</sub> = − f(w<sub>t</sub>) / f'(w<sub>t</sub>)<br><br>
+      ∴ w<sub>t+1</sub> = w<sub>t</sub> − f(w<sub>t</sub>) / f'(w<sub>t</sub>)
+    </div>
+    <p>1차 함수의 영점은 elementary algebra로 풀리므로 이 업데이트는 닫힌 형태. 매 스텝마다 새 접선을 그어 영점을 갱신.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. Newton ↔ Gradient Descent — 2차 근사로 보는 관계 <span class="timestamp">27:27</span></h2>
+
+<p>Gradient Descent와 Newton's Method는 식이 비슷하지만 <strong>목적이 다르다</strong>. Newton's method는 함수의 "영점"을 찾고, Gradient Descent는 함수의 "최솟값(critical point)"을 찾는다. 두 알고리즘을 잇는 다리는 — Newton's method를 <strong>도함수 L'</strong>에 적용하면 그것이 곧 quadratic-aware gradient descent가 된다는 사실.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[25:52 ~ 26:56]</span>
+  <div class="english">"The two have different objectives. What is the objective for this one (Newton's method)? Our goal is to find the zero for the function f. But here (gradient descent), finding zero is not our goal. What is our goal? We want to minimize this objective. In other words, we want to find a critical point. We want to find w* that makes the derivative equals to zero. So what is the connection between these two?"</div>
+  <div class="korean">"두 방법의 목적이 달라요. Newton's method의 목적은 함수 f의 0을 찾는 것. 그런데 여기 gradient descent는 0을 찾는 게 목적이 아니에요. 우리 목적은 <strong>이 함수(loss)를 minimize</strong>하는 거, 즉 critical point(도함수 = 0인 점)을 찾는 거죠. 그럼 둘 사이의 연결고리는 뭘까요?"</div>
+  <span class="interpret">💬 풀어쓰면: Newton's method = "f = 0" 푸는 도구. Gradient Descent = "L 최소화" 푸는 도구. 둘을 잇는 다리 → <strong>"L 최소화" 문제도 결국 "L' = 0" 푸는 문제</strong>.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[27:27]</span>
+  <div class="english">"Here this L' is going to be our f in the Newton method. So let's plug in f = L' in the Newton method. So if you plug in the L' to the f, this is going to be L'(w_t) over L''(w_t). So now it looks much similar to the gradient descent as you can see here."</div>
+  <div class="korean">"이 L'을 Newton's method의 f로 두면 돼요. f = L'을 Newton 식에 대입하면, w<sub>t+1</sub> = w<sub>t</sub> − L'(w<sub>t</sub>) / L''(w<sub>t</sub>)가 돼요. 보세요, 이게 gradient descent와 정말 비슷해 보이죠?"</div>
+  <span class="interpret">💬 풀어쓰면: Newton's method를 L'에 적용 → 분자가 gradient, 분모가 2차 도함수(곡률). 일반 gradient descent의 η 자리에 <code>1/L''</code>이 들어간 형태.</span>
+</div>
+
+<div class="formula-block">
+  Newton's Method 적용 (L'에 적용):<br>
+  w<sub>t+1</sub> = w<sub>t</sub> − L'(w<sub>t</sub>) / L''(w<sub>t</sub>)<br><br>
+  vs<br><br>
+  Gradient Descent:<br>
+  w<sub>t+1</sub> = w<sub>t</sub> − η · L'(w<sub>t</sub>)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: Newton's Method (on L') ↔ Gradient Descent — 2차 근사 vs 1차 step</div>
+  <svg viewBox="0 0 800 330">
+    <defs>
+      <marker id="fig9aP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8e44ad"/></marker>
+      <marker id="fig9aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#16a085"/></marker>
+    </defs>
+    <!-- ===== 좌측: Newton's method ===== -->
+    <rect x="30" y="40" width="350" height="278" rx="8" fill="#fcfbfe" stroke="#8e44ad" stroke-width="2"/>
+    <text x="205" y="60" text-anchor="middle" font-size="13" fill="#8e44ad" font-weight="bold">Newton — 2차 근사 → 포물선 최소로 점프</text>
+    <line x1="55" y1="278" x2="372" y2="278" stroke="#2c3e50" stroke-width="1"/>
+    <!-- 손실 곡선 L (파랑 실선) -->
+    <polyline points="60,142 85,180 100,198 135,230 175,250 225,258 270,251 315,230 360,187" fill="none" stroke="#2980b9" stroke-width="2.5"/>
+    <!-- w_t에서의 2차 근사 포물선 (주황 점선) — L에 접하고 같은 곡률 -->
+    <polyline points="75,166 100,198 140,232 180,243 210,237 240,218" fill="none" stroke="#e67e22" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="248" y="214" font-size="9.5" fill="#e67e22">2차 근사(점선)</text>
+    <!-- 진짜 최소 w* -->
+    <line x1="225" y1="258" x2="225" y2="278" stroke="#bbb" stroke-width="1" stroke-dasharray="2,3"/>
+    <text x="225" y="293" text-anchor="middle" font-size="10" fill="#999">w*</text>
+    <!-- w_t (곡선 위) -->
+    <line x1="100" y1="198" x2="100" y2="278" stroke="#e67e22" stroke-width="1" stroke-dasharray="2,3"/>
+    <circle cx="100" cy="198" r="5" fill="#e67e22"/>
+    <text x="100" y="293" text-anchor="middle" font-size="11" fill="#e67e22" font-weight="bold">w<tspan baseline-shift="sub" font-size="0.72em">t</tspan></text>
+    <!-- w_{t+1} = 포물선의 최소 -->
+    <line x1="180" y1="243" x2="180" y2="278" stroke="#c0392b" stroke-width="1" stroke-dasharray="2,3"/>
+    <circle cx="180" cy="243" r="5" fill="#c0392b"/>
+    <text x="180" y="293" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">w<tspan baseline-shift="sub" font-size="0.72em">t+1</tspan></text>
+    <path d="M 105 201 Q 140 250 175 241" fill="none" stroke="#8e44ad" stroke-width="2" marker-end="url(#fig9aP)"/>
+    <text x="143" y="222" text-anchor="middle" font-size="10" fill="#8e44ad" font-weight="bold">한 번에 점프</text>
+    <!-- ===== 우측: Gradient Descent ===== -->
+    <rect x="420" y="40" width="350" height="278" rx="8" fill="#fafdfc" stroke="#16a085" stroke-width="2"/>
+    <text x="595" y="60" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">Gradient Descent — 접선 방향 η만큼</text>
+    <line x1="445" y1="278" x2="762" y2="278" stroke="#2c3e50" stroke-width="1"/>
+    <polyline points="450,142 475,180 490,198 525,230 565,250 615,258 660,251 705,230 750,187" fill="none" stroke="#2980b9" stroke-width="2.5"/>
+    <!-- w_t에서의 접선 (초록 점선) -->
+    <line x1="462" y1="168" x2="525" y2="237" stroke="#16a085" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="455" y="160" font-size="9.5" fill="#16a085">접선(1차)</text>
+    <line x1="615" y1="258" x2="615" y2="278" stroke="#bbb" stroke-width="1" stroke-dasharray="2,3"/>
+    <text x="615" y="293" text-anchor="middle" font-size="10" fill="#999">w*</text>
+    <!-- 이후 스텝들이 조금씩 이어짐 -->
+    <circle cx="525" cy="230" r="3" fill="#bbb"/><circle cx="560" cy="248" r="3" fill="#bbb"/><circle cx="592" cy="256" r="3" fill="#bbb"/>
+    <text x="600" y="248" font-size="9" fill="#999">…반복</text>
+    <line x1="490" y1="198" x2="490" y2="278" stroke="#e67e22" stroke-width="1" stroke-dasharray="2,3"/>
+    <circle cx="490" cy="198" r="5" fill="#e67e22"/>
+    <text x="484" y="293" text-anchor="end" font-size="11" fill="#e67e22" font-weight="bold">w<tspan baseline-shift="sub" font-size="0.72em">t</tspan></text>
+    <line x1="507" y1="214" x2="507" y2="278" stroke="#c0392b" stroke-width="1" stroke-dasharray="2,3"/>
+    <circle cx="507" cy="214" r="5" fill="#c0392b"/>
+    <text x="513" y="293" text-anchor="start" font-size="11" fill="#c0392b" font-weight="bold">w<tspan baseline-shift="sub" font-size="0.72em">t+1</tspan></text>
+    <path d="M 492 201 L 504 211" fill="none" stroke="#16a085" stroke-width="2" marker-end="url(#fig9aG)"/>
+    <text x="540" y="200" font-size="10" fill="#16a085" font-weight="bold">η만큼(작게)</text>
+  </svg>
+  <div class="figure-caption">Newton on L = "이 점에서 2차 함수로 근사한 뒤 그 parabola의 minimum으로 점프". GD = "이 점에서 접선 방향(1차 근사)으로 η만큼 슬쩍".</div>
+</div>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. Step Size의 직관 — 곡률 1/L'' <span class="timestamp">28:48</span></h2>
+
+<p>Newton's method on L의 업데이트 식에서 η 자리에 <code>1/L''</code>이 들어가는데, 이 <strong>1/L''(곡률의 역수)</strong>이 step size의 직관을 정확히 보여준다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[31:37 ~ 33:14]</span>
+  <div class="english">"This quadratic approximation is different for each point — they are different. So sometimes it is very sharp, sometimes it is very flat. If it is sharp, we only move this much. If our quadratic approximation is this flat, then we have to move more, we have to go further. So let's say our function is quadratic. What is the second derivative of this function? Just 2. So this second derivative means the order of the quadratic coefficient — so 'a'. If it is sharp, which means that we have a large number 'a'. If it is flat, the 'a' is very small. If a is small, then we need a larger step. We need a larger step because this is small, so 1 over this becomes large. So we control the step size using the curvature. If curvature is sharp, then our step size is very small. If we have a flat quadratic function, then we use a large step size to find the critical point."</div>
+  <div class="korean">"2차 근사 모양이 점마다 달라요. 어떤 점에선 sharp(뾰족)하고, 어떤 점에선 flat(평평)하죠. Sharp하면 조금만 움직여요. Flat하면 많이 가야 해요. 예를 들어 함수가 quadratic이라면 2차 도함수가 그냥 2예요(또는 2a). 그 a가 클수록 sharp, 작을수록 flat. <strong>a가 작으면 step을 크게</strong> 잡아야 critical point에 도달해요. 그래서 1/a가 step size 역할을 해요. 곡률(curvature)이 sharp하면 step size 작게, flat하면 step size 크게. 곡률로 step을 자동 조절하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: Newton's method는 곡률을 알기 때문에 step size를 <em>자동</em>으로 조절. GD는 η를 사용자가 고정시켜 놓으니까 미세 조정이 안 됨. 그래서 Newton's method가 빠르지만 L''(Hessian) 계산 비용이 큼.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: 곡률(L'')과 step size — Sharp는 작게, Flat은 크게</div>
+  <svg viewBox="0 0 800 330">
+    <defs>
+      <marker id="fig10aS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16a085"/></marker>
+    </defs>
+    <!-- ===== 좌: Sharp (곡률 큼) ===== -->
+    <rect x="30" y="40" width="350" height="278" rx="8" fill="#fefbfb" stroke="#c0392b" stroke-width="2"/>
+    <text x="205" y="60" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">곡률 큼 (L'' 큼) — Sharp(뾰족)</text>
+    <!-- 같은 출발 높이 안내선 -->
+    <line x1="62" y1="158" x2="250" y2="158" stroke="#ddd" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="66" y="152" font-size="9" fill="#aaa">같은 출발 높이</text>
+    <line x1="55" y1="262" x2="372" y2="262" stroke="#2c3e50" stroke-width="1"/>
+    <!-- 뾰족한 포물선 -->
+    <polyline points="137,95 147,171 160,236 175,262 190,236 203,171 213,95" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+    <line x1="145" y1="158" x2="145" y2="274" stroke="#e67e22" stroke-width="1" stroke-dasharray="2,3"/>
+    <circle cx="145" cy="158" r="5" fill="#e67e22"/>
+    <text x="139" y="152" text-anchor="end" font-size="11" fill="#e67e22" font-weight="bold">w<tspan baseline-shift="sub" font-size="0.72em">t</tspan></text>
+    <circle cx="175" cy="262" r="5" fill="#c0392b"/>
+    <line x1="175" y1="262" x2="175" y2="274" stroke="#c0392b" stroke-width="1" stroke-dasharray="2,3"/>
+    <!-- 작은 step (w_t → 최소까지 수평 거리) -->
+    <line x1="145" y1="274" x2="175" y2="274" stroke="#16a085" stroke-width="2.5" marker-start="url(#fig10aS)" marker-end="url(#fig10aS)"/>
+    <text x="160" y="290" text-anchor="middle" font-size="10" fill="#16a085" font-weight="bold">작은 step</text>
+    <text x="205" y="308" text-anchor="middle" font-size="11" fill="#2c3e50" font-style="italic">L'' 큼 → 1/L'' 작음 → step 작음</text>
+    <!-- ===== 우: Flat (곡률 작음) ===== -->
+    <rect x="420" y="40" width="350" height="278" rx="8" fill="#fafcff" stroke="#2e86de" stroke-width="2"/>
+    <text x="595" y="60" text-anchor="middle" font-size="13" fill="#2e86de" font-weight="bold">곡률 작음 (L'' 작음) — Flat(평평)</text>
+    <line x1="452" y1="158" x2="745" y2="158" stroke="#ddd" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="456" y="152" font-size="9" fill="#aaa">같은 출발 높이</text>
+    <line x1="445" y1="262" x2="762" y2="262" stroke="#2c3e50" stroke-width="1"/>
+    <!-- 평평한 포물선 -->
+    <polyline points="502,95 535,158 575,214 610,245 660,262 710,245 745,214" fill="none" stroke="#2e86de" stroke-width="2.5"/>
+    <line x1="535" y1="158" x2="535" y2="274" stroke="#e67e22" stroke-width="1" stroke-dasharray="2,3"/>
+    <circle cx="535" cy="158" r="5" fill="#e67e22"/>
+    <text x="529" y="152" text-anchor="end" font-size="11" fill="#e67e22" font-weight="bold">w<tspan baseline-shift="sub" font-size="0.72em">t</tspan></text>
+    <circle cx="660" cy="262" r="5" fill="#c0392b"/>
+    <line x1="660" y1="262" x2="660" y2="274" stroke="#c0392b" stroke-width="1" stroke-dasharray="2,3"/>
+    <!-- 큰 step -->
+    <line x1="535" y1="274" x2="660" y2="274" stroke="#16a085" stroke-width="2.5" marker-start="url(#fig10aS)" marker-end="url(#fig10aS)"/>
+    <text x="597" y="290" text-anchor="middle" font-size="10" fill="#16a085" font-weight="bold">큰 step</text>
+    <text x="595" y="308" text-anchor="middle" font-size="11" fill="#2c3e50" font-style="italic">L'' 작음 → 1/L'' 큼 → step 큼</text>
+  </svg>
+  <div class="figure-caption">같은 높이(같은 손실)에서 출발해도, <strong>뾰족(L'' 큼)</strong>한 그릇은 최소가 가까워 작은 step, <strong>평평(L'' 작음)</strong>한 그릇은 최소가 멀어 큰 step. Newton's method는 step에 <code>1/L''</code>을 곱해 이 곡률을 자동으로 반영한다.</div>
+</div>
+
+<div class="key">
+GD의 η는 <strong>고정값</strong>(또는 사용자가 정해줘야 함). Newton's method는 매 스텝마다 <strong>1/L''</strong>로 자동 step. → Newton이 더 똑똑하지만 L''(Hessian) 계산 비용이 cubic time이라 실제로는 GD를 더 자주 씀.
+</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. Gradient Descent 예시 — f(x) = x² − 7 <span class="timestamp">33:14</span></h2>
+
+<p>교수님이 직접 든 GD 예시. 함수 <code>L(x) = (x² − 7)</code> 형태(혹은 L(x) = ½(x² − 7)²의 도함수 적분)를 두고, <code>x₀ = 3</code>에서 시작해 η = 0.01로 GD를 한 스텝 굴려본다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[34:47 ~ 35:28]</span>
+  <div class="english">"Okay, then this is for the prime squared minus 7. For this function starting from x₀ = 3, we want to use gradient descent to update our x. So x_{t+1} = x_t − some step size · f'(x_t) = x_t − η · (x² − 7) ... So we plug in 3 here, then x_1 is 3 − 0.01 · (3 − 2) — if you use 0.01, then x_1 is going to be 2.8 (or thereabouts). You do this repeatedly to find the solution. This is called gradient descent."</div>
+  <div class="korean">"f(x) = x² − 7이라는 함수가 있고, x₀ = 3에서 출발해 gradient descent로 x를 업데이트해요. x<sub>t+1</sub> = x<sub>t</sub> − η · f'(x<sub>t</sub>). 3을 대입하고 η = 0.01로 두면, 한 스텝 가서 x₁ ≈ 2.8 정도가 나와요. 이걸 계속 반복해서 답을 찾아가는 게 gradient descent예요."</div>
+  <span class="interpret">💬 풀어쓰면: 손계산 한 스텝. η가 작아서 한 번에 조금만 움직임. 여러 번 반복해 √7 ≈ 2.6458로 점근한다는 직관.</span>
+</div>
+
+<details class="toggle-section">
+  <summary>🔍 [세부 계산] f(x) = x² − 7, x₀ = 3, η = 0.01의 첫 몇 스텝 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>이 예시는 transcript의 표기가 다소 혼란스러우나, GD 흐름의 큰 그림을 잡는 데 충분. 정확히 f(x) = x² − 7을 minimize하면 답이 음의 무한대로 발산하지만, 교수님이 의도한 건 "근(root) √7을 GD로 찾기"에 가까운 직관 예시로 보임.</p>
+    <p>표준 GD를 그대로 적용하면 (L(x) = x² − 7 자체가 아닌 L(x) = ½(x²−7)² 형태):</p>
+    <div class="formula-block">
+      L'(x) = 2x · (x² − 7)<br><br>
+      x₀ = 3 ⇒ L'(x₀) = 6 · (9 − 7) = 12<br>
+      x₁ = 3 − 0.01 · 12 = 2.88<br><br>
+      x₁ = 2.88 ⇒ L'(x₁) = 5.76 · (8.2944 − 7) ≈ 7.46<br>
+      x₂ ≈ 2.88 − 0.0746 ≈ 2.81<br><br>
+      ... → √7 ≈ 2.6458로 수렴
+    </div>
+    <p>교수님의 단순 산술은 약식 표기였고, 핵심은 "x = 3에서 시작해서 한 번 굴리면 약간 줄어든다"는 GD의 직관.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: GD trace — x₀ = 3에서 시작해 √7로 수렴</div>
+  <svg viewBox="0 0 800 280">
+    <defs>
+      <marker id="arrEx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#c0392b"/>
+      </marker>
+    </defs>
+    <!-- 축 -->
+    <line x1="80" y1="220" x2="740" y2="220" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="100" y1="240" x2="100" y2="40" stroke="#2c3e50" stroke-width="2"/>
+    <text x="750" y="225" font-size="12" fill="#2c3e50">x</text>
+    <text x="70" y="50" font-size="12" fill="#2c3e50">L(x)</text>
+    <!-- 함수 (대략적인 (x²-7)² 모양) -->
+    <path d="M 130 70 Q 220 200 360 220 Q 380 222 400 220 Q 540 200 690 70" stroke="#3498db" stroke-width="2.5" fill="none"/>
+    <!-- 점들 -->
+    <circle cx="600" cy="110" r="5" fill="#e67e22"/>
+    <text x="600" y="100" text-anchor="middle" font-size="11" fill="#e67e22" font-weight="bold">x₀=3</text>
+    <line x1="592" y1="115" x2="540" y2="155" stroke="#c0392b" stroke-width="2" marker-end="url(#arrEx)"/>
+    <circle cx="530" cy="160" r="5" fill="#e67e22"/>
+    <text x="530" y="150" text-anchor="middle" font-size="11" fill="#e67e22" font-weight="bold">x₁≈2.88</text>
+    <line x1="522" y1="165" x2="475" y2="195" stroke="#c0392b" stroke-width="2" marker-end="url(#arrEx)"/>
+    <circle cx="465" cy="200" r="5" fill="#e67e22"/>
+    <text x="465" y="193" text-anchor="middle" font-size="11" fill="#e67e22" font-weight="bold">x₂≈2.81</text>
+    <line x1="458" y1="205" x2="408" y2="218" stroke="#c0392b" stroke-width="2" marker-end="url(#arrEx)"/>
+    <circle cx="395" cy="220" r="6" fill="#16a085" stroke="#0e6655" stroke-width="2"/>
+    <text x="395" y="248" text-anchor="middle" font-size="11" fill="#16a085" font-weight="bold">x*=√7≈2.65</text>
+    <!-- 식 -->
+    <text x="300" y="70" font-size="12" fill="#2c3e50" font-weight="bold">x<tspan baseline-shift="sub" font-size="0.72em">t+1</tspan> = x<tspan baseline-shift="sub" font-size="0.72em">t</tspan> − η · L'(x<tspan baseline-shift="sub" font-size="0.72em">t</tspan>)</text>
+    <text x="300" y="90" font-size="11" fill="#7f8c8d">η = 0.01</text>
+  </svg>
+  <div class="figure-caption">손계산 한 두 스텝으로 보는 GD 직관. 학습률 η가 작아 천천히, 그러나 안정적으로 minimum √7에 다가간다.</div>
+</div>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. Logistic Regression 목적함수 다시 보기 <span class="timestamp">35:28</span></h2>
+
+<p>다시 logistic regression으로 돌아온다. 데이터를 정리하고, 위에서 만든 binary cross-entropy 식을 데이터 전체에 대한 likelihood 형태로 다시 쓴다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[35:28 ~ 37:19]</span>
+  <div class="english">"Let's go back to the slide. So we are given data x = (x₁, x₂, ..., x_n), our y is (y₁, y₂, ..., y_n). Here we have a classification problem, so y is either 0 or 1. So our conditional probability can be written as follows — because they are independent, this can be written as the product of these two parts. So the log probability or log likelihood can be written as follows. So I think this is better notation here. If yᵢ = 1, we add this term, so this can be written as summed over all i: yᵢ · log f_w(xᵢ) + (1 − yᵢ) · log (1 − f_w(xᵢ))."</div>
+  <div class="korean">"슬라이드로 돌아가서, 데이터는 x = (x₁, ..., x<sub>n</sub>), y = (y₁, ..., y<sub>n</sub>)이고 y는 0 아니면 1이에요. 데이터들이 독립이라고 가정하면 conditional probability를 두 항의 곱으로 쓸 수 있고, log를 취하면 합으로 바뀌어요. yᵢ = 1이면 첫 항만 살고, yᵢ = 0이면 둘째 항만 살아남죠. 그래서 <strong>yᵢ · log f<sub>w</sub>(xᵢ) + (1 − yᵢ) · log (1 − f<sub>w</sub>(xᵢ))</strong>로 한 줄에 묶을 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: indicator 곱셈으로 한 식에 두 경우를 통합. yᵢ가 곱셈 게이트 역할을 해서 자동으로 한 쪽 항만 살아남음.</span>
+</div>
+
+<div class="formula-block">
+  L(w) = − Σ<sub>i=1</sub><sup>N</sup> [ y<sub>i</sub> · log f<sub>w</sub>(x<sub>i</sub>)  +  (1 − y<sub>i</sub>) · log (1 − f<sub>w</sub>(x<sub>i</sub>)) ]
+</div>
+
+<div class="example">
+y<sub>i</sub> = 1 케이스: 두 번째 항의 (1 − y<sub>i</sub>) = 0이라 → 첫 항 <code>log f<sub>w</sub>(x<sub>i</sub>)</code>만 살아남음.<br>
+y<sub>i</sub> = 0 케이스: 첫 항의 y<sub>i</sub> = 0이라 → 둘째 항 <code>log (1 − f<sub>w</sub>(x<sub>i</sub>))</code>만 살아남음.
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[38:34 ~ 38:53]</span>
+  <div class="english">"We may use this notation for the cross-entropy loss. So our objective can be as follows. However, it is difficult to compute the derivative — I mean the critical point. So we use the numerical solver to find the optimal model parameter w. So this is for binary classification. We can also extend this to the multi-class problem. This is called the logistic regression. You can extend this to multi-class problem which is called the multi-class logistic regression."</div>
+  <div class="korean">"이 표기로 cross-entropy loss를 적었고, 우리 목적함수는 이 형태예요. 다만 critical point를 닫힌 형태로 못 구하니까 <strong>numerical solver (gradient descent)</strong>로 최적 w를 찾는 거죠. 이건 binary classification(이진 분류). 이걸 multi-class로 확장한 게 <strong>multi-class logistic regression</strong>이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 이진 → 다중 클래스로 자연스러운 확장. 다음 섹션의 softmax가 그 다리.</span>
+</div>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. Multi-class 분류 — Softmax 도입 <span class="timestamp">38:53</span></h2>
+
+<p>이진에서 다중 클래스로 확장. Sigmoid가 했던 일을 일반화하면 <strong>softmax</strong>가 된다. Softmax는 <code>ℝ<sup>C</sup></code>의 벡터(score들의 집합)를 받아 <code>(0,1)</code> 범위의 확률 벡터로 변환한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[39:54 ~ 41:18]</span>
+  <div class="english">"Here our sigma maps g into another scalar value. So we are given a scalar value g, this value, and then actually the baseline is zero. So these two values — we compute the exponential for the two values, and then we normalize this vector using the sum of the two. Divided by exp(g) + exp(0). The first term is called the sigmoid or logistic function σ(z) — probability y equals 1 given x. Naturally, 1 + P(y=0|x) given x. Sometimes we use a different order here because this one is for class 2, this one is for class 1. Okay, this represents the probability."</div>
+  <div class="korean">"먼저 우리 σ는 g라는 scalar를 받아 다른 scalar로 매핑하죠. 사실 baseline이 0이라고 보고, 두 값(g와 0)에 각각 exp를 씌운 뒤, 그 합으로 나누면 정규화돼요. exp(g) / (exp(g) + exp(0))이 바로 σ(z), 즉 logistic function. 이게 P(y=1|x)고, P(y=0|x) = 1 − P(y=1|x)인 거죠. 사실 클래스 2개를 다루는 거니까 클래스 1, 클래스 2 두 쪽에 확률을 부여하는 셈이에요."</div>
+  <span class="interpret">💬 풀어쓰면: sigmoid를 "두 클래스에 대한 softmax"로 재해석하면 자연스럽게 확장 가능. 한쪽 baseline을 0으로 고정한 특수한 softmax가 sigmoid.</span>
+</div>
+
+<div class="formula-block">
+  Sigmoid는 사실 2-class Softmax:<br>
+  σ(g) = e<sup>g</sup> / (e<sup>g</sup> + e<sup>0</sup>) = e<sup>g</sup> / (e<sup>g</sup> + 1)<br><br>
+  → 일반 C-class:<br>
+  softmax(g)<sub>i</sub> = e<sup>g<sub>i</sub></sup> / Σ<sub>j=1</sub><sup>C</sup> e<sup>g<sub>j</sub></sup>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: Softmax 함수 — ℝ<sup>C</sup>를 확률 simplex로</div>
+  <svg viewBox="0 0 800 280">
+    <defs>
+      <marker id="arrSM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 입력 g -->
+    <rect x="30" y="80" width="170" height="120" fill="#ecf0f1" stroke="#2c3e50" stroke-width="2" rx="6"/>
+    <text x="115" y="105" text-anchor="middle" font-size="13" fill="#2c3e50" font-weight="bold">입력 g ∈ ℝ<tspan baseline-shift="super" font-size="0.72em">C</tspan></text>
+    <text x="115" y="135" text-anchor="middle" font-size="12" fill="#2c3e50" font-family="SF Mono">g₁ = 2.1</text>
+    <text x="115" y="155" text-anchor="middle" font-size="12" fill="#2c3e50" font-family="SF Mono">g₂ = 0.5</text>
+    <text x="115" y="175" text-anchor="middle" font-size="12" fill="#2c3e50" font-family="SF Mono">g₃ = −0.8</text>
+    <!-- 화살표 -->
+    <line x1="205" y1="140" x2="265" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSM)"/>
+    <text x="235" y="130" text-anchor="middle" font-size="10" fill="#7f8c8d">exp</text>
+    <!-- exp 단계 -->
+    <rect x="270" y="80" width="170" height="120" fill="#e67e22" rx="6"/>
+    <text x="355" y="105" text-anchor="middle" font-size="13" fill="white" font-weight="bold">exp(g)</text>
+    <text x="355" y="135" text-anchor="middle" font-size="12" fill="white" font-family="SF Mono">e<tspan baseline-shift="super" font-size="0.72em">2.1</tspan> ≈ 8.17</text>
+    <text x="355" y="155" text-anchor="middle" font-size="12" fill="white" font-family="SF Mono">e<tspan baseline-shift="super" font-size="0.72em">0.5</tspan> ≈ 1.65</text>
+    <text x="355" y="175" text-anchor="middle" font-size="12" fill="white" font-family="SF Mono">e<tspan baseline-shift="super" font-size="0.72em">−0.8</tspan> ≈ 0.45</text>
+    <!-- 화살표 -->
+    <line x1="445" y1="140" x2="505" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSM)"/>
+    <text x="475" y="130" text-anchor="middle" font-size="10" fill="#7f8c8d">정규화</text>
+    <!-- 출력 -->
+    <rect x="510" y="80" width="240" height="120" fill="#16a085" rx="6"/>
+    <text x="630" y="105" text-anchor="middle" font-size="13" fill="white" font-weight="bold">p ∈ Δ<tspan baseline-shift="super" font-size="0.72em">C−1</tspan> (확률 simplex)</text>
+    <text x="630" y="135" text-anchor="middle" font-size="12" fill="white" font-family="SF Mono">p₁ ≈ 0.795 (class 1)</text>
+    <text x="630" y="155" text-anchor="middle" font-size="12" fill="white" font-family="SF Mono">p₂ ≈ 0.161</text>
+    <text x="630" y="175" text-anchor="middle" font-size="12" fill="white" font-family="SF Mono">p₃ ≈ 0.044  (합 = 1)</text>
+    <!-- 설명 -->
+    <text x="400" y="240" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">softmax(g)<tspan baseline-shift="sub" font-size="0.72em">i</tspan> = exp(g<tspan baseline-shift="sub" font-size="0.72em">i</tspan>) / Σⱼ exp(g<tspan baseline-shift="sub" font-size="0.72em">j</tspan>)</text>
+  </svg>
+  <div class="figure-caption">Softmax는 두 단계: (1) 각 score에 exp를 씌워 양수로 (2) 총합으로 나눠 확률화. 결과는 항상 simplex 안.</div>
+</div>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. Categorical Distribution과 Simplex Δ<sup>C−1</sup> <span class="timestamp">42:17</span></h2>
+
+<p>이진 분류에서 Bernoulli를 썼듯, 다중 분류에서는 <strong>categorical distribution</strong>을 쓴다. Categorical 분포의 모수 공간은 <strong>simplex</strong>(확률 단체)다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[42:17 ~ 43:28]</span>
+  <div class="english">"Similar to binary classification, we want to build a model for this probability — but now we have multiple classes. Binary classification, we only have two outcomes, but for multi-class classification, we have three (or more) outcomes, so we use categorical distribution. Now our g is C-dimensional vector, so g = (g₁, g₂, ..., g_C). First we compute the exponential, and then we normalize this by summation. So this vector becomes a probability vector. So we use the notation Δ (delta) — this is a subset of ℝ<sup>C</sup> consisting of probability vectors."</div>
+  <div class="korean">"binary classification과 비슷하게 multi-class에서도 확률을 모델링할 건데, 이번에는 class가 여러 개죠. 결과가 3개 이상이니까 <strong>categorical distribution</strong>을 써요. g는 이제 C차원 벡터 (g₁, ..., g<sub>C</sub>). exp를 씌우고 합으로 나누면 확률 벡터가 돼요. 이 확률 벡터들이 사는 공간을 Δ로 표기해요 — 이건 ℝ<sup>C</sup>의 부분집합으로, 확률 벡터들로 이루어져 있죠."</div>
+  <span class="interpret">💬 풀어쓰면: Bernoulli → Categorical은 자연스러운 일반화. 모수는 simplex 안의 점.</span>
+</div>
+
+<h3>14-1. Simplex Δ<sup>2</sup> (C=3) 시각화</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[44:02 ~ 44:56]</span>
+  <div class="english">"For example, for the C = 3 case, Δ² + 1 — defined as the probability vector in ℝ³ that satisfies they are all non-negative and p₁ + p₂ + p₃ = 1. So what is this Sigma 2 on the plane? You can easily draw this on the plane. This is the Δ². We use 2 instead of 3 because this triangle is a two-dimensional object. Δ² is in ℝ³. It is a two-dimensional object, so we use this 2. This is a subset of [0,1]³, which is a subset of ℝ³. So only the probability can take a value on this triangle. So this is the Δ<sup>C−1</sup>."</div>
+  <div class="korean">"예를 들어 C = 3 케이스에서 Δ² 정의: ℝ³ 안에서 p₁, p₂, p₃ ≥ 0이고 합이 1인 점들의 집합. 평면 위에 쉽게 그릴 수 있어요. <strong>3개 좌표축이 있지만 합이 1이라는 제약 때문에 실제로는 2차원 삼각형</strong>이에요. 그래서 Δ²로 표기. 일반적으로 C개 클래스면 <strong>Δ<sup>C−1</sup></strong>이라는 (C−1)차원 simplex 위에 살아요."</div>
+  <span class="interpret">💬 풀어쓰면: simplex의 차원이 클래스 수보다 하나 작은 이유 — 합이 1이라는 한 가지 제약 때문에 자유도가 하나 줄어듦.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: Simplex Δ² — ℝ³ 안의 삼각형</div>
+  <svg viewBox="0 0 800 320">
+    <!-- ℝ³ 축 -->
+    <line x1="100" y1="280" x2="400" y2="280" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="100" y1="280" x2="100" y2="50" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="100" y1="280" x2="40" y2="240" stroke="#2c3e50" stroke-width="2"/>
+    <text x="400" y="300" font-size="12" fill="#2c3e50">p₁ (1)</text>
+    <text x="80" y="50" font-size="12" fill="#2c3e50">p₂ (1)</text>
+    <text x="20" y="240" font-size="12" fill="#2c3e50">p₃ (1)</text>
+    <!-- 삼각형 (Δ²) -->
+    <polygon points="320,280 100,100 60,260" fill="#3498db" fill-opacity="0.3" stroke="#3498db" stroke-width="2.5"/>
+    <!-- 꼭짓점들 -->
+    <circle cx="320" cy="280" r="6" fill="#c0392b"/>
+    <text x="330" y="285" font-size="11" fill="#c0392b" font-weight="bold">(1, 0, 0)</text>
+    <circle cx="100" cy="100" r="6" fill="#c0392b"/>
+    <text x="115" y="100" font-size="11" fill="#c0392b" font-weight="bold">(0, 1, 0)</text>
+    <circle cx="60" cy="260" r="6" fill="#c0392b"/>
+    <text x="0" y="275" font-size="11" fill="#c0392b" font-weight="bold">(0, 0, 1)</text>
+    <!-- 가운데 점 (uniform) -->
+    <circle cx="160" cy="213" r="5" fill="#16a085"/>
+    <text x="170" y="218" font-size="11" fill="#16a085">(⅓, ⅓, ⅓)</text>
+    <!-- 설명 -->
+    <text x="550" y="80" font-size="13" fill="#2c3e50" font-weight="bold">Δ² = { p ∈ ℝ³ :</text>
+    <text x="555" y="105" font-size="12" fill="#2c3e50" font-family="SF Mono">  p<tspan baseline-shift="sub" font-size="0.72em">i</tspan> ≥ 0,</text>
+    <text x="555" y="128" font-size="12" fill="#2c3e50" font-family="SF Mono">  p₁ + p₂ + p₃ = 1 }</text>
+    <text x="550" y="170" font-size="11" fill="#7f8c8d" font-style="italic">3개 좌표 - 1개 제약</text>
+    <text x="550" y="190" font-size="11" fill="#7f8c8d" font-style="italic">= 2차원 (Δ²)</text>
+    <text x="550" y="230" font-size="11" fill="#7f8c8d">꼭짓점 = one-hot (확실한 클래스)</text>
+    <text x="550" y="250" font-size="11" fill="#7f8c8d">내부 = 불확실한 mix</text>
+  </svg>
+  <div class="figure-caption">3개 클래스 확률 벡터들이 사는 공간은 ℝ³에 박혀 있는 <em>삼각형</em>. 꼭짓점 = 확실한 클래스, 중앙 = 최대 불확실.</div>
+</div>
+
+<h3>14-2. Softmax 함수 정식 정의</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[45:39 ~ 46:09]</span>
+  <div class="english">"So we just defined a function from ℝ<sup>C</sup> to Δ<sup>C−1</sup> which is called softmax. g is equal to exp(g₁) divided by ... This is called the softmax function. Its output, let's say p, represents the parameter for the categorical distribution. So if you take an input x, then this x is mapped to g, and then this x is mapped to p. So this p is a function with respect to x. So for a given x we can compute the parameter for the categorical distribution. This determines which class x belongs to."</div>
+  <div class="korean">"방금 정의한 게 <strong>ℝ<sup>C</sup> → Δ<sup>C−1</sup></strong>인 함수, 이름은 softmax예요. 출력 p가 categorical distribution의 모수 역할이에요. 입력 x가 들어오면 → 선형 결합으로 g가 만들어지고 → softmax로 p가 만들어지죠. 그 p가 어느 클래스에 속할 확률을 알려주고, 그걸로 분류 결정을 내려요."</div>
+  <span class="interpret">💬 풀어쓰면: x → g → p의 두 단계. p는 입력 x에 의해 결정되는 categorical 분포의 모수.</span>
+</div>
+
+<div class="example">
+입력 x가 D차원이면 → W ∈ ℝ<sup>C×D</sup>로 g = Wx ∈ ℝ<sup>C</sup> 만들고 → softmax(g) ∈ Δ<sup>C−1</sup>로 확률 벡터화. 학습 대상은 행렬 W.
+</div>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="sec15">15. Multi-class Cross-Entropy Loss <span class="timestamp">46:09</span></h2>
+
+<p>이진의 cross-entropy를 그대로 일반화하면 multi-class cross-entropy. 핵심은 "정답 클래스에 부여된 확률의 −log"를 모든 데이터에 대해 평균.</p>
+
+<div class="formula-block">
+  Multi-class Cross-Entropy:<br>
+  L(W) = − Σ<sub>i=1</sub><sup>N</sup> log p<sub>y<sub>i</sub></sub>(x<sub>i</sub>)<br><br>
+  = − Σ<sub>i=1</sub><sup>N</sup> log [ softmax(Wx<sub>i</sub>)<sub>y<sub>i</sub></sub> ]
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[47:56 ~ 49:12]</span>
+  <div class="english">"For that probability, we compute the y-th element and then take a negative log, which becomes our objective. Sometimes we say 'or rain' but it doesn't matter. This is called cross-entropy loss. So these two are very similar. For binary classification, we use Bernoulli; for multi-class classification we use categorical distribution. The only difference between the two is — here we use an index from zero, here we use the index from 1, which is a very small difference. So the final equation as you can see here is very similar because they are both cross-entropies."</div>
+  <div class="korean">"정답 클래스에 해당하는 원소를 골라 −log를 취한 것이 우리 objective예요. 이게 cross-entropy loss죠. binary와 multi-class 둘이 정말 비슷해요. binary는 Bernoulli, multi-class는 categorical을 쓴 차이뿐. 또 index가 0부터냐 1부터냐 정도의 사소한 차이만 있어요. 최종 식의 형태는 거의 같죠."</div>
+  <span class="interpret">💬 풀어쓰면: binary CE는 multi-class CE의 C=2 특수 케이스. 둘 다 "정답 확률의 −log"를 평균한다는 골격이 같음.</span>
+</div>
+
+<table>
+  <tr><th>구분</th><th>Binary Logistic Reg.</th><th>Multi-class Logistic Reg.</th></tr>
+  <tr><td><strong>출력 변환</strong></td><td>Sigmoid σ</td><td>Softmax</td></tr>
+  <tr><td><strong>분포</strong></td><td>Bernoulli</td><td>Categorical</td></tr>
+  <tr><td><strong>모수 공간</strong></td><td>(0, 1) 구간</td><td>Δ<sup>C−1</sup> (simplex)</td></tr>
+  <tr><td><strong>학습할 파라미터</strong></td><td>w ∈ ℝ<sup>D</sup></td><td>W ∈ ℝ<sup>C×D</sup></td></tr>
+  <tr><td><strong>Loss</strong></td><td>Binary Cross-Entropy</td><td>Categorical Cross-Entropy</td></tr>
+  <tr><td><strong>최적화</strong></td><td>Gradient Descent</td><td>Gradient Descent</td></tr>
+</table>
+
+<div class="key">
+Binary와 Multi-class는 본질이 같은 logistic 계열 알고리즘. <strong>σ가 softmax의 C=2 특수 케이스</strong>일 뿐이며, 손실 함수도 같은 cross-entropy 골격.
+</div>
+
+<!-- ============ SECTION 16 ============ -->
+<h2 id="sec16">16. 회귀 vs 분류 비교 — Linear / Ridge / Logistic <span class="timestamp">49:12</span></h2>
+
+<p>강의 후반은 지금까지 본 세 가지 알고리즘을 <strong>"닫힌 해를 갖는지"</strong> 관점에서 정리한다. Linear regression의 normal equation은 무한 해를 가질 수 있고, Ridge regression은 유일 해를 보장하며, Logistic regression은 닫힌 해 자체가 없어 GD가 필요.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[49:12 ~ 50:17]</span>
+  <div class="english">"So this is called classification. Go back to this one again. So there are two things. First, consider the regression, and then now we consider the classification. For the regression problem, we can easily compute the critical points — so by using the normal equation. But sometimes this normal equation has infinitely many solutions. For example, our example was x = (1, 1), y = 1. Then our objective was (xw − y)², which is (a + b − 1)². So this has infinitely many solutions. All the points on this line a + b = 1, they can all be the best parameter."</div>
+  <div class="korean">"분류는 이거고, 다시 회귀로 돌아가 봐요. 두 가지가 있어요. 일단 regression부터 보면, normal equation으로 critical point를 쉽게 구할 수 있는데, 가끔 <strong>해가 무한히 많아요</strong>. 예를 들어 데이터가 x = (1, 1), y = 1이라면, objective가 (a + b − 1)²이 돼서 <strong>a + b = 1을 만족하는 모든 (a, b)가 최적</strong>이에요. 직선 위 모든 점이 다 답."</div>
+  <span class="interpret">💬 풀어쓰면: under-determined system 예시. 데이터 한 점으로 두 미지수를 결정할 수 없어 무한 해. → Ridge가 prior로 이 모호함을 깬다.</span>
+</div>
+
+<h3>16-1. Linear Regression: a + b = 1 위의 모든 점이 답</h3>
+
+<div class="example">
+데이터: x = (1, 1), y = 1<br>
+모델: f(x) = wᵀx = a · 1 + b · 1 = a + b<br>
+MSE 손실: L(w) = ½(a + b − 1)²<br>
+∂L/∂a = ∂L/∂b = a + b − 1 = 0 ⇒ <strong>a + b = 1 만족하는 모든 (a, b)가 해</strong>
+</div>
+
+<h3>16-2. Ridge Regression — Prior로 유일해 만들기</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[50:17 ~ 51:26]</span>
+  <div class="english">"After this we consider the so-called Ridge regression. Here we use the MAP. So our objective is negative log likelihood — which is MSE — and we move to negative posterior, which is MSE plus negative log prior. So it's ½ ‖xw − y‖² plus ½ λ ‖w‖². Don't scare, this is our objective. If our x is (1, 1) and y is 1, λ is also 1, then we can find our w — the optimal w."</div>
+  <div class="korean">"그 다음 <strong>Ridge regression</strong>을 봐요. 여기서는 MAP를 써요. Objective는 NLL (= MSE)에 <strong>negative log prior 항(½λ‖w‖²)</strong>을 추가한 거예요. 그러니까 ½‖Xw − y‖² + ½λ‖w‖². x = (1, 1), y = 1, λ = 1로 두고 최적 w를 풀면 되는 거죠. 무서워하지 마세요."</div>
+  <span class="interpret">💬 풀어쓰면: Linear regression의 무한 해 → Ridge는 prior(L2 정규화)로 "w가 작은 쪽"을 선호 → 유일 해.</span>
+</div>
+
+<div class="formula-block">
+  Ridge Regression 목적함수:<br>
+  L<sub>ridge</sub>(w) = ½ ‖Xw − y‖² + ½ λ ‖w‖²<br><br>
+  = NLL (Gaussian likelihood) + NLP (Gaussian prior on w)
+</div>
+
+<!-- ============ SECTION 17 ============ -->
+<h2 id="sec17">17. Ridge Regression 예제 풀이 — 유일해 (1/3, 1/3) <span class="timestamp">52:14</span></h2>
+
+<p>구체적인 예: 데이터 x = (1, 1), y = 1, λ = 1. Ridge objective를 (a, b)에 대해 풀어 유일 해를 찾는다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[52:14]</span>
+  <div class="english">"So let me give you four minutes to solve this problem. So again, compute the derivative of this function and then find the best model."</div>
+  <div class="korean">"4분 줄게요, 이 문제 풀어보세요. 다시 한 번, 이 함수의 derivative를 구해서 최적 모델을 찾는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 학생이 직접 손으로 풀어볼 시간. 다음 발화에서 풀이가 이어짐.</span>
+</div>
+
+<h3>17-1. 풀이 한 줄</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[58:34 ~ 1:00:57]</span>
+  <div class="english">"If you plug in (1/2, 1/2), then ... ¼. But if you plug in (1/3, 1/3), it becomes smaller. Let's solve this together. So our objective is simple. The first term is (a + b − 1)², second is ½ λ (a² + b²) with λ = 1. So the derivative with respect to a is (a + b − 1) + a = 2a + b − 1. So this should be zero. Similarly, you compute the derivative with respect to b: a + 2b − 1 = 0. So these two should be zero — it's equivalent to saying that this linear system holds for a and b. So the optimal model parameter is found by inverting this matrix."</div>
+  <div class="korean">"(½, ½) 대입하면 ¼이 나오고, (⅓, ⅓)을 대입하면 더 작아져요. 같이 풀어볼게요. Objective는 (a + b − 1)²/2 + ½(a² + b²). a로 미분하면 <strong>2a + b − 1 = 0</strong>, b로 미분하면 <strong>a + 2b − 1 = 0</strong>. 이 선형 시스템 풀면 행렬 역수 한 번으로 답이 나와요."</div>
+  <span class="interpret">💬 풀어쓰면: λ = 1을 추가하니 도함수에 새 항이 더해져 선형 시스템이 비특이(non-singular)가 됨. 유일 해 보장.</span>
+</div>
+
+<div class="formula-block">
+  Ridge 도함수 시스템 (x=(1,1), y=1, λ=1):<br>
+  ∂L/∂a = (a + b − 1) + a = 2a + b − 1 = 0<br>
+  ∂L/∂b = (a + b − 1) + b = a + 2b − 1 = 0<br><br>
+  ⇒ 행렬: [ 2 1 ] [ a ] = [ 1 ]<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ 1 2 ] [ b ]&nbsp;&nbsp;&nbsp;[ 1 ]<br><br>
+  해: a = b = 1/3
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: Linear vs Ridge — 무한 해의 선 vs 유일 해의 점</div>
+  <svg viewBox="0 0 800 360">
+    <!-- 좌측: Linear regression -->
+    <rect x="30" y="30" width="350" height="310" fill="#fdfdfd" stroke="#3498db" stroke-width="2" rx="8"/>
+    <text x="205" y="55" text-anchor="middle" font-size="14" fill="#3498db" font-weight="bold">Linear: a + b = 1 (선)</text>
+    <!-- 축 -->
+    <line x1="80" y1="280" x2="350" y2="280" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="80" y1="280" x2="80" y2="80" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="355" y="285" font-size="11" fill="#2c3e50">a</text>
+    <text x="65" y="80" font-size="11" fill="#2c3e50">b</text>
+    <text x="75" y="290" text-anchor="end" font-size="10" fill="#7f8c8d">0</text>
+    <text x="75" y="180" text-anchor="end" font-size="10" fill="#7f8c8d">1</text>
+    <text x="200" y="295" text-anchor="middle" font-size="10" fill="#7f8c8d">1</text>
+    <!-- a + b = 1 line -->
+    <line x1="200" y1="280" x2="80" y2="180" stroke="#c0392b" stroke-width="3"/>
+    <text x="150" y="220" font-size="11" fill="#c0392b" font-weight="bold">a + b = 1</text>
+    <!-- 직선 위 점들 (가능한 해들) -->
+    <circle cx="200" cy="280" r="4" fill="#e67e22"/>
+    <circle cx="170" cy="255" r="4" fill="#e67e22"/>
+    <circle cx="140" cy="220" r="4" fill="#e67e22"/>
+    <circle cx="110" cy="195" r="4" fill="#e67e22"/>
+    <circle cx="80" cy="180" r="4" fill="#e67e22"/>
+    <text x="205" y="320" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">무한히 많은 해 ↑</text>
+    <!-- 우측: Ridge regression -->
+    <rect x="420" y="30" width="350" height="310" fill="#fdfdfd" stroke="#16a085" stroke-width="2" rx="8"/>
+    <text x="595" y="55" text-anchor="middle" font-size="14" fill="#16a085" font-weight="bold">Ridge: (⅓, ⅓) (점)</text>
+    <line x1="470" y1="280" x2="740" y2="280" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="470" y1="280" x2="470" y2="80" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="745" y="285" font-size="11" fill="#2c3e50">a</text>
+    <text x="455" y="80" font-size="11" fill="#2c3e50">b</text>
+    <text x="465" y="290" text-anchor="end" font-size="10" fill="#7f8c8d">0</text>
+    <text x="465" y="180" text-anchor="end" font-size="10" fill="#7f8c8d">1</text>
+    <text x="590" y="295" text-anchor="middle" font-size="10" fill="#7f8c8d">1</text>
+    <!-- 옅은 a+b=1 직선 (참고용) -->
+    <line x1="590" y1="280" x2="470" y2="180" stroke="#3498db" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.4"/>
+    <!-- Ridge 등고선 (origin 중심 원) -->
+    <circle cx="470" cy="280" r="30" fill="none" stroke="#16a085" stroke-width="1" stroke-dasharray="2,2" opacity="0.5"/>
+    <circle cx="470" cy="280" r="55" fill="none" stroke="#16a085" stroke-width="1" stroke-dasharray="2,2" opacity="0.5"/>
+    <circle cx="470" cy="280" r="80" fill="none" stroke="#16a085" stroke-width="1" stroke-dasharray="2,2" opacity="0.5"/>
+    <text x="495" y="270" font-size="10" fill="#16a085" font-style="italic">‖w‖² 등고선</text>
+    <!-- 유일 해 (1/3, 1/3) -->
+    <circle cx="510" cy="247" r="7" fill="#c0392b" stroke="#7b241c" stroke-width="2"/>
+    <text x="520" y="240" font-size="11" fill="#c0392b" font-weight="bold">(⅓, ⅓)</text>
+    <text x="595" y="320" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">origin과 가장 가까운 점 ↑</text>
+  </svg>
+  <div class="figure-caption">Linear는 a + b = 1을 만족하는 무한히 많은 점이 모두 답. Ridge는 그 중에서 <em>w의 크기가 가장 작은</em> 점 (⅓, ⅓) 하나로 좁힌다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[1:00:57 ~ 1:01:53]</span>
+  <div class="english">"So we can find the best model parameter — this matrix inverse times Xᵀy. But we have a super form. This is the same as this linear equation. So the answer is unique: a and b both are 1/3. So the previously ordinary linear regression — all the (a, b)s on this line are the optimal parameters. But now at this point (1/3, 1/3) — a + b = ⅔. This new point is the optimal point for the Ridge regression. We use our prior knowledge that w with a smaller norm is more likely. Using that prior knowledge, our best model parameter changes."</div>
+  <div class="korean">"최적 모델 파라미터를 행렬 역수로 풀면 a = b = ⅓이라는 <strong>유일 해</strong>가 나와요. 이전에는 a + b = 1 위 모든 점이 답이었지만, Ridge에서는 (⅓, ⅓)가 a + b = ⅔를 만족하는 새로운 점이에요. <strong>prior 지식</strong>(w의 norm이 작은 게 더 가능성 있음)을 더했기 때문에 최적 파라미터가 바뀐 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: Ridge는 prior에 의해 "norm이 작은 쪽으로 끌려간" 해. 원래 무한 해 중에서 가장 작은 (⅓, ⅓)를 골랐다. 데이터에 완벽히 fit하진 않지만(a + b = ⅔ ≠ 1) 안정적.</span>
+</div>
+
+<!-- ============ SECTION 18 ============ -->
+<h2 id="sec18">18. λ의 의미 — Prior의 강도와 분산 <span class="timestamp">1:01:53</span></h2>
+
+<p>λ는 prior의 강도를 조절한다. λ가 크면 → prior에 강하게 끌려서 w가 0에 가까이 / λ가 작으면 → 데이터 fit 위주로 w가 자유롭게 결정.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[1:01:53 ~ 1:02:55]</span>
+  <div class="english">"Similarly we can do the similar thing with the larger lambda. If you use λ = 2 instead of 1, this value is just 1. So this is 2. So this is (3, 3). So this value becomes (3, 3). Then what is the optimal value for a and b? (1/4, 1/4). So (a, b) becomes smaller. So if you increase the lambda value — write 100, 100 — this value is 100/2. So this value becomes 100. Okay, this value becomes 101 over 10. The answer becomes a and b — they are both 1 over 102. They become smaller and smaller as we increase the value of lambda."</div>
+  <div class="korean">"λ를 키워볼게요. λ = 2면 답이 (¼, ¼)이 나오고, λ = 100이면 답이 (1/102, 1/102)이 돼요. <strong>λ가 커질수록 a, b는 점점 작아져요</strong> — 0에 가까워지죠."</div>
+  <span class="interpret">💬 풀어쓰면: λ는 "w를 0 쪽으로 얼마나 끌어당길지"를 결정하는 손잡이. ∞ 쪽으로 가면 w → 0, 0 쪽으로 가면 ordinary linear regression.</span>
+</div>
+
+<h3>18-1. Gaussian Prior로 본 λ</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[1:02:55 ~ 1:04:56]</span>
+  <div class="english">"So again, the meaning of lambda is in our prior. This is our prior — negative log prior is this. Our prior is proportional to exp(−½ λ ‖w‖²). If lambda gets large, then we have a strong prior that w is very close to zero. So this is something like... again, large lambda means that we have a small variance. Small lambda means we have a large variance. So this is actually the Gaussian distribution. Gaussian distribution is exp(−x²/(2 σ²)). So this λ⁻¹ is the variance. λ⁻¹ is the variance. If you have a small lambda, it means that we have a large variance in the (Gaussian). If lambda is large, then we have a small variance, which means that our prior belief is that w should be close to zero."</div>
+  <div class="korean">"λ의 의미는 prior에 있어요. negative log prior = ½ λ ‖w‖²이고, prior 자체는 exp(−½ λ ‖w‖²)에 비례해요. <strong>큰 λ ⇒ w가 0에 매우 가까울 거라는 강한 prior</strong>. 사실 이게 Gaussian distribution이에요. Gaussian이 exp(−x²/(2σ²)) 형태인데, <strong>λ⁻¹이 분산 역할</strong>. 작은 λ ⇒ 분산 큼(prior 약함), 큰 λ ⇒ 분산 작음(prior 강함, w가 0 쪽).</span>
+  <span class="interpret">💬 풀어쓰면: Ridge의 λ는 Gaussian prior의 <em>역분산</em> (precision). 큰 λ = 0 근처에 좁은 종모양 = "w는 0이 정답일 것"이라는 강한 신념.</span>
+</div>
+
+<div class="formula-block">
+  Gaussian Prior로 본 λ:<br>
+  P(w) ∝ exp(−½ λ ‖w‖²) = 𝒩(0, λ⁻¹ · I)<br><br>
+  λ ↑ ⇒ 분산 ↓ ⇒ prior가 좁아짐 ⇒ w → 0<br>
+  λ ↓ ⇒ 분산 ↑ ⇒ prior가 평평 ⇒ ordinary linear reg와 동일
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 15: λ에 따른 Gaussian Prior — 분산이 좁아질수록 0으로 끌어당김</div>
+  <svg viewBox="0 0 800 280">
+    <!-- 축 -->
+    <line x1="60" y1="220" x2="740" y2="220" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="400" y1="240" x2="400" y2="40" stroke="#2c3e50" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="745" y="225" font-size="12" fill="#2c3e50">w</text>
+    <text x="395" y="240" text-anchor="end" font-size="11" fill="#7f8c8d">0</text>
+    <!-- 작은 λ: 넓은 Gaussian -->
+    <path d="M 80 215 Q 200 210 280 200 Q 350 180 400 130 Q 450 180 520 200 Q 600 210 720 215" stroke="#3498db" stroke-width="2.5" fill="rgba(52,152,219,0.15)"/>
+    <text x="100" y="140" font-size="12" fill="#3498db" font-weight="bold">λ 작음 → 분산 큼</text>
+    <text x="100" y="158" font-size="11" fill="#3498db">prior 약함 (평평)</text>
+    <!-- 중간 λ -->
+    <path d="M 230 218 Q 330 215 380 170 Q 400 90 420 170 Q 470 215 570 218" stroke="#e67e22" stroke-width="2.5" fill="rgba(230,126,34,0.15)"/>
+    <text x="500" y="100" font-size="12" fill="#e67e22" font-weight="bold">λ 중간</text>
+    <!-- 큰 λ: 좁은 Gaussian -->
+    <path d="M 360 220 Q 385 215 393 80 Q 400 55 407 80 Q 415 215 440 220" stroke="#c0392b" stroke-width="2.5" fill="rgba(192,57,43,0.2)"/>
+    <text x="500" y="138" font-size="12" fill="#c0392b" font-weight="bold">λ 큼 → 분산 작음</text>
+    <text x="500" y="156" font-size="11" fill="#c0392b">prior 강함 (0에 집중)</text>
+    <!-- 화살표 -->
+    <line x1="430" y1="200" x2="408" y2="210" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="430" y="200" font-size="10" fill="#c0392b">w → 0 강제</text>
+  </svg>
+  <div class="figure-caption">λ가 커질수록 prior Gaussian이 좁아지면서 w를 0 근처로 강하게 끌어당긴다. λ → 0이면 prior가 평평해져 ordinary linear regression과 같아짐.</div>
+</div>
+
+<div class="key">
+λ ⁻¹ = prior 분산. 큰 λ는 "w가 0 근처에 있을 거라는 강한 사전 신념", 작은 λ는 "w가 어디든 있을 수 있다는 약한 신념". Ridge regression의 λ는 데이터 fit과 prior 신뢰의 균형추.
+</div>
+
+<!-- ============ SECTION SUMMARY ============ -->
+<h2 id="summary">19. 최종 요약 <span class="timestamp">1:05:12</span></h2>
+
+<p>오늘 강의는 <strong>분류 문제의 표준 알고리즘</strong>인 logistic regression을 출발점으로 삼아, 그 학습에 필요한 <strong>수치적 최적화</strong> 도구(gradient descent, Newton's method)를 정리했다. 후반부에서는 multi-class 일반화(softmax)와, 회귀 3종(Linear / Ridge / Logistic)의 비교로 학기 전반의 핵심을 정돈했다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 16 (요약): Linear / Ridge / Logistic — 세 알고리즘 한눈에 보기</div>
+  <svg viewBox="0 0 800 480">
+    <defs>
+      <marker id="arrSum" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 헤더 -->
+    <text x="400" y="30" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">"닫힌 해 가능?" 관점에서 본 회귀 3종</text>
+    <!-- 1. Linear Regression -->
+    <rect x="30" y="60" width="240" height="180" fill="#3498db" rx="8"/>
+    <text x="150" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="14">① Linear Regression</text>
+    <text x="150" y="115" text-anchor="middle" fill="white" font-size="11">Objective:</text>
+    <text x="150" y="135" text-anchor="middle" fill="white" font-family="SF Mono" font-size="11">½ ‖Xw − y‖²</text>
+    <text x="150" y="165" text-anchor="middle" fill="#eaf2f8" font-size="11">Normal Eq: XᵀXw = Xᵀy</text>
+    <text x="150" y="190" text-anchor="middle" fill="#eaf2f8" font-size="11">→ 닫힌 해 (가끔 무한)</text>
+    <text x="150" y="220" text-anchor="middle" fill="#fef9e7" font-size="11" font-style="italic">데이터 부족 시 multi-solution</text>
+    <!-- 2. Ridge Regression -->
+    <rect x="280" y="60" width="240" height="180" fill="#16a085" rx="8"/>
+    <text x="400" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="14">② Ridge Regression</text>
+    <text x="400" y="115" text-anchor="middle" fill="white" font-size="11">Objective:</text>
+    <text x="400" y="135" text-anchor="middle" fill="white" font-family="SF Mono" font-size="11">½ ‖Xw − y‖² + ½ λ ‖w‖²</text>
+    <text x="400" y="165" text-anchor="middle" fill="#d1f2eb" font-size="11">(XᵀX + λI)w = Xᵀy</text>
+    <text x="400" y="190" text-anchor="middle" fill="#d1f2eb" font-size="11">→ 항상 유일 닫힌 해</text>
+    <text x="400" y="220" text-anchor="middle" fill="#fef9e7" font-size="11" font-style="italic">Gaussian prior로 안정화</text>
+    <!-- 3. Logistic Regression -->
+    <rect x="530" y="60" width="240" height="180" fill="#c0392b" rx="8"/>
+    <text x="650" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="14">③ Logistic Regression</text>
+    <text x="650" y="115" text-anchor="middle" fill="white" font-size="11">Objective:</text>
+    <text x="650" y="135" text-anchor="middle" fill="white" font-family="SF Mono" font-size="11">−Σ [y log σ + (1−y) log (1−σ)]</text>
+    <text x="650" y="165" text-anchor="middle" fill="#fadbd8" font-size="11">σ 비선형 → 닫힌 해 ✗</text>
+    <text x="650" y="190" text-anchor="middle" fill="#fadbd8" font-size="11">→ Gradient Descent 필수</text>
+    <text x="650" y="220" text-anchor="middle" fill="#fef9e7" font-size="11" font-style="italic">분류 (다중 → softmax 확장)</text>
+    <!-- 화살표: 셋 다 -> GD가 일반적 -->
+    <line x1="150" y1="250" x2="400" y2="290" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrSum)"/>
+    <line x1="400" y1="250" x2="400" y2="290" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrSum)"/>
+    <line x1="650" y1="250" x2="400" y2="290" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrSum)"/>
+    <!-- 결론 박스 -->
+    <rect x="190" y="300" width="420" height="60" fill="#e67e22" rx="8"/>
+    <text x="400" y="325" text-anchor="middle" fill="white" font-weight="bold" font-size="13">위 3가지는 특수 사례 — 일반적으로는 Gradient Descent</text>
+    <text x="400" y="346" text-anchor="middle" fill="#fdebd0" font-size="11">(닫힌 해가 있는 경우는 드문 행운)</text>
+    <!-- 부가 노트 -->
+    <text x="400" y="400" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">학습의 일반 골격</text>
+    <text x="400" y="420" text-anchor="middle" font-size="11" fill="#7f8c8d" font-family="SF Mono">모델 정의 (hypothesis) → Loss (NLL or NLP) → GD로 w 갱신</text>
+    <text x="400" y="445" text-anchor="middle" font-size="11" fill="#16a085" font-style="italic">"다음 주는 새로운 개념으로 넘어갑니다."</text>
+  </svg>
+  <div class="figure-caption">오늘 정리한 세 알고리즘. Linear와 Ridge는 운 좋게 닫힌 해가 존재하는 특수 케이스, Logistic은 일반 경우 — 그 일반 경우의 표준 도구가 GD.</div>
+</div>
+
+<div class="summary-box">
+  <h3>🎯 5_20 확률통계론 핵심 정리 — Logistic Regression부터 회귀 3종까지</h3>
+
+  <h4>1. Logistic Regression의 정체</h4>
+  <ul>
+    <li>이름은 "regression"이지만 실제로는 <strong>분류</strong>. 출력하는 게 확률(continuous)이라 regression 단어가 붙음.</li>
+    <li>모델: <code>f<sub>w</sub>(x) = σ(wᵀx)</code>, σ = sigmoid/logistic function.</li>
+    <li>출력을 P(y=1|x)로 해석. 자연스럽게 P(y=0|x) = 1 − f<sub>w</sub>(x).</li>
+  </ul>
+
+  <h4>2. 학습 목표 — Cross-Entropy</h4>
+  <div class="formula-block">
+    L(w) = − Σ<sub>i</sub> [ y<sub>i</sub> log f<sub>w</sub>(x<sub>i</sub>) + (1 − y<sub>i</sub>) log (1 − f<sub>w</sub>(x<sub>i</sub>)) ]
+  </div>
+  <ul>
+    <li>Cross-entropy ≡ Negative log-likelihood. 분류 문제에서 항상 등장.</li>
+    <li>정답 클래스에 부여한 확률의 −log를 모든 데이터에 대해 합.</li>
+  </ul>
+
+  <h4>3. 닫힌 해 vs 수치 알고리즘</h4>
+  <ul>
+    <li><strong>Linear Regression (MSE)</strong>: Normal Equation으로 닫힌 해 (가끔 무한).</li>
+    <li><strong>Ridge Regression (MSE + λ·prior)</strong>: 항상 유일 닫힌 해 — Gaussian prior로 안정화.</li>
+    <li><strong>Logistic Regression (CE)</strong>: σ 때문에 닫힌 해 없음 → <strong>Gradient Descent</strong>로 풀이.</li>
+  </ul>
+
+  <h4>4. Gradient Descent</h4>
+  <div class="formula-block">w<sub>t+1</sub> = w<sub>t</sub> − η · ∇L(w<sub>t</sub>)</div>
+  <ul>
+    <li>음의 gradient 방향으로 한 걸음. η는 step size (사용자가 정함).</li>
+    <li>Newton's method on L'은 더 똑똑하게 <code>1/L''</code>을 step size로 사용 (곡률 자동 조정).</li>
+  </ul>
+
+  <h4>5. Newton ↔ Gradient Descent의 관계</h4>
+  <ul>
+    <li>Newton's method = "f의 영점 찾기" (1차 선형 근사 사용).</li>
+    <li>GD = "L의 최솟값 찾기" = "L'의 영점 찾기".</li>
+    <li>둘을 연결: f = L'로 두면 Newton 식이 GD와 비슷해짐. 차이는 step size: Newton은 <code>1/L''</code>, GD는 고정 η.</li>
+    <li>Sharp 곡률 → 작은 step / Flat 곡률 → 큰 step.</li>
+  </ul>
+
+  <h4>6. Multi-class 확장 — Softmax</h4>
+  <ul>
+    <li>Sigmoid(C=2 case) → Softmax(general C). <code>softmax(g)<sub>i</sub> = e<sup>g<sub>i</sub></sup> / Σ<sub>j</sub> e<sup>g<sub>j</sub></sup></code>.</li>
+    <li>Bernoulli → Categorical. 모수가 사는 공간은 simplex <strong>Δ<sup>C−1</sup></strong>.</li>
+    <li>Loss도 cross-entropy 골격 동일.</li>
+  </ul>
+
+  <h4>7. Ridge의 λ가 말해주는 것</h4>
+  <ul>
+    <li>Ridge 예제: x=(1,1), y=1, λ=1 → 답은 (⅓, ⅓). Linear였다면 a+b=1 위의 무한 해 중 origin과 가장 가까운 점.</li>
+    <li>λ는 <strong>Gaussian prior의 역분산 (precision)</strong>. λ ↑ ⇒ 분산 ↓ ⇒ w가 0 근처로 강하게 끌림.</li>
+    <li>λ → 0이면 ordinary linear regression과 같아지고, λ → ∞이면 w → 0.</li>
+  </ul>
+</div>
+
+<div class="quote">
+다음 시간에는 <strong>새로운 개념</strong>으로 넘어간다고 교수님이 예고. 오늘은 학기 내내 다뤄온 회귀·분류 알고리즘의 <em>일반 학습 골격</em>(hypothesis → loss → gradient descent)을 정돈하는 마무리 강의였다.
+</div>
+
+<p style="color:#7f8c8d; font-style:italic; text-align:center; margin-top: 30px;">
+다음 강의: 다음 주 → 새로운 개념 도입 →
+</p>
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+  <p>📚 강의 정리: 5_20 확률통계론 | 강의자: 이성윤 교수님 | 학생: 조지훈 | 강의일: 2026.05.20</p>
+  <p>📜 자료 출처: 강의 녹음 transcript (Clova Note)</p>
+  <p>💡 강의 녹음 transcript 기반 자동 정리 노트. 교수님 직접 발언 인용 박스 24개 + 다이어그램 16종 포함.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,258 @@
+02:53 Speaker 1
+Today's structure is going to be with this slide. We're going to review all the topics of the world. 
+
+04:06 Speaker 1
+Let me start from here so we define some concepts for the probabilities so we start with the sample space sample space is a set. And its element is called an outcome, small s, an outcome capital s sample space so outcome is an element and sample space is a set. And we consider a subset of a sample space which is called an event and we also use this notation to remember this notation. 
+
+04:51 Speaker 1
+Power set of s power set of sample space so we use this e is an element in this set in other words this is same as e is a subset of sample space. So please remember what this power set is and one more thing we run so this is about. Some set and we also run about this concept about function this is x inverse is not an inverse function this is an inverse image so when you run about the function we run about this inverse image. 
+
+05:38 Speaker 1
+Here x capital x is a random variable which is a function function defined in a sample space so the domain is sample space here our x is called random variable which is a Function from sample space to a real line so here we pick an outcome this is mapped to some real value x over s. So random variable is a function from sample space to real value, however, this x inverse is not a. Function inverse not an inverse function this is an inverse image this is not a function we run this concept in the function section but this is not a function this is a subset of sample space, subset of a domain. 
+
+06:35 Speaker 1
+So by definition, this is an inverse image, which is by definition, it collects all the elements in the sample space that are mapped to this set here. The single stone set so we collect all the elements that are back to one element so we use this notation x a equal x we may use this notation so again this is by the patient. All the outcome that are mapped to x, this is the definition for this inverse image why do we compute this inverse image? 
+
+07:25 Speaker 1
+This is an event so when we are given an event what we want to do we want to measure measure measure measure an event actually we want to measure how likely An event is to occur so you are given an event you give some number to an event that is called a probability measure which is a function probability measure is a function and random variable is also a function so what is the domain for the probability measure domain? My event event is an input. For a probability measure so what is a domain that collect all the input for the probability power set of sample space so probability measure P is defined in the power set of sample space and map to real line or you can think of it as zero to one, okay? 
+
+08:27 Speaker 1
+So this is probability measure, we use this p for many other concepts, but this p is probability measure. Defined for an event so you are given an event then you give some number to that event that is probability measure so again this x inverse of x is some event. We want to give some number to this event we want to measure how likely this event is to occur so we give some numbers so This is same notation x equals small x this 2 is the same notation this is an event this is the event the same event so we use this notation probability of this event x equals x. 
+
+09:18 Speaker 1
+And use it to define PMF function probability mass function or discrete discrete random variable this is why we define this concept so for example, let's think about we did two coincoshing let's say we did Two cointersing and then we count the number of paths. If you want to count the number of hat, this can be random variable x because the value is Real number so let's see so for example we are given for HT. 
+
+10:08 Speaker 1
+Which is an outcome an outcome we are given an outcome then we can give a real value to this outcome using the random value so this ht is met to what h H is map 2 2 t h map 2 1 t t map 2 0 This is the definition of the random variable so we want to compute something like that. So this is same as. Equals one. 
+
+10:45 Speaker 2
+Okay. 
+
+10:46 Speaker 1
+We want to consider this event. The number of head is equals one we want to collect all the outcome that number of heads are equal to one the same rotation is this one. So what is this set, this is a subset, so this is an event. But elements are in this event. 
+
+11:13 Speaker 1
+H t and t and then we want to compute the size or the we want to measure this event so probability of x equals one is the probability of this This is used as a PMA function px of x px of one so this is the probability for this event with two elements. 
+
+11:47 Speaker 2
+Okay. 
+
+11:49 Speaker 1
+So how can you compute the priority measure of this event? 
+
+11:59 Speaker 3
+Sample space cardiac. 
+
+12:02 Speaker 1
+Cardinality, why do you use cardinality? There are many ways to compute the probability measure there are three so first one is Laplace definition Laplace first define the probability measure as a Cardinality of e over cardinality of the sample space but this is only for the all outcomes are equally likely however in this case these four events are they all equally likely? If the coin is fair, so we usually do not assume that coin is fair, the probability of hat we assume this is p, which may not be one over two. 
+
+12:59 Speaker 1
+So we sometimes use p or theta, it doesn't matter anyway, this is a scalar value between 0 and 1. So in this case, how can you compete this probability so first Laplace said that. If they are all equally likely, you can compute the probability measure like this, if this is the case, our probability measure for this event is going to be 2 over 4, but this is not the case what should you do then? 
+
+13:34 Speaker 1
+We may use other definitions like a poor song's definition in poor song's definition probability measure for an event is sum of all the probability measure for single tonset event so in other words this can be written as probability of A single set h t plus probability of th here, you may omit this. Set notation because you can use this notation too, right, for a single concept so Now let me like one more step here, this is us. 
+
+14:30 Speaker 1
+Sum of all probability measures for an outcome in that plant so this is sum of these two what is the probability for this one and this one? PPI is the probability of the first one O minus P times P what is the probability of the first one P times O minus P times p Anyway, they are saying this is 2 times P times O minus P. So here these two and this number, why do we have to multiply these two number? They are independent, okay, so these two are independent from the Bernoulli trial, each trial is independent so we can multiply. 
+
+15:29 Speaker 1
+These two number you can hear same, you can multiply these two number and what is this two comes from where this two comes from. This is two choose one y two choose one so our outcomes they are sequence of two h or t. We want to pick one position for the head, there are two possibilities, two possible positions and then we have to choose one position for the head so we use this number c two one, okay? 
+
+16:19 Speaker 1
+This is so this is choose one this is one, this is two minus one actually so this is one example of the binomial distribution so this is PMA function. PMF function for the binomial distribution so here we use first poison definition here we first apply poison definition and then for each Each outcome, we have to multiply this number because of the independence. Independence here, please note this too, we use the positive tension and then independence so we can get this number anyway. 
+
+17:12 Speaker 1
+So we run this concept inverse set inverse image to define the PMF function to define PMF function for the discrete random variable and then So this is the definition of the poison definition and one more thing, chromoglob definition, this is the modern definition of the probability measure, the probability measure. Only need to satisfy these three conditions, so the non-negativity, normalization, and additivity. So from the Laplace definition to persons definition, in Laplace definition, all outcomes are equally likely and the sample space has to be finite. 
+
+18:13 Speaker 1
+Because we need to divide this by this number, however, in the quantum definition, it is not necessarily equally likely and the sample space s can be accountable. However, in the chromo group definition, the priority measure only need to satisfy these three properties. So from actually the third property we can obtain this equation probability of these two disjoint union, just the sum of these two. And with this equation we can obtain something like this, something like this, because the probability of a, this can to unit A. 
+
+19:10 Speaker 1
+Complement is probability of a plus probability of a complement and this one is just the probability of whole sample space which is one so we can obtain this equation. How about this A is a subset of B, then the priority of A is less than or equal to priority B. This is from the priority of B. Probability of a intersection with P minus a so if A is in the B so we have B here we have a here the outside. Is written as B minus a so B can be written as b can be written as a distance to immune B minus A. 
+
+20:02 Speaker 1
+And then the probability of B can be lateness probability A plus probability B minus A and we know that this is non-negative from the definition here. So this PD is always larger than this PA, so we can obtain these two equation. So these three definitions we're on and then actually there are some other useful definitions here. The probability of the random variable x is in the set A can be written as integral of this PF function over the set A. So here this A is a subset of the real line. This A should be a subset of the real line, then this can be computed by this one. 
+
+21:03 Speaker 1
+Just the integral over this so for example, if you are given the let's say our probability is uniform distribution, then one over b minus a if x is in the interval So in this case, what is the probability of x in the, let's say interval CD c is CD? By this, what is the probability of this you have to integrate this over the interval CD CD. We have to integrate this over the interval so this is going to px tx and this is just 1 over B minus A the answer is p minus a over T minus A. 
+
+22:06 Speaker 1
+So you can compute the probability of this using the PDF function so actually there are four definitions. So using this, using this, this notation. 
+
+22:27 Speaker 1
+X is in the interval ab can be written as this interval from a to b so here one Your remark here is this is not this one, but you don't have to worry about this actually this one and this lesson record sign, they are the same value, they have the same value because usually Now, probability for the continuous random variable, probability of x equals a is zero for the continuous random variable. 
+
+23:10 Speaker 1
+For example, if I drop needle on the flow and then the angle is equal 45 degrees, what is the probability zero so usually for the Continuous random variable, this problem. D is zero, but this is not the case for the empirical distribution empirical distribution if this A is in the samples, in the data. Then this is not zero, this is not zero in that case, but usually this is true so you don't have to worry about this probability or this probability they are the same. Anyway, you can write down this one using this integral of the probability and then the CDF function, CDF function, what is the definition of the CDF function? 
+
+24:13 Speaker 1
+CDF function CDF function the definition of the CDF function we talked about this a lot yesterday is probability of x less than or equal to small x in other word, probability of X in the set set negative infinity to x so apply this one like this integral, this CD function is integral from negative infinity to x. So by using this equation, you can express this integral by CXB minus CXA difference between two CDF function. 
+
+25:09 Speaker 1
+Minus let's go back to here so again this inverse image. Is for defining PMF function PMF function is for the discrete random variable but to define a PDF function for the continuous random variable you have to first define CDF function this is a CDF function. So DDF function and then take a derivative with respect to x this is a PDF function so this CDF PDF so here the d represents the density, okay? 
+
+25:53 Speaker 1
+So here we use this condition the same as this inverse imaging as I just show you and one important CDF function is for the standard normal distribution for standard normal random variable we use this PI capital pi. To denote the CDF function and we learn about how to compute the value of the CDF function using the table, right? So you have to know how to compute the CDF function or its inverse, do you have a function to do that and one more thing, the table only have a positive value. 
+
+26:40 Speaker 1
+So what if you are given, you want to compute the CDF function for the negative value, then using the symmetry of the Gaussian distribution, the standard normal distribution is symmetric using this equation. 
+
+27:00 Speaker 1
+So this is minus a, then this CDF function is this part the This is this part actually this area is same as this so if you add this number and it should be one you can compute some value by using this So for example, what is the probability of, let's say g is standard normal random variable, what is the probability of this value rise between a and negative a? 
+
+27:46 Speaker 1
+How can you compute this to compute this we use this one, this one the difference between two CDF function let's go back to here so you have to compute this by CDF. Which is pi a minus pi minus a and we know that pi -a is 1 minus pi a so this value is Two pi minus one so you can compute this value by using this equation so this is a CDF. Function we run a CDF function PDF function for the continuous random variable now let's move on to here. 
+
+28:37 Speaker 1
+After running about some definitions of the probability measure, we learn about many different probability like conditional probability or joint probability or marginal probability so do you remember the conditional probability? Probability p of e when f is given so something is given then this f is going to be our new sample space f is new sample space so you have to compute this value. So the numerator is going to be joint distribution always the numerator is joint and the denominator is for the new sample space this f so you can easily compute this by the Definition this is definition for the event for the event we define in this way similarly for a random variable. 
+
+29:37 Speaker 1
+Probability distribution for X when Y is given, this is a conditional probability x y is given, this is joint distribution, this is distribution for a random variable y. You can similarly define the condition probability and the joint decision we use this condition e comma f This is the same as e intersection with f. This is just the same rotation so sometimes we use rotation like x equals 1 and y equals 2 This means that these 2 are events x inverse 1, this is y inverse 2 and then we have to interact this 2. 
+
+30:30 Speaker 1
+Which means that this is an event, collect all the outcomes where X is map 2 1 y map 2 2 this is same mutation, this is for the joint. Joint probability and this is a joint distribution so here we use XY if we want to specify which two random variables we are talking about, we use this notation here. By definition, this is the probability of this event again, this event is defined in this way for the discrete case, for the continuous case we compute this CDF function first, this is a CDF function. CDF function for the. 
+
+31:26 Speaker 1
+Two random variable and then take the derivative with this x and y this is a joint distribution If we have a joint distribution, we can compute the marginal distribution by integrating over other random variable. To compute the marginal distribution with respect to x, then you have to integrate the joint distribution with respect to the other random variable so this y is gone because of the integration you can obtain the marginal distribution. So from the jointed distribution, we can compute the marginal distribution, right, if we have jointed distribution and marginal distribution, you can compute this. Conditional distribution so if you are given joint distribution then you know everything you can compute the marginal distribution and the conditional distributions, okay? 
+
+32:25 Speaker 1
+So one more important concept when we learn about conditional distribution is independence, when you say two events or two random variables are independent, you have to remember one thing they are. Independence, the concept of independence is. Very related to product so this if there is two events are independent then this joint probability can be written as the product of these two probabilities. If these two random variables x and y, they are independent, then this joint probability distribution can be written as the marginal distribution multiplication of two marginal distribution, you may write them. 
+
+33:22 Speaker 1
+If we have more than two random variables like x1 order f to xn, then we can multiply all the numbers so this is usually the case. For example, we are given data, we are given data, then we have many samples and each samples can be displayed as these numbers x one over to x n then we can If we know that they are all independent, then we can multiply all the numbers I already show you from here, we multiply the number two numbers here, but what if our n is 5 and k is 3? 
+
+34:10 Speaker 1
+For example, in this case, our probability of x equals, let's say 3 is summation of all the PS here, let's say probability of, let's say HH. H t t and many others with the h t h t h object like this, okay, so to compute this one probability. How can you compute this value we have to multiply these five numbers p q times one minus p square how can you why do they multiply these numbers because they are independent? So and one more thing we have to sum all this number, how many probabilities do we have, how many outcomes in this event? 
+
+35:09 Speaker 1
+Five choose three because we have to choose three positions for the head, okay? Let's go back to the independence so this is product rotation however after the beta exam we are going to learn about something like this. Want to take a logarithm for this probability, if you take the logarithm, then the right hand side is changed into summation of the log probability. This will be very important concept after the return exam so anyway the product is important. And this product is move to summation when you take a robot so concept of the independence so here what is IID? 
+
+36:05 Speaker 1
+Identically distributed so the dispersed I is independent, the second ind is identically distributed, independent and identically distributed which means that X1 up to XN they are IID. From some distribution, some distribution, then it means that. They are all independent and they are from the same distribution identically distributed they are from the same distribution for example, if we do the N coin tossing, then they are from the same coin identically distributed they are independent if your first outcome is head. It does not change the outcome of the second trial, they are independent independence. 
+
+37:01 Speaker 1
+So we run about independence imply some other concept if two random variables are independent, then you can say that two random variables are uncorrelated. We learn about this one, this implication so x and y they are independent then we can say that the two are uncorrelated uncorrelated by definition is the covariance of this two the non variable is zero what is the definition of the Covariance covariance by detention expected value of this one and this one multiplication of these two. And you can easily compute this value as expected value for the xy minus ex times EY so this covariance equals zero means that e xy is exey. 
+
+37:58 Speaker 1
+So these two are equivalent equation anyway, if the random variable are independent then you can prove that to are uncorrelated do we remember how to prove this you can prove this by proving this equality. By using the definition of this anyway, you can do this and on the other hand, uncorrelatedness sometimes implies the independence we talked about this in the last week, I guess. Last week we talked about uncorrelatedness implies independence when the two random variables are jointly Gaussian, you remember the y1, y2, so this is jointly normal. 
+
+38:56 Speaker 1
+Distribution In this case you can prove that uncorrelatedness implies the independence anyway usually only this implication is true this at all there are many counter examples. So this is only true, I mean, this is true when they are drink regulation, but not always. So to prove this uncorrelatedness, you have to define how to compute this value, do you remember how to compute this value, how can you compute the expectation? 
+
+39:51 Speaker 1
+And the variable to compute this value, you have to integrate xy because of this and then some weight and then some dx or dxy or what is the weight for this expectation? Pxy this is going to be joint distribution, this should be our joint distribution pxy xy and then we have to integrate this over DX dy integrate twice. So if they are independent, you can write down this one with the multiplication of PS and PY so you can easily obtain this one. 
+
+40:40 Speaker 1
+I'm not going to like that down but anyway you can compute this one let me summarize it again how can you compute the expected value for many cases so first it's just the expected value to compute the expected value you have to integrate x With the weight of PDF function over random variable x, so I'm not going to write that down, but always over the real line, this is always over. For this function, expected value for the f of x and this x is changed to f of x. Sometimes we want to compute something like an expected value for the x square, something like this, then you have to replace this one with the x square, then compute this. 
+
+41:38 Speaker 1
+Okay, third, one variance of x is by definition, this weighted sum of this squared difference from the expected value and one more important equality is this can be written as ex squared minus ex. Okay, so the expected value for the x square minus expected value squared so sometimes if you Want to compute this value, then this value is variance plus expected value square. 
+
+42:24 Speaker 1
+So do you remember how to compute this is a normal distribution with the one one, let's say let's say our x is from this distribution, what is the expected value of x one, what is the expected value of x square? Zero x squared is always positive, how can it be one plus one? Okay, so before that what is the variance of x variance of x is one so this is going to be at ex square minus ex square so ex square is one plus this one square. How about the yes cube? 
+
+43:40 Speaker 1
+You can. So you can compute this value by x, this is not that easy what is the ex minus one cube? This is 0 because random variable x is symmetric with respect to 1, this is odd function, so this is 0 in other words. 
+
+44:18 Speaker 1
+X three minus three x square three x plus one okay, in other words, this is e x square minus three e x square plus three sorry, I don't stop so okay, minus Ex minus 1 so we know that this value is 1, this value is also 1 so ex square minus 1 is 0 so this is going to be 1. You can compute some barriers like this, I'm sorry, this is 2, -3, -4, this is going to be 4, okay? Anyway, you can compute it for a general. 
+
+45:17 Speaker 1
+U and seamless gate so anyway you can compute any expected value variance and then this is expected value for Function with respect to two random variables, for example, we just did for the x times y and you have to compute the weighted sum with the weight of the joint decision of story. I forgot to derive x y and then integrate over dx dy double integral. 
+
+46:02 Speaker 1
+Then the next one is conditional expectation if when we are given y, then you have to compute the Rate is sum of x, where the weight is conditional distribution so here if we integrate this over x, then the whole equation is a function with respect to y. So x is going to be disappear in the equation and then only y remains so this is a function with this class two y. So for example, do you remember the row of total expectation, row of total expectation here, this is a function with respect to x or Y? 
+
+46:57 Speaker 1
+With respect to y, so we can compute the expectation variable with respect to y, these two terms, they are just a constant variable. In the variance, conditional variance is divided in this way. So for these two they are not that difficult, but you don't have to memorize this equation, the thing is if you are given this two, then you can apply it to compute some expected value of the variance do you remember when you apply these two to compute the mean and variance? We apply this to compute the value of the here geometric distribution, geometric distribution. 
+
+48:03 Speaker 1
+Here we computed the value toss of coin until you get the hat this x is going to be the number of tries to get the hat this number x follows the geometric distribution. So to compute the mean and variance of this geotic distribution, you have to use the raw total expectation or raw total variance. Okay, and there are some equations for the expected value and the variance for the expected value. Expected value satisfy the following linearity, so-called linearity First ignoring this a, let's say a is 1, then expected value for x plus y is just the ex plus EY. 
+
+49:00 Speaker 1
+We actually use this equation very often, for example. To compute here we already use it here to compute the expected value for this one we use the linearity here we are to familiar with this equation. I mean, this is for the linearity of the expected value, however, for the variance variance, if this is ax, then you have to multiply a twice a squared variance. 
+
+49:41 Speaker 1
+This is because of the definition of the variance here definition of the variance is something squared so if you take a times of x, then this term is A square times of x minus e x anyway, variance of ax is a square times variance of x and we all know this equation variance of x plus y. 
+
+50:20 Speaker 1
+Okay, variance of x plus y if you write down the definition you can obtain this one is various of x plus various y plus some This third term, we always have this third term, but if x and y they are uncorrelated, then this one disappears if they are uncorrelated for example, if they are independent, then X and Y are uncorrelated, then this covariance is zero. So we can write download the variance of x plus y can be written as x variance of x plus variance y do you remember where we apply this equation, do you remember anywhere you apply this? 
+
+51:12 Speaker 1
+Compute the variance of some random variable, for example, binomial random variable binomial random variable can be understood as a sum of sum of variably random variable here. This one, this x, this x is Bernoulli random variable or let's say this x, this x is Bernoulli random, I mean binomial random variable, binomial random variable is actually sum of Bernoulli random Bernoulli so in this case we did five point tossing the outcome is either one or zero, one is head, zero is tail. 
+
+52:02 Speaker 1
+X one s two s three s four s five if we add this five number then the outcome is the sum of old has how many has do we have so this is pine gomir in this Five numbers are variable random variable and they are independent independent variable so if you compute the variance of x, how can you compute the variance of x? Variance of the binomial genome variable. This is just the variance of the x1 plus variance, x2 plus variance of x and x5 because let's say xn, xn because of the independence. 
+
+53:01 Speaker 1
+Okay, and one more thing they are identically distributed so all the variance are the same this is n times variance of x1 here we apply identically distributed so from the IID assumption variance of x is n times variance of x1. 
+
+53:20 Speaker 1
+So what is the variance of the Bernoulli random variable p times O minus p then what is the variance for the binomial random variable MP times O minus p So here Here here, here, here, from value to binomial distribution, expected value is N times because of the linearity for the variance, variance is also n times of the variance of the Bernoulli distribution, this is because of the IID assumption, okay? Okay, so anyway, we can use this one to compute the variance of the binary distribution, okay, I think. 
+
+54:18 Speaker 1
+Now let's move on to here so we know how to compute the expected value and the variance so we introduce many probability distributions. Here, I think here we list some discrete random variable here and then here we add here we read some continuous random variables here, okay? So for the discrete random variable, actually the first discrete random variable was uniform distribution from the Laplace vector. Actually, let's say we have a finite sample space, let's say you have ten outcomes in the sample space first, Laplace define if they are all equally likely it is uniformly distributed, the same. 
+
+55:14 Speaker 1
+Expression uniformly distributed equally likely they're the same thing so for the uniform decision, let's say for example. Let's say our s is 1, 2, 3, 4, 5, 6 we have 6 number if they are uniformly distributed, then what is the expected value for this? What is the variance of this for the expected value it is simple just add all the number and then divide this by 6, which is 3.5 you can easily compute the variance, what is the variance? 
+
+56:18 Speaker 1
+You can compute the expected value and the variance also for the uniform distribution and what is the simplest discrete distribution Bernoulli distribution, the sample space, the size of sample space is two. This is the simplest one you can compute the descriptive value and the variance from the definition from the definition, the definition I only write down the definition for the continuous random variable but for the discrete random variable, which is simple. X times p x equals x, Add this number for all the x for the Bernary random variable, only x takes two values. 
+
+57:12 Speaker 1
+0 or 1, you have to compute the value for the 0 and 1 only so you have to only consider 1 1 times p x equals 1. This is just a p so how about the variance variance so variance X minus p square p x equals x for x in the real number but you don't have to consider all the real numbers there are only two numbers 0 and 1 apply 0 here then this probability is 1 minus p apply 1 here the probability is going to be just p. If you add this to number, you obtain p times online p anyway, you can compute the value by using the definition so you can compute this one and binomial distribution. 
+
+58:10 Speaker 1
+Binomial decision can be written as follows here we already talked about this this c and choose k is from choosing k position for the head, choosing k hc for the head and this number we multiply all this number because of the independence Thus, the next one is called a categorical distribution. categorical distribution is also called generalized Bernoulli distribution. Diffusion, we have a C number of elements in the sample space for example, if you consider dice rolling, there are six outcomes that is an example of the categorical diffusion. 
+
+58:58 Speaker 1
+One more thing geometric distribution we already talked about this we can compute the win and variance using the low total expectation or total variance please solve this one again one more thing Poisson distribution, Poisson distribution Here we introduce the quasum distribution if you are given this distribution and you can compute the expected value and the variance for this one, there is an int here if you use this one, then you can easily compute the expected value and the variance. Okay, these are the. 
+
+59:53 Speaker 1
+Six important discrete random variables then we also computed the mean and variance for the continuous random variables for example uniform random variable over interval AB the expected value is B plus A over two this is obvious. Midpoint in the interval and the variance is b minus a square or 12 so you don't have to remember this value, you can get this value from the definition. And for the Gaussian, write down the PDF function here so all you have to remember is three things in the PDF function do you remember what three things you have to remember? 
+
+01:00:45 Speaker 1
+Here expected exponential minus square, these three things are important. First because of the exponential so after the midterm exam we are going to take a logarithm so exponential is disappeared after taking logarithm then actually we usually compute this value. Negative log probability so if we take the negation here, then the negation in the Gaussian distribution disappeared, the only thing left is squared. 
+
+01:01:34 Speaker 1
+The square function is very important after the bit so you can compute the mean and variance using this PDF function and the definition to compute these two value. One weird trick we use is to compute this one, compute this integral, how can you compute this value? Let's first say this is I. instead of computing I directly, we compute I square, I square, and then we apply the change of variable using polar coordinate. Then you can compute the I square is two pi. 
+
+01:02:29 Speaker 1
+Anyway, you can compute this one more thing exponential function anyway, you can compute this function. And chi square distribution chi square distribution is by the tension xis are normal distribution from normal distribution 0 1 chi square distribution let's say RG is x1 square order to XK square. This g follows chi square with the part of the k what is the expected value for this expected value for this e g is e x one square plus order x two e. 
+
+01:03:26 Speaker 1
+K square but they are all IID identically distributed so k times x1 square y is the x1 square. So this is k times variance of x1 plus ES1 square variance is 1, expected value is 0 so this is just k. The expected value for the chi-scale distribution was K. How can you compute the variance of this chi-scale distribution? 
+
+01:04:09 Speaker 1
+So variance of g is variance of all this number because they are independent so you can write down variance of g is equal k times variance of x1 squared what is the variance of x1 squared? So by definition e x one a fourth minus e x one square square, this is the definition for the variance. Okay, so we know this value, we know this value is 1, this is -1 so how about this but it's the x1 to the power 4. 
+
+01:05:04 Speaker 1
+Three so you can compute this value how can you compute this value do you remember how can you compute this value I'm not going to do this value you can compute this value by using the The integration by part you can compute this value by integration by part actually you can compute any order expected value for the let's say 2n you can compute this value. Anyway, this is k times three minus two, three minus one, so the answer is. You can one more thing last continuous random variable was empirical dispution empirical dispution you can compact the expected value. 
+
+01:06:03 Speaker 1
+Expected value is nothing but just a sample mean you just add all the numbers xi and then divide this by n so as I said, empirical distribution represent the data so the expected value is just the sample mean. So you can actually compute this value, but any one more female from binomial distribution to quasum distribution, we talked about their relation. From binomial distribution, you can compute the Poisson distribution when np is equal lambda and p goes to zero and n goes to EP. 
+
+01:06:50 Speaker 1
+this means that the probability is very rare event, but if you do the trial, then in many Time, then you can obtain personal distribution from the binomial distribution, okay? And Gaussian distribution is also called the normal distribution do you remember y is called normal, you have to remember three. 
+
+01:07:20 Speaker 1
+Key concepts in the center Limit Theorem, so-called center Limit Theorem, if you consider any random variable, any random variable, it doesn't matter, any random variable, it doesn't have to be Gaussian distribution and then sample any samples and then compute the summation or the Mean of the n samples then you do this many times then you can obtain the samples they are Gaussian they follow the Gaussian discussion it is called the center limit theorem so for example Korean bay height is Gaussian distribution, but also Gaussian distribution because there are many factors that affect to the height, there are many Factor you have to remember three things for the CRT first sum of IID on the variable and there are many Because of these three property, you can't take that. 
+
+01:08:34 Speaker 1
+So also called the normal discussion, however, this is not the reason why it is called Gaussian Gaussian is name after Gauss, this name after Gauss because Of these three exponential minus square gaussian focus on this square, this square and then use this to the many applications that is why it is name after Gauss we are going to talk about this after the return There's some more concepts here here and there so random vector, remember, random vector, random vector is a function from sample space to r to the power of n. 
+
+01:09:27 Speaker 1
+RT power band so random vector is x1 and it can be written as tuples of random variables this is random vector for the random vector you can compute something like a covariance. Covariance of two random vector x y, this definition is like this. X minus ex times y minus ey transpose so this covariance is a matrix this is called cross covariance you can compute this one by ex y transpose ex ey transpose. I may use a smaller and actually I have to talk about the covariance of x first so what is the covariance of x? 
+
+01:10:28 Speaker 1
+Over here covariance of x covariance of x is a matrix covariance variance matrix I j the term represent the covariance of the xi and xj. So you can compute that from here, using the equation here to compute all the elements in the covariance variance matrix, especially in the diagonal element. This x I and x j they are same what happens if they are same in the definition e x minus e x times x minus e x which is x minus e x squared so this is just a variance so variance is covariance of x x Here is the vector rotation for the linearity. 
+
+01:11:24 Speaker 1
+Expectation value here covariance of ax plus B is a times covariance of a transpose using this two using this two you can obtain solution If our x is a g plus b g follows normal distribution zero I or mu sigma, what is the expectation of x? 
+
+01:12:01 Speaker 1
+So expectation of AG plus b using linearity, this is a times EG plus b, which is a mu plus b, how about the covariance of x, which is the Covariance of x covariance x is covariance of AG plus b and by using this one covariance of ax plus B is a times covariance age terrestos so here This is a times covariance of g a transpose so what is the covariance of g which is sigma a sigma a transpose so we using these two you can compute the Distribution for the x, the b minus a mu plus b the covariance a a shama in terms of using these two you can compute the Distribution for the AG brush P. 
+
+01:13:29 Speaker 1
+Let me stop here so next week there will be no class then. Please check the announcement, go to the two or two next two. 
+

@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23f7e6f2' stroke='%23722e5d' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23c44fa0'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>4</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23722e5d' text-anchor='middle'>29</text></svg>">
+<title>확률통계론 강의 노트 — MLE에서 MAP으로 (2026.04.29)</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.toggle-close-wrap { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #d5dbdb; }
+.toggle-close-btn { background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); border: 1px solid #d5dbdb; color: #6c3483; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: bold; transition: all 0.2s ease; font-family: inherit; user-select: none; }
+.toggle-close-btn:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.toggle-close-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+</style>
+<script>
+function closeToggle(btn) {
+  const details = btn.closest('details');
+  if (!details) return;
+  const anchor = details.nextElementSibling;
+  if (!anchor) { details.open = false; return; }
+  const before = anchor.getBoundingClientRect().top;
+  details.open = false;
+  const after = anchor.getBoundingClientRect().top;
+  window.scrollBy({top: after - before, left: 0, behavior: 'instant'});
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>📚 확률통계론 강의 노트 — Maximum Likelihood에서 MAP으로: Prior 하나로 AI의 역사를 설명하다</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.04.29 (수) | <strong>교수:</strong> 이성윤 | <strong>강의 시간:</strong> 약 70분 (00:49 ~ 1:10:06)<br>
+    <strong>학생:</strong> 조지훈<br>
+    <strong>주제:</strong> Frequentist vs Bayesian 확률 → Posterior · Prior · Likelihood (Bayes 정리) → MLE 복습과 함정 → MAP (Uniform / Quadratic / 일반화 prior, m→∞ 극한) → AI 모델(Linear · NN · CNN · Transformer)의 prior 강약과 역사<br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript만 사용 (Speaker 1 = 이성윤 교수님 / Speaker 2 = 학생). 손글씨 PDF 없음.<br>
+    <strong>📊 다이어그램 15종 포함</strong> — Frequentist vs Bayesian, 데이터→Posterior→예측 흐름, Bayes 정리 분해, 동전 likelihood, log-likelihood 곡선, MLE 함정, log posterior 분해, Uniform/Quadratic prior, Belief Update 3단, m 패밀리 곡선, θ* 스펙트럼, MLE↔MAP 데이터 의존, AI 모델 prior 스펙트럼, AI 역사 타임라인
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">1. 오늘의 목표 — "미래 예측" + Frequentist vs Bayesian</a></li>
+    <li><a href="#sec2">2. Posterior — 데이터가 주어졌을 때의 믿음</a></li>
+    <li><a href="#sec3">3. Bayes 정리 — Posterior를 분해하기</a></li>
+    <li><a href="#sec4">4. 세 항의 이름 — Prior · Likelihood · Posterior</a></li>
+    <li><a href="#sec5">5. 어제 복습 — Maximum Likelihood (동전 던지기)</a></li>
+    <li><a href="#sec6">6. Log-Likelihood와 최댓값 — θ̂ = k/n</a></li>
+    <li><a href="#sec7">7. MLE의 함정 — 데이터가 적을 때</a></li>
+    <li><a href="#sec8">8. Posterior로 넘어가기 — log posterior = log likelihood + log prior</a></li>
+    <li><a href="#sec9">9. 첫 번째 prior — Uniform Prior (= No Prior)</a></li>
+    <li><a href="#sec10">10. 두 번째 prior — Quadratic Prior P(θ) ∝ θ(1−θ)</a></li>
+    <li><a href="#sec11">11. Quadratic Prior로 MAP 계산 — θ* = (k+1)/(n+2)</a></li>
+    <li><a href="#sec12">12. Belief Update 시각화 — Prior × Likelihood → Posterior</a></li>
+    <li><a href="#sec13">13. Prior 강도 조절 — P(θ) ∝ [θ(1−θ)]ᵐ</a></li>
+    <li><a href="#sec14">14. 일반화 MAP — θ* = (k+m)/(n+2m)와 m→∞ 극한</a></li>
+    <li><a href="#sec15">15. 두 극단 — No Prior (MLE) vs Strong Prior (MAP)</a></li>
+    <li><a href="#sec16">16. AI 모델로 연결 — 모델마다 다른 Prior 강약</a></li>
+    <li><a href="#sec17">17. AI의 역사 — Linear → NN → CNN → Transformer</a></li>
+    <li><a href="#summary">최종 요약</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. 오늘의 목표 — "미래 예측" + Frequentist vs Bayesian <span class="timestamp">00:49</span></h2>
+
+<p>오늘 강의는 어제(4_28) 다룬 <strong>Maximum Likelihood(최대우도)</strong>를 복습하면서 시작해, 거기서 한 발 더 나아가 <strong>Bayesian(베이지안) 관점</strong>과 <strong>MAP(Maximum A Posteriori, 최대사후확률)</strong>으로 넘어가는 흐름이다. 그리고 마지막에는 이 작은 동전 던지기 이야기 하나로 <strong>현대 AI 모델 전체의 역사</strong>까지 설명하는, 생각보다 야심 찬 강의다.</p>
+
+<p>교수님은 늘 그렇듯 학생 이름을 한 명씩 부르며 묻는 소크라테스식 문답으로 강의를 연다(현진·기완·지훈·승원·주찬·지윤·채안·경민… 노트 작성자인 조지훈도 04:19에 호명된다). 그 모든 질문이 결국 향하는 곳은 하나의 큰 목표다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[00:49]</span>
+  <div class="english">"Okay. Today we are going to review the yesterday's lecture. ... What is our goal? What is our goal? ... Actually, predict the future is our goal. We want to predict the future."</div>
+  <div class="korean">"자, 오늘은 어제 강의를 복습하면서 시작할게요. ... 우리의 목표가 뭐죠? 목표가 뭐예요? ... 사실 우리 목표는 미래를 예측하는 거예요. 우리는 미래를 예측하고 싶은 거죠."</div>
+  <span class="interpret">💬 풀어쓰면: 확률·통계를 배우는 이유를 한 문장으로 못 박은 것 — "데이터로 미래를 예측하기 위해서". 앞으로 나오는 모든 수식(likelihood, prior, posterior)은 이 목표를 이루기 위한 도구일 뿐이다.</span>
+</div>
+
+<p>그 목표로 가기 위해, 교수님은 먼저 "확률"이라는 단어가 사실 <strong>두 가지 서로 다른 뜻</strong>을 가진다는 점을 짚는다. 같은 "확률"이라도 무엇을 측정하느냐가 완전히 다르다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[01:45 ~ 04:19]</span>
+  <div class="english">"There are two concepts of probability. First one is frequentist probability. And the other is Bayesian probability. Frequentist measure relative frequency over event. On the other hand, Bayesian measure degree of belief in a given hypothesis."</div>
+  <div class="korean">"확률에는 두 가지 개념이 있어요. 첫 번째는 빈도주의(frequentist) 확률이고, 다른 하나는 베이지안(Bayesian) 확률이에요. 빈도주의는 사건(event)에 대한 상대빈도(relative frequency)를 재요. 반면에 베이지안은 주어진 가설(hypothesis)에 대한 믿음의 정도(degree of belief)를 재죠."</div>
+  <span class="interpret">💬 풀어쓰면: 빈도주의는 "이 사건이 전체에서 몇 번 일어나나(객관적 빈도)"를, 베이지안은 "이 가설을 내가 얼마나 믿나(주관적 믿음)"를 측정한다. 측정 대상이 <em>event</em>냐 <em>hypothesis</em>냐가 둘을 가르는 핵심이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: 같은 '확률'이라는 단어, 전혀 다른 두 개념</div>
+  <svg viewBox="0 0 800 300">
+    <defs>
+      <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 좌: Frequentist -->
+    <rect x="30" y="40" width="350" height="230" fill="#eaf2f8" stroke="#3498db" stroke-width="2" rx="8"/>
+    <text x="205" y="70" text-anchor="middle" font-size="16" font-weight="bold" fill="#2980b9">Frequentist (빈도주의)</text>
+    <text x="205" y="98" text-anchor="middle" font-size="13" fill="#2c3e50">측정 대상: <tspan font-weight="bold">Event (사건)</tspan></text>
+    <!-- 동전 여러 번 -->
+    <circle cx="90" cy="140" r="14" fill="#3498db"/><text x="90" y="145" text-anchor="middle" fill="white" font-size="12">H</text>
+    <circle cx="125" cy="140" r="14" fill="#bdc3c7"/><text x="125" y="145" text-anchor="middle" fill="white" font-size="12">T</text>
+    <circle cx="160" cy="140" r="14" fill="#3498db"/><text x="160" y="145" text-anchor="middle" fill="white" font-size="12">H</text>
+    <circle cx="195" cy="140" r="14" fill="#3498db"/><text x="195" y="145" text-anchor="middle" fill="white" font-size="12">H</text>
+    <circle cx="230" cy="140" r="14" fill="#bdc3c7"/><text x="230" y="145" text-anchor="middle" fill="white" font-size="12">T</text>
+    <text x="300" y="145" font-size="13" fill="#7f8c8d">…반복</text>
+    <text x="205" y="195" text-anchor="middle" font-size="13" fill="#2c3e50">"앞면이 전체의 <tspan font-weight="bold">몇 비율</tspan>로 나오나?"</text>
+    <text x="205" y="225" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">= 상대빈도 (객관적)</text>
+    <text x="205" y="252" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">무한히 반복하면 수렴하는 값</text>
+
+    <!-- 우: Bayesian -->
+    <rect x="420" y="40" width="350" height="230" fill="#fef5e7" stroke="#e67e22" stroke-width="2" rx="8"/>
+    <text x="595" y="70" text-anchor="middle" font-size="16" font-weight="bold" fill="#d35400">Bayesian (베이지안)</text>
+    <text x="595" y="98" text-anchor="middle" font-size="13" fill="#2c3e50">측정 대상: <tspan font-weight="bold">Hypothesis (가설)</tspan></text>
+    <!-- 여러 가설 막대 (믿음의 정도) -->
+    <rect x="470" y="150" width="30" height="40" fill="#e67e22"/>
+    <rect x="510" y="125" width="30" height="65" fill="#e67e22"/>
+    <rect x="550" y="110" width="30" height="80" fill="#e67e22"/>
+    <rect x="590" y="130" width="30" height="60" fill="#e67e22"/>
+    <rect x="630" y="160" width="30" height="30" fill="#e67e22"/>
+    <line x1="465" y1="190" x2="680" y2="190" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="595" y="218" text-anchor="middle" font-size="13" fill="#2c3e50">"이 가설을 <tspan font-weight="bold">얼마나 믿나?</tspan>"</text>
+    <text x="595" y="245" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">= 믿음의 정도 (주관적)</text>
+  </svg>
+  <div class="figure-caption">왼쪽은 사건을 무한히 반복했을 때의 <em>빈도</em>, 오른쪽은 여러 가설 각각에 대한 <em>믿음의 크기</em>. 오늘 강의의 주인공은 오른쪽(Bayesian)이다.</div>
+</div>
+
+<table>
+  <tr><th>관점</th><th>Frequentist (빈도주의)</th><th>Bayesian (베이지안)</th></tr>
+  <tr><td><strong>측정 대상</strong></td><td>Event (사건)</td><td><code>Hypothesis (가설)</code></td></tr>
+  <tr><td><strong>측정하는 것</strong></td><td>상대빈도 (relative frequency)</td><td>믿음의 정도 (degree of belief)</td></tr>
+  <tr><td><strong>성격</strong></td><td>객관적 — 반복 실험으로 결정</td><td>주관적 — 사람마다 다를 수 있음</td></tr>
+  <tr><td><strong>예</strong></td><td>"동전을 1000번 던지면 앞면 비율"</td><td>"이 동전이 공정하다는 가설을 나는 0.7만큼 믿는다"</td></tr>
+</table>
+
+<div class="key">
+오늘 강의의 출발선: 확률에는 <strong>frequentist(사건의 빈도)</strong>와 <strong>Bayesian(가설에 대한 믿음)</strong> 두 가지가 있고, "미래를 예측한다"는 목표는 베이지안 방식 — 즉 <code>가설</code>에 대한 믿음을 다루는 길로 풀어 간다.</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. Posterior — 데이터가 주어졌을 때의 믿음 <span class="timestamp">05:20</span></h2>
+
+<p>그럼 어떻게 미래를 예측할까? 교수님의 답은 명확하다. 우리는 맨몸으로 미래를 보는 게 아니라, <strong>데이터(data)가 주어진 상태</strong>에서 예측한다. 그래서 우리가 정말 재고 싶은 건 "데이터가 주어졌을 때 각 가설을 얼마나 믿어야 하는가"이고, 이 값에 <strong>posterior(사후확률)</strong>라는 이름이 붙는다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[05:20 ~ 06:16]</span>
+  <div class="english">"We are given data. We want to measure probability when we are given data. ... It is called posterior, which is probability of a hypothesis when experience or data or observation is given. So we are given data and we measure the degree of belief for each hypothesis."</div>
+  <div class="korean">"우리는 데이터를 받았어요. 데이터가 주어졌을 때의 확률을 재고 싶은 거예요. ... 이걸 posterior(사후확률)라고 불러요. 경험·데이터·관측이 주어졌을 때의 가설의 확률이죠. 그러니까 데이터를 받고, 각 가설에 대한 믿음의 정도를 재는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: posterior = <code>P(가설 | 데이터)</code> = <code>P(H|E)</code>. "데이터를 본 다음(=사후)에 갱신된 믿음"이라서 '사후'확률이다. 'E'는 evidence/experience(증거·경험), 즉 관측한 데이터를 가리킨다.</span>
+</div>
+
+<p>posterior는 하나의 숫자가 아니라 <strong>가설 H에 대한 함수</strong>다. 여러 가설마다 믿음 값이 다르게 나오므로, 미래 예측은 결국 "이 함수를 가장 크게 만드는 가설을 고르는 것"이 된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[07:21 ~ 08:19]</span>
+  <div class="english">"This posterior is a function with respect to hypothesis. ... We maximize this function or find the best hypothesis, then maximize this posterior. That hypothesis can predict the future."</div>
+  <div class="korean">"이 posterior는 가설에 대한 함수예요. ... 우리는 이 함수를 최대화하거나, 가장 좋은 가설(best hypothesis)을 찾아요. 그러니까 posterior를 최대화하는 거죠. 그 가설이 미래를 예측할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: "미래 예측"이라는 추상적 목표가 여기서 구체적 수학 문제로 바뀐다 → <code>argmax_H P(H|E)</code>. 즉 데이터를 가장 잘 설명하는(가장 믿을 만한) 가설을 고르는 최적화 문제다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: 데이터 → Posterior → 최적 가설 → 미래 예측</div>
+  <svg viewBox="0 0 800 230">
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="20" y="80" width="150" height="70" fill="#3498db" rx="8"/>
+    <text x="95" y="110" text-anchor="middle" fill="white" font-weight="bold" font-size="14">① 데이터 E</text>
+    <text x="95" y="132" text-anchor="middle" fill="#eaf2f8" font-size="12">관측 (동전 n번)</text>
+
+    <line x1="172" y1="115" x2="208" y2="115" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arr2)"/>
+
+    <rect x="210" y="80" width="170" height="70" fill="#e67e22" rx="8"/>
+    <text x="295" y="108" text-anchor="middle" fill="white" font-weight="bold" font-size="14">② Posterior</text>
+    <text x="295" y="130" text-anchor="middle" fill="#fdebd0" font-size="12">P(H|E) — H의 함수</text>
+
+    <line x1="382" y1="115" x2="418" y2="115" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arr2)"/>
+
+    <rect x="420" y="80" width="170" height="70" fill="#16a085" rx="8"/>
+    <text x="505" y="108" text-anchor="middle" fill="white" font-weight="bold" font-size="14">③ 최적 가설</text>
+    <text x="505" y="130" text-anchor="middle" fill="#d1f2eb" font-size="12">argmax_H P(H|E)</text>
+
+    <line x1="592" y1="115" x2="628" y2="115" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arr2)"/>
+
+    <rect x="630" y="80" width="150" height="70" fill="#c0392b" rx="8"/>
+    <text x="705" y="110" text-anchor="middle" fill="white" font-weight="bold" font-size="14">④ 미래 예측</text>
+    <text x="705" y="132" text-anchor="middle" fill="#fadbd8" font-size="12">predict the future</text>
+
+    <text x="400" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">"미래를 예측한다"의 실제 파이프라인</text>
+    <text x="400" y="195" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">posterior라는 함수를 만들고 → 그 함수를 최대화하는 가설을 골라 → 그걸로 예측</text>
+  </svg>
+  <div class="figure-caption">데이터를 받아 posterior라는 <em>함수</em>를 만들고, 그 함수를 최대화하는 가설로 미래를 예측한다. 남은 문제는 단 하나 — "posterior를 어떻게 계산하지?"</div>
+</div>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. Bayes 정리 — Posterior를 분해하기 <span class="timestamp">08:19</span></h2>
+
+<p>posterior <code>P(H|E)</code>를 직접 구하기는 어렵다. 데이터가 주어졌을 때 가설의 확률을 곧바로 알 방법이 없기 때문이다. 그래서 이걸 <strong>계산 가능한 형태로 바꿔 주는</strong> 정리가 필요하다. 바로 <strong>Bayes 정리(Bayes' theorem / Bayes rule)</strong>다 — 18세기 토머스 베이즈(Thomas Bayes)의 이름에서 왔다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[08:19]</span>
+  <div class="english">"There is one important theorem to compute the posterior, which is called Bayes theorem or also called Bayes rule. It is named after Thomas Bayes."</div>
+  <div class="korean">"posterior를 계산하는 중요한 정리가 하나 있어요. Bayes 정리(Bayes theorem), 또는 Bayes 규칙(Bayes rule)이라고 불러요. 토머스 베이즈의 이름을 딴 거죠."</div>
+  <span class="interpret">💬 풀어쓰면: 베이지안 확률을 'Bayesian'이라 부르는 이유가 바로 이 사람(Thomas Bayes) 때문이다. 이 정리가 오늘 강의의 수학적 엔진이다.</span>
+</div>
+
+<p>유도는 <strong>조건부 확률의 정의</strong>에서 출발한다. 조건부 확률은 "결합확률 ÷ 조건의 확률"이고, 결합확률은 다시 두 방향으로 인수분해(factorize)할 수 있다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[09:20 ~ 11:11]</span>
+  <div class="english">"The definition of the conditional probability is joint probability over given probability. But this joint probability can be factorized. ... The numerator is P(E given H) times P(H), because the joint probability is the multiplication of these two. And the denominator is P(E)."</div>
+  <div class="korean">"조건부 확률의 정의는 결합확률을 조건의 확률로 나눈 거예요. 그런데 이 결합확률을 인수분해할 수 있어요. ... 분자는 P(E|H)×P(H)예요. 결합확률이 이 둘의 곱이거든요. 그리고 분모는 P(E)고요."</div>
+  <span class="interpret">💬 풀어쓰면: 핵심 트릭은 결합확률 <code>P(H,E)</code>를 두 가지로 쪼갤 수 있다는 점 — <code>P(H|E)·P(E)</code> 이기도 하고 <code>P(E|H)·P(H)</code> 이기도 하다. 이 둘을 같다고 놓으면 곧바로 Bayes 정리가 나온다.</span>
+</div>
+
+<div class="formula-block">
+조건부 확률 정의 &nbsp; P(H|E) = P(H, E) / P(E)<br><br>
+결합확률 인수분해 &nbsp; P(H, E) = P(E|H) · P(H)<br><br>
+⟹ &nbsp; <strong>P(H|E) = P(E|H) · P(H) / P(E)</strong> &nbsp; (Bayes 정리)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: Bayes 정리의 해부도 — posterior를 세 조각으로</div>
+  <svg viewBox="0 0 800 320">
+    <!-- 좌변 -->
+    <rect x="30" y="120" width="150" height="80" fill="#e67e22" rx="8"/>
+    <text x="105" y="150" text-anchor="middle" fill="white" font-weight="bold" font-size="15">Posterior</text>
+    <text x="105" y="178" text-anchor="middle" fill="white" font-size="15">P(H | E)</text>
+    <text x="105" y="225" text-anchor="middle" fill="#7f8c8d" font-size="12">데이터 본 뒤 믿음</text>
+
+    <text x="205" y="170" text-anchor="middle" font-size="30" fill="#2c3e50">=</text>
+
+    <!-- 분자: likelihood × prior -->
+    <rect x="250" y="55" width="160" height="70" fill="#3498db" rx="8"/>
+    <text x="330" y="83" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Likelihood</text>
+    <text x="330" y="108" text-anchor="middle" fill="white" font-size="14">P(E | H)</text>
+
+    <text x="425" y="98" text-anchor="middle" font-size="26" fill="#2c3e50">×</text>
+
+    <rect x="445" y="55" width="160" height="70" fill="#16a085" rx="8"/>
+    <text x="525" y="83" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Prior</text>
+    <text x="525" y="108" text-anchor="middle" fill="white" font-size="14">P(H)</text>
+
+    <!-- 분수선 -->
+    <line x1="245" y1="150" x2="610" y2="150" stroke="#2c3e50" stroke-width="3"/>
+
+    <!-- 분모: evidence -->
+    <rect x="345" y="170" width="170" height="70" fill="#95a5a6" rx="8"/>
+    <text x="430" y="198" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Evidence</text>
+    <text x="430" y="223" text-anchor="middle" fill="white" font-size="14">P(E)</text>
+
+    <text x="430" y="270" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">H와 무관한 상수 → 최대화에선 무시 가능 (§4)</text>
+    <text x="330" y="148" text-anchor="middle" font-size="11" fill="#3498db">"H가 참이면 데이터가 얼마나 그럴듯?"</text>
+    <text x="525" y="148" text-anchor="middle" font-size="11" fill="#16a085">"데이터 보기 전 믿음"</text>
+  </svg>
+  <div class="figure-caption">posterior = (likelihood × prior) ÷ evidence. 세 조각의 이름과 의미를 §4에서 하나씩 붙인다.</div>
+</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. 세 항의 이름 — Prior · Likelihood · Posterior <span class="timestamp">12:10</span></h2>
+
+<p>Bayes 정리 우변에는 세 개의 항이 있다: <code>P(E|H)</code>, <code>P(H)</code>, <code>P(E)</code>. 교수님은 학생들에게 "이 셋 중 가장 덜 중요한 항은?"이라고 묻는다. 답은 <strong>분모 <code>P(E)</code></strong> — 이유가 핵심이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[12:10]</span>
+  <div class="english">"Which one is the least important term? P(E). Why? Yes — it does not depend on h. P(E) is a constant with respect to h. So this posterior is proportional to P(E given h) times P(h), because P(E) is constant with respect to h."</div>
+  <div class="korean">"제일 덜 중요한 항이 뭘까요? P(E)예요. 왜냐? 맞아요 — 그건 h에 의존하지 않거든요. P(E)는 h에 대해 상수예요. 그래서 posterior는 P(E|h)×P(h)에 비례해요. P(E)가 h에 대해 상수니까요."</div>
+  <span class="interpret">💬 풀어쓰면: 우리는 <code>argmax_H</code> — H를 바꿔 가며 최댓값을 찾는 게 목표다. 그런데 <code>P(E)</code>는 H가 뭐든 똑같은 상수라서, 최댓값의 <em>위치</em>를 바꾸지 못한다. 그래서 버려도 된다 → <code>P(H|E) ∝ P(E|H)·P(H)</code>.</span>
+</div>
+
+<div class="formula-block">
+P(H|E) = P(E|H) · P(H) / P(E)<br><br>
+P(E)는 H에 대해 상수 &nbsp;⟹&nbsp; <strong>P(H|E) ∝ P(E|H) · P(H)</strong><br>
+<span style="font-size:0.85em; color:#aebfcf;">(posterior ∝ likelihood × prior)</span>
+</div>
+
+<p>이제 세 항에 정식 이름을 붙인다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[13:13 ~ 14:12]</span>
+  <div class="english">"P(H given E), the degree of belief for this hypothesis after observing data — this is called posterior. P(H), the degree of belief in a hypothesis H before observing data, it is called prior. And this one, P(E given H), is called likelihood."</div>
+  <div class="korean">"P(H|E)는 데이터를 관측한 뒤(after) 가설에 대한 믿음의 정도예요 — 이걸 posterior라고 해요. P(H)는 데이터를 관측하기 전(before) 가설에 대한 믿음이고, prior라고 불러요. 그리고 이거, P(E|H)는 likelihood라고 해요."</div>
+  <span class="interpret">💬 풀어쓰면: 같은 가설 H에 대한 믿음인데, 데이터를 보기 <em>전</em>이면 prior(사전), <em>후</em>면 posterior(사후). likelihood는 방향이 반대 — "가설을 고정했을 때 데이터가 나올 확률"이다.</span>
+</div>
+
+<table>
+  <tr><th>이름</th><th>기호</th><th>의미</th><th>역할</th></tr>
+  <tr><td><strong>Posterior</strong> (사후)</td><td><code>P(H|E)</code></td><td>데이터 본 <em>뒤</em> 가설에 대한 믿음</td><td>최종 목표 — 이걸 최대화</td></tr>
+  <tr><td><strong>Likelihood</strong> (우도)</td><td><code>P(E|H)</code></td><td>가설이 참이면 데이터가 나올 확률</td><td>데이터가 말해 주는 정보</td></tr>
+  <tr><td><strong>Prior</strong> (사전)</td><td><code>P(H)</code></td><td>데이터 보기 <em>전</em> 가설에 대한 믿음</td><td>사전 지식 / 선입견</td></tr>
+  <tr><td>Evidence</td><td><code>P(E)</code></td><td>데이터 자체의 확률 (H와 무관)</td><td>정규화 상수 (최대화에서 무시)</td></tr>
+</table>
+
+<p>여기서 교수님은 흥미로운 질문을 던진다 — 베이지안의 입장에서 보면 이 셋 중 <strong>하나는 좀 이상하다(weird)</strong>. 베이지안은 "가설에 대한 믿음"을 재는 사람인데, likelihood는 "데이터에 대한 확률"을 재기 때문이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[15:10]</span>
+  <div class="english">"Bayesian measure degree of belief in a hypothesis. In that sense, likelihood does not make sense. Likelihood measures probability for a data. But yesterday, what we did is to maximize the likelihood. Today we are going to consider likelihood as a posterior. Likelihood is a special case of the posterior."</div>
+  <div class="korean">"베이지안은 가설에 대한 믿음을 재요. 그런 의미에서 likelihood는 좀 말이 안 돼요. likelihood는 데이터에 대한 확률을 재거든요. 그런데 어제 우리가 한 건 likelihood를 최대화하는 거였어요. 오늘은 likelihood를 posterior로 보려고 해요. likelihood는 posterior의 특수한 경우예요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘 강의의 큰 그림이 여기서 예고된다 — "어제의 MLE(likelihood 최대화)는 사실 MAP(posterior 최대화)의 특수한 경우다." 그 '특수한 경우'가 무엇인지가 §9에서 밝혀진다(= prior가 uniform일 때).</span>
+</div>
+
+<div class="warning">
+likelihood <code>P(E|H)</code>와 posterior <code>P(H|E)</code>의 <strong>방향이 반대</strong>다. likelihood는 "가설 고정 → 데이터가 나올 확률", posterior는 "데이터 고정 → 가설이 맞을 확률"이다. 둘을 이어 주는 다리가 Bayes 정리이고, 이 둘을 바꿔 쓰면 식 전체가 틀어진다.</div>
+
+<div class="key">
+posterior ∝ likelihood × prior. 분모 <code>P(E)</code>는 H에 무관한 상수라 최대화에서 버린다. likelihood만 최대화하던 어제의 MLE는, 사실 prior를 "무시한" posterior 최대화 — 오늘 이걸 일반화한다.</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. 어제 복습 — Maximum Likelihood (동전 던지기) <span class="timestamp">16:11</span></h2>
+
+<p>MAP으로 넘어가기 전에, 어제 한 <strong>MLE(Maximum Likelihood Estimation, 최대우도추정)</strong>를 동전 던지기 예제로 복습한다. 이 예제가 오늘 강의 전체를 관통하는 "Bernoulli model(베르누이 모델)"이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[16:11]</span>
+  <div class="english">"In maximum likelihood we are given data x1 to xn. We observe n heads or tails. Among them, there are k heads. And our hypothesis, represented by theta, is that our data are drawn independently from the same Bernoulli distribution with p-head equals to theta."</div>
+  <div class="korean">"최대우도에서는 데이터 x₁부터 xₙ까지가 주어져요. 동전을 n번 던져 앞면이나 뒷면을 관측하고, 그중 k번이 앞면이에요. 그리고 우리의 가설은 θ로 표현되는데 — 우리 데이터가 앞면 확률이 θ인 동일한 베르누이 분포에서 독립적으로(independently) 뽑혔다는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 셋업 정리 — 데이터 = 동전 n번 던진 결과(앞면 k개), 가설 = "앞면 나올 확률은 θ"라는 단 하나의 숫자. 각 던지기는 <strong>독립(i.i.d.)</strong>이고 같은 분포(Bernoulli(θ))를 따른다고 가정한다.</span>
+</div>
+
+<div class="example">
+n = 5번 던져 앞면(H) 3개, 뒷면(T) 2개를 봤다면 → k = 3, n−k = 2. 가설 θ는 "이 동전의 앞면 확률" 하나의 값(예: θ = 0.5? 0.7?)이고, 우리는 데이터를 가장 잘 설명하는 θ를 찾고 싶다.</div>
+
+<p>likelihood의 직관부터 잡자. likelihood는 "가설 H가 참이라고 가정했을 때, 지금 본 데이터 E가 나올 법한 정도"다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[17:09]</span>
+  <div class="english">"Intuitively, if we assume the hypothesis h is true, then how likely the data e is to occur? This is the intuitive concept of the likelihood. This is probability of x1, x2, ..., xn when h is given."</div>
+  <div class="korean">"직관적으로, 가설 h가 참이라고 가정하면 데이터 e가 일어날 가능성이 얼마나 되느냐? 이게 likelihood의 직관적 개념이에요. h가 주어졌을 때 x₁, x₂, …, xₙ의 확률이죠."</div>
+  <span class="interpret">💬 풀어쓰면: likelihood를 읽는 방향이 중요하다 — "θ를 고정 → 이 데이터가 나올 확률". θ가 데이터를 얼마나 잘 설명하는지를 점수로 매기는 셈이다.</span>
+</div>
+
+<p>이제 <strong>독립 가정</strong>을 쓰면 결합확률이 각 던지기 확률의 곱으로 분해된다. 앞면은 θ, 뒷면은 (1−θ)를 곱하므로, 앞면 k개·뒷면 (n−k)개를 모두 곱하면:</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[17:36 ~ 18:42]</span>
+  <div class="english">"We apply independence here. So P(x1|h)·P(x2|h)·...·P(xn|h), we multiply all this. We have k heads and n minus k tails. If x is head, this number is theta. If x is tail, this number is 1 minus theta. So the answer is theta to the k, times (1 minus theta) to the n minus k."</div>
+  <div class="korean">"여기에 독립을 적용해요. 그래서 P(x₁|h)·P(x₂|h)·…·P(xₙ|h)를 전부 곱해요. 앞면이 k개, 뒷면이 (n−k)개 있죠. x가 앞면이면 그 값은 θ, 뒷면이면 (1−θ)예요. 그래서 답은 θ의 k제곱 × (1−θ)의 (n−k)제곱이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 독립이라 곱으로 분해되고(∏), 같은 분포라 앞면은 전부 θ·뒷면은 전부 (1−θ). k개와 (n−k)개를 묶으면 깔끔한 한 줄 식이 나온다. 이게 동전 던지기의 likelihood다.</span>
+</div>
+
+<div class="formula-block">
+L(θ) = P(E|θ) = ∏ᵢ₌₁ⁿ P(xᵢ|θ) &nbsp;<span style="color:#aebfcf;">(독립 가정)</span><br><br>
+= <strong>θᵏ · (1−θ)ⁿ⁻ᵏ</strong> &nbsp;<span style="color:#aebfcf;">(앞면 k개 → θᵏ, 뒷면 n−k개 → (1−θ)ⁿ⁻ᵏ)</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: 동전 likelihood가 곱으로 분해되는 과정</div>
+  <svg viewBox="0 0 800 250">
+    <defs>
+      <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="400" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">예: n = 5번 던져 H H T H T (앞면 k=3, 뒷면 n−k=2)</text>
+    <!-- 동전들 -->
+    <circle cx="120" cy="90" r="22" fill="#3498db"/><text x="120" y="96" text-anchor="middle" fill="white" font-size="16" font-weight="bold">H</text>
+    <circle cx="240" cy="90" r="22" fill="#3498db"/><text x="240" y="96" text-anchor="middle" fill="white" font-size="16" font-weight="bold">H</text>
+    <circle cx="360" cy="90" r="22" fill="#95a5a6"/><text x="360" y="96" text-anchor="middle" fill="white" font-size="16" font-weight="bold">T</text>
+    <circle cx="480" cy="90" r="22" fill="#3498db"/><text x="480" y="96" text-anchor="middle" fill="white" font-size="16" font-weight="bold">H</text>
+    <circle cx="600" cy="90" r="22" fill="#95a5a6"/><text x="600" y="96" text-anchor="middle" fill="white" font-size="16" font-weight="bold">T</text>
+    <!-- 확률 -->
+    <text x="120" y="140" text-anchor="middle" font-size="15" fill="#2980b9" font-weight="bold">θ</text>
+    <text x="180" y="140" text-anchor="middle" font-size="15" fill="#2c3e50">×</text>
+    <text x="240" y="140" text-anchor="middle" font-size="15" fill="#2980b9" font-weight="bold">θ</text>
+    <text x="300" y="140" text-anchor="middle" font-size="15" fill="#2c3e50">×</text>
+    <text x="360" y="140" text-anchor="middle" font-size="15" fill="#c0392b" font-weight="bold">(1−θ)</text>
+    <text x="420" y="140" text-anchor="middle" font-size="15" fill="#2c3e50">×</text>
+    <text x="480" y="140" text-anchor="middle" font-size="15" fill="#2980b9" font-weight="bold">θ</text>
+    <text x="540" y="140" text-anchor="middle" font-size="15" fill="#2c3e50">×</text>
+    <text x="600" y="140" text-anchor="middle" font-size="15" fill="#c0392b" font-weight="bold">(1−θ)</text>
+
+    <line x1="360" y1="160" x2="360" y2="185" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr4)"/>
+    <text x="400" y="218" text-anchor="middle" font-size="17" fill="#2c3e50" font-weight="bold">= θ³ · (1−θ)² &nbsp;&nbsp; (일반화: θᵏ (1−θ)ⁿ⁻ᵏ)</text>
+  </svg>
+  <div class="figure-caption">독립이므로 각 던지기 확률을 모두 곱한다. 앞면마다 θ, 뒷면마다 (1−θ) — 같은 항끼리 묶으면 <em>θᵏ(1−θ)ⁿ⁻ᵏ</em>.</div>
+</div>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. Log-Likelihood와 최댓값 — θ̂ = k/n <span class="timestamp">19:45</span></h2>
+
+<p>구체적인 숫자로 감을 잡자. 3번 던져 3번 다 앞면이면 likelihood는 <code>θ³</code>이다. 이걸 최대로 만드는 θ를 찾으면 되는데, 곱셈 형태는 미분이 번거롭다. 그래서 <strong>로그(log)</strong>를 씌운다. 로그는 단조증가 함수라서 <em>최댓값의 위치를 바꾸지 않으면서</em> 곱셈을 덧셈으로 바꿔 준다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[19:45]</span>
+  <div class="english">"Let's say we did 3 coin tossing and observed 3 heads. What is the likelihood? Theta cubed. After that we take a logarithm of the likelihood. This is called log likelihood. Log likelihood is k log theta plus (n minus k) log (1 minus theta). Maximizing the log likelihood is same as maximizing the likelihood."</div>
+  <div class="korean">"3번 던져서 앞면 3번 봤다고 해 봐요. likelihood가 뭐죠? θ³이에요. 그다음 likelihood에 로그를 씌워요. 이걸 log likelihood라고 해요. log likelihood는 k log θ + (n−k) log(1−θ)예요. log likelihood를 최대화하는 건 likelihood를 최대화하는 것과 같아요."</div>
+  <span class="interpret">💬 풀어쓰면: 로그를 씌우는 이유 — (1) 곱(∏)이 합(Σ)으로 바뀌어 미분이 쉬워지고, (2) 단조증가라 argmax가 그대로 보존된다. θᵏ(1−θ)ⁿ⁻ᵏ → k·ln θ + (n−k)·ln(1−θ).</span>
+</div>
+
+<div class="formula-block">
+ln L(θ) = ln [ θᵏ (1−θ)ⁿ⁻ᵏ ] = <strong>k · ln θ + (n−k) · ln(1−θ)</strong>
+</div>
+
+<p>이제 θ로 미분해서 0이 되는 지점을 찾는다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[20:42]</span>
+  <div class="english">"We take a derivative with respect to theta. The derivative of log likelihood is k times 1 over theta, plus (n minus k) times 1 over (1 minus theta) times minus 1. So when theta is k over n, this derivative becomes 0, which is the maximum. So this hypothesis maximizes the likelihood."</div>
+  <div class="korean">"θ로 미분해요. log likelihood의 미분은 k·(1/θ) + (n−k)·(1/(1−θ))·(−1)이에요. 그래서 θ가 k/n일 때 이 미분이 0이 되고, 그게 최댓값이에요. 즉 이 가설이 likelihood를 최대화하죠."</div>
+  <span class="interpret">💬 풀어쓰면: 미분 = 0 풀면 그 유명한 <code>θ̂ = k/n</code> — "관측한 앞면 비율"이 그대로 답. 5번 중 3번 앞면이면 θ̂ = 3/5. 너무나 자연스러운 결과라서 오히려 함정이 숨어 있다(§7).</span>
+</div>
+
+<details class="toggle-section">
+  <summary>📐 [심화] θ̂ = k/n 미분 풀이 전 과정 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>log-likelihood를 θ로 미분하고 0으로 놓는 과정을 한 줄씩:</p>
+    <div class="formula-block">
+      d/dθ [ k·ln θ + (n−k)·ln(1−θ) ] = k/θ − (n−k)/(1−θ) = 0<br><br>
+      ⟹ k/θ = (n−k)/(1−θ)<br><br>
+      ⟹ k(1−θ) = (n−k)θ<br><br>
+      ⟹ k − kθ = nθ − kθ &nbsp;⟹&nbsp; k = nθ<br><br>
+      ⟹ <strong>θ̂ = k/n</strong>
+    </div>
+    <p>(1−θ)를 미분할 때 안쪽 −1이 곱해져 두 번째 항이 음수가 되는 게 포인트. 부호 분석으로 이게 <em>최댓값</em>임도 확인된다(아래 그림).</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<p>이 점이 정말 <em>최댓값</em>인지는 미분의 부호로 확인한다. θ &lt; k/n에서는 미분이 양수(증가), θ &gt; k/n에서는 음수(감소) → k/n에서 봉우리.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[23:38]</span>
+  <div class="english">"If theta is smaller than this value, then the derivative is positive, which means the value increases. At this point, the derivative becomes zero. And if theta is larger than this value, then the derivative is negative, so it decreases. So it is the maximum at k over n."</div>
+  <div class="korean">"θ가 이 값보다 작으면 미분이 양수라 값이 증가해요. 이 지점에서 미분이 0이 되고, θ가 이보다 크면 미분이 음수라 감소하죠. 그래서 k/n에서 최댓값이에요."</div>
+  <span class="interpret">💬 풀어쓰면: "미분=0"만으로는 최대인지 최소인지 모르지만, 양→0→음으로 부호가 바뀌므로 확실히 봉우리(최댓값). 그림 5의 곡선 모양 그대로다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: Log-Likelihood 곡선 — k/n에서 봉우리</div>
+  <svg viewBox="0 0 800 300">
+    <!-- 축 -->
+    <line x1="80" y1="250" x2="740" y2="250" stroke="#2c3e50" stroke-width="2"/>
+    <text x="745" y="255" font-size="13" fill="#7f8c8d">θ</text>
+    <line x1="80" y1="250" x2="80" y2="40" stroke="#2c3e50" stroke-width="2"/>
+    <text x="55" y="50" font-size="12" fill="#7f8c8d">ln L</text>
+    <text x="80" y="270" text-anchor="middle" font-size="12" fill="#7f8c8d">0</text>
+    <text x="740" y="270" text-anchor="middle" font-size="12" fill="#7f8c8d">1</text>
+    <!-- 곡선 (봉우리 at θ=k/n ≈ 0.6) -->
+    <path d="M 90 250 Q 250 90 470 70 Q 620 80 720 250" stroke="#3498db" stroke-width="3" fill="none"/>
+    <!-- 최댓값 점선 -->
+    <line x1="470" y1="70" x2="470" y2="250" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <circle cx="470" cy="70" r="6" fill="#c0392b"/>
+    <text x="470" y="270" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">θ̂ = k/n</text>
+    <text x="470" y="58" text-anchor="middle" font-size="12" fill="#c0392b">최댓값 (미분=0)</text>
+    <!-- 부호 표시 -->
+    <text x="270" y="200" font-size="20" fill="#16a085" font-weight="bold">↗ +</text>
+    <text x="255" y="220" font-size="11" fill="#16a085">미분 양수(증가)</text>
+    <text x="600" y="200" font-size="20" fill="#e74c3c" font-weight="bold">↘ −</text>
+    <text x="590" y="220" font-size="11" fill="#e74c3c">미분 음수(감소)</text>
+  </svg>
+  <div class="figure-caption">log-likelihood는 θ = k/n에서 유일한 봉우리를 가진다. 왼쪽은 증가(+), 오른쪽은 감소(−) — 그래서 k/n이 <em>최대우도추정값</em>.</div>
+</div>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. MLE의 함정 — 데이터가 적을 때 <span class="timestamp">21:36</span></h2>
+
+<p><code>θ̂ = k/n</code>은 깔끔하지만, 데이터가 적으면 위험한 답을 낸다. 교수님이 세 가지 경우를 비교한다 — 모두 "전부 앞면"이지만 던진 횟수가 다르다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[21:36 ~ 22:41]</span>
+  <div class="english">"First, if they are both 1, what is theta star? 1 over 1. Second, if both are 3? Theta star is 3 over 3, which is 1. What if they are both 1 million? This is the best hypothesis, which means this coin will always be heads. Is it okay to say that in the first case? No. Why? We don't have enough data."</div>
+  <div class="korean">"첫째, n=k=1이면 θ*가 뭐죠? 1/1, 즉 1이에요. 둘째, 둘 다 3이면? θ*는 3/3 = 1이고요. 둘 다 100만이면? 이게 최적 가설인데, 이 동전은 <em>항상</em> 앞면이 나온다는 뜻이에요. 첫 번째 경우에 그렇게 말해도 괜찮을까요? 아니요. 왜? 데이터가 충분하지 않으니까요."</div>
+  <span class="interpret">💬 풀어쓰면: 1번 던져 1번 앞면 → "이 동전은 100% 앞면!"이라고 단정하는 게 MLE다. 누가 봐도 성급하다. 그런데 수식은 셋 다 똑같이 θ̂=1을 뱉는다 — 데이터가 1개든 100만 개든 구분을 못 한다.</span>
+</div>
+
+<table>
+  <tr><th>관찰</th><th>MLE θ̂ = k/n</th><th>직관적 평가</th></tr>
+  <tr><td>1번 던져 1번 앞면 (n=k=1)</td><td>1/1 = <strong>1</strong></td><td>너무 성급함 ❌ — 우연일 수도</td></tr>
+  <tr><td>3번 던져 3번 앞면 (n=k=3)</td><td>3/3 = <strong>1</strong></td><td>아직 데이터 부족 ❌</td></tr>
+  <tr><td>100만 번 던져 전부 앞면 (n=k=10⁶)</td><td>10⁶/10⁶ = <strong>1</strong></td><td>θ=1이 꽤 그럴듯 ✓</td></tr>
+</table>
+
+<div class="warning">
+MLE는 데이터가 적을 때 <strong>극단적인 결론</strong>을 낸다. n=1이든 n=10⁶이든 "전부 앞면"이면 똑같이 θ̂=1을 내놓는다 — 데이터의 <em>양</em>(신뢰도)을 전혀 반영하지 못한다. 이것이 다음 절에서 prior를 도입하는 동기다.</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[23:38]</span>
+  <div class="english">"So again, when you have not enough data, we have a problem in this approach. So we need a better approach. Our goal is to predict the future based on posterior, not likelihood. We are going to consider posterior."</div>
+  <div class="korean">"다시 말하지만, 데이터가 충분하지 않으면 이 방법(MLE)에 문제가 생겨요. 그래서 더 나은 방법이 필요해요. 우리 목표는 likelihood가 아니라 posterior에 기반해 미래를 예측하는 거였죠. 이제 posterior를 생각할 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: §2에서 "posterior를 최대화한다"고 했는데, 어제는 likelihood만 했다. 이제 진짜 posterior(=likelihood × prior)로 넘어간다. prior가 "데이터가 적을 때의 성급함"을 잡아 줄 것이다.</span>
+</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. Posterior로 넘어가기 — log posterior = log likelihood + log prior <span class="timestamp">24:39</span></h2>
+
+<p>이제 본격적으로 posterior를 최대화한다. Bayes 정리로 posterior를 쓰고, 양변에 로그를 씌우면 아주 깔끔한 구조가 드러난다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[25:12 ~ 26:09]</span>
+  <div class="english">"The posterior is P(E given H) times P(H), over P(E). We take a logarithm on both sides: log P(H|E) is log P(E|H) plus log P(H) minus log P(E). But this term P(E) is a constant. So log posterior is log likelihood plus log prior. And we want to maximize the log posterior, not log likelihood."</div>
+  <div class="korean">"posterior는 P(E|H)×P(H)를 P(E)로 나눈 거예요. 양변에 로그를 씌우면 — log P(H|E) = log P(E|H) + log P(H) − log P(E)예요. 그런데 P(E)는 상수죠. 그래서 log posterior = log likelihood + log prior예요. 우리는 log likelihood가 아니라 log posterior를 최대화하고 싶은 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 로그 덕분에 곱이 합이 됐다 → log posterior = log likelihood + log prior (− 상수). 즉 어제의 목적함수(log likelihood)에 <strong>log prior 한 항만 더하면</strong> 오늘의 목적함수(log posterior)가 된다. 변화는 딱 한 항뿐!</span>
+</div>
+
+<div class="formula-block">
+log P(H|E) = log P(E|H) + log P(H) − log P(E)<br>
+<span style="color:#aebfcf;">(log P(E)는 H에 대해 상수 → 최대화에서 무시)</span><br><br>
+⟹ <strong>log posterior = log likelihood + log prior</strong> &nbsp;(+ const)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: 목적함수의 변화 — MLE에 'log prior' 한 항만 추가</div>
+  <svg viewBox="0 0 800 230">
+    <defs>
+      <marker id="arr6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- MLE 박스 -->
+    <rect x="40" y="70" width="270" height="90" fill="#eaf2f8" stroke="#3498db" stroke-width="2" rx="8"/>
+    <text x="175" y="100" text-anchor="middle" font-size="15" font-weight="bold" fill="#2980b9">어제 — MLE</text>
+    <text x="175" y="128" text-anchor="middle" font-size="14" fill="#2c3e50">maximize  log P(E|θ)</text>
+    <text x="175" y="148" text-anchor="middle" font-size="12" fill="#7f8c8d">(log likelihood)</text>
+
+    <line x1="315" y1="115" x2="375" y2="115" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arr6)"/>
+    <text x="345" y="105" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">+ log prior</text>
+
+    <!-- MAP 박스 -->
+    <rect x="385" y="70" width="375" height="90" fill="#fef5e7" stroke="#e67e22" stroke-width="2" rx="8"/>
+    <text x="572" y="100" text-anchor="middle" font-size="15" font-weight="bold" fill="#d35400">오늘 — MAP</text>
+    <text x="572" y="128" text-anchor="middle" font-size="14" fill="#2c3e50">maximize  log P(E|θ) + log P(θ)</text>
+    <text x="572" y="148" text-anchor="middle" font-size="12" fill="#7f8c8d">(log likelihood + log prior)</text>
+
+    <text x="400" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">단 하나의 항(log prior)이 MLE를 MAP으로 바꾼다</text>
+    <text x="400" y="200" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">prior를 어떻게 고르느냐가 §9~14의 전부</text>
+  </svg>
+  <div class="figure-caption">MLE와 MAP의 차이는 목적함수에 <em>log prior</em>가 붙느냐 마느냐 하나뿐. 그래서 "어떤 prior를 고를까?"가 핵심 질문이 된다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[26:09]</span>
+  <div class="english">"We know what log likelihood is. Now, if we know the log prior, then we can maximize the log posterior. What is the prior? Do we have a function for P(H)?"</div>
+  <div class="korean">"log likelihood가 뭔지는 알아요. 이제 log prior만 알면 log posterior를 최대화할 수 있어요. 그런데 prior가 뭐죠? P(H)에 대한 함수가 우리한테 있나요?"</div>
+  <span class="interpret">💬 풀어쓰면: 여기서 베이지안의 가장 논쟁적인 지점이 등장한다 — likelihood는 데이터가 정해 주지만, <strong>prior는 우리가 직접 골라야</strong> 한다. 다음 두 절에서 두 가지 prior(uniform, quadratic)를 직접 골라 본다.</span>
+</div>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. 첫 번째 prior — Uniform Prior (= No Prior) <span class="timestamp">27:08</span></h2>
+
+<p>prior는 사람마다 다르다. 누군가는 "이 동전 공정할 것 같아"라고 믿고, 누군가는 "조작됐을걸"이라고 믿는다. 그래서 하나를 <em>골라야</em> 한다. 가장 단순한 선택부터 — <strong>uniform prior(균등 사전분포)</strong>, 즉 "모든 θ가 똑같이 그럴듯하다"는 믿음이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[27:08 ~ 28:10]</span>
+  <div class="english">"Different students have different prior. So we have to pick one prior. Let me start with the uniform prior. P(theta) is one if theta is in the interval [0,1], 0 otherwise. In that case, what is the log prior? It is zero. The prior is a constant, which means maximizing the posterior is the same as maximizing the likelihood. In other words, likelihood is a posterior when we have a uniform prior."</div>
+  <div class="korean">"학생마다 prior가 달라요. 그래서 하나를 골라야 해요. 균등 사전분포(uniform prior)부터 시작할게요. P(θ)는 θ가 [0,1] 구간에 있으면 1, 아니면 0이에요. 그러면 log prior가 뭐죠? 0이에요. prior가 상수란 뜻이고, 그건 posterior 최대화 = likelihood 최대화라는 뜻이에요. 다시 말해, uniform prior일 때 likelihood가 곧 posterior예요."</div>
+  <span class="interpret">💬 풀어쓰면: §4에서 예고한 "likelihood는 posterior의 특수 경우"의 정체가 여기다 — <code>P(θ)=1</code>이면 <code>log P(θ)=0</code>, 그래서 log posterior = log likelihood + 0. <strong>MLE = MAP with uniform prior</strong>. 어제 한 MLE가 사실 "아무 선입견 없는" MAP이었던 셈.</span>
+</div>
+
+<div class="formula-block">
+Uniform prior: &nbsp; P(θ) = 1 &nbsp;(0 ≤ θ ≤ 1), &nbsp; 0 otherwise<br><br>
+log P(θ) = log 1 = 0 &nbsp;⟹&nbsp; log posterior = log likelihood + <span style="color:#27ae60;">0</span><br><br>
+⟹ <strong>θ* = k/n</strong> &nbsp;(MLE와 동일!)
+</div>
+
+<p>왜 이게 "선입견 없음(no prior)"일까? 교수님의 외계인 비유가 직관을 잡아 준다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[28:10 ~ 29:04]</span>
+  <div class="english">"What is the intuition of the uniform prior? Let's say an alien comes to you and shows their coin. What is your prior for that coin? You don't have any prior. You don't have any preference between theta is 0.4 or theta is 0.9. You think any theta is possible. So you have a uniform prior."</div>
+  <div class="korean">"uniform prior의 직관이 뭘까요? 외계인이 와서 자기 동전을 보여 준다고 해 봐요. 그 동전에 대한 여러분의 prior가 뭐죠? 아무 prior도 없어요. θ가 0.4든 0.9든 아무 선호가 없어요. 모든 θ가 가능하다고 생각하죠. 그래서 uniform prior예요."</div>
+  <span class="interpret">💬 풀어쓰면: 처음 보는 외계인의 동전 → 공정한지 조작됐는지 전혀 모른다 → 모든 θ를 똑같이 둔다. "정보 없음"을 수학으로 옮긴 게 평평한 직선(uniform). 이때는 데이터(likelihood)만 믿을 수밖에 없다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: Uniform Prior — 모든 θ가 평등 (평평한 직선)</div>
+  <svg viewBox="0 0 800 240">
+    <!-- 축 -->
+    <line x1="100" y1="190" x2="700" y2="190" stroke="#2c3e50" stroke-width="2"/>
+    <text x="705" y="195" font-size="13" fill="#7f8c8d">θ</text>
+    <line x1="100" y1="190" x2="100" y2="50" stroke="#2c3e50" stroke-width="2"/>
+    <text x="60" y="60" font-size="12" fill="#7f8c8d">P(θ)</text>
+    <text x="100" y="210" text-anchor="middle" font-size="12" fill="#7f8c8d">0</text>
+    <text x="700" y="210" text-anchor="middle" font-size="12" fill="#7f8c8d">1</text>
+    <text x="92" y="110" text-anchor="end" font-size="12" fill="#7f8c8d">1</text>
+    <line x1="96" y1="110" x2="104" y2="110" stroke="#2c3e50" stroke-width="1.5"/>
+    <!-- 평평한 prior -->
+    <line x1="100" y1="110" x2="700" y2="110" stroke="#16a085" stroke-width="4"/>
+    <rect x="100" y="110" width="600" height="80" fill="rgba(22,160,133,0.12)"/>
+    <text x="400" y="90" text-anchor="middle" font-size="14" fill="#16a085" font-weight="bold">P(θ) = 1 (상수)</text>
+    <text x="400" y="225" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">어떤 θ도 더 선호하지 않음 → log P(θ) = 0 → posterior = likelihood</text>
+  </svg>
+  <div class="figure-caption">평평한 prior = "아무 정보 없음". 이때 MAP은 MLE와 정확히 같아진다. 외계인의 동전을 처음 봤을 때의 상태.</div>
+</div>
+
+<div class="example">
+구체적으로: 동전을 4번 던져 앞면 3번(n=4, k=3)을 봤다고 하자. uniform prior에서 MAP = MLE = k/n = 3/4 = 0.75. prior가 평평하니 log prior = 0이라 데이터(likelihood)만으로 답이 정해진다 — 어제 한 MLE와 글자 그대로 똑같은 계산이다.</div>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. 두 번째 prior — Quadratic Prior P(θ) ∝ θ(1−θ) <span class="timestamp">29:04</span></h2>
+
+<p>이번엔 선입견을 조금 넣어 보자. "동전은 보통 공정하니까 θ가 0.5 근처일 가능성이 높다"고 믿는다면, 0.5에서 봉우리를 이루는 prior가 필요하다. 가장 간단한 후보가 <strong>이차함수(quadratic) prior</strong>다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[29:04]</span>
+  <div class="english">"Let's consider something quadratic between 0 and 1. I consider this prior because I think it is a better hypothesis when theta is around 0.5, which makes sense. So P(theta) is proportional to theta times (1 minus theta). In other words, P(theta) is C times theta times (1 minus theta)."</div>
+  <div class="korean">"0과 1 사이에서 이차함수 같은 걸 생각해 봐요. 내가 이 prior를 고르는 이유는, θ가 0.5 근처일 때 더 좋은 가설이라고 생각하기 때문이에요 — 합리적이죠. 그래서 P(θ)는 θ×(1−θ)에 비례해요. 다시 말해 P(θ) = C·θ(1−θ)예요."</div>
+  <span class="interpret">💬 풀어쓰면: θ(1−θ)는 θ=0과 θ=1에서 0, θ=0.5에서 최대인 아래로 볼록한 봉우리. "동전은 대체로 공정할 것"이라는 약한 믿음을 수학으로 옮긴 것. uniform과 달리 양 극단(0,1)을 깎아낸다.</span>
+</div>
+
+<p>확률밀도가 되려면 전체 적분이 1이어야 하므로 상수 C를 정해야 한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[30:04 ~ 31:53]</span>
+  <div class="english">"To compute this C value, we integrate this P(theta) over the interval [0,1]. And this should be 1. You can easily get the answer — C is 6. But actually, you don't need to compute the C to maximize the posterior. We are going to see why you don't need the C value."</div>
+  <div class="korean">"C 값을 구하려면 P(θ)를 [0,1] 구간에서 적분해요. 그리고 그게 1이 되어야 해요. 쉽게 답이 나와요 — C는 6이에요. 그런데 사실 posterior를 최대화하는 데는 C를 구할 필요가 없어요. 왜 C가 필요 없는지 곧 볼 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: ∫₀¹ θ(1−θ)dθ = 1/6이라서 C=6 (정규화 상수). 하지만 <code>argmax</code>에서는 상수배가 봉우리 위치를 안 바꾸므로 C는 무시 가능 — §4에서 P(E)를 버린 것과 똑같은 논리. log를 씌우면 log 6은 그냥 상수항이 된다.</span>
+</div>
+
+<details class="toggle-section">
+  <summary>🔍 [심화] C = 6은 어떻게 나오나 — 적분 계산 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <div class="formula-block">
+      ∫₀¹ θ(1−θ) dθ = ∫₀¹ (θ − θ²) dθ = [ θ²/2 − θ³/3 ]₀¹ = 1/2 − 1/3 = 1/6<br><br>
+      C · (1/6) = 1 &nbsp;⟹&nbsp; <strong>C = 6</strong>
+    </div>
+    <p>그래서 정규화된 prior는 P(θ) = 6θ(1−θ). 하지만 maximize에서는 6이 빠져도 봉우리 위치가 같다 — 그래서 "C는 몰라도 된다"는 것.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: Quadratic Prior — 0.5에서 봉우리</div>
+  <svg viewBox="0 0 800 250">
+    <line x1="100" y1="200" x2="700" y2="200" stroke="#2c3e50" stroke-width="2"/>
+    <text x="705" y="205" font-size="13" fill="#7f8c8d">θ</text>
+    <line x1="100" y1="200" x2="100" y2="40" stroke="#2c3e50" stroke-width="2"/>
+    <text x="60" y="50" font-size="12" fill="#7f8c8d">P(θ)</text>
+    <text x="100" y="220" text-anchor="middle" font-size="12" fill="#7f8c8d">0</text>
+    <text x="400" y="220" text-anchor="middle" font-size="12" fill="#7f8c8d">0.5</text>
+    <text x="700" y="220" text-anchor="middle" font-size="12" fill="#7f8c8d">1</text>
+    <!-- 포물선 prior -->
+    <path d="M 100 200 Q 400 30 700 200" stroke="#16a085" stroke-width="3.5" fill="none"/>
+    <path d="M 100 200 Q 400 30 700 200 L 700 200 L 100 200 Z" fill="rgba(22,160,133,0.15)"/>
+    <line x1="400" y1="70" x2="400" y2="200" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <circle cx="400" cy="70" r="5" fill="#c0392b"/>
+    <text x="400" y="58" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">최대 (θ=0.5)</text>
+    <text x="250" y="120" text-anchor="middle" font-size="14" fill="#16a085" font-weight="bold">P(θ) ∝ θ(1−θ)</text>
+  </svg>
+  <div class="figure-caption">θ=0.5에서 가장 높고 양 끝(0,1)에서 0. "동전은 대체로 공정할 것"이라는 <em>약한</em> 선입견을 담은 prior.</div>
+</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. Quadratic Prior로 MAP 계산 — θ* = (k+1)/(n+2) <span class="timestamp">32:53</span></h2>
+
+<p>이 quadratic prior로 MAP을 계산해 보자. log prior = log θ + log(1−θ) (+ 상수 log 6)이므로, log posterior에 이 두 항이 더해진다.</p>
+
+<div class="formula-block">
+log prior = log θ + log(1−θ) + log 6<br><br>
+log posterior = [k log θ + (n−k) log(1−θ)] + [log θ + log(1−θ)] + const<br><br>
+= <strong>(k+1) log θ + (n−k+1) log(1−θ)</strong> + const
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[33:51 ~ 38:52]</span>
+  <div class="english">"So this k becomes k plus 1, and this (n minus k) becomes (n minus k) plus 1. If you take a derivative, you get (k+1) and (n−k+1). So the answer is k plus 1 over n plus 2."</div>
+  <div class="korean">"그래서 이 k가 k+1이 되고, (n−k)가 (n−k)+1이 돼요. 미분하면 (k+1)과 (n−k+1)이 나오고요. 그래서 답은 (k+1)/(n+2)예요."</div>
+  <span class="interpret">💬 풀어쓰면: §6의 MLE 풀이와 형태가 똑같다. 단지 k → k+1, (n−k) → (n−k+1)로 바뀐 것뿐. 그래서 답도 모양이 같다 → θ* = (k+1)/(n+2). 분모가 n+2인 건 분자 양쪽에 1씩 더한 결과(k+1과 (n−k+1)의 합 = n+2).</span>
+</div>
+
+<p>이 작은 변화(+1, +2)가 §7의 함정을 어떻게 고치는지 보자. 같은 세 경우를 다시 계산한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[39:41]</span>
+  <div class="english">"What happens when we observe one head after one coin toss? Our theta star is 2 over 3. What happens when we observe 3 from 3 tosses? It is 4 over 5. And with 1 million? It is basically almost 1."</div>
+  <div class="korean">"1번 던져 앞면 1번이면? θ*가 2/3예요. 3번 던져 3번 앞면이면? 4/5고요. 100만이면? 거의 1이에요."</div>
+  <span class="interpret">💬 풀어쓰면: MLE는 셋 다 θ̂=1(극단)이었는데, MAP은 2/3 → 4/5 → ~1로 <strong>데이터가 쌓일수록 1에 가까워진다</strong>. 데이터가 적으면 prior(0.5 쪽)가 끌어당겨 신중해지고, 데이터가 많으면 데이터가 이긴다.</span>
+</div>
+
+<table>
+  <tr><th>관찰</th><th>MLE θ̂ = k/n</th><th>MAP θ* = (k+1)/(n+2)</th><th>해석</th></tr>
+  <tr><td>1번 / 1앞면</td><td>1 (극단 ❌)</td><td>2/3 ≈ 0.67</td><td>prior가 0.5 쪽으로 당김</td></tr>
+  <tr><td>3번 / 3앞면</td><td>1 (극단 ❌)</td><td>4/5 = 0.8</td><td>조금 더 확신, 하지만 신중</td></tr>
+  <tr><td>10⁶번 / 전부 앞면</td><td>1</td><td>(10⁶+1)/(10⁶+2) ≈ 1</td><td>데이터가 이김 → MLE와 거의 같음</td></tr>
+</table>
+
+<div class="key">
+MAP은 MLE의 극단성을 부드럽게 만든다. <code>θ* = (k+1)/(n+2)</code>는 데이터가 적을 때 prior(θ=0.5)에 끌리고, 데이터가 많아지면 자연스럽게 MLE(k/n)로 수렴한다. "+1, +2"가 그 모든 일을 해낸다.</div>
+
+<details class="toggle-section">
+  <summary>🎓 [심화] (k+1)/(n+2)의 정체 — Laplace의 후속 법칙 & pseudo-count <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>이 공식은 통계학에서 유명한 이름을 가지고 있다.</p>
+    <ul>
+      <li><strong>Laplace의 후속 법칙(rule of succession)</strong>: 18세기 라플라스가 "내일 해가 뜰 확률"을 논할 때 쓴 바로 그 공식. <code>(k+1)/(n+2)</code>.</li>
+      <li><strong>Pseudo-count(가짜 관측) 직관</strong>: quadratic prior를 더하는 것은 마치 <em>앞면 1개·뒷면 1개를 미리 본 것처럼</em> 데이터에 살짝 보태는 효과다. 그래서 분자에 +1(가짜 앞면), 분모에 +2(가짜 앞면+뒷면)가 붙는다.</li>
+      <li>이렇게 하면 데이터가 0개여도 θ*=1/2(가짜 데이터만으로 공정 추정), 데이터가 무한히 많으면 가짜 2개는 묻혀서 k/n으로 수렴.</li>
+    </ul>
+    <p>§13의 일반화 prior <code>[θ(1−θ)]ᵐ</code>는 이 pseudo-count를 m개로 늘리는 것 — "가짜 앞면 m개, 가짜 뒷면 m개"를 미리 본 셈이다.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. Belief Update 시각화 — Prior × Likelihood → Posterior <span class="timestamp">40:38</span></h2>
+
+<p>교수님은 이 과정을 그림으로 다시 설명한다. <strong>믿음의 갱신(belief update)</strong> — prior에서 출발해 데이터(likelihood)를 곱하면 posterior가 되고, 봉우리가 옮겨 간다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[40:38 ~ 44:40]</span>
+  <div class="english">"We start with the prior distribution — the quadratic function, y equals x times (1 minus x). And then we observe one head. What is our likelihood? It is theta. So the posterior is proportional to prior times likelihood: theta times (1 minus theta), times theta — this is theta squared times (1 minus theta). We update our belief from the prior to posterior, with theta star of 2 over 3, 0.667."</div>
+  <div class="korean">"prior 분포에서 시작해요 — 이차함수 y = x(1−x)요. 그리고 앞면 1번을 관측해요. likelihood가 뭐죠? θ예요. 그래서 posterior는 prior×likelihood에 비례해요: θ(1−θ) × θ = θ²(1−θ)요. 우리는 믿음을 prior에서 posterior로 갱신하고, θ* = 2/3 ≈ 0.667이 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: 봉우리가 0.5(prior) → 2/3(posterior)로 오른쪽으로 이동했다. 앞면을 봤으니 "θ가 좀 더 크겠구나"로 믿음이 갱신된 것. 곱셈 θ²(1−θ)의 봉우리가 정확히 2/3 = (k+1)/(n+2).</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: Belief Update — prior × likelihood = posterior (1번 던져 앞면 1)</div>
+  <svg viewBox="0 0 800 280">
+    <defs>
+      <marker id="arr9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- Prior -->
+    <text x="130" y="35" text-anchor="middle" font-size="13" font-weight="bold" fill="#16a085">① Prior</text>
+    <text x="130" y="52" text-anchor="middle" font-size="11" fill="#7f8c8d">θ(1−θ), 봉우리 0.5</text>
+    <line x1="40" y1="200" x2="220" y2="200" stroke="#2c3e50" stroke-width="1.5"/>
+    <path d="M 40 200 Q 130 90 220 200" stroke="#16a085" stroke-width="3" fill="none"/>
+    <line x1="130" y1="115" x2="130" y2="200" stroke="#16a085" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="130" y="218" text-anchor="middle" font-size="11" fill="#16a085">0.5</text>
+
+    <text x="245" y="150" text-anchor="middle" font-size="24" fill="#2c3e50">×</text>
+
+    <!-- Likelihood -->
+    <text x="360" y="35" text-anchor="middle" font-size="13" font-weight="bold" fill="#3498db">② Likelihood</text>
+    <text x="360" y="52" text-anchor="middle" font-size="11" fill="#7f8c8d">θ (앞면 1번)</text>
+    <line x1="270" y1="200" x2="450" y2="200" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="270" y1="200" x2="450" y2="90" stroke="#3498db" stroke-width="3"/>
+    <text x="455" y="95" font-size="11" fill="#3498db">↗ 우상향</text>
+
+    <text x="475" y="150" text-anchor="middle" font-size="24" fill="#2c3e50">=</text>
+
+    <!-- Posterior -->
+    <text x="620" y="35" text-anchor="middle" font-size="13" font-weight="bold" fill="#e67e22">③ Posterior</text>
+    <text x="620" y="52" text-anchor="middle" font-size="11" fill="#7f8c8d">θ²(1−θ), 봉우리 2/3</text>
+    <line x1="510" y1="200" x2="730" y2="200" stroke="#2c3e50" stroke-width="1.5"/>
+    <path d="M 510 200 Q 640 70 730 150 Q 730 150 730 200" stroke="#e67e22" stroke-width="3" fill="none"/>
+    <line x1="657" y1="95" x2="657" y2="200" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="657" y="218" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">2/3</text>
+    <text x="640" y="83" text-anchor="middle" font-size="10" fill="#c0392b">θ* 이동 →</text>
+  </svg>
+  <div class="figure-caption">prior(0.5 봉우리)에 likelihood(우상향)를 곱하면 posterior의 봉우리가 2/3로 오른쪽 이동. 데이터가 믿음을 <em>갱신</em>한 모습.</div>
+</div>
+
+<p>앞면을 3번 보면 likelihood가 θ³이 되어 posterior가 더 오른쪽으로 쏠린다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[45:25 ~ 46:23]</span>
+  <div class="english">"Let's say we observe n, k three. Our posterior is proportional to theta (1 minus theta) times theta cubed — theta to the fourth times (1 minus theta). So what is the maximum value? It becomes 0.8. So our theta star is 4 over 5."</div>
+  <div class="korean">"n, k가 3이라고 해 봐요. posterior는 θ(1−θ) × θ³ = θ⁴(1−θ)에 비례해요. 최댓값이 뭐죠? 0.8이 돼요. 그래서 θ*는 4/5예요."</div>
+  <span class="interpret">💬 풀어쓰면: 데이터가 많아질수록(앞면 3개) posterior 봉우리가 0.8까지 오른쪽으로. prior의 영향력은 상대적으로 작아진다. 데이터가 쌓이면 결국 데이터가 믿음을 지배한다 — 이게 §15의 핵심 통찰로 이어진다.</span>
+</div>
+
+<div class="example">
+같은 belief update를 표로 보면: prior 봉우리 0.5 → (앞면 1개) posterior 봉우리 2/3 ≈ 0.67 → (앞면 3개) posterior 봉우리 4/5 = 0.8 → … → (앞면 ∞개) 봉우리 1. 데이터가 prior를 한 칸씩 밀어낸다.</div>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. Prior 강도 조절 — P(θ) ∝ [θ(1−θ)]ᵐ <span class="timestamp">47:23</span></h2>
+
+<p>quadratic prior는 "약한" 선입견이었다. 그럼 선입견의 <strong>강도</strong>를 마음대로 조절할 수는 없을까? 교수님은 지수 <code>m</code>을 도입한다 — <code>P(θ) ∝ [θ(1−θ)]ᵐ</code>. m이 클수록 0.5 주변에 믿음이 뾰족하게 몰린다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[47:23 ~ 48:42]</span>
+  <div class="english">"When m equals 1, the prior is proportional to theta times (1 minus theta). If we increase the value of m, it becomes much narrower and gives higher value around 0.5. If we increase m to near 1000, then our prior is very narrow and puts most of the weight around 0.5, which means we highly believe that this coin is quite fair. If we take m to infinity, our prior becomes very narrow."</div>
+  <div class="korean">"m=1이면 prior는 θ(1−θ)에 비례해요. m을 키우면 훨씬 좁아지고 0.5 근처에서 더 높은 값을 줘요. m을 1000 가까이 키우면 prior가 아주 좁아지고 0.5 주변에 대부분의 무게를 둬요 — 이 동전이 꽤 공정하다고 강하게 믿는다는 뜻이죠. m을 무한대로 보내면 prior가 극도로 좁아져요."</div>
+  <span class="interpret">💬 풀어쓰면: m = 선입견의 세기 손잡이. m=0이면 평평(uniform, 선입견 없음), m=1이면 약한 봉우리(quadratic), m→∞이면 0.5에 모든 믿음이 집중된 바늘(delta function). "이 동전은 무조건 공정해!"라는 광적인 확신.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: m이 커질수록 prior가 0.5에 뾰족해진다</div>
+  <svg viewBox="0 0 800 270">
+    <line x1="100" y1="210" x2="700" y2="210" stroke="#2c3e50" stroke-width="2"/>
+    <text x="705" y="215" font-size="13" fill="#7f8c8d">θ</text>
+    <line x1="100" y1="210" x2="100" y2="40" stroke="#2c3e50" stroke-width="2"/>
+    <text x="60" y="50" font-size="12" fill="#7f8c8d">P(θ)</text>
+    <text x="100" y="230" text-anchor="middle" font-size="12" fill="#7f8c8d">0</text>
+    <text x="400" y="230" text-anchor="middle" font-size="12" fill="#7f8c8d">0.5</text>
+    <text x="700" y="230" text-anchor="middle" font-size="12" fill="#7f8c8d">1</text>
+    <!-- m=0 평평 -->
+    <line x1="100" y1="180" x2="700" y2="180" stroke="#95a5a6" stroke-width="2.5"/>
+    <text x="620" y="172" font-size="11" fill="#95a5a6">m=0 (uniform)</text>
+    <!-- m=1 약한 봉우리 -->
+    <path d="M 100 210 Q 400 130 700 210" stroke="#16a085" stroke-width="2.5" fill="none"/>
+    <text x="180" y="160" font-size="11" fill="#16a085">m=1</text>
+    <!-- m=10 좁은 봉우리 -->
+    <path d="M 280 210 Q 400 70 520 210" stroke="#e67e22" stroke-width="2.5" fill="none"/>
+    <text x="300" y="120" font-size="11" fill="#e67e22">m=10</text>
+    <!-- m→∞ 바늘 -->
+    <line x1="400" y1="210" x2="400" y2="50" stroke="#c0392b" stroke-width="3.5"/>
+    <text x="410" y="60" font-size="11" fill="#c0392b" font-weight="bold">m→∞ (delta)</text>
+  </svg>
+  <div class="figure-caption">m은 "선입견의 세기" 손잡이. m=0이면 평평(정보 없음), 커질수록 0.5에 집중, m→∞이면 0.5에 꽂힌 <em>delta 함수</em>(절대적 확신).</div>
+</div>
+
+<details class="toggle-section">
+  <summary>📖 [개념] 디랙 델타 함수 δ(θ−½)란? <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p><strong>디랙 델타 함수</strong> δ(θ−½) (δ_½(θ)로도 쓴다)는 <strong>θ=½ 한 점에서만 무한히 뾰족한 막대(스파이크)</strong>이고 나머지 θ에서는 전부 0인 분포다. 단, 전체 넓이는 1로 유지된다.</p>
+    <div class="formula-block">
+      δ(θ−½) = ∞ (θ = ½), &nbsp; 0 (θ ≠ ½), &nbsp;&nbsp; ∫ δ(θ−½) dθ = 1
+    </div>
+    <p>의미는 단순하다 — <strong>"θ가 ½일 확률은 100%, 다른 값일 확률은 0"</strong>, 즉 절대적 확신. 위 그림에서 m을 키울수록 ½ 주변 봉우리가 한없이 좁아지는데, 그 극한(m→∞)이 바로 <strong>빨간 막대</strong>로 그린 이 스파이크다.</p>
+    <p>왜 데이터를 무시할까? posterior ∝ prior × likelihood인데, prior가 ½ 빼고 전부 0이라 <strong>무엇을 곱해도 0</strong>이다. 그래서 posterior도 ½에 꽂힌 스파이크가 되고, likelihood(데이터)가 봉우리를 옮길 자리가 없다 → θ* = ½ 고정 (§14에서 식으로 확인).</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. 일반화 MAP — θ* = (k+m)/(n+2m)와 m→∞ 극한 <span class="timestamp">48:42</span></h2>
+
+<p>이 일반화된 prior로 MAP을 다시 풀자. log prior = m log θ + m log(1−θ)이므로, §11과 완전히 같은 방식으로:</p>
+
+<div class="formula-block">
+log prior = m log θ + m log(1−θ)<br><br>
+log posterior = (k+m) log θ + (n−k+m) log(1−θ) + const<br><br>
+미분 = 0 &nbsp;⟹&nbsp; <strong>θ* = (k+m)/(n+2m)</strong>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[54:01 ~ 55:00]</span>
+  <div class="english">"This one becomes m, this becomes m. So the answer is k plus m, over n plus 2m. So based on this answer, let's consider the three cases."</div>
+  <div class="korean">"이게 m이 되고, 이것도 m이 돼요. 그래서 답은 (k+m)/(n+2m)이에요. 이 답을 바탕으로 세 경우를 생각해 봐요."</div>
+  <span class="interpret">💬 풀어쓰면: 이 하나의 공식이 오늘 강의의 <strong>대통합 공식</strong>이다. m=0 넣으면 k/n(MLE), m=1 넣으면 (k+1)/(n+2)(quadratic MAP). 하나의 손잡이 m으로 MLE부터 강한 MAP까지 전부 표현된다.</span>
+</div>
+
+<p>이제 m→∞ 극한을 보자. 데이터가 뭐든 상관없이 답이 1/2로 고정된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[55:00 ~ 57:03]</span>
+  <div class="english">"When n and k both are 1, theta becomes (1+m)/(1+2m). For 3, (3+m)/(3+2m). For 1 million, (1 million + m)/(1 million + 2m). If you take a limit of m goes to infinity, then all the limits are 1/2. What does it mean? The coin is fair. If you increase m to infinity, your prior is a delta function. With this prior knowledge, after observing any data, your belief does not change. Even after observing 1 million heads, you still believe the coin is fair."</div>
+  <div class="korean">"n=k=1이면 θ는 (1+m)/(1+2m)이에요. 3이면 (3+m)/(3+2m), 100만이면 (100만+m)/(100만+2m)이고요. m을 무한대로 보내면 모든 극한이 1/2예요. 무슨 뜻일까요? 동전이 공정하다는 거예요. m을 무한대로 키우면 prior가 delta 함수예요. 이 prior 지식이 있으면, <em>어떤</em> 데이터를 관측해도 믿음이 안 바뀌어요. 100만 번 앞면을 봐도 여전히 동전이 공정하다고 믿어요."</div>
+  <span class="interpret">💬 풀어쓰면: m→∞은 "절대 안 꺾이는 고집". 100만 번 앞면이 나와도 "그래도 공정해"라고 우긴다. delta 함수 prior는 데이터를 곱해도 모양이 안 변하므로 posterior=prior. 너무 센 선입견은 데이터를 아예 무시한다 — 이게 또 다른 극단이다.</span>
+</div>
+
+<table>
+  <tr><th>관찰 (n=k)</th><th>θ* = (k+m)/(n+2m)</th><th>m→∞ 극한</th></tr>
+  <tr><td>1번 / 1앞면</td><td>(1+m)/(1+2m)</td><td><strong>1/2</strong></td></tr>
+  <tr><td>3번 / 3앞면</td><td>(3+m)/(3+2m)</td><td><strong>1/2</strong></td></tr>
+  <tr><td>10⁶번 / 전부 앞면</td><td>(10⁶+m)/(10⁶+2m)</td><td><strong>1/2</strong></td></tr>
+</table>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: 통합 공식 θ* = (k+m)/(n+2m) — m이 만드는 스펙트럼</div>
+  <svg viewBox="0 0 800 250">
+    <defs>
+      <marker id="arr11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 스펙트럼 막대 -->
+    <line x1="100" y1="130" x2="700" y2="130" stroke="#2c3e50" stroke-width="3" marker-end="url(#arr11)"/>
+    <text x="400" y="50" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">하나의 손잡이 m이 MLE ↔ 강한 MAP을 잇는다</text>
+
+    <!-- m=0 -->
+    <circle cx="130" cy="130" r="8" fill="#3498db"/>
+    <text x="130" y="105" text-anchor="middle" font-size="13" font-weight="bold" fill="#3498db">m = 0</text>
+    <text x="130" y="160" text-anchor="middle" font-size="12" fill="#2c3e50">θ* = k/n</text>
+    <text x="130" y="180" text-anchor="middle" font-size="11" fill="#7f8c8d">MLE</text>
+    <text x="130" y="196" text-anchor="middle" font-size="11" fill="#7f8c8d">(선입견 없음)</text>
+
+    <!-- m=1 -->
+    <circle cx="320" cy="130" r="8" fill="#16a085"/>
+    <text x="320" y="105" text-anchor="middle" font-size="13" font-weight="bold" fill="#16a085">m = 1</text>
+    <text x="320" y="160" text-anchor="middle" font-size="12" fill="#2c3e50">(k+1)/(n+2)</text>
+    <text x="320" y="180" text-anchor="middle" font-size="11" fill="#7f8c8d">약한 MAP</text>
+
+    <!-- m 중간 -->
+    <circle cx="510" cy="130" r="8" fill="#e67e22"/>
+    <text x="510" y="105" text-anchor="middle" font-size="13" font-weight="bold" fill="#e67e22">m = 10…</text>
+    <text x="510" y="160" text-anchor="middle" font-size="12" fill="#2c3e50">(k+m)/(n+2m)</text>
+    <text x="510" y="180" text-anchor="middle" font-size="11" fill="#7f8c8d">중간 MAP</text>
+
+    <!-- m=∞ -->
+    <circle cx="680" cy="130" r="8" fill="#c0392b"/>
+    <text x="680" y="105" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">m → ∞</text>
+    <text x="680" y="160" text-anchor="middle" font-size="12" fill="#2c3e50">→ 1/2</text>
+    <text x="680" y="180" text-anchor="middle" font-size="11" fill="#7f8c8d">강한 MAP</text>
+    <text x="680" y="196" text-anchor="middle" font-size="11" fill="#7f8c8d">(데이터 무시)</text>
+  </svg>
+  <div class="figure-caption">왼쪽 끝(m=0)은 데이터만 믿는 MLE, 오른쪽 끝(m→∞)은 데이터를 무시하고 "공정"을 우기는 강한 MAP. m은 그 사이를 잇는 연속 손잡이.</div>
+</div>
+
+<div class="warning">
+강한 prior(m→∞)는 "안전"이 아니라 또 다른 <strong>위험</strong>이다. prior가 delta 함수가 되면 데이터를 곱해도 모양이 안 변해 <code>posterior = prior</code> — 100만 번 앞면을 봐도 끝까지 "공정"을 우긴다. 즉 선입견이 너무 강하면 <em>아무리 많은 증거도 무시</em>한다.</div>
+
+<div class="key">
+대통합 공식 <code>θ* = (k+m)/(n+2m)</code>. m=0 → MLE(k/n), m→∞ → 1/2 고정. 즉 prior의 강도 m 하나로 "데이터만 믿기"부터 "선입견만 믿기"까지 연속적으로 조절된다.</div>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="sec15">15. 두 극단 — No Prior (MLE) vs Strong Prior (MAP) <span class="timestamp">57:03</span></h2>
+
+<p>이제 양 극단을 정면으로 비교한다. 둘 다 약점이 있고, 그 약점이 정확히 반대다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[57:03 ~ 58:59]</span>
+  <div class="english">"When you don't have enough data, maximum likelihood has a very extreme belief, because it only depends on the data. But with a strong prior, we don't care about the data. Even after observing 1 million heads, we still believe the coin is fair. The first one has a uniform prior, also called no prior, m equals zero. If we don't have enough data, this is not good. Number 3 has a strong prior, m is infinite. If you have a large number of data, it is not good."</div>
+  <div class="korean">"데이터가 부족하면 최대우도는 아주 극단적인 믿음을 가져요. 데이터에만 의존하니까요. 그런데 강한 prior가 있으면 데이터를 신경 안 써요. 100만 번 앞면을 봐도 여전히 동전이 공정하다고 믿죠. 첫 번째(MLE)는 uniform prior, 일명 no prior, m=0이에요. 데이터가 부족하면 안 좋아요. 세 번째는 강한 prior, m=∞고요. 데이터가 많으면 안 좋아요."</div>
+  <span class="interpret">💬 풀어쓰면: MLE의 병 = "데이터가 적으면 과신". 강한 MAP의 병 = "데이터가 많아도 고집". 둘은 정확히 거울상이다. 좋은 답은 보통 그 사이 어딘가(적당한 m)에 있다.</span>
+</div>
+
+<table>
+  <tr><th>구분</th><th>No Prior — MLE (m=0)</th><th>Strong Prior — MAP (m→∞)</th></tr>
+  <tr><td><strong>믿는 것</strong></td><td>데이터만</td><td>선입견(prior)만</td></tr>
+  <tr><td><strong>θ*</strong></td><td>k/n</td><td>1/2 (데이터 무관)</td></tr>
+  <tr><td><strong>데이터 적을 때</strong></td><td>❌ 과신·극단 (1번 앞면 → θ=1)</td><td>✓ 안전 (prior가 잡아 줌)</td></tr>
+  <tr><td><strong>데이터 많을 때</strong></td><td>✓ 정확 (진짜 비율 학습)</td><td>❌ 데이터 무시 (고집)</td></tr>
+</table>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[1:00:15 ~ 1:01:13]</span>
+  <div class="english">"Which one is better? Number one or number three? It depends on how much data you have. If you have enough data, then you should use number one (MLE). If you don't have enough data, you should utilize your prior knowledge. For example, if you only observe one head, it is better to utilize your prior knowledge. Don't depend on the small number of data."</div>
+  <div class="korean">"어느 게 더 좋을까요? 1번이요, 3번이요? 데이터가 얼마나 많은지에 달렸어요. 데이터가 충분하면 1번(MLE)을 써야 해요. 데이터가 부족하면 prior 지식을 활용해야 하고요. 예를 들어 앞면 1번만 봤다면, prior 지식을 쓰는 게 나아요. 적은 데이터에 의존하지 마세요."</div>
+  <span class="interpret">💬 풀어쓰면: 정답은 "It depends — 데이터 양에 달렸다". 데이터가 풍부하면 데이터를 믿고(MLE), 데이터가 빈약하면 사전 지식으로 보강한다(MAP). 이 한 문장이 다음 절에서 AI 모델 선택의 원리로 직결된다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: 데이터 양에 따라 갈리는 승자</div>
+  <svg viewBox="0 0 800 250">
+    <!-- x축: 데이터 양 -->
+    <line x1="80" y1="180" x2="740" y2="180" stroke="#2c3e50" stroke-width="2"/>
+    <text x="80" y="205" text-anchor="middle" font-size="12" fill="#7f8c8d">데이터 적음</text>
+    <text x="740" y="205" text-anchor="middle" font-size="12" fill="#7f8c8d">데이터 많음</text>
+    <text x="410" y="225" text-anchor="middle" font-size="13" fill="#2c3e50" font-style="italic">데이터 양 →</text>
+    <!-- 영역 -->
+    <rect x="80" y="60" width="330" height="120" fill="rgba(230,126,34,0.12)" stroke="#e67e22" stroke-dasharray="4,3"/>
+    <rect x="410" y="60" width="330" height="120" fill="rgba(52,152,219,0.12)" stroke="#3498db" stroke-dasharray="4,3"/>
+    <text x="245" y="100" text-anchor="middle" font-size="15" font-weight="bold" fill="#d35400">Strong Prior (MAP) 유리</text>
+    <text x="245" y="128" text-anchor="middle" font-size="12" fill="#2c3e50">데이터 부족 → 사전 지식으로 보강</text>
+    <text x="245" y="150" text-anchor="middle" font-size="12" fill="#7f8c8d">"적은 데이터에 의존하지 마라"</text>
+    <text x="575" y="100" text-anchor="middle" font-size="15" font-weight="bold" fill="#2980b9">No Prior (MLE) 유리</text>
+    <text x="575" y="128" text-anchor="middle" font-size="12" fill="#2c3e50">데이터 충분 → 데이터가 진실을 말함</text>
+    <text x="575" y="150" text-anchor="middle" font-size="12" fill="#7f8c8d">prior는 오히려 방해</text>
+  </svg>
+  <div class="figure-caption">"It depends." 데이터가 적은 영역에선 강한 prior(MAP)가, 많은 영역에선 prior 없는 MLE가 이긴다. 이 그림이 AI 모델 선택의 원리(§16)가 된다.</div>
+</div>
+
+<!-- ============ SECTION 16 ============ -->
+<h2 id="sec16">16. AI 모델로 연결 — 모델마다 다른 Prior 강약 <span class="timestamp">1:01:13</span></h2>
+
+<p>여기서 강의가 극적으로 도약한다. 교수님은 이 동전 이야기가 사실 <strong>현대 AI 모델 전체</strong>를 설명한다고 말한다. 핵심 아이디어: <strong>각 AI 모델은 저마다 "prior(사전 지식)의 강도"가 다르다.</strong></p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[1:01:13 ~ 1:02:13]</span>
+  <div class="english">"I'm going to explain why we talked about this. There are many AI models. There is something called a linear model — if your data looks like this, try to fit it with a linear function. And many other AI models, like a neural network, a convolutional neural network, or a transformer. How about GPT, or ChatGPT? In ChatGPT, the T stands for the transformer. Let's consider these four AI models. Some models have a strong prior and some models have a weak prior."</div>
+  <div class="korean">"우리가 왜 이 얘기를 했는지 설명할게요. AI 모델이 많아요. linear model(선형 모델)이라는 게 있는데 — 데이터가 이렇게 생겼으면 직선 함수로 맞추려는 거예요. 그리고 neural network, convolutional neural network, transformer 같은 다른 AI 모델도 많죠. GPT나 ChatGPT는요? ChatGPT의 'T'가 transformer를 뜻해요. 이 네 가지 AI 모델을 생각해 봐요. 어떤 모델은 강한 prior를, 어떤 모델은 약한 prior를 가져요."</div>
+  <span class="interpret">💬 풀어쓰면: 충격적인 연결 — 동전의 prior(m)가 사실 "AI 모델이 데이터에 대해 미리 갖는 가정"이다. 선형 모델은 "데이터는 직선일 것"이라는 강한 가정을, transformer는 거의 아무 가정도 안 한다.</span>
+</div>
+
+<p>가장 명확한 대비는 <strong>선형 모델 vs 신경망</strong>이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[1:03:09 ~ 1:04:44]</span>
+  <div class="english">"Linear model assumes that your data follows some linear relationship. That is our prior knowledge. But neural network does not have that kind of prior knowledge. So number 1 (no prior) is called maximum likelihood, and this one (strong prior) is called strong maximum a posteriori. Linear model assumes our data will be linear — that is strong prior knowledge. This one has a strong prior, this one has a relatively weak prior."</div>
+  <div class="korean">"선형 모델은 데이터가 어떤 선형 관계를 따른다고 가정해요. 그게 우리의 prior 지식이죠. 그런데 신경망은 그런 prior 지식이 없어요. 그래서 1번(prior 없음)이 maximum likelihood, 이것(강한 prior)이 strong MAP에 해당해요. 선형 모델은 데이터가 선형일 거라 가정해요 — 그게 강한 prior 지식이에요. 이건 강한 prior, 이건 상대적으로 약한 prior고요."</div>
+  <span class="interpret">💬 풀어쓰면: 선형 모델 = 강한 prior("무조건 직선") = 동전의 강한 MAP. 신경망 = 약한 prior("아무 모양이나 OK") = 동전의 MLE 쪽. §15의 동전 스펙트럼이 그대로 AI 모델 스펙트럼으로 번역된다.</span>
+</div>
+
+<p>같은 논리가 <strong>CNN vs Transformer</strong>에도 적용된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[1:05:27 ~ 1:06:27]</span>
+  <div class="english">"Convolutional neural network is designed to process image data. So CNN has some bias that the input is going to be an image. But transformer does not. Convolutional neural network has a strong prior, because we put some human prior knowledge that your input is going to be an image. Transformer has a weak prior."</div>
+  <div class="korean">"합성곱 신경망(CNN)은 이미지 데이터를 처리하도록 설계됐어요. 그래서 CNN은 '입력이 이미지일 것'이라는 편향(bias)을 가져요. 그런데 transformer는 안 그래요. CNN은 강한 prior를 가져요 — '입력이 이미지'라는 사람의 사전 지식을 넣었으니까요. transformer는 약한 prior를 갖고요."</div>
+  <span class="interpret">💬 풀어쓰면: CNN의 "입력은 이미지"라는 가정(국소성·평행이동 불변성)이 곧 강한 prior. transformer는 그런 구조적 가정을 거의 안 해서 약한 prior. AI에서 이 사전 가정을 <em>inductive bias(귀납적 편향)</em>라 부른다 — 바로 동전의 prior다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: 네 AI 모델의 Prior 강도 스펙트럼</div>
+  <svg viewBox="0 0 800 250">
+    <defs>
+      <marker id="arr13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <text x="400" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">강한 prior (가정 많음) ←——————→ 약한 prior (가정 적음)</text>
+    <line x1="100" y1="90" x2="700" y2="90" stroke="#2c3e50" stroke-width="2.5"/>
+
+    <!-- Linear -->
+    <rect x="80" y="110" width="130" height="90" fill="#c0392b" rx="8"/>
+    <text x="145" y="138" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Linear</text>
+    <text x="145" y="160" text-anchor="middle" fill="#fadbd8" font-size="11">"데이터는 직선"</text>
+    <text x="145" y="180" text-anchor="middle" fill="#fadbd8" font-size="11">강한 prior</text>
+    <line x1="145" y1="90" x2="145" y2="110" stroke="#c0392b" stroke-width="2"/>
+
+    <!-- CNN -->
+    <rect x="240" y="110" width="130" height="90" fill="#e67e22" rx="8"/>
+    <text x="305" y="138" text-anchor="middle" fill="white" font-weight="bold" font-size="14">CNN</text>
+    <text x="305" y="160" text-anchor="middle" fill="#fdebd0" font-size="11">"입력은 이미지"</text>
+    <text x="305" y="180" text-anchor="middle" fill="#fdebd0" font-size="11">강한 prior</text>
+    <line x1="305" y1="90" x2="305" y2="110" stroke="#e67e22" stroke-width="2"/>
+
+    <!-- NN -->
+    <rect x="430" y="110" width="130" height="90" fill="#16a085" rx="8"/>
+    <text x="495" y="138" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Neural Net</text>
+    <text x="495" y="160" text-anchor="middle" fill="#d1f2eb" font-size="11">구조 가정 적음</text>
+    <text x="495" y="180" text-anchor="middle" fill="#d1f2eb" font-size="11">약한 prior</text>
+    <line x1="495" y1="90" x2="495" y2="110" stroke="#16a085" stroke-width="2"/>
+
+    <!-- Transformer -->
+    <rect x="590" y="110" width="130" height="90" fill="#3498db" rx="8"/>
+    <text x="655" y="138" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Transformer</text>
+    <text x="655" y="160" text-anchor="middle" fill="#eaf2f8" font-size="11">가정 거의 없음</text>
+    <text x="655" y="180" text-anchor="middle" fill="#eaf2f8" font-size="11">가장 약한 prior</text>
+    <line x1="655" y1="90" x2="655" y2="110" stroke="#3498db" stroke-width="2"/>
+
+    <text x="145" y="92" text-anchor="middle" font-size="18" fill="#c0392b">●</text>
+    <text x="655" y="92" text-anchor="middle" font-size="18" fill="#3498db">●</text>
+  </svg>
+  <div class="figure-caption">AI에서 이 사전 가정을 <em>inductive bias</em>라 부른다. 동전의 prior 강도 m이 그대로 AI 모델의 "데이터에 대한 가정의 세기"로 번역된다.</div>
+</div>
+
+<table>
+  <tr><th>AI 모델</th><th>내장된 prior(가정)</th><th>prior 강도</th><th>동전 대응</th></tr>
+  <tr><td><strong>Linear model</strong></td><td>데이터는 선형 관계</td><td>매우 강함</td><td>강한 MAP (m 큼)</td></tr>
+  <tr><td><strong>CNN</strong></td><td>입력은 이미지 (국소성)</td><td>강함</td><td>중간~강한 MAP</td></tr>
+  <tr><td><strong>Neural Network</strong></td><td>특별한 구조 가정 적음</td><td>약함</td><td>MLE 쪽 (m 작음)</td></tr>
+  <tr><td><strong>Transformer</strong></td><td>거의 없음 (범용)</td><td>매우 약함</td><td>MLE (m≈0)</td></tr>
+</table>
+
+<div class="example">
+같은 데이터, 다른 prior: 데이터 점이 10개뿐이라면 — 선형 모델(강한 prior "직선")은 10개로도 그럴듯한 직선을 긋지만, 신경망(약한 prior)은 10개로는 과적합(overfitting)해 엉뚱한 곡선을 그린다. 반대로 데이터가 1억 개라면 신경망이 진짜 복잡한 관계를 학습해 선형 모델을 압도한다. §15의 동전 그림("데이터 양이 승자를 가른다")과 글자 그대로 같은 이야기다.</div>
+
+<!-- ============ SECTION 17 ============ -->
+<h2 id="sec17">17. AI의 역사 — Linear → NN → CNN → Transformer <span class="timestamp">1:06:28</span></h2>
+
+<p>마지막으로, §15의 "데이터 양이 승자를 가른다"는 원리가 <strong>AI의 역사적 발전 순서</strong>를 설명한다. prior 강한 모델에서 약한 모델로 흐른 이유는 단 하나 — <strong>시간이 갈수록 데이터가 많아졌기 때문</strong>이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[1:06:28 ~ 1:07:24]</span>
+  <div class="english">"The history flows from linear model to neural network to convolutional neural network to transformer. Why do we start from the linear model? At that time, we don't have enough data. So we need to use our prior knowledge. So linear model is the best model. But then we obtained a bunch of data from the world. After that, we have to weaken our prior. So neural network becomes better."</div>
+  <div class="korean">"역사는 선형 모델 → 신경망 → CNN → transformer로 흘러요. 왜 선형 모델에서 시작할까요? 그땐 데이터가 충분하지 않았어요. 그래서 prior 지식을 써야 했죠. 그래서 선형 모델이 최선이었어요. 그런데 세상에서 데이터를 잔뜩 얻게 됐어요. 그 후엔 prior를 약화시켜야 했고, 그래서 신경망이 더 나아졌어요."</div>
+  <span class="interpret">💬 풀어쓰면: 데이터가 귀하던 시절(초기)엔 강한 prior(선형)가 유리했다(§15의 왼쪽 영역). 데이터가 쌓이자 prior를 약화한 신경망이 이겼다(오른쪽 영역으로 이동). 역사는 동전 그림 12를 따라 왼쪽→오른쪽으로 걸어온 것.</span>
+</div>
+
+<p>그런데 왜 중간에 다시 prior가 강한 CNN이 끼어들까? 문제가 어려워지면(이미지 인식) 데이터가 다시 "상대적으로 부족"해지기 때문이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[1:07:24 ~ 1:09:07]</span>
+  <div class="english">"Our problem becomes more difficult. For example, we are given an image like a cat and we want to predict the label. We need lots of data to solve this kind of difficult problem. In this sense, we don't have enough data because the problem is too difficult. So from neural network to CNN, we put some human knowledge, strong prior, into the model. And then we move to transformer from CNN. Why? Because we have lots of data. This is the history of the AI model."</div>
+  <div class="korean">"문제가 더 어려워져요. 예를 들어 고양이 같은 이미지를 주고 라벨을 예측하고 싶어요. 이런 어려운 문제를 풀려면 데이터가 아주 많이 필요해요. 그런 의미에서, 문제가 너무 어려워서 데이터가 충분하지 않은 거예요. 그래서 신경망에서 CNN으로 갈 때, 사람의 지식(강한 prior)을 모델에 넣어요. 그다음 CNN에서 transformer로 가죠. 왜? 데이터가 많아졌으니까요. 이게 AI 모델의 역사예요."</div>
+  <span class="interpret">💬 풀어쓰면: 핵심 통찰 — "데이터 충분/부족"은 절대량이 아니라 <strong>문제 난이도 대비 상대량</strong>이다. 이미지 인식은 너무 어려워서 데이터가 또 부족해졌고, 그래서 "입력은 이미지"라는 사람의 지식(CNN의 강한 prior)을 다시 넣었다. 데이터가 또 충분해지자 transformer(약한 prior)로 넘어갔다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: AI의 역사 — 데이터 양이 끌고 간 prior의 강약</div>
+  <svg viewBox="0 0 800 340">
+    <defs>
+      <marker id="arr14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 시간축 -->
+    <line x1="40" y1="280" x2="760" y2="280" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arr14)"/>
+    <text x="760" y="305" font-size="12" fill="#7f8c8d">시간 / 데이터 양 →</text>
+
+    <!-- Linear -->
+    <rect x="50" y="190" width="140" height="70" fill="#c0392b" rx="8"/>
+    <text x="120" y="218" text-anchor="middle" fill="white" font-weight="bold" font-size="14">① Linear</text>
+    <text x="120" y="240" text-anchor="middle" fill="#fadbd8" font-size="11">강한 prior</text>
+    <text x="120" y="170" text-anchor="middle" font-size="11" fill="#7f8c8d">데이터 적음</text>
+    <text x="120" y="155" text-anchor="middle" font-size="11" fill="#7f8c8d">→ 가정 필요</text>
+
+    <line x1="192" y1="225" x2="218" y2="225" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr14)"/>
+
+    <!-- NN -->
+    <rect x="220" y="190" width="140" height="70" fill="#16a085" rx="8"/>
+    <text x="290" y="218" text-anchor="middle" fill="white" font-weight="bold" font-size="13">② Neural Net</text>
+    <text x="290" y="240" text-anchor="middle" fill="#d1f2eb" font-size="11">약한 prior</text>
+    <text x="290" y="170" text-anchor="middle" font-size="11" fill="#7f8c8d">데이터 많아짐</text>
+    <text x="290" y="155" text-anchor="middle" font-size="11" fill="#7f8c8d">→ prior 약화</text>
+
+    <line x1="362" y1="225" x2="388" y2="225" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr14)"/>
+
+    <!-- CNN -->
+    <rect x="390" y="190" width="140" height="70" fill="#e67e22" rx="8"/>
+    <text x="460" y="218" text-anchor="middle" fill="white" font-weight="bold" font-size="14">③ CNN</text>
+    <text x="460" y="240" text-anchor="middle" fill="#fdebd0" font-size="11">강한 prior 復活</text>
+    <text x="460" y="170" text-anchor="middle" font-size="11" fill="#7f8c8d">문제 어려움(이미지)</text>
+    <text x="460" y="155" text-anchor="middle" font-size="11" fill="#7f8c8d">→ 사람 지식 주입</text>
+
+    <line x1="532" y1="225" x2="558" y2="225" stroke="#2c3e50" stroke-width="2" marker-end="url(#arr14)"/>
+
+    <!-- Transformer -->
+    <rect x="560" y="190" width="160" height="70" fill="#3498db" rx="8"/>
+    <text x="640" y="218" text-anchor="middle" fill="white" font-weight="bold" font-size="13">④ Transformer</text>
+    <text x="640" y="240" text-anchor="middle" fill="#eaf2f8" font-size="11">약한 prior</text>
+    <text x="640" y="170" text-anchor="middle" font-size="11" fill="#7f8c8d">데이터 폭증</text>
+    <text x="640" y="155" text-anchor="middle" font-size="11" fill="#7f8c8d">→ 가정 최소화</text>
+
+    <text x="400" y="50" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">"데이터 충분 = 절대량이 아니라 문제 난이도 대비 상대량"</text>
+    <text x="400" y="80" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">데이터 부족 → 강한 prior로 보강 / 데이터 충분 → prior 약화. 역사가 이 규칙을 따라 진동하며 흘렀다.</text>
+    <!-- prior 강약 곡선 -->
+    <path d="M 120 110 Q 200 135 290 130 Q 380 125 460 108 Q 540 120 640 132" stroke="#9b59b6" stroke-width="2" stroke-dasharray="5,3" fill="none"/>
+    <text x="120" y="105" font-size="10" fill="#9b59b6">강함</text>
+    <text x="640" y="148" font-size="10" fill="#9b59b6">약함</text>
+  </svg>
+  <div class="figure-caption">prior 강도가 강→약→강→약으로 진동하며 발전했다. 그 진동을 끌고 간 건 늘 "지금 가진 데이터가 이 문제에 충분한가?"라는 §15의 질문.</div>
+</div>
+
+<p>그리고 교수님은 이 모든 거대한 역사를 동전 던지기 하나로 설명할 수 있다는 말로 강의를 닫는다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[1:09:07 ~ 1:10:06]</span>
+  <div class="english">"And actually, we can explain this history only using the Bernoulli model. So this Bernoulli model, the coin tossing, only has two outcomes. But it can explain the strong prior and no prior. Let me finish here. See you next week."</div>
+  <div class="korean">"사실 우리는 이 역사를 베르누이 모델 하나만으로 설명할 수 있어요. 이 베르누이 모델, 동전 던지기는 결과가 두 개뿐이에요. 그런데도 강한 prior와 prior 없음을 다 설명할 수 있죠. 여기서 마칠게요. 다음 주에 봐요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘 강의의 가장 멋진 마무리 — 앞면/뒷면 두 결과뿐인 가장 단순한 모델(Bernoulli)이 선형 모델부터 transformer까지 AI 전체의 철학(prior의 강약)을 담고 있다. 작은 동전 하나가 거대한 그림을 비춘다.</span>
+</div>
+
+<div class="key">
+오늘의 대단원: <strong>모델의 prior 강도(m)</strong>와 <strong>가진 데이터의 양</strong>의 균형이 AI 모델 선택과 역사를 모두 설명한다. 데이터가 적으면 강한 prior(선형·CNN), 많으면 약한 prior(신경망·transformer). 이 모든 게 동전 던지기(Bernoulli) 하나에서 나온다.</div>
+
+<!-- ============ SUMMARY ============ -->
+<h2 id="summary">📝 최종 요약 <span class="timestamp">1:10:06</span></h2>
+
+<p>오늘 70분 강의는 "데이터로 미래를 예측한다"는 한 문장에서 출발해, MLE의 함정 → MAP과 prior → 그리고 AI 모델 전체의 역사까지, 동전 던지기 하나로 관통하는 여정이었다. 전체를 한 장으로 정리한다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 15: 오늘 강의 한 장 요약 — 동전에서 Transformer까지</div>
+  <svg viewBox="0 0 800 430">
+    <defs>
+      <marker id="arrSum" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <!-- 1 -->
+    <rect x="40" y="30" width="720" height="55" fill="#3498db" rx="8"/>
+    <text x="400" y="55" text-anchor="middle" fill="white" font-weight="bold" font-size="14">목표: 미래 예측 = posterior P(H|E) 최대화</text>
+    <text x="400" y="74" text-anchor="middle" fill="#eaf2f8" font-size="12">Frequentist(사건의 빈도) vs Bayesian(가설에 대한 믿음) — 오늘은 Bayesian</text>
+    <line x1="400" y1="87" x2="400" y2="105" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+
+    <!-- 2 -->
+    <rect x="40" y="108" width="720" height="55" fill="#16a085" rx="8"/>
+    <text x="400" y="133" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Bayes 정리: posterior ∝ likelihood × prior</text>
+    <text x="400" y="152" text-anchor="middle" fill="#d1f2eb" font-size="12">log posterior = log likelihood + log prior &nbsp;(P(E)는 상수라 무시)</text>
+    <line x1="400" y1="165" x2="400" y2="183" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+
+    <!-- 3 -->
+    <rect x="40" y="186" width="720" height="70" fill="#e67e22" rx="8"/>
+    <text x="400" y="211" text-anchor="middle" fill="white" font-weight="bold" font-size="14">동전 던지기 (Bernoulli): θ* = (k+m)/(n+2m)</text>
+    <text x="400" y="231" text-anchor="middle" fill="#fdebd0" font-size="12">m=0 → MLE(k/n, 극단·과신) &nbsp;|&nbsp; m=1 → (k+1)/(n+2) &nbsp;|&nbsp; m→∞ → 1/2(데이터 무시)</text>
+    <text x="400" y="249" text-anchor="middle" fill="#fdebd0" font-size="12">prior 강도 m = 선입견의 세기 손잡이</text>
+    <line x1="400" y1="258" x2="400" y2="276" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+
+    <!-- 4 -->
+    <rect x="40" y="279" width="720" height="55" fill="#9b59b6" rx="8"/>
+    <text x="400" y="304" text-anchor="middle" fill="white" font-weight="bold" font-size="14">승자는 데이터 양이 결정: 적으면 강한 prior, 많으면 약한 prior</text>
+    <text x="400" y="323" text-anchor="middle" fill="#f4ecf7" font-size="12">"충분/부족"은 절대량이 아니라 문제 난이도 대비 상대량</text>
+    <line x1="400" y1="336" x2="400" y2="354" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrSum)"/>
+
+    <!-- 5 -->
+    <rect x="40" y="357" width="720" height="60" fill="#c0392b" rx="8"/>
+    <text x="400" y="382" text-anchor="middle" fill="white" font-weight="bold" font-size="14">AI 역사: Linear → NN → CNN → Transformer</text>
+    <text x="400" y="402" text-anchor="middle" fill="#fadbd8" font-size="12">강한 prior(직선/이미지 가정) → 약한 prior(범용). 동전 하나가 AI 전체를 설명한다.</text>
+  </svg>
+  <div class="figure-caption">목표(예측) → 도구(Bayes) → 모델(동전·MAP) → 원리(데이터 양) → 응용(AI 역사). 다섯 층이 위에서 아래로 정확히 한 줄로 꿰인다.</div>
+</div>
+
+<div class="summary-box">
+  <h3>🎯 MLE → MAP → AI 핵심 정리</h3>
+
+  <h4>1. 두 가지 확률관</h4>
+  <ul>
+    <li><strong>Frequentist</strong>: 사건(event)의 상대빈도 — 객관적.</li>
+    <li><strong>Bayesian</strong>: 가설(hypothesis)에 대한 믿음의 정도 — 주관적. 오늘의 주인공.</li>
+  </ul>
+
+  <h4>2. Bayes 정리와 세 항</h4>
+  <ul>
+    <li><code>P(H|E) = P(E|H)·P(H) / P(E)</code> &nbsp;⟹&nbsp; <code>posterior ∝ likelihood × prior</code>.</li>
+    <li><strong>posterior</strong>(사후, 데이터 본 뒤 믿음) / <strong>likelihood</strong>(가설→데이터 확률) / <strong>prior</strong>(사전, 데이터 보기 전 믿음). <code>P(E)</code>는 H에 무관한 상수라 무시.</li>
+    <li>로그: <code>log posterior = log likelihood + log prior</code> — MLE에 log prior 한 항만 더하면 MAP.</li>
+  </ul>
+
+  <h4>3. 동전 던지기 (Bernoulli)</h4>
+  <ul>
+    <li>likelihood = <code>θᵏ(1−θ)ⁿ⁻ᵏ</code>, MLE: <code>θ̂ = k/n</code>.</li>
+    <li>MLE 함정: 데이터 적으면 극단(1번 앞면 → θ=1). 데이터 양을 반영 못 함.</li>
+    <li>통합 공식: <code>θ* = (k+m)/(n+2m)</code>. m=0(MLE) ↔ m=1(약한 MAP, Laplace 후속법칙) ↔ m→∞(1/2 고정, delta prior).</li>
+    <li>Belief update: prior × likelihood → posterior. 봉우리 0.5 → 2/3 → 4/5 → … → 1.</li>
+  </ul>
+
+  <h4>4. 두 극단의 약점 (거울상)</h4>
+  <ul>
+    <li>No prior(MLE): 데이터 적을 때 과신 ❌ / 많을 때 정확 ✓.</li>
+    <li>Strong prior(MAP): 데이터 적을 때 안전 ✓ / 많을 때 고집 ❌.</li>
+    <li>정답은 "It depends" — 데이터 양에 달렸다.</li>
+  </ul>
+
+  <h4>5. AI 모델 = prior 강도의 선택</h4>
+  <ul>
+    <li>Linear(직선 가정)·CNN(이미지 가정) = 강한 prior. NN·Transformer = 약한 prior. (= inductive bias)</li>
+    <li>역사: Linear → NN → CNN → Transformer. 데이터가 많아지면 prior 약화, 문제가 어려워지면 prior 강화.</li>
+    <li>두 결과뿐인 Bernoulli 모델 하나가 AI 전체의 철학을 설명한다.</li>
+  </ul>
+</div>
+
+<div class="quote">
+다음 강의 예고: 오늘은 "어떤 prior를 고를까(uniform / quadratic / 일반화 m)"를 손으로 직접 풀며 MAP의 직관을 잡았다. 동전(Bernoulli)이라는 가장 단순한 모델로 MLE↔MAP의 스펙트럼과 그것이 AI 모델·역사에 어떻게 대응하는지까지 봤다. → 다음 시간(다음 주)에 이어서.</div>
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+  <p>📚 강의 정리: 4_29 확률통계론 | 강의자: 이성윤 교수님 | 학생: 조지훈 | 강의일: 2026.04.29 (수)</p>
+  <p>📜 자료 출처: 강의 녹음 transcript만 사용 (Speaker 1 = 이성윤 교수님 / Speaker 2 = 학생). 손글씨 PDF 없음.</p>
+  <p>💡 이 노트는 강의 녹음 transcript 기반 한국어 정리 노트. 교수님 직접 발언 인용 박스 24개 + 직접 그린 인라인 SVG 도식 15개 포함.</p>
+</footer>
+
+</body>
+</html>

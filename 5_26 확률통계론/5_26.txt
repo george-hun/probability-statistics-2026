@@ -1,0 +1,518 @@
+참석자 1 03:18
+Okay so today I'm going to talk about some limit theorems.
+So far we talked about the Baysian probability but now we are going to talk about some limit theorems which is related to the frequentistbu.
+
+참석자 1 04:32
+We are going to talk about baby bars.
+So we're going to consider some of random variables.
+So first we're going to consider the following sequence of IID random variables.
+So x1, x2 order x2, xn we have ndom variables they are all IID and we consider the following sum they are all IID okay IID they are independent, identically distributed.
+So we are going to use this two property for example, they are all identically distributed so x1 is equal to ex2 e they are all equal.
+Similarly the variance
+
+참석자 1 05:50
+it's also the same for all random variable XS because of the identically disputed.
+And then we are going to use the location, this x and bar to denote the sample mean.
+So in other words, this is you have a XI it's sampled from some distribution they are all IID for example, it to a coin n times if the coin is either n or 10 if and XI equals 1 10 a x i is equal 0.
+So if all XI's x1, x2 or x to xn and random variables if they are all independent
+
+참석자 1 07:06
+then we may consider the following things the average of the random variable okay and then we say that they are the average of the random variables the sample mean.
+So we sample and random variables we toss a point and types okay so we are doing this coin toss a coin n times times then we obtain x1, x2 order 2 xn and we similarly to this again, x1 prime, x2 prime order 2.
+x and prime we can do this many times prime to prime or x and to prime.
+So with this first XNS, we can obtain xn bar.
+
+참석자 1 08:07
+This is one sample mean. With this you can obtain another sample mean.
+You can obtain another sample mean.
+So what I want to say is sample mean is also a random variable.
+It depends on the sampling process.
+So sometimes there are, sometimes there are kk prime heads, sometimes there are K2 prime heads.
+Okay so this number depends on the sampling process.
+These are also random variables.
+So we are going to consider this one as a random variable.
+
+참석자 1 08:58
+So this x and bar or the sample mean is random variable.
+So it has a mean and variance.
+The sample mean itself has a mean and variance because it is a random variable.
+So we are going to compute the two first the mean of the sample mean and then also we want to compute the variance of the sample mean.
+So this is the answer. The mean of the sample mean is same as the true mean, true mean for each sample.
+
+참석자 1 09:40
+So we use the notation X1 because all expectation for the random variable x1, x2 or xn they are all the same.
+So we just use x1. However, the variance variance for the sample mean is not just the variance for x1 but we need to divide it by the size of the center.
+So this is the answer. To get the answer, you also need to compute this two.
+
+참석자 1 10:20
+Go back to here. This is the summary for the retail exam.
+There are many important concepts here.
+For example, we talked about the linearity of the expectation.
+Expected value satisfy the following linearity.
+And also variance of AX is a squared times the variance of x because variance is in definition here the expected value for some squared difference multiply a to the x then the variance is multiplied by a squared.
+And then one more thing okay here variance of x plus y
+
+참석자 1 11:17
+it variance of x plus variance of y plus 2 times the covariance of x y.
+However, if the two x and y, they are uncorelated by definition when the covariance is zero the, the variance of x plus y is equal to variance of x plus variance of y.
+This is true when x and y are uncorelated.
+In other words, if they are independent, then this also independence implies the uncrelatedness.
+Independence implies the uncorelatedness but not the converse.
+So the three things linearity of the expected value
+
+참석자 1 12:15
+this variance of x is squared times variance of x and then there's variance of x plus y is equal to variance x plus variance of y when they are independent.
+Also you can. So actually this one also implies that expected value for the x plus y expected value for x plus y is x, x plus y.
+If you're just plugging in one for the using these properties, you can easily prove the for statement.
+
+참석자 1 13:11
+So let me give you five minutes to prove the four things.
+
+참석자 1 13:36
+Please write down the reason why you get the equation because I want you to prove this statement.
+To prove something is equal to the other thing you have to write down the reason why you get the equation.
+
+참석자 1 18:15
+So I'd like to explain counter capifications.
+First one, the expected value for the sum sum of the n random variable.
+So e SN is by definition expected value for this x1 plus x2 plus xn.
+Here we can obtain the correct
+
+참석자 1 18:52
+why you have to write down the reason here why because of the linearity.
+So here we use the linearity and then this can be n times of ex1.
+Y, x1 or exn because they are identically distributed they are from the same distribution.
+So this is the first statement the next one e, x and bar.
+Okay now this is by definition expected value for the SN over n.
+You can directly use the linearity here 1 over n times esn and then use the previous answer
+
+참석자 1 20:08
+togex1. Again, the expected value for the sample mean is the true mean.
+Now third one variance of the sny by definition this is variance of the x1 plus 2 xn.
+This is the variance of x1 plus plus 2..
+And what is the reason here?
+Yes uncreated because they are independent.
+Independence implies the uncorelatedness and then uncorelatedness implies this linearity.
+Then there is n times of the variance of x1.
+Because they are I distribute.
+And lastly, variance of the x and bar.
+So here again
+
+참석자 1 21:19
+by definition this is the variance of the SN over n and then this is the 1 over n squared times variance of SN variance of AX is a squared times variance of x.
+This is the reason and then this is you plug in in this line here plug in.
+
+참석자 1 22:03
+So this is the derivation.
+ID like to emphasize two things here mean of the sample mean is just the same as the true mean they are the same but the variance of the sample mean is different from those two variance the variance decreases with the factor of 1 overm.
+So we have many samples then here as you can see in here we compute these three values.
+We may compute the variance between these values.
+So I'd like to show this example here.
+This is the dice rolling problem.
+We roll a dice
+
+참석자 1 23:02
+this is a dice rolling problem.
+So let's say we roll a dice like n times x1 xn and then we compute the xn bar which is x1, x2 plus its n over n.
+So we can do this many times here we run this 30 times as you can see here this x-axis represents the number of tris n okay so there are many curves here as you can see in here, there are many curves.
+Each curve represents the trajectory for and sampling let's our x1 is 3, x2 is 2, x3 is 1, x4 is 2, x5 is 5 and so on.
+Okay
+
+참석자 1 24:05
+when x n equals 1, it starts from 3.
+It starts from three. This is the first sorry, when n equals 1, it starts at three and then when x2 bar, sorry, x1 bar is 3.
+x2 bar is here 2.5. Let me write down five or two okay then x3 bar is 6.
+Over three kay and then the next x4 bar is 8 or 4 okay and then x5 bar less 135 kay the n increases in the denominator and the numerator is just the summation.
+If you follow this sequence of the sample mean, each run has a trajectory.
+So we did 30 runs.
+
+참석자 1 25:31
+We can easily show that they are between some curves these two curves, the red curves.
+At this point you don't have to worry about the red curve.
+But anyway, it is important that the variance variance of x and bar decreases as we increase the value.
+So here this red bar is some constant over I think square root of.
+So this value actually represents the actually this is this is the scale of the some constant times variance of x1 over square root of n.
+
+참석자 1 26:20
+So in other words, this is some constant times square root of the variance of x and bar.
+
+참석자 1 26:34
+So for each, for each n there are some variance.
+So this is actually two times the standard deviation for the sample mean.
+To talk about this in the later slides.
+Anyway, this curve is inversely proportional to the square root of n.
+So the variance decreases standard deviation decreases as we increase the number of n in the sample mean at the beginning with the small number of n.
+This is some examples. The sample mean may be far from the true mean sample mean
+
+참석자 1 27:30
+maybe far from the same true mean as you can see here.
+There are some values they are far from the true mean.
+What is the true mean? ex1 is 1 plus 2 plus 4 6 divided by 6 which is 3.5.
+The true mean is 3.5. It can be far away from the true mean.
+The sample mean can be far away from the true mean.
+But if we increase the number of n, the sample mean is very close to the true meaning.
+So this is the visual explanation.
+So with this two, I want you to compute the for x and bar minus
+
+참석자 1 28:29
+x1 divided by the square root of variance x1 over n.
+Let's say this is a let's say this is what is the expected value for the and what is the
+
+참석자 1 29:00
+I start
+
+참석자 1 29:05
+you can easily get this one.
+Let me give you two minutes to solve this one.
+
+참석자 1 29:19
+So you obtain the current 2 using these two to compute the expected value for this g and variance for this g.
+
+참석자 1 29:47
+So again, let me clarify one thing here.
+This term is a constant this is constant and this term is also constant and this term x bar this is a random variable.
+So this is a random variable x and bar the sample mean is the random variable and all the other terms are just a constant.
+So compute the expected a and the variance
+
+참석자 1 32:12
+bar minus x1 b minus square root of the variance of x1 over n.
+
+참석자 1 32:26
+So first the e of is e
+
+참석자 1 32:41
+because of the definition here you can write this one as square root of one n elus n bar minus
+
+참석자 1 33:02
+because of the linearity.
+
+참석자 1 33:10
+And here these two are the same expected value for the sample mean is same as the true mean.
+So this is zero. Our g is centered at zero and the next variance of G by the kings the variance of the x r minus divided by this constant.
+
+참석자 1 33:46
+And using the variance of a x is a square variance of x you have to multiply this squared of this and then variance of x r minus b x1.
+Then this is just a constant constant does not change the variance okay so this is variance of x and the square root variance of x1 over n plus x plus c plus
+
+참석자 1 34:52
+and c. They are independent.
+If c is constant, then the variance of c is zero because c is constant.
+So variance of x plus c is variance of x plus variance of c.
+This is zero. So this is same as this of x and this is one okay because the sample mean ISS variance of x1 over n.
+So again, our g is centered at 0 and our g has a unit variance.
+This g will play an important role in the later slides.
+Anyway, we can compute every term.
+This is just a random variable.
+This is the expected value for the
+
+참석자 1 35:44
+sample mean. This is the standard deviation for the sample mean.
+Okay so we just normalize the sample mean to obtain the center.
+
+참석자 1 36:06
+We are going to talk about something like this.
+So let me ask you a question.
+This statement the top 1% of the population has more than 100 times of the average income.
+Do you think this statement is true or false?
+So just using your intuition do you think is it true or false?
+Maybe true because they the top 1% of the population their income is I think more than 100 times the average income but this is not true.
+This is obviously not true.
+We are going to talk about this this cannot be true.
+
+참석자 1 37:02
+So this is the disproof of the previous statement which is called the Markoff inequality.
+Markoff inequality states as follows for a non-negative random variable x.
+So our x is non-negative and for a positive A, the probability of x being greater than or equal to A is less than or equal to the expected value over A.
+It seems somewhat complicated but you can easily prove this one You can easily disprove the previous statement I to disprove this one first.
+So first plugging in A for the 0.01 here
+
+참석자 1 38:08
+I'm sorry Okay I'm sorry this is
+
+참석자 1 38:31
+sorry I missed this this is not let's pick A such that probability of x is larger than or equal to A is 0.01..
+So this means that this A value is the income that x is is income.
+The probability of the people who has a income greater than or equal to A is 1%.
+So this is the amount of the income.
+So let's say this is the $1 million.
+Let's say this is true then there are only 1% of people who has A greater has an income larger than or equal to $1 million.
+So this is the threshold for the 1%
+
+참석자 1 39:43
+of the income. So I'm sorry about this one.
+So then this ex is average income and this A is the threshold threshold for 1%.
+So here we can see that 0.01 times A is less than or equal to in other words, A is less than or equal to 100 times of ex.
+So income
+
+참석자 1 40:39
+A is smaller than the 100 times of the average income.
+So this A is smaller than this value.
+
+참석자 1 41:07
+This A value is smaller than 100 of the average value.
+So top 1% of the population
+
+참석자 1 41:27
+there exists some person whose income is smaller than 100 times of the average income.
+This is the mark of inequality.
+This can be easily proved as follows.
+
+참석자 1 42:00
+Larger than a is smaller than.
+To prove this, we start with the e of x then we assume that x is non-negative and a is positive.
+So e of x is by definition x PX DX for all real line.
+This is the definition of the expected value.
+
+참석자 1 42:51
+However, we know that x is non-negative so we only need to integrate this over.
+Okay let me use this one from 0 to we don't have to care about the negative part.
+There is no negative value for the x.
+Then this can be divided by two parts from a 0 to a p plus from a to infinity XXX.
+Okay
+
+참석자 1 43:41
+so this part, we may use star lotation for this.
+This is star plus from e2, infinity and PS Okay so this is our,
+
+참석자 1 44:09
+let's say this part is star and then this is from 0 to x PS plus star this x is larger than x is larger than x is more than anything.
+
+참석자 1 44:39
+Oh sorry
+
+참석자 1 44:46
+okay let me think this is better
+
+참석자 1 44:58
+because this star is non-negative because x is non-negative.
+PX is also non-negative.
+This can be written as from a to infinity x PX x and then we know that x is larger than a in this interval so we may replace this with a PX.
+So this is 8 times from a to infinity PXX and this is the probability of x greater than or equal to a.
+Combine this with this
+
+참석자 1 45:50
+x is less than or equal to a.
+Sorry x is greater than or equal to a is smaller than or equal to ex over a.
+So this is true only for the non-negative x and the positive a.
+So the probability of x is greater than or equal to a is upper bounded by this value.
+So if we increase the value of A, the probability of x being larger than a decreases.
+So let's say our looks something like this.
+If we increase the value of a, the probability of x being larger than or equal to a decreases.
+
+참석자 1 46:42
+This is called a mark of inequality.
+This inequality is often used to concentrate some property.
+We are going to apply this to the sample mean
+
+참석자 1 46:58
+proof for the mark of inequality that I just did.
+You can easily prove this mark of inequality and then we are going to apply this to the COLL called chevsft inequality.
+Okay so here we introduce new random variable y okay new random variable.
+Here we use the random variable x.
+This x needs to be non-negative, non-negative but here this y can be any random variable y does not have to be non-negative.
+
+참석자 1 47:39
+Then we can say something about this y the probability of y being deviate from the expected value with epsilon error the probability is upper bounded by this value.
+So this means that this y is a random variable and this is a constant e and y is constant and we want to know.
+So this statement I'd like to show you this first this is the same statement I'd like to show you this.
+So our each one is going to be very small number for example, 0.1.
+
+참석자 1 48:27
+So this means that the probability of y deviates from the expected value with the error of 0.1 larger than 1..
+For example, let's say we have a normal distribution.
+If we pick this drop p 1 plus minus g 1, this probability is diarrogate.
+But if you have a very small variance, very small variance, for example, very small variance this is plus 051 is 051.
+Then the probability of y deviate from the expected value.
+The probability is very small.
+
+참석자 1 49:19
+So we can say that it's very unlikely for y to have a larger than in deviation from the expected value if our variance is very small.
+So for example, let's say our eent is 0.1.
+This is 0.1. Let's say our variance is 0.001.
+Then this upper bond is 0.001 divided by 0.1 squared then this quality is 0.1..
+So if our variance is very small, then you can say that the probability of y have a larger than usual run variance from the expected value is smaller than 0.1.
+This part
+
+참석자 1 50:16
+have only less than 10% of y can take the value outside of this deviation.
+If our variance is very small, then we can concentrate our y around the expected value.
+And this is the you can control how much the y can be delayed from the expected value using this term this is called the Chevs inequality.
+So we are going to prove this from the markup inequality.
+How can you prove this one from the rack of inequality?
+Any idea to prove this one these two look very similar.
+
+참석자 1 51:02
+How can you prove the chipsif inequality from the mark of inequality?
+
+참석자 1 51:11
+So we are going to apply this to prove this one.
+So to apply the mark of inequality, we need some random variable that is non-negative.
+So with the y, y is just any random variable so y is not non-negative but using y, we may make some non-negative random variable from y which is y minus ey squared.
+We are going to use this one as x.
+This is new random variable for any y.
+This is a random variable this is a random variable so this is just a constant y minus y square.
+This is
+
+참석자 1 52:14
+random variable and also non-negative because of the square.
+So using this colying here so let me write down the this probability is less than the value of a where x is negative and a is positive.
+Then we plugging in x
+
+참석자 1 52:48
+no y minus ey squared instead of x.
+So we can obtain pro probability of y minus ey square is larger than or equal to a is less than or equal to the expected value for y minus y square divided by a.
+And then one more thing, one thing for the A we plug in eent square
+
+참석자 1 53:29
+then this left-hand side is the same as probability of this deviation is larger than or equal to this is the same.
+If y holds this inequality, then this one also holds on this one.
+The numerator the numerator is just the variance of y.
+So the variance of y divided by e squared here the probability of y being divided from the expected value this larger than if can be upper bounded by the variance over Eson squared.
+So this is the opinion.
+
+참석자 1 54:26
+So this one measures how unlikely for y to deviate from the expected value.
+So we are going to use this to prove some important limit theorems.
+So one important theorem is as follows.
+So this is the statement this is the first statement.
+
+참석자 1 54:57
+Instead of y, we use this x and bar xn bar.
+So our focus is the sample mean.
+We compute the, we apply the CVSHOP inequality for the sample mean.
+So here you plug in a sample mean x and bar for the position of y.
+Okay then the probability of y is less than one.
+Can you write down the the probability of y minus ey is larger than or equal to H1 is smaller than the variance of H1 squared.
+If you plug in y and so x and bar here then this becomes the probability of xn bar
+
+참석자 1 56:18
+de from expected value for the x and bars divided by upper bounded by variance of the sample mean over action squared.
+And we know these values.
+What is this expected value for the sample mean is just the true mean then the variance of the sample mean is two variance over n.
+So probability of sample mean deviate from the true mean is upper bounded by variance of the x1 over n n squared.
+
+참석자 1 57:24
+Okay so I'd like to show you some examples.
+Actually we have a national holiday next week election day.
+This is going to be an example X4 example.
+Let's say our P is a fraction of voters who support a particular candidate.
+So this P is from in the interval 01., the fraction of the voters who support the particular candidate.
+This is not in the slides we interval randomly selected voters we sample n voters and then record MN it's the fraction of them support the candidate.
+
+참석자 1 58:23
+Let's say for example, N is 100.
+And then we, we randomly selected 100 voters.
+Let's say that from that 60 of them support the candidate okay then n is going to be 0.6.
+The fraction of the voters who support the candidate.
+This is going to be our m subn and we are going to use this value to predict this p value.
+So this p is actually the parameter for the boundary distribution okay this is the binary distribution okay sub or not okay so this is the true
+
+참석자 1 59:18
+t parameter p and this n is estimation.
+In other words, this p is the expected value for the lunary distribution.
+Let's say we sample n voters x1, x2.
+And then compute the, whether it is whether the person supports the candidate or not.
+So one represents support ER plus support
+
+참석자 1 01:00:01
+and we compute the sum of these values and divide this value by n.
+Then this m sub n is the fraction of the voters who support the candidate.
+So we compute the number of the voters who support the candidate here.
+So in this example, this example, this number is going to be 6..
+This number is going to be 100.
+We recall this number mm subm to predict the true p-value.
+So this is sample mean and this is true mean.
+
+참석자 1 01:00:55
+We know that this is from the binary distribution.
+The p-value is the expected value itself.
+So baarary x with p x is sample from here then ex was p do you remember this?
+And one more thing, what is the variance of x variance of x p times 1 minus p?
+So if x follows this brinary distribution with the true mean of p, then this expected value is p.
+The parameter itself is an expected value.
+So we are going to assume this setting so far so good the expected value is p.
+This is our setting.
+
+참석자 1 01:01:45
+Okay no problem so far then we want to do something like this.
+So first so before that this inequality this inequality is the check inequality, Cequality.
+So this one is the sample mean.
+This is the true mean sample mean deviated from the true mean with the error of Esilon.
+The probability is upper bounded by this is the variance of x1.
+And divided by n es squared.
+And then this p times o minus p which is a negative quarterity
+
+참석자 1 01:02:41
+posity function with respect to p which is maximized at the point 1 over 2.
+1 over 2.. So this value is upper bounded by 1 over four.
+So you plug in here this value is upper bounded by 1 over 4..
+So this probability is upper bounded by 1 over 4 and it s.
+So we want to estimate this is our goal.
+We don't know the p-value we don't know the p-value p is unknown.
+We want to estimate this value.
+We recall this M let's say we use 100.
+
+참석자 1 01:03:30
+To compute this n and then we want our estimate is very accurate with the error of 0.1.
+So let's say our MN is 0.6 in the previous example and probability of N so this is 0.6.
+The true value of p is divided from the 0.6 is larger than 0.1.
+It can be upper bounded by 4 times 100 times 0.1 squared which is 1 over 4.
+Which means that we know that the pro true mean is in between 0.45 0.7.
+The probability of this A can be upper bounded by 1 over 4..
+
+참석자 1 01:04:34
+So we are quite sure that our p is in between these two values 0.5 to 0.6, 0.7.
+But we have a very large error here.
+We want to minimize this so we'd like to have high confidence.
+This is very low confidence.
+The profit of P I'm sorry this in here is actually larger than 3.4 3 over 4.
+We have a 75% of confidence the P in this interval the probability is over 75%.
+This is the confidence this is the confidence so this is the 1 minus 1 over 4 and machine squared this is confidence.
+
+참석자 1 01:05:35
+So this is the confidence We only have 75% confidence now but we want higher confidence.
+Let's say you want confidence of 95% and that our estimate will be very accurate within 0.01..
+Our epsilon is now 0.01. And then our confidence needs to be larger than just let's say 95% or 0.95..
+Okay in this case we want many samples.
+So the question is how many voters do we need to have this high confidence and small error?
+
+참석자 1 01:06:34
+To have a high confidence and small error it may require large number of the voters.
+I want you to compute this value.
+So we are given this epsilon and the confidence we can compute the number of n.
+
+참석자 1 01:07:01
+So let me write down the indication its larger than in upper bound is like four and insurance squared.
+In other words, the probability of n over p is smaller than you should know.
+
+참석자 1 01:07:38
+So this is our confidence.
+We want our eent to be 0.01.
+And how many n do we need? This is the question.
+Let me give you three minutes
+
+참석자 1 01:08:09
+to ensure the high confidences confidence, high confidence and the small error you may requires large and how many samples do we need?
+We can estimate that from this equality.
+
+참석자 1 01:11:40
+So let me finish the finish with the explanation.
+This is the confidence 1 minus 1 over 4 and if you squared to have confidence rather than 0.95, we need large confidence, high competence okay higher than 0.95.
+We need n larger than this value.
+So to satisfy this equation, our n is 50 000.
+But if our n is larger than this 50,000, then the confidence gets higher than 0.95.
+We may have so we will require 50,000.
+
+참석자 1 01:12:41
+Or more samples to have a confidence larger than 0.95..
+In other words, let's say our estimate is 0.6.
+And we don't know the true p-value but the true p-value is with the error of 0.01..
+So this value, the valu error is 0.01.
+The probability of P devi from the estimate with the error of 0.01 is larger than 0.95.
+We have larger than 50 000.
+So we have many samples and we can ensure that the p is in between these two values.
+
+참석자 1 01:13:30
+So it is very important to estimate the number of ends, the number of samples we require to predict the true value within the error of given value with the confidence higher than some given value.
+This can be done by so-called Chevship inequality but this estimate is very rough estimate.
+We may requires much smaller number to ensure this number actually we are going to talk about that in the next lecture so we'll see you tomorrow.

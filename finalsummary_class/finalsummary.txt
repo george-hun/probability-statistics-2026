@@ -1,0 +1,518 @@
+참석자 1 03:53
+We are going to review all the RES before that I think
+
+참석자 1 04:15
+I uploaded the final version of the electron note.
+Please check the electron.
+
+참석자 1 04:27
+So we start from the frequentist view and basal view of the probability.
+So frequentist view probability as a measure of an event.
+Probability is a measure of an event.
+It measures a relative frequency of an event.
+So there are three definitions.
+One of them was RPS definition.
+As shown in here this probability of an event is relative frequency, relative frequency.
+On the other hand, Bayesian probability
+
+참석자 1 05:22
+measures the degree of belief in the hypothesis H.
+So H is given and we measure the degree of belief in that hypothesis.
+Another name for the hypothesis is mod.
+
+참석자 1 05:43
+So we talked about the PH and PH given E.
+So we have some degree of hypothesis.
+After observing some data, we update our degree of belief in hypothesis.
+So this is a belief update and also called inductive reason from the hypothesis we observe data we update our hypothesis.
+This is an inductive VI. So first before observing data, the probability of a hypothesis is called prior prior.
+And after observing the data, E experience data observation after observing E this probability of a
+
+참석자 1 06:35
+hypothesis or the degree of belief of the hypothesis after observing data is called posterior.
+So our goal is to our goal is to find the best type of ashes.
+We want to find the best type of dashes that maximize posterior.
+Our goal is always to maximize the posterior.
+Our goal is to maximize the posterior.
+Find the best hypothesis that maximize the posterior.
+And we use a base theory.
+
+참석자 1 07:15
+You can easily prove this base theorem from the definition of the conditional distribution.
+The definition of this this joint distribution divided by conditional.
+You can easily drive this one and this is called phase theorem.
+Our goal is to find the best hypothesis.
+The denominator is not that important.
+This is just a constant because E is given data is given so we don't have to worry about deinator.
+So we want to maximize this posterior.
+In other words, we want to maximize the
+
+참석자 1 07:59
+products of reclude and the priory sometimes our prior we don't have any preference between hypothesis sometimes it is called you have no prior or uniform prior.
+In that case maximizing the posterior is same as maximizing the right field.
+So we can think of a likelihood as a posterior when you have a no prior, when you have uniform prior.
+So anyway, our goal is to maximize the posterior.
+So we focus on these three concepts
+
+참석자 1 08:42
+because the posterior is proportional to the product between these two likelihood and the prior.
+So we may take a log log posterior and then we take a negation here it is called negative log posterior.
+This is negative log posterior so we want to minimize this.
+Now we want to minimize this because this poster is product between likelihood and the prior.
+Log posterior can be written as log rightterial plus log post prior plus some constant.
+We don't have to worry about this term.
+
+참석자 1 09:28
+So negative log posterior is the same as negative log likely plus some negative log prior.
+This term is important negative low right period NLL.
+We want to minimize the negative log posterior, which is equivalent to minimizing negative log likelihood along with negative log prior.
+Usually we focus on the negative right el first.
+So we consider the following four cases coin tosing problem, Gaussian fitting problem, regression classification.
+So coin tossing problem and classification
+
+참석자 1 10:11
+there is a these two problems are discrete problems.
+The outcome is discrete for these two problems.
+For example, a coin tosing problem it is either head or tape classification problem that are C classes.
+So these two problems are discrete problems.
+In these two cases, our relative low likelihood becomes cross- entropy, cross- entropy loose.
+So we are going to talk about the cross- entropy loose and the other two Gosan fitting and degation.
+These two problems are continuous problems.
+
+참석자 1 10:59
+The outcome of the two is continuous.
+So their negative log right is mse mean squared error.
+So first, one coin tosing problem, the negative g liked becomes distant minus k log theta minus m minus k log or min zta here this theta is the probability of getting a head.
+This is the probability for a head.
+This one miceta is probability of so we multiply k and misk here.
+This k is number of F this misk is number of TAs.
+
+참석자 1 11:46
+So negative log right field, negative log our right el is sent up to the power of k and my cent up to the power of m MI is k.
+So this one, it's the negative and you can also observe some similarity between these two.
+The two these two look very similar because they are cross-entropuls.
+So before that, I'd like to emphasize one thing here I use the color mutation here I'm going to use the purple color for the hypothesis and green color for the data.
+
+참석자 1 12:36
+This setta is our hypothesis the probability of getting ahead.
+The miskk is the data. We observe that there are ks and miskks.
+This is our data. So this green part is given and blue and purple part we want to optimize it.
+So we want to optimize this negative G likely with respect to the purple one.
+So for these three problems, we compute the critical points.
+In other words, we take a derivative
+
+참석자 1 13:21
+of negative G likely with respect to the hypothesis and then at the point h equals h star, which is the critical point this derivative becomes zero.
+We find this derivative I mean critical point to minimize the negative log for these three problems.
+But this is not a general problem.
+Usually it is hard to minimize the negative row likecli by finding critical points.
+So we have to use another method called gradient descent.
+I'm going to talk about this in a minute.
+
+참석자 1 14:07
+So this is a coin touching problem.
+And then we also consider some priors for the cointsing problem.
+Do you remember any priors uniform prior first if you have a uniform prior or there is no prior, then this relative of prior term becomes a constant with respect to h.
+It does not change so we don't have to worry about this time when we don't have a prior or we need for prior This is the first case and we have another example of prior Do you remember cdative?
+
+참석자 1 14:56
+So it looks something like a this.
+So it is proportional to set top times on my set.
+Do you remember this prior?
+We consider this prior to Model that our prior we think that it is more likely to be near 1 over 2..
+This is the meaning of this prior.
+If you use this prior, do you remember the best type of batches for the quadratic prior?
+So before that, what is the best type of batches for the uniform prim kk over y?
+So this is the
+
+참석자 1 15:42
+best hypothesis when you have no prior or best hypothesis or maximum likelihood.
+So what is the problem for this?
+What is the issue for this action?
+Unlikely
+
+참석자 1 16:03
+when you have small number of data for example, we have three data let's say we observe three heads among 3 03.
+Then our set of stock is 1.
+UM likely says that this coin is always head which does not make sense because from the three coin machine.
+So maximum like is not good when you don't have enough data.
+This is the best hypothesis for the xual liked.
+How about the quadratic prior?
+For the COD prior, it becomes k plus 1 over n plus 2.
+
+참석자 1 17:05
+As you can see in these two examples if you're plugging in n and k equals 3, this is just one but this one becomes overfle the result is not that extreme.
+So this one it considered the prior.
+So if you don't have enough data, you have to consider the prior like this prior.
+One example of the soft prior we also have another example soft prior.
+
+참석자 1 18:18
+In this case, our best hypothesis come over n plus 2 m especially when you take m to the infinity then this one becomes all over 2..
+So this one is actually
+
+참석자 1 18:55
+as we increase the number of m, it becomes narrower and narrower.
+So if you take an Ofp, it becomes actually the delta distribution.
+In other words, we strongly believe that this coin is fair coin.
+No observation can change my belief in that case our best hypothesis is always 1 over two regardless of the observation.
+So you have to talk about this.
+This is a strong
+
+참석자 1 19:39
+low prior. Okay so first, the problem of this low prior or that likely is that MK3 like a small number of data it does not generalize verywhere.
+It has a problem when you have a small number of data.
+But if you have a strong prior, the problem is that even though we have a large number of data like one million data,
+
+참석자 1 20:20
+it's not good. So we have to use when you have a large number of data, it is better to use maximum lightitude.
+If you have a small number of data, it is better to use strong prime.
+And then we also consider the fourth one
+
+참석자 1 20:58
+constraint. So let's say this is uniform over 0.4, 0.6.
+This number doesn't matter anyway it is constant.
+You think that this the setta
+
+참석자 1 21:24
+no other value is possible in this case setta star.
+What is the Setta star?
+
+참석자 1 21:37
+So I like to use this station k over n.
+First compute the k over n first compute the k over n and minimum is 0.4 x1 is 0.6.
+So if this value is larger than 0.6, the answer is 0.6.
+So we click the value. If this value is smaller than 0.4, then we choose the 0.4.
+We clan the value for this one.
+So this one is like a
+
+참석자 1 22:26
+something like this. So from 0 to 0.4 theta s is is 0.4.
+From 0.4 to 0.6, the answer is k over 0.6 to 1.
+The answer is 0.6. The answer always rises between 0.4 and 0.6.
+So we have a constraint. So why do you care about this kind of constraint?
+Priders or also so-called hard prider
+
+참석자 1 23:17
+so cnttion problem is very simple problem actually the simplest problem because it considered the balunary distribution.
+So binary distribution is the simplest distribution because it has the smallest number of the outcomes two there are only two outcomes.
+So it is the simplest problem but it can explain many things.
+When you have a small number of data, it is better to use strong prior.
+Or if you have a large number of data, we don't require prior like a maximum.
+And also this one explains that
+
+참석자 1 23:57
+actually this is to find the best scholar hypothesis but we are going to extend this to the functional hypothesis.
+So we have to consider something like this.
+This is the hypothesis space which is very large and we want to constrain this.
+
+참석자 1 24:23
+We want to consider a subset of the given hypothesis basically by doing so some have a strong prior here like for example, this is just all function.
+This may be a linear function.
+
+참석자 1 24:52
+This is an example of a prior by doing so if you don't have enough data, we have to put some strong prior like this.
+So we only consider the linear functions.
+We don't have enough data when you have when you don't have enough data, then you may constraint our hypothesis space and then find the best hypothesis in the constraint hypothesis space.
+So this is an example of that.
+So this is the coin toching problem.
+
+참석자 1 25:33
+So we consider the following three priors, three priors, no prior which is the same as maximum MIC or negative and soft prior and hard prior also called constraint.
+And I also talked about to find the best type of batches for the third examples.
+So to find the maximum or minima, you have to check these three cases.
+First, find all the critical points and then also consider the boundary points and also consider the non-differential.
+For example, there is no example
+
+참석자 1 26:25
+on the lecture but you may also consider some trials like this like this.
+Okay in this case, at this point of 1 over 2, the prior is non-differential so you have to check this point.
+So for example, our negative log posteror is negative log plus negative prior.
+We want to maximize this so we take a derivative with respect to STA and find the critical points, critical points first and then we have to check the boundary points.
+Third, we have to check the,
+
+참석자 1 27:33
+we have to check these three to find the maximum or minma actually for this problem to find the minma for this problem atually, you have to also check the zero and ones zero and one which is the boundary page.
+Let's move on to the second problem for the Gaussian pitting.
+So here we want to find the best mu and sigma square, best mean value and best variance.
+But here we only focus on the best to find the best.
+So if you write down the negative log right here, you can obtain the following format
+
+참석자 1 28:31
+because we assume the Gaussian Gaussian error, Gussian noise in the Gaussian distribution we have an exponential minus something squared and there are three important concepts here.
+So if you take a negative row here, then negative row here and the square remains.
+So we have a mean squared error.
+So after obtaining this term, we have to take a derivative with respect to mu to find the best hypothesis mu.
+So do you remember what is the best new stop
+
+참석자 1 29:33
+finding the critical funch?
+So let's find the critical funch for this program.
+
+참석자 1 30:06
+You can easily find that the best hypothesis with S is the sample mean sample mean you can similarly find the best hypothesis sigma square but I'm not going to talk about that anyway.
+For the Gaussian picking problem, we assume the Gaussianity of the data.
+So there are many possible
+
+참석자 1 30:48
+on the real line we are given some points let's say we are given five points and we want to find the best probability distribution that explains this five points.
+But if you don't have any prior, what is the best hypothesis?
+If you don't have any prior, you don't have any prior.
+So all distribution is possible then the best hypothesis is like empirical distribution empirical distribution at these five points it has a maximum likelihood value but we constraint
+
+참석자 1 31:38
+here are our hypothesis all distribution.
+We constraint our hypothesis faced to the all Gaussian distribution.
+So there is no empirical distribution in the set.
+We have some Gaussian distributions and then we want to find the best distribution
+
+참석자 1 32:08
+similar with this problem for the regression problem this is similar to the Gaussian fitting program but we do the Gaussian fitting for each XI.
+We want to do the Gaussian fitting for each XI.
+In other words, we can draw the graph like this each XI we want to do the like this.
+So here we may find the new stop like this.
+Here we want to find the Hc.
+So here the new star was the center mean here XI becomes something that maximizes the.
+
+참석자 1 33:20
+So in the Gaussian pitting problem and the regression problem, relative GCD is mse especially for the regression problem we assume Gaussian error we assume Gaussan Lois.
+What is the reason for assuming noise is culction You can assume that because XI cannot explain, cannot explain all the information about the y.
+So for example, we want to predict the price of the house but XI let's say it is a vector but this XI cannot explain all information about the YI.
+So there are some other factors
+
+참석자 1 34:18
+there are many other picters.
+So there are many other picors.
+First, there are many other picters.
+Second, you have to take some of them you have to consider all of them.
+It becomes a gal because of the center limiter.
+So you may remember the xm bar, SXM bar, which is a sample mean.
+So there are many and it's very large then it is average similar to some.
+There are a third one IID which is not that important.
+There are many factors and their summation becomes Gaussian.
+
+참석자 1 35:17
+This is the central theorem.
+Let me show you the equation of the central theorem here.
+This is the sample mean sample mean the expected value for the sample mean is the true mean and standard deviation for the sample mean looks like this square root of the variance of the sample mean variance of the sample mean is true variance divided by n.
+So central limit theorem says that this new random variable follows the standard normal distribution
+
+참석자 1 35:58
+for large this is the central meteorem.
+So we assume the Gaussian.
+The last one is classification classification.
+We can obtain the cross entroplos here our H, the output of H is a probability for C classes.
+So this is a vector, a c-dimensional vector and it is a probability vector.
+Summation of all elements becomes 1 for this H.
+You can also write this one as a cross- troplus.
+Our H is a proctor for the categorical distribution KA and one sta these two
+
+참석자 1 37:02
+it's the probability vector for the boundary distribution.
+Here we have a H1 H2 over to Hc.
+These C numbers represent the probability vector for the categorical distribution.
+Again, this cross-central pits you may write this one as a cross-central people hypothesis.
+I mean data YI and the hypothesis each XI.
+
+참석자 1 37:40
+We want to find the best hypothesis that minimize the cross- entropy with the data YI.
+
+참석자 1 37:55
+Okay however, for the fourth problem, it is difficult to find the critical point.
+It is difficult to find the critical point even for the simplest case of the logistic regulation.
+So we use the so-called gradient descent.
+We update our hypothesis little by little.
+So here the updated hypothesis at the point t plus 1..
+We update our hypothesis like this.
+We move our hypothesis a little bit towards the negative direction of the gradient
+
+참석자 1 38:37
+so we can obtain a little bit better hypothesis by doing this.
+So you may remember the YouTube method method you can obtain a better solution for each iteration.
+So anyway, this is the usual method to find the best hypothesis in cross- entropulos.
+We also talked about the KL divergence and the entropy.
+Do you remember what KL divergence is?
+What is the career divergence?
+Here we want to find the ER divergence between these two distribution.
+What is this?
+
+참석자 1 39:31
+Let me draw some Okay so there is a theta Let's say we have a five data we have five data so the x1, x2, x3, x4, x5.
+This is our data let's say S.
+So PS is a empirical distribution.
+This is PS and the Q is hypothesis.
+Let's say we want to find the best Gaussian distribution, Goian distribution.
+This is Q. We want to find the best hypothesis for this data.
+So this one move so we can change the Q.
+So we move this Q to fit the data.
+So there are many queues
+
+참석자 1 40:40
+we want to find the best hypothesis.
+In other words, we want to minimize the distance between these two distributions.
+So I explain one example KL divers between the normal distribution.
+
+참석자 1 41:13
+Do you remember the tale divergence between these two these two is the distribution with the same variance but with different expected value.
+What is the distance between these two?
+What is the K diverance between these two distributions?
+This one is proportional to the proportional to B1 minus V2 squared.
+So I think as I remember, this is 1 over 21 minus V2 squared.
+These two expected value becomes the same value then the KA DI bance becomes zero.
+If you have two distributions,
+
+참석자 1 42:00
+the one is fixed and then we want to optimize this one to minimize the L divers then this one becomes the same as given distribution.
+So again, here, if this data is given and then we want to find the best hypothesis, then this hypothesis becomes closer to the given distribution.
+So KL divergence is some kind of a distance between PS and Q.
+
+참석자 1 42:40
+So again, this is from the definition Cros- entropy lose and cross- entropy is scale DI plus entropy.
+We want to minimize this for hypothesis Q.
+In that sense, entropy is a constant.
+So minimizing cross- entropy is same as minimizing KL divergence and minimizing KL divergence.
+Instead minimizing the distance between the data and hypothesis we want to find the hypothesis that is as close as possible to the data.
+
+참석자 1 43:21
+So I highlighted them with the green colors these green colors they all have the same meaning negative GCD, cross entropy, MSC KL divergence they are all the same thing.
+We want to minimize that to maximize the likelihood.
+And there's one more thing here for the negative log recle you can write it as a follows.
+Here we have a summation here because for the rightlyhood, we usually assume the independence so we may write down it
+
+참석자 1 44:01
+product of the probability but you take a logarithm so it becomes a summation and negative.
+So it becomes a negative logarithm some of devative do and then we write down this one, this term as a rows.
+Then we may use other rules other than the cross-entrops or Mses.
+You can choose any functions for this one.
+Then it is called empirical risk minimization.
+Say this is just a ER empirical risk and then minimizing
+
+참석자 1 44:46
+and this is called empirical risk minimization era.
+So again, relative log like is this one so let's say this L rotation L can be squared rus for the MSC there can be cross- entropillos or the cross- entropills but we may choose other function.
+In that case it is called an empirical risk.
+All these concepts are the same relative eical risk, cross- entropy MSC KL divers they are all the same.
+Let's go to here. One more thing about the classification.
+For the classification,
+
+참석자 1 45:39
+you have to obtain a probability vector right?
+This XI is quality vector so we have to obtain the probability vector here p.
+However, the usual function from RD to RC this g may have a negative value or the summation of each element may be different from one.
+So we have to use a function called SoftMax to obtain the probability vector.
+So what is the definition for the SoftMax function?
+Do you remember the softs function?
+So to ensure the non-negativity,
+
+참석자 1 46:25
+we first take an exponential function and then second, to make sure that the summation becomes one, we normalize them with the summation of them soft max function.
+Please remember the location of soft max for the multi-class problem it is called software function.
+And for the binary classification, there is something called a logistic function
+
+참석자 1 47:09
+to exponential ER goes to 1..
+So with this two exponential divided by exponential g plus 1.
+This one 1 divided by exponential glus 1..
+So with the loss function maps g to exponential g over exponential gg plus 1..
+This is called the logistic function.
+For the Softws function, we have a C dimensional vector here okay and do the smar okay so for the regression and classification, we have a special class of the hypothesis which is called a linear function.
+
+참석자 1 48:04
+So from here to here from general regression and classification to linear regression and logistic regression, we consider the constraint type of space because we only consider linear functions, linear models.
+So if you move from here to here, our prior get stronger so we only consider linear functions.
+So for the linear function because it is a regression problem, linear regression is integration problem.
+So our negative log like is Mse.
+So our MSE becomes this square error squared error
+
+참석자 1 48:56
+xw minus y. Here this w is our hypothesis and this capital x and y they are data so x and y is given they are given and we want to find the best w.
+So we compute the critical points critical points critical points should satisfy this equation.
+So we take a derivative of this one and we obtain this equation which is called normal equation.
+And I said that this normal equation always has a solution.
+
+참석자 1 49:34
+AL has a solution so it is either unique or it is there are infinitely many solutions.
+So I also gave you some examples of infinitely many solution.
+And then one more thing so if you add a prior, this kind of prior, you can obtain a rich regression.
+Our objective is now negative row posterior with the negative prior then we obtain a unique solution given in here.
+So here this one may not have a unique solution.
+Sometimes this matrix x transports x is not invertable.
+In that case w
+
+참석자 1 50:26
+may not be unique but if this is unique, I mean this is invertible then WA is unique as shown in here.
+This W is unique because this matrix is invertible anyway.
+So each regression, it has a unique solution.
+For the linear regression it has a solution but it may be infinitely many from linear regression to bit regression we add some prior numbers here if you don't have enough data, which one is better in your regression?
+If you don't have enough data
+
+참석자 1 51:12
+if you don't have enough data, it is better to use prior analy.
+So starting from the linear Model we, our Model for hypothesis case improves as follows.
+So starting from the linear Model, we consider non-linear basis function because linear Model cannot solve the problem called a fix or problem it's an exclusive or problem.
+So we have these two blue dots like these two red dots.
+We cannot separate blue dots and red dots with linear function.
+So we have to consider linear basis
+
+참석자 1 52:04
+from linear to non-linear.
+Our prior get weaker. This is too strong only linear function but we consider linear function.
+So prior get weaker after that.
+So there are many linear basis.
+We may consider many linear basis but it was manual.
+Humans have to specify the linear basis function before solving the problem.
+But from the linear basis function to two layer neural network, we run the basis function before that the basis function we manually fix
+
+참석자 1 52:54
+the basis function a trail neural network we learn the basis function from the data.
+So this is very similar to the prior knowledge but here we don't have prior knowledge.
+We want to run the basis function okay so here the prior get weaker even we so this is some history about the neural network but about 200 or 1980s, our task becomes difficult.
+We want to solve some more difficult tasks.
+For example, we are given
+
+참석자 1 53:41
+image of digits and we want to classify what digit it is.
+The output should be two for this image.
+In this case our problem becomes difficult.
+In other words, we don't have enough data for that problem so you don't have enough data then what should we do?
+We need to use our prior knowledge so we increase our prior knowledge for the Model we use a conversion neural network.
+
+참석자 1 54:21
+I'm not going to talk about this one in detail, but conversional neural network know that we are going to deal with an image.
+This one knows that the input is an image.
+So this is an example of prior but after that transformer.
+This one is about 2017. Because we have enough number of data because we have enough number of data so we have to weaken our prior.
+So we design transformer.
+So this is the history of the hypothesis space.
+First, we start from the linear Model,
+
+참석자 1 55:13
+extend this hypothesis to the non-linear basis function and two layer real networks.
+This one is two general because our task becomes difficult.
+So we again restrict our hypothesis space.
+And then about 2017 because we have enough data, our hypothesis space again becomes larger.
+This is the history.
+
+참석자 1 55:56
+Okay so this is the last part.
+So we talked about some inequalities, micro inequality section to inequality.
+And so the reason why we talked about this is we want to obtaining something like this.
+We want to obtain something like this.
+We want to measure the probability of a sample mean deviate from the true mean so that we can measure how many samples do we need?
+
+참석자 1 56:37
+So to do so, we first need to upper bound our variance.
+For example, for the Bary distribution, the variance is upper bounded by 1 over 4.
+And for the bounded random variable, the variance is upper bounded by this number.
+We upper bound the variance because we don't know the variance.
+We want to estimate the true mean.
+We want to estimate the true mean so we don't know the distribution so we also don't know the variance
+
+참석자 1 57:09
+and we want to use this sample mean to estimate the true mean.
+So how many samples do you need?
+
+참석자 1 57:21
+Also, there is a row of large number.
+So centering the, is there anything I forgot?
+Okay I think that's it for the lecture please check the record.
+This is the last day of the lecture and see you at the final exam.

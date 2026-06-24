@@ -1,0 +1,467 @@
+참석자 1 03:07
+today we are going to talk about the raw of large number and the central theor.
+And next week we are going to have a summary and then there will be no class.
+Next Wednesday is local election Day.
+The week after that we have no class and then we have a final exam and then we have a claim in the 16th week.
+
+참석자 1 03:46
+Any questions about the keys or the finalism I'm going to return the keys sheet in the next week Tuesday before the class.
+
+참석자 1 04:22
+Any questions about the finalism on the page you may ask in Korea I think there will be smaller number the problem but similar difficulty.
+
+참석자 1 05:16
+Let's talk about the inequality before that
+
+참석자 1 05:27
+before that I uploaded the recent version of the lecture mode.
+I'm not going to change this so this is the final version I guess.
+So please check this version.
+
+참석자 1 06:03
+So today I'm going to talk about the CHiP shift inequality and then large number.
+
+참석자 1 07:52
+Today we are going to talk about JCP inequality first.
+So JCP inequality is derived from the mark of inequality probability x greater than or equal to a is less than or equal to ex or a if x is non-negative and A is positive from this, we first prove the checks inequality.
+
+참석자 1 08:43
+X is non negative and A is positive.
+This is mark of inequality and shall we should inequality
+
+참석자 1 09:02
+if you plug in x as a y minus i squared squared and you can easily drive the CH inequality and
+
+참석자 1 09:29
+variance of x1 and square okay in plug the sample mean.
+So this is the inequality for the sample mean.
+This is the expected value for the sample mean.
+This is the variance for the sample mean.
+Okay so with this they not we want to control this probability.
+We want to control this probability of bad cases.
+The sample mean is far away from the true mean which is bad.
+We want this probability to be as small as possible so we may want to increase the number of
+
+참석자 1 10:39
+okay so here on the right side we have a slide here before that one more thing so here if our x1 is vally disbusion for example, whether we support the candidate or not it is a binary distribution.
+So x1 XI actually follows the binary distribution with the parameter p.
+This p is the expected value and the variance of x1 is times 1 minus p.
+However, this p is our goal.
+We want to estimate this p using the sample mean.
+So it is unknown we don't know this p-value.
+
+참석자 1 11:39
+So here this variance is unknown.
+We don't know this variance so we cannot write down this one as an upper bound because we don't know this variable.
+We don't know this variance because we don't know p-value.
+So we have to use another upper bound.
+So first from here we use another program.
+So this is variance of x1 divided by n if squared because variance of x1 is upper bounded by 1 over 4 we can write down as four and equi squared.
+
+참석자 1 12:23
+So in this super bond we know everything we know what it is and then we want to measure how much sample do we need?
+So we may write down this one again
+
+참석자 1 12:50
+of the estimate. The error of estimate is xn bar minus ex1.
+So this x has to be a capital XY.
+This is the error of the estimate x and bar the sample mean is the estimate and we want to estimate the true mean ex1.
+So we want this error to be less than epsilon.
+We want this to be less than epsilon but this is random this is random right?
+So sometimes in a bad cases this value is too large or too small maybe deviate from the ex1 rather than so we want to ensure this
+
+참석자 1 13:56
+with high probability. We want to initial this with high probability.
+This high probability means that the probability larger than 1 minus delta or a small delta.
+For example, this delta can be a 0.05.
+If you want to ensure this with a probability larger than 0.95..
+Okay so we may use this as small okay we want this to be small and this to be small.
+Okay to ensure this, we require okay sorry more than more than this sample okay more than this number of samples.
+Okay so here
+
+참석자 1 14:55
+so you can write this one you can write this one is less than or equal to this.
+So let me write this one again.
+This one is less than equal to this.
+Probability of xn bar minus ex1 is smaller than it is greater than 1 minus 1 over 4 anddal squared.
+So this is delta this is delta.
+Now our n needs to be larger than 1 minus 4 delta squared.
+So for example, if our eent, for example, 0.01, 0.05 for delta, then this number is 1 over 4 times 0.05 times 0.01 squared.
+
+참석자 1 16:12
+We require more than 50,000 samples.
+Please note that here the variance of x1 this is unknown so we have to use another upper round which is 1 over four here.
+Similarly, we can do a similar thing for another distribution here we consider the Balenly distribution first.
+
+참석자 1 16:56
+Now we're going to talk about another distrision
+
+참석자 1 17:05
+diffusion that XI is bounded.
+So XI is in the interval a and b.
+In other words, you may say the probability of the random variable XI is in this interval is equal to 1.
+
+참석자 1 17:31
+Our random variable XI is bounded.
+In this case,
+
+참석자 1 17:41
+what is the variance of this random variable?
+
+참석자 1 17:53
+By definition this is expected value for the x1 minus x1 squared.
+
+참석자 1 18:09
+So we want to bound this with some non value because we don't know the variance.
+We want to estimate this we don't know the variance, the exact variance so we use another upper one.
+So our random variable x i is bounded then we may bound the variance.
+So before that, we first I want to show that say it's x1 minus gamma here which is x squared minus to gamma x1 plus gamma squared gamma is just a constant so we want to minimize this value.
+
+참석자 1 19:12
+We want to minimize this value with respect to gamma.
+What is the minimum value which gamma minimize this value?
+
+참석자 1 19:30
+To get the minimum, you have to compute the derivative with respect to gamma then minus two ex1 plus 2 m equal to zero at the critical point.
+So the optimal gamma is ex1.
+Which means that this value is minimized at the gamma equals to ex 1..
+Okay so what I want to say is
+
+참석자 1 20:14
+so the variance of x1 which is the e x1 minus x1 squared is upper bounded by x1 minus gamma squared for any gamma you can plug in in any gamma then this gamma is you can put any gamma here this is the minimum because this ex1 is the minimum value you put the gamma equals plus over 2..
+Okay the mid point then this is x1 minus plus t squared
+
+참석자 1 21:22
+okay so x1 minus 2 over squared x1 squared minus a plus b x1 plus
+
+참석자 1 21:46
+you want to write it as x1 minus a times x minus b minus ab Okay they are the same.
+So here you can write it as x1 minus a, x1 minus plus 2 over a minus b.
+Okay so here this square term squared term is same as this value plus list.
+And we know that this value is negative, always negative because x1 I mean non-possitive x1 is between a and b.
+So this value is non-possitive less than or equal to zero.
+So this is smaller than let me use this one minus a squared over 4.
+
+참석자 1 23:10
+Which is a constant. So you're plugging if you plug this into here, this is upper bounded by
+
+참석자 1 23:30
+our a is 0, b is 1.. If our random variable is bounded by 0 and 1, for example, value random variable is bounded by 0 and 1, it either takes 0 or 1..
+So in this case the variance is upper bounded by 1 over four just like we drive before.
+So we may use this value as an problem in this case our tion to inequality.
+So again, so probability of xn bar minus this one is greater than equal to is upper bounded by variance of x1 over initial square and this value is upper bounded minus a squared over 4..
+
+참석자 1 24:35
+So we don't know the variance exactly but we know the bound then we can use this variable.
+So in this case we may like this one as bar minus 2 minus 1.
+Smaller than e1 is larger than 1 minus 4 and 1 squared diing squared which is same as this equation.
+So to ensure the error of the estimate is less than e with a high probability rather than 1 minus theta.
+So this number is delta then we require more than this number of samples.
+So you may plug in
+
+참석자 1 25:30
+and plug in these two values and to be lower than p minus a squared times
+
+참석자 1 25:47
+which is minus in squared times 50 000.
+This example. So you can estimate how many samples you need to make sure that the error of the estimate it's less than a specified adult s with high probability.
+This is a chinicality. So last time we talked about this one and also this one
+
+참석자 1 26:40
+this is one application of the CH inequality.
+Now let's move on to the next application which is a one.
+Let me skip this part. I'd like to note one thing here cheping inequality is actually not a good upper bound.
+Equality is too large. There is a better bound actually called hopings bound which has a much smaller upper bound which means that it is better upper bound.
+But anyway, we are not going to talk about this.
+
+참석자 1 27:24
+Let's skip all this and then let's talk about the raw of bar number.
+I'm gonna use another notation for this.
+So first okay, let me start from the chef inequality.
+So xn bar x1 is larger than one super bounded by
+
+참석자 1 28:02
+squared. This is the shab inequality for the sample mean.
+And then we are going to take a limit of this.
+N goes to infinity. We want to estimate this probability when n goes to infinity.
+What is the probability?
+When n goes to infinity? It's probability
+
+참석자 1 28:35
+it is zero because this is obviously non-negative and it is upper bounded by this value.
+If you take n to the infinity, then the denominator goes to infinity this value goes to zero so this probability becomes zero.
+This is called the week low of large numbers or are so- called Ln.
+
+참석자 1 29:19
+Here we use another rotation but please limit of this probability goes to zero as we take n goes to infinity.
+This can be easily proven by CHiP shift inequality.
+This is called a raw of down chamber.
+In other words, the estimate estimate is very close to our goal when n goes to infinity.
+So if we use large number of n then we can estimate our goal as close as possible.
+You can see this in this graph in this graph
+
+참석자 1 30:10
+so these are some trajectory.
+There are 30 trajectories.
+If n goes to infinity, n goes to infinity, then the probability of the trajectory rise within ex1 minus x1 plus x1.
+This probability it goes to zero as n goes to infinity.
+This is the meaning of the row of PTS number.
+So if you want to estimate the true mean mean, estimate this true mean with the trajectory.
+This is xn bar. We want to estimate this ex1 using this xn bar the use large then you can obtain a good estimate
+
+참석자 1 31:19
+for the true mean. So for example, there are many examples but let's say we have a data we have data data is actually from some population okay so XI each XI they are from a population which is unknown.
+We don't know the population the we want to compute the, the expected value for this population.
+How can you compute the expected value for the population?
+
+참석자 1 32:02
+We don't know what this population is.
+We only have data. So instead of this, we use the sample mean.
+
+참석자 1 32:15
+This is how you compute the sample.
+Similarly, sometimes you want to compute something like this.
+We want to compute this value for the population how can you do that?
+We also use the sample x1, x2..
+
+참석자 1 32:49
+So for example, we want to compute the negative log like period negative.
+What is the definition of the negative log like?
+
+참석자 1 33:12
+This is the filter rule here.
+This can be written as let's use this YI given XI plus some constant.
+Okay this is negative log likelihood.
+We may use negative log likelihood to estimate the true.
+So expected the value for this debt p y given.
+
+참석자 1 33:52
+If you want to compute this expectation, you may use negative road likely.
+
+참석자 1 34:11
+So instead of minimizing this value, you may minimize the negative.
+There are many applications of using this sample mean instead of the true mean.
+Usually true mean is unknown.
+We don't know the true mean but we have access to the data.
+Using the data, we can approximate our true mean or we can estimate our true mean with a small error.
+This is one application low right number.
+Then there is another one called strong rod number but we are not going to talk about that.
+
+참석자 1 34:59
+Let's skip this one. Lastly, we are going to talk about the following thing central limit.
+So yesterday we talked about the EM bar, the value for the samp bar.
+What is this? What is the expected value for the sample mean?
+X1. What is the variance of the xm bar?
+
+참석자 1 35:39
+The true variance divided by n okay so instead of this, the standard of this is standard deviation divided by square root of n.
+So using this we may define the following thing.
+G, which is xn minus ex1 divided by a constant.
+So x1 over m.
+
+참석자 1 36:24
+So this is the same as this notation.
+This notation as you can see in here sigma which is the standard deviation here square root of n is actually in here.
+These two have the same mutation standard deviation for the sample mean view hat this is the sample mean is in the denominator and here this n bar is just bar head.
+This ex1 is same as this value the true mean this is the here we just used another rotation.
+But
+
+참석자 1 37:07
+so this is our new random variable.
+xm bar is random variable this is constant.
+This is another constant as we increase the number of n this one follows the normal distribution.
+
+참석자 1 37:32
+So this one is very important.
+Not just this value gets close to this one.
+Not only that we also show that the variance of that is very close to this.
+Standard deviation is very close to this and then they follow the normal distribution because we know the distribution of this is very close to the normal distribution get the better bound for the check shift inequality.
+For example we are going to do that using this property.
+We know this one is very close to normal distribution when n is large
+
+참석자 1 38:18
+I'll talk about that. So again, I think let's summarize the S4.
+So our p is the fraction of voters who support the candidate.
+So this p is a value between 0 and 1..
+This is the parameter for the boundary distribution.
+For example, if n is 100 no, don't worry about this.
+And then we interviewed and randomly selected voter and then we call MN which is the fraction of the fraction of the vots will support the candidate.
+
+참석자 1 39:05
+Let's say we have 60 voters among 100 voters who support the candidates then M sub n is 0.6.
+Actually this number is same as xn bar in the previous notation.
+So this n, it's a sample mean we add all these numbers.
+These numbers are one if the voter supports the candidate and zero if the voter does not support the candidate.
+So for example, if there are 60 voters support the candidate, then this number summation is 60.
+And this n is 100. So this number is 0.6.
+So it is the sample mean.
+
+참석자 1 39:58
+Then we're going to use this value to estimate the true true mean.
+We want to estimate tru mean with the MS sample mean to estimate the true mean.
+So previously we used the shady shipping equality but now we are going to use the central limitor.
+
+참석자 1 40:31
+Okay so we want to estimate this probability okay probably to this is the estimate we want to estimate the value of p and this is the error the probability of this is two times of the probability of this.
+So what property using here?
+
+참석자 1 41:31
+So this one is actually 4 vto MN minus p is greer than equal to O n p is greater than equal to negative one.
+
+참석자 1 41:56
+But if n is large enough, n is large enough you know that n minus p over square root of the variance variance p1 minus p over n.
+This one is similar to standard normal distribution if n is large in other words, this n is centered around p and it is symmetry this probability, the probability of this and probability of this they have the same value.
+Compute this one only and then multiply two.
+This is the here we use the symmetry normal dismission.
+
+참석자 1 43:05
+So we have to, now we have to compute this value.
+So MN, MN follows the normal distribution center than p.
+So and then look something like this here is p m is centered around p.
+We want to compute this this is plus push a probability of MN is greater than or equal to t plus.
+So we want to compute this area you can compute this area because this n follows the normal distribution.
+So m instead of MN, we use the ing.
+So now we have to compute this probability of MN is greater than plus upsilon
+
+참석자 1 44:15
+same as proity of 1 minus p greater than of MN minus p divided by square root of p1 minus p over m.
+This is the standard deviation of n.
+So we normalized the random variable the, this is the same as the number.
+
+참석자 1 44:47
+If you are not familiar with this then it doesn't VA
+
+참석자 1 45:03
+then this one follows the standard normal distribution.
+We want to compute the probability of a random variable larger than this.
+It's the same as 1 minus p.
+Let's say this g g smaller than each one and what is the name for this function?
+
+참석자 1 45:43
+This is the CDF function for the normal distribution.
+It has a special name so you can compute this one 1 minus PI over x1 divided by.
+Okay so please note that this value is not exactly normal.
+This value is similar to normal.
+So actually this one is, this one is similar to this value.
+So here we use two times of 1 minus PI g where this g is g is epsilon over square root of variance of n
+
+참석자 1 47:03
+square root of p times o minus p over n.
+And we know that this p times oomnus p is larger than smaller than one or four.
+So this value is larger.
+
+참석자 1 47:47
+So the value of g is larger than this value.
+So 1 minus this value has to be smaller than one.
+So I have any type of you can approval on this with this.
+So again, let me summarize this probability MN minus p is than is upper bounded by 2 times 1 minus PI
+
+참석자 1 48:41
+similar to the previous example t n minus t to be smaller than you should learn it's larger than 1 minus 2 times 1 minus squared 10.
+Which is
+
+참석자 1 49:19
+if we want this to be delta, we want this to be delta it to be larger than
+
+참석자 1 49:36
+that's over 2. On minus that's over 2.
+
+참석자 1 49:44
+i inverse of minus over 2..
+In other words, our n need to be larger than PI minus 2 squared divided by 4 squared
+
+참석자 1 50:21
+1 over four delta squared.
+We have to compare these two here we use 1 over delta.
+Here we use this variable and actually we can this value and this value is much smaller than this one over theta.
+So for, let's use this delta to be 0.0.
+Two let's say then first central limitor says the high inverse 1 minus 2.01 squared and the Chevy shock inequality sense 1 over delta which is 1 over 50.
+Now we can compute this value.
+
+참석자 1 51:43
+You may use this table using the table you can compute this value what is the, the inverse of 0.99.
+
+참석자 1 52:05
+How to copy this value find the value 0599 9.
+Around here. So the value is 2.33.
+Okay so this value is about
+
+참석자 1 52:49
+CHEV inequality provides much larger value so about 10 times larger.
+So previously our end was about 50,000.
+But I think now we may have smaller than that maybe around 50,000.
+I think this value is about
+
+참석자 1 53:26
+so we actually requires more than 540 samples to ensure the smaller and the large number of the higher confidence.
+Sorry this is not this is 500.
+
+참석자 1 53:50
+This is one example of application of the center limiterorum.
+
+참석자 1 54:02
+Okay so here we use this value plus 2 times 1.708 over square root of n.
+This value actually has some meaning.
+This is actually x1 plus 2 times the square root of the variance of x1.
+In other words, this is the, this is the standard deviation of x and bar.
+This is the standard expected value for the sample mean
+
+참석자 1 55:00
+the lower bounds is 1 minus 2 times variance of x1.
+So the probability probability of x and bar lies between minus 1 minus 2 times standard deviation of x in plus 2 times the standard deviation of x and
+
+참석자 1 55:48
+xn bar divided by NUS xn bar the standard deviation of xn bar is less than or equal to 2 less than equal to relative 2..
+This value follows the normal distribution.
+So this value is
+
+참석자 1 56:21
+two times one minus just two times pi2 is about 0.97725.
+This is 0.97725.
+
+참석자 1 57:06
+So I have to move to this area I have to
+
+참석자 1 57:29
+okay, first compute this area PI minus 2.
+And this red area is 1 minus 2 time minus and then 1 minus PI minus 2 minus I use this one then the value is
+
+참석자 1 58:29
+so this value is 1.1..
+
+참석자 1 58:50
+So we just prove that the probability of trajectory lies between these two curves is about 0.95.
+Over 95%. And we actually sample our 30 trajectory because the probability is over 95%.
+So I think most of them are within this two curves 95% actually one may be out of the two, right?
+Most of the curve most of the trajectory stay within these two red bounds.
+
+참석자 1 59:51
+I have to for the other parts don't need to worry about the okay so
+
+참석자 1 01:00:19
+so we first talked about the mark of inequality, mark of inequality and then using mark of inequality, we proved the sufficient to inequality for chan clinicality We do not know this value variance of y so we have to upper bound the variance of y for value distribution the variance of y which is p times o minus p can be upper bounded by 1 over 4..
+And for the bounded random variable from a to b, the variance can be upper bounded by b minus a squared over 4.
+
+참석자 1 01:00:59
+Use the sample mean then the checks inequality becomes like this.
+So we may require a large number of n to minimize this probability.
+And then if we take a limit, n goes to infinity, then this upper bound goes to zero so this probability goes to zero.
+So probability of the sample mean and the target true mean the error becomes larger than misum The probability goes to zero
+
+참석자 1 01:01:33
+in the central limit theorem, we use the expected value here and the standard deviation here then this new random variable follows the normal distribution for large number of n.
+This is called the center M theorem and this central M theorem is important.
+So Gaussian distribution is important.
+One is because of the censoring theorem.
+Because of the centering theorem, we can obtain the relative log likelihood negative log likelihood looks like this mean squared error term
+
+참석자 1 01:02:22
+because we assume the Gaussian noise.
+The reason we assume the Gaussian noise is because of the central limit because there are many samples and there are many vectors then we can assume that the noise follows the Gaussian distribution.
+That is the reason why we assume the center limiter.
+We assume the bluez is cotion from the center material.
+So that's it for today and next Tuesday we are going to summarize the topics
+
+참석자 1 01:03:00
+after the VIM, including the batient probability and some inequalities.
+See you next Tuesday.

@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23f7e6f2' stroke='%23722e5d' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23c44fa0'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>4</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23722e5d' text-anchor='middle'>28</text></svg>">
+<title>확률통계론 강의 노트 — Bayesian Probability와 Belief Update (2026.04.28)</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.toggle-close-wrap { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #d5dbdb; }
+.toggle-close-btn { background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); border: 1px solid #d5dbdb; color: #6c3483; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: bold; transition: all 0.2s ease; font-family: inherit; user-select: none; }
+.toggle-close-btn:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.toggle-close-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+</style>
+<script>
+function closeToggle(btn) {
+  const details = btn.closest('details');
+  if (!details) return;
+  const anchor = details.nextElementSibling;
+  if (!anchor) { details.open = false; return; }
+  const before = anchor.getBoundingClientRect().top;
+  details.open = false;
+  const after = anchor.getBoundingClientRect().top;
+  window.scrollBy({top: after - before, left: 0, behavior: 'instant'});
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>📚 확률통계론 강의 노트 — Bayesian Probability와 Belief Update</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.04.28 (화) | <strong>교수:</strong> 이성윤 | <strong>강의 시간:</strong> 약 70분<br>
+    <strong>학생:</strong> 조지훈<br>
+    <strong>주제:</strong> 귀납추론과 연역추론의 차이에서 출발해 Bayesian probability, belief update, Bayes theorem, likelihood, maximum likelihood의 한계까지 연결하는 강의<br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript (Clova Note)<br>
+    <strong>📊 다이어그램 17종 포함</strong> — 귀납/연역 흐름도, 소수 예시, AI의 데이터 중심 전환, 확률 정의 비교, prior curve, belief update, Bayesian vs frequentist, Bayes theorem 구조, posterior 분해, Bernoulli likelihood, log-likelihood, MLE 한계, MAP 예고
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">오늘 강의의 출발점 — AI 시대의 확률과 통계</a></li>
+    <li><a href="#sec2">연역추론과 귀납추론 — Hypothesis와 Observation의 순서</a></li>
+    <li><a href="#sec3">AI 역사에서 귀납이 이긴 이유 — Data vs Human Knowledge</a></li>
+    <li><a href="#sec4">확률의 세 가지 정의 복습 — 그리고 새로운 정의의 필요성</a></li>
+    <li><a href="#sec5">Coin Tossing Problem — θ에 대한 믿음을 그려 보기</a></li>
+    <li><a href="#sec6">Observation이 믿음을 움직인다 — 3 heads와 100 heads</a></li>
+    <li><a href="#sec7">Belief Update — Prior에서 Posterior로</a></li>
+    <li><a href="#sec8">Best Hypothesis — 왜 가장 높은 점을 찾는가</a></li>
+    <li><a href="#sec9">Bayesian Probability — Hypothesis에 확률을 준다</a></li>
+    <li><a href="#sec10">Frequentist vs Bayesian — 치료 예시와 관점 차이</a></li>
+    <li><a href="#sec11">Bayes Theorem — P(H|E)를 계산하는 법</a></li>
+    <li><a href="#sec12">Prior, Likelihood, Posterior — 세 이름의 역할</a></li>
+    <li><a href="#sec13">Bernoulli Likelihood — 동전 데이터의 수식화</a></li>
+    <li><a href="#sec14">Maximum Likelihood — θ̂ = k/n과 작은 데이터의 함정</a></li>
+    <li><a href="#summary">최종 요약</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. 오늘 강의의 출발점 — AI 시대의 확률과 통계 <span class="timestamp">02:16</span></h2>
+
+<p>오늘 강의는 "왜 AI 시대에 확률과 통계를 배우는가"라는 첫 강의의 문제의식으로 되돌아가며 시작한다. 중간고사 이후의 큰 주제는 <strong>Bayesian probability</strong>다. 교수님은 먼저 인간의 reasoning process를 두 종류로 나누고, AI가 왜 그중 한쪽에 더 가까운지 설명한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[03:50]</span>
+  <div class="english">"So from now on we are going to talk about something called Bayesian probability, which is very important to understand how AI works."</div>
+  <div class="korean">"이제부터 우리는 Bayesian probability라는 것을 이야기할 겁니다. AI가 어떻게 작동하는지 이해하는 데 굉장히 중요한 개념이에요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘 강의의 목적은 Bayes theorem 공식을 외우는 게 아니라, AI의 학습을 확률적 믿음 갱신으로 보는 관점을 얻는 것이다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: 오늘 강의의 큰 흐름 — Reasoning에서 Likelihood까지</div>
+  <svg viewBox="0 0 880 250">
+    <defs>
+      <marker id="arrIntro1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="25" y="75" width="150" height="80" fill="#3498db" rx="8"/>
+    <text x="100" y="107" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Reasoning</text>
+    <text x="100" y="132" text-anchor="middle" fill="#eaf2f8" font-size="12">deduction / induction</text>
+    <line x1="180" y1="115" x2="250" y2="115" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrIntro1)"/>
+    <rect x="260" y="75" width="150" height="80" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="8"/>
+    <text x="335" y="107" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="14">Belief</text>
+    <text x="335" y="132" text-anchor="middle" fill="#7f8c8d" font-size="12">degree over θ</text>
+    <line x1="415" y1="115" x2="485" y2="115" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrIntro1)"/>
+    <rect x="495" y="75" width="150" height="80" fill="#eafaf1" stroke="#16a085" stroke-width="2" rx="8"/>
+    <text x="570" y="107" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="14">Bayes Rule</text>
+    <text x="570" y="132" text-anchor="middle" fill="#7f8c8d" font-size="12">prior × likelihood</text>
+    <line x1="650" y1="115" x2="720" y2="115" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrIntro1)"/>
+    <rect x="730" y="75" width="130" height="80" fill="#f8d7da" stroke="#e74c3c" stroke-width="2" rx="8"/>
+    <text x="795" y="107" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="14">MLE 한계</text>
+    <text x="795" y="132" text-anchor="middle" fill="#7f8c8d" font-size="12">MAP 예고</text>
+    <text x="440" y="205" text-anchor="middle" fill="#7f8c8d" font-size="13">오늘의 중심 질문: 데이터가 들어오면 hypothesis에 대한 믿음은 어떻게 바뀌는가?</text>
+  </svg>
+  <div class="figure-caption">오늘 강의는 reasoning의 철학적 구분에서 시작해, 동전 던지기 예시로 Bayesian update와 likelihood를 수식화한다.</div>
+</div>
+
+<div class="key">
+Bayesian probability는 "사건이 얼마나 자주 일어나는가"보다 <strong>어떤 hypothesis를 얼마나 믿는가</strong>를 다룬다. 그래서 AI의 학습 과정을 설명하기에 자연스럽다.
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. 연역추론과 귀납추론 — Hypothesis와 Observation의 순서 <span class="timestamp">03:50</span></h2>
+
+<p>첫 번째 핵심 구분은 <strong>deductive reasoning</strong>과 <strong>inductive reasoning</strong>이다. 둘의 차이는 내용보다 순서다. 연역은 가설을 먼저 세우고 관찰로 확인하며, 귀납은 관찰을 먼저 모아 임시 가설을 만든다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[04:57]</span>
+  <div class="english">"All you have to remember is the order of hypothesis and observation. Deduction is hypothesis first and then observation. Induction is observation first and then hypothesis."</div>
+  <div class="korean">"기억해야 할 건 hypothesis와 observation의 순서입니다. Deduction은 hypothesis가 먼저고 observation이 나중이에요. Induction은 observation이 먼저고 hypothesis가 나중입니다."</div>
+  <span class="interpret">💬 풀어쓰면: 연역/귀납의 차이를 복잡하게 외울 필요 없이, H와 O 중 무엇이 먼저 오는지만 잡으면 된다.</span>
+</div>
+
+<table>
+  <tr><th>구분</th><th>시작점</th><th>다음 단계</th><th>AI와의 연결</th></tr>
+  <tr><td><strong>Deductive reasoning</strong></td><td>Hypothesis / prior knowledge</td><td>Observation으로 확인</td><td>규칙 기반 AI, 전문가 시스템</td></tr>
+  <tr><td><strong>Inductive reasoning</strong></td><td>Observation / data</td><td>Tentative hypothesis 생성</td><td>데이터 기반 machine learning</td></tr>
+</table>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: Deduction vs Induction — 순서가 반대다</div>
+  <svg viewBox="0 0 880 330">
+    <defs>
+      <marker id="arrReason2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="45" y="50" width="360" height="220" fill="#eef5fb" stroke="#3498db" stroke-width="2" rx="10"/>
+    <text x="225" y="84" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="18">Deductive Reasoning</text>
+    <rect x="85" y="118" width="120" height="60" fill="#3498db" rx="8"/>
+    <text x="145" y="153" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Hypothesis</text>
+    <line x1="212" y1="148" x2="285" y2="148" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrReason2)"/>
+    <rect x="295" y="118" width="80" height="60" fill="#d1ecf1" stroke="#0c5460" rx="8"/>
+    <text x="335" y="153" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="13">Obs.</text>
+    <text x="225" y="220" text-anchor="middle" fill="#7f8c8d" font-size="13">규칙을 먼저 세우고 현실에 대입</text>
+
+    <rect x="475" y="50" width="360" height="220" fill="#fff8e1" stroke="#e67e22" stroke-width="2" rx="10"/>
+    <text x="655" y="84" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="18">Inductive Reasoning</text>
+    <rect x="515" y="118" width="80" height="60" fill="#d1ecf1" stroke="#0c5460" rx="8"/>
+    <text x="555" y="153" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="13">Obs.</text>
+    <line x1="602" y1="148" x2="675" y2="148" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrReason2)"/>
+    <rect x="685" y="118" width="120" height="60" fill="#e67e22" rx="8"/>
+    <text x="745" y="153" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Hypothesis</text>
+    <text x="655" y="220" text-anchor="middle" fill="#7f8c8d" font-size="13">데이터를 먼저 보고 임시 가설 생성</text>
+  </svg>
+  <div class="figure-caption">교수님은 연역과 귀납을 "가설과 관찰의 순서"로 압축해 설명한다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[05:46]</span>
+  <div class="english">"We checked the first ten examples for n squared plus n plus 41. They are all prime. This is our observation. So we observed first and then made a tentative hypothesis."</div>
+  <div class="korean">"n²+n+41에 대해 처음 10개 예시를 확인했더니 모두 prime이었어요. 이것이 observation입니다. 먼저 관찰하고 나서 임시 hypothesis를 만든 거죠."</div>
+  <span class="interpret">💬 풀어쓰면: 몇 개의 데이터가 맞아 보인다고 해서 전체 명제가 참이라는 보장은 없다. 귀납은 늘 임시적이다.</span>
+</div>
+
+<div class="formula-block">
+Observation: n = 1, 2, ..., 10에서 n² + n + 41은 모두 prime<br><br>
+Tentative hypothesis: 모든 자연수 n에 대해 n² + n + 41은 prime
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: 귀납의 위험 — 처음 10개가 맞아도 전체는 아니다</div>
+  <svg viewBox="0 0 880 290">
+    <defs>
+      <marker id="arrPrime3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="30" y="40" width="820" height="210" fill="#fdfdfd" stroke="#bdc3c7" rx="10"/>
+    <text x="440" y="75" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="16">n² + n + 41 예시</text>
+    <g>
+      <circle cx="110" cy="130" r="22" fill="#3498db"/><text x="110" y="135" text-anchor="middle" fill="white" font-size="12">n=1</text>
+      <circle cx="170" cy="130" r="22" fill="#3498db"/><text x="170" y="135" text-anchor="middle" fill="white" font-size="12">2</text>
+      <circle cx="230" cy="130" r="22" fill="#3498db"/><text x="230" y="135" text-anchor="middle" fill="white" font-size="12">3</text>
+      <circle cx="290" cy="130" r="22" fill="#3498db"/><text x="290" y="135" text-anchor="middle" fill="white" font-size="12">...</text>
+      <circle cx="350" cy="130" r="22" fill="#3498db"/><text x="350" y="135" text-anchor="middle" fill="white" font-size="12">10</text>
+    </g>
+    <text x="230" y="180" text-anchor="middle" fill="#16a085" font-weight="bold" font-size="14">모두 prime처럼 보임</text>
+    <line x1="395" y1="130" x2="505" y2="130" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrPrime3)"/>
+    <rect x="525" y="95" width="245" height="70" fill="#f8d7da" stroke="#e74c3c" stroke-width="2" rx="8"/>
+    <text x="647" y="123" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="14">n = 41</text>
+    <text x="647" y="147" text-anchor="middle" fill="#e74c3c" font-size="13">41² + 41 + 41 = 41 × 43</text>
+    <text x="440" y="222" text-anchor="middle" fill="#7f8c8d" font-size="13">귀납추론은 데이터를 바탕으로 가설을 만들지만, 모든 경우를 확인하지 않으면 반례가 남는다.</text>
+  </svg>
+  <div class="figure-caption">처음 몇 개 관찰이 전부 맞아도, 전체 자연수에 대한 명제는 한 번의 반례로 무너질 수 있다.</div>
+</div>
+
+<div class="warning">
+귀납추론은 AI 학습의 핵심이지만, "데이터에서 잘 맞았다"와 "항상 참이다"는 다르다. 오늘 posterior와 prior가 필요한 이유도 바로 이 불확실성 때문이다.
+</div>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. AI 역사에서 귀납이 이긴 이유 — Data vs Human Knowledge <span class="timestamp">07:29</span></h2>
+
+<p>교수님은 AI 역사를 통해 귀납추론의 중요성을 다시 강조한다. 1956년 Dartmouth Summer Research Project에서 artificial intelligence라는 용어가 등장했지만, 초기 AI는 대체로 인간 지식과 규칙을 중심에 둔 deductive approach에 가까웠다. 현대 AI는 반대로 데이터에서 패턴을 배우는 inductive approach가 중심이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[07:29 ~ 08:25]</span>
+  <div class="english">"In the history of AI, we learn that inductive reasoning wins over deductive reasoning. In 1956, the Dartmouth Summer Research Project introduced the term artificial intelligence."</div>
+  <div class="korean">"AI의 역사에서 우리는 inductive reasoning이 deductive reasoning을 이겼다는 것을 배웁니다. 1956년 Dartmouth Summer Research Project에서 artificial intelligence라는 용어가 등장했어요."</div>
+  <span class="interpret">💬 풀어쓰면: 초기 AI의 꿈은 규칙으로 지능을 만들자는 것이었지만, 실제로 강해진 것은 데이터로부터 배우는 방식이었다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: AI 패러다임 전환 — Human Knowledge에서 Data로</div>
+  <svg viewBox="0 0 880 340">
+    <defs>
+      <marker id="arrAI4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="60" y="70" width="290" height="180" fill="#eef5fb" stroke="#3498db" stroke-width="2" rx="10"/>
+    <text x="205" y="105" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="17">Deductive AI</text>
+    <text x="205" y="135" text-anchor="middle" fill="#7f8c8d" font-size="13">human knowledge / rules</text>
+    <rect x="105" y="165" width="200" height="45" fill="#3498db" rx="6"/>
+    <text x="205" y="193" text-anchor="middle" fill="white" font-weight="bold" font-size="13">규칙 → 판단</text>
+    <line x1="360" y1="160" x2="510" y2="160" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrAI4)"/>
+    <text x="435" y="142" text-anchor="middle" fill="#e67e22" font-weight="bold" font-size="13">modern AI</text>
+    <rect x="530" y="70" width="290" height="180" fill="#fff8e1" stroke="#e67e22" stroke-width="2" rx="10"/>
+    <text x="675" y="105" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="17">Inductive AI</text>
+    <text x="675" y="135" text-anchor="middle" fill="#7f8c8d" font-size="13">data / observation</text>
+    <rect x="575" y="165" width="200" height="45" fill="#e67e22" rx="6"/>
+    <text x="675" y="193" text-anchor="middle" fill="white" font-weight="bold" font-size="13">데이터 → 모델</text>
+    <text x="440" y="295" text-anchor="middle" fill="#7f8c8d" font-size="13">Bayesian probability는 이 데이터 기반 학습을 "믿음의 업데이트"로 표현한다.</text>
+  </svg>
+  <div class="figure-caption">초기 AI는 인간 지식 기반 규칙을 강조했지만, 현대 AI는 관찰 데이터에서 hypothesis 또는 model을 찾는다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[09:09]</span>
+  <div class="english">"Deduction is based on some human knowledge or prior knowledge, but inductive reasoning is mostly based on the data. Induction focuses on data and deduction focuses on human knowledge."</div>
+  <div class="korean">"Deduction은 human knowledge나 prior knowledge에 기반합니다. 반면 inductive reasoning은 대부분 data에 기반해요. Induction은 data에 집중하고, deduction은 human knowledge에 집중합니다."</div>
+  <span class="interpret">💬 풀어쓰면: 이 강의에서 prior knowledge라는 말이 등장하지만, Bayesian에서는 그것도 확률적으로 다룬다. 완전한 규칙이 아니라 믿음의 시작점이다.</span>
+</div>
+
+<div class="example">
+AlphaFold 2 예시는 이 차이를 잘 보여준다. 인간 과학자가 단백질 구조를 규칙으로 완전히 설명하려고 시도하는 대신, 많은 amino acid sequence와 3D structure 데이터를 이용해 sequence → structure 함수를 학습한다.
+</div>
+
+<div class="key">
+현대 AI의 학습은 <code>data → tentative hypothesis/model → prediction</code>의 귀납적 흐름이다. Bayesian language는 이 흐름을 확률과 belief update로 표현한다.
+</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. 확률의 세 가지 정의 복습 — 그리고 새로운 정의의 필요성 <span class="timestamp">11:27</span></h2>
+
+<p>Bayesian probability로 넘어가기 전에 교수님은 기존에 배운 확률 정의들을 복습한다. 정확히는 <strong>Laplace 정의 → Poisson 정의 → Axiomatic/Kolmogorov 정의</strong>의 세 단계다. 지금까지의 정의들은 outcome 또는 event에 숫자를 붙이는 방식이었고, 오늘 새로 등장하는 정의는 event가 아니라 <strong>hypothesis</strong>에 숫자를 붙인다는 점에서 완전히 다르다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[11:27]</span>
+  <div class="english">"Today we are going to talk about how this reasoning works using the terminology of probability. Do you remember three definitions of probability?"</div>
+  <div class="korean">"오늘은 이 reasoning이 확률의 용어로 어떻게 작동하는지 이야기할 겁니다. 확률의 세 가지 정의를 기억하나요?"</div>
+  <span class="interpret">💬 풀어쓰면: Bayesian probability는 갑자기 새 공식이 아니라, 기존 확률 정의들을 확장해서 reasoning을 설명하려는 시도다.</span>
+</div>
+
+<table>
+  <tr><th>정의</th><th>대상</th><th>핵심 아이디어</th><th>오늘 강의에서의 위치</th></tr>
+  <tr><td><strong>Laplace</strong></td><td>균등한 outcome</td><td>유리한 경우 / 전체 경우</td><td>기존 정의 1</td></tr>
+  <tr><td><strong>Poisson</strong></td><td>event 안의 outcome들</td><td>event에 속한 outcome 확률들의 합</td><td>기존 정의 2</td></tr>
+  <tr><td><strong>Axiomatic / Kolmogorov</strong></td><td>event set</td><td>세 공리를 만족하는 함수 P</td><td>기존 정의 3 / 수학적 정의</td></tr>
+  <tr><td><strong>Bayesian</strong></td><td>hypothesis</td><td>hypothesis에 대한 subjective belief</td><td>오늘의 새 정의</td></tr>
+</table>
+
+<div class="formula-block">
+Laplace: P(E) = |E| / |S| &nbsp;&nbsp; (모든 outcome이 equally likely일 때)<br><br>
+Poisson: P(E) = Σ<sub>ω∈E</sub> p(ω) &nbsp;&nbsp; (event 안 outcome 확률의 합)<br><br>
+Kolmogorov axioms: ① P(A) ≥ 0 &nbsp;&nbsp; ② P(S) = 1 &nbsp;&nbsp; ③ disjoint Aᵢ에 대해 P(∪ᵢAᵢ) = ΣᵢP(Aᵢ)
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[14:27]</span>
+  <div class="english">"Today we are going to introduce one more definition. This new definition is very different from the previous ones. It is very important to understand how human reasoning works."</div>
+  <div class="korean">"오늘은 정의를 하나 더 소개할 겁니다. 이 새 정의는 이전 정의들과 매우 다릅니다. 인간의 reasoning이 어떻게 작동하는지 이해하는 데 아주 중요해요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘의 새 정의는 사건의 빈도보다 사람 또는 모델이 가설을 얼마나 믿는지를 수치화한다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: 확률의 대상 변화 — Event에서 Hypothesis로</div>
+  <svg viewBox="0 0 880 300">
+    <defs>
+      <marker id="arrProb5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="60" y="60" width="300" height="170" fill="#eef5fb" stroke="#3498db" stroke-width="2" rx="10"/>
+    <text x="210" y="95" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="17">기존 확률</text>
+    <text x="210" y="130" text-anchor="middle" fill="#7f8c8d" font-size="13">P(event)</text>
+    <text x="210" y="160" text-anchor="middle" fill="#2c3e50" font-size="13">동전 앞면이 나오는 사건</text>
+    <text x="210" y="188" text-anchor="middle" fill="#2c3e50" font-size="13">주사위 1이 나오는 사건</text>
+    <line x1="372" y1="145" x2="505" y2="145" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrProb5)"/>
+    <rect x="520" y="60" width="300" height="170" fill="#fff8e1" stroke="#e67e22" stroke-width="2" rx="10"/>
+    <text x="670" y="95" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="17">Bayesian 확률</text>
+    <text x="670" y="130" text-anchor="middle" fill="#7f8c8d" font-size="13">P(hypothesis)</text>
+    <text x="670" y="160" text-anchor="middle" fill="#2c3e50" font-size="13">θ = 0.5라는 가설</text>
+    <text x="670" y="188" text-anchor="middle" fill="#2c3e50" font-size="13">이 약이 효과 있다는 가설</text>
+    <text x="440" y="265" text-anchor="middle" fill="#7f8c8d" font-size="13">Bayesian probability에서는 hypothesis 자체가 확률의 입력이 된다.</text>
+  </svg>
+  <div class="figure-caption">오늘 강의의 중요한 전환점은 확률의 대상이 event에서 hypothesis로 이동한다는 점이다.</div>
+</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. Coin Tossing Problem — θ에 대한 믿음을 그려 보기 <span class="timestamp">15:14</span></h2>
+
+<p>새 정의를 설명하기 위해 교수님은 동전 던지기 예시를 사용한다. 동전을 보여주고 앞면 확률을 예측하라고 했을 때, 우리는 단순히 "0.5"라고 한 점만 말하는 것이 아니라 <strong>θ 전체 구간에 대한 믿음의 곡선</strong>을 머릿속에 그린다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[15:14]</span>
+  <div class="english">"Let's say I show you a coin and you want to predict the probability of getting a head. There are many possibilities. P(H) is 0.5, 0.75, and so on. You may have some degree of belief on this hypothesis."</div>
+  <div class="korean">"제가 동전을 하나 보여주고 앞면이 나올 확률을 예측하라고 합시다. 가능성은 여러 가지예요. P(H)=0.5일 수도 있고, 0.75일 수도 있죠. 여러분은 각각의 hypothesis에 대해 어떤 degree of belief를 가질 수 있습니다."</div>
+  <span class="interpret">💬 풀어쓰면: θ=0.5, θ=0.75 같은 각각의 값이 하나의 hypothesis이고, Bayesian은 그 hypothesis마다 믿음의 정도를 매긴다.</span>
+</div>
+
+<div class="formula-block">
+Hypothesis: H<sub>θ</sub> = "이 동전의 앞면 확률은 θ이다", &nbsp;&nbsp; θ ∈ [0, 1]
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: θ에 대한 Prior Belief — 동전을 보기만 했을 때</div>
+  <svg viewBox="0 0 880 360">
+    <path d="M90 285 L790 285" stroke="#2c3e50" stroke-width="2"/>
+    <path d="M90 285 L90 55" stroke="#2c3e50" stroke-width="2"/>
+    <text x="440" y="330" text-anchor="middle" fill="#2c3e50" font-size="14">θ = P(head)</text>
+    <text x="42" y="170" text-anchor="middle" fill="#2c3e50" font-size="14" transform="rotate(-90 42 170)">degree of belief</text>
+    <text x="90" y="306" text-anchor="middle" fill="#7f8c8d" font-size="12">0</text>
+    <text x="440" y="306" text-anchor="middle" fill="#7f8c8d" font-size="12">0.5</text>
+    <text x="790" y="306" text-anchor="middle" fill="#7f8c8d" font-size="12">1</text>
+    <line x1="440" y1="285" x2="440" y2="75" stroke="#bdc3c7" stroke-dasharray="5 5"/>
+    <path d="M95 270 C170 250, 250 210, 330 135 C385 82, 465 70, 535 135 C620 215, 705 255, 785 272" fill="none" stroke="#3498db" stroke-width="4"/>
+    <circle cx="440" cy="84" r="6" fill="#e74c3c"/>
+    <text x="440" y="62" text-anchor="middle" fill="#e74c3c" font-weight="bold" font-size="13">가장 그럴듯한 θ ≈ 0.5</text>
+    <rect x="610" y="70" width="220" height="60" fill="#fff3cd" stroke="#f39c12" rx="8"/>
+    <text x="720" y="95" text-anchor="middle" fill="#2c3e50" font-size="12">아직 이 동전 자체의 데이터는 없음</text>
+    <text x="720" y="116" text-anchor="middle" fill="#7f8c8d" font-size="12">다른 동전에 대한 경험이 prior가 됨</text>
+  </svg>
+  <div class="figure-caption">동전을 던지기 전에도 우리는 "보통 동전은 공정하다"는 과거 경험 때문에 θ=0.5 근처에 높은 믿음을 둔다.</div>
+</div>
+
+<div class="example">
+교수님이 학생에게 칠판에 곡선을 그리게 한 이유는 하나의 답을 요구하려는 것이 아니다. "θ=0.5일 것 같다"라는 말 뒤에는 θ 전체에 대한 믿음의 분포가 숨어 있다는 점을 보여주기 위함이다.
+</div>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. Observation이 믿음을 움직인다 — 3 heads와 100 heads <span class="timestamp">20:15</span></h2>
+
+<p>이제 동전을 실제로 던져 관찰한다. 세 번 던져 모두 앞면이 나오면, θ=1 근처의 믿음은 올라가고 θ=0.2 근처의 믿음은 내려간다. 100번 던져 모두 앞면이면 변화는 훨씬 극단적이다. 이것이 Bayesian reasoning의 직관이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[20:15 ~ 22:37]</span>
+  <div class="english">"Before the observation, this is the blue graph. After the observation of three heads, you slightly modify the graph. The degree of belief for the probability of head around 0.9 increases, and the degree of belief for 0.2 decreases."</div>
+  <div class="korean">"Observation 전에는 파란 그래프였죠. 앞면이 세 번 나온 것을 관찰한 뒤에는 그래프를 조금 수정합니다. 앞면 확률이 0.9 근처라는 믿음은 올라가고, 0.2라는 믿음은 내려가요."</div>
+  <span class="interpret">💬 풀어쓰면: 데이터는 가설 공간 전체의 높낮이를 바꾼다. 한 점만 바뀌는 게 아니라 곡선 전체가 업데이트된다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: Observation 이후 belief curve의 이동</div>
+  <svg viewBox="0 0 880 380">
+    <defs>
+      <marker id="arrBelief7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <path d="M95 300 L795 300" stroke="#2c3e50" stroke-width="2"/>
+    <path d="M95 300 L95 55" stroke="#2c3e50" stroke-width="2"/>
+    <text x="445" y="345" text-anchor="middle" fill="#2c3e50" font-size="14">θ = P(head)</text>
+    <text x="95" y="322" text-anchor="middle" fill="#7f8c8d" font-size="12">0</text>
+    <text x="445" y="322" text-anchor="middle" fill="#7f8c8d" font-size="12">0.5</text>
+    <text x="795" y="322" text-anchor="middle" fill="#7f8c8d" font-size="12">1</text>
+    <path d="M105 286 C185 265, 270 220, 350 145 C410 88, 485 90, 555 150 C640 225, 725 268, 785 287" fill="none" stroke="#3498db" stroke-width="3.5"/>
+    <path d="M105 295 C250 288, 390 255, 535 172 C625 120, 705 95, 790 118" fill="none" stroke="#e74c3c" stroke-width="3.5"/>
+    <path d="M105 300 C360 300, 530 292, 665 190 C730 128, 770 72, 795 62" fill="none" stroke="#27ae60" stroke-width="3.5"/>
+    <rect x="120" y="70" width="215" height="85" fill="white" stroke="#bdc3c7" rx="8"/>
+    <line x1="140" y1="95" x2="190" y2="95" stroke="#3498db" stroke-width="4"/>
+    <text x="205" y="100" fill="#2c3e50" font-size="12">prior: no observation</text>
+    <line x1="140" y1="120" x2="190" y2="120" stroke="#e74c3c" stroke-width="4"/>
+    <text x="205" y="125" fill="#2c3e50" font-size="12">after 3 heads</text>
+    <line x1="140" y1="145" x2="190" y2="145" stroke="#27ae60" stroke-width="4"/>
+    <text x="205" y="150" fill="#2c3e50" font-size="12">after 100 heads</text>
+    <line x1="600" y1="215" x2="685" y2="150" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBelief7)"/>
+    <text x="650" y="235" text-anchor="middle" fill="#7f8c8d" font-size="12">data가 많을수록 오른쪽으로 강하게 이동</text>
+  </svg>
+  <div class="figure-caption">앞면 관찰이 쌓일수록 θ가 1에 가깝다는 hypothesis의 belief가 커진다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[24:03]</span>
+  <div class="english">"Anyway, your degree of belief changes after the observations. This is a reasoning process, I mean a learning process. Based on data, your hypothesis changes."</div>
+  <div class="korean">"어쨌든 observation 이후에 여러분의 degree of belief가 바뀝니다. 이것이 reasoning process, 즉 learning process입니다. Data를 바탕으로 hypothesis가 바뀌는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 교수님은 학습을 '모델 파라미터를 맞추는 계산'보다 먼저 '믿음의 변화'로 설명하고 있다.</span>
+</div>
+
+<div class="key">
+Learning process = data를 보고 hypothesis에 대한 belief를 update하는 과정. 이 한 문장이 Bayesian probability와 machine learning을 연결한다.
+</div>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. Belief Update — Prior에서 Posterior로 <span class="timestamp">24:57</span></h2>
+
+<p>교수님은 동전 자체에 대한 관찰이 없더라도 우리가 이미 어떤 믿음을 가지고 있음을 지적한다. 이것이 <strong>prior belief</strong>다. 새 observation이 들어오면 prior가 바뀌어 새로운 belief가 되고, 이 업데이트된 belief가 곧 <strong>posterior</strong>다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[24:57]</span>
+  <div class="english">"Why did you believe that the probability of getting head is about 0.5? Because you actually have some observations for other coins. You know how coins work."</div>
+  <div class="korean">"왜 앞면 확률이 0.5 정도라고 믿었을까요? 사실 여러분은 다른 동전들에 대한 observation을 가지고 있기 때문입니다. 동전이 어떻게 작동하는지 알고 있죠."</div>
+  <span class="interpret">💬 풀어쓰면: prior는 아무 근거 없는 편견이 아니라, 이전 경험이 압축된 출발점이다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[25:46]</span>
+  <div class="english">"After this observation, you update your hypothesis. It is called belief update. Starting from the blue belief, you update your belief to the red one."</div>
+  <div class="korean">"이 observation 이후에 여러분은 hypothesis를 업데이트합니다. 이것을 belief update라고 부릅니다. 파란 belief에서 시작해 빨간 belief로 업데이트하는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: prior는 고정된 정답이 아니라 observation을 만날 때마다 posterior로 바뀌는 현재 상태다.</span>
+</div>
+
+<div class="formula-block">
+prior belief + new observation ⟶ posterior belief<br><br>
+p(θ) + data E ⟶ p(θ | E)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: Belief Update의 기본 구조</div>
+  <svg viewBox="0 0 880 300">
+    <defs>
+      <marker id="arrUpdate8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="60" y="80" width="170" height="90" fill="#eef5fb" stroke="#3498db" stroke-width="2" rx="8"/>
+    <text x="145" y="116" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="15">Prior</text>
+    <text x="145" y="142" text-anchor="middle" fill="#7f8c8d" font-size="12">p(θ)</text>
+    <line x1="235" y1="125" x2="315" y2="125" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrUpdate8)"/>
+    <rect x="325" y="80" width="190" height="90" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="8"/>
+    <text x="420" y="116" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="15">Observation</text>
+    <text x="420" y="142" text-anchor="middle" fill="#7f8c8d" font-size="12">E = H,H,H,...</text>
+    <line x1="520" y1="125" x2="600" y2="125" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrUpdate8)"/>
+    <rect x="610" y="80" width="200" height="90" fill="#eafaf1" stroke="#16a085" stroke-width="2" rx="8"/>
+    <text x="710" y="116" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="15">Posterior</text>
+    <text x="710" y="142" text-anchor="middle" fill="#7f8c8d" font-size="12">p(θ | E)</text>
+    <text x="440" y="220" text-anchor="middle" fill="#7f8c8d" font-size="13">Bayesian learning은 prior를 버리는 것이 아니라, data로 prior를 posterior로 바꾸는 과정이다.</text>
+  </svg>
+  <div class="figure-caption">Belief update는 Bayesian probability의 심장부다. data가 들어오면 믿음의 분포가 새 분포로 갱신된다.</div>
+</div>
+
+<div class="warning">
+Prior는 "데이터를 보기 전의 믿음"이지 "비과학적 주관"이 아니다. Bayesian에서는 이전 지식도 명시적으로 모델 안에 넣고, 데이터가 들어오면 업데이트한다.
+</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. Best Hypothesis — 왜 가장 높은 점을 찾는가 <span class="timestamp">28:28</span></h2>
+
+<p>Belief curve가 주어졌을 때 우리는 가장 높은 지점을 찾는다. 그 지점이 현재 믿음 아래에서 가장 plausible한 hypothesis다. 교수님은 이것을 미래를 예측하기 위한 과정으로 설명한다. 즉, best hypothesis를 고르는 이유는 결국 prediction 때문이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[28:28 ~ 30:03]</span>
+  <div class="english">"The best hypothesis is the one that maximizes the degree of belief. Because this hypothesis has the highest degree of belief, you believe that hypothesis is the best hypothesis."</div>
+  <div class="korean">"Best hypothesis는 degree of belief를 최대화하는 hypothesis입니다. 이 hypothesis가 가장 높은 degree of belief를 가지므로, 여러분은 이 hypothesis가 가장 좋다고 믿는 거죠."</div>
+  <span class="interpret">💬 풀어쓰면: Bayesian에서 '최고의 가설'은 믿음 분포의 peak다. 나중에 이것이 posterior maximization으로 formalize된다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: Best Hypothesis = belief curve의 peak</div>
+  <svg viewBox="0 0 880 360">
+    <defs>
+      <marker id="arrBest9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <path d="M100 285 L790 285" stroke="#2c3e50" stroke-width="2"/>
+    <path d="M100 285 L100 60" stroke="#2c3e50" stroke-width="2"/>
+    <path d="M110 280 C260 270, 405 210, 555 98 C650 30, 740 90, 785 190" fill="none" stroke="#e67e22" stroke-width="4"/>
+    <circle cx="575" cy="86" r="7" fill="#e74c3c"/>
+    <line x1="575" y1="285" x2="575" y2="86" stroke="#e74c3c" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="575" y="314" text-anchor="middle" fill="#e74c3c" font-weight="bold" font-size="13">θ*</text>
+    <rect x="610" y="45" width="220" height="75" fill="#f8d7da" stroke="#e74c3c" stroke-width="2" rx="8"/>
+    <text x="720" y="76" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="13">best hypothesis</text>
+    <text x="720" y="100" text-anchor="middle" fill="#7f8c8d" font-size="12">argmax belief</text>
+    <line x1="610" y1="88" x2="588" y2="88" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrBest9)"/>
+    <text x="445" y="335" text-anchor="middle" fill="#2c3e50" font-size="14">θ = possible hypothesis</text>
+  </svg>
+  <div class="figure-caption">Belief가 가장 높은 θ*를 고르면 그 값으로 미래 동전 던지기를 예측하게 된다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[31:23]</span>
+  <div class="english">"You want to predict the future. That is the reason for all human reasoning processes. You want to find the best hypothesis."</div>
+  <div class="korean">"여러분은 미래를 예측하고 싶어 합니다. 이것이 모든 인간 reasoning process의 이유입니다. 그래서 best hypothesis를 찾고 싶은 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 학습의 최종 목적은 과거 데이터를 설명하는 데서 끝나지 않고, 아직 보지 못한 미래를 예측하는 것이다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 연결 설명</span>
+  <span class="timestamp-inline">[32:12 ~ 33:11]</span>
+  <div class="english">"Later we are going to use another terminology for the hypothesis: model. There are many AI models and we want to pick the best AI model."</div>
+  <div class="korean">"나중에는 hypothesis에 대해 다른 용어를 사용할 겁니다. 바로 model입니다. 가능한 AI model이 많이 있고, 우리는 그중 best AI model을 고르고 싶은 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘의 θ hypothesis는 나중에 머신러닝 모델의 parameter 또는 model class를 고르는 문제로 일반화된다.</span>
+</div>
+
+<div class="key">
+Best hypothesis를 고르는 이유는 "가장 그럴듯해서"가 끝이 아니다. 그 hypothesis를 사용해 future observation을 예측하기 위해서다.
+</div>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. Bayesian Probability — Hypothesis에 확률을 준다 <span class="timestamp">34:06</span></h2>
+
+<p>이제 교수님은 Bayesian probability를 공식적으로 정의한다. Frequentist probability가 event의 relative frequency를 다룬다면, Bayesian probability는 hypothesis에 대한 subjective belief를 수치화한다. 이 차이가 오늘 강의 전체의 핵심이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[34:47]</span>
+  <div class="english">"Bayesian probability interprets the concept of probability as quantification of subjective belief in a hypothesis. This is very different from frequentist probability."</div>
+  <div class="korean">"Bayesian probability는 확률을 hypothesis에 대한 subjective belief의 수량화로 해석합니다. 이것은 frequentist probability와 매우 다릅니다."</div>
+  <span class="interpret">💬 풀어쓰면: Bayesian에서 확률은 세상의 반복 빈도만이 아니라, 현재 정보 아래에서 가설을 믿는 정도를 나타낸다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: Frequentist와 Bayesian의 측정 대상</div>
+  <svg viewBox="0 0 880 330">
+    <rect x="50" y="55" width="350" height="210" fill="#eef5fb" stroke="#3498db" stroke-width="2" rx="10"/>
+    <text x="225" y="90" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="18">Frequentist</text>
+    <text x="225" y="125" text-anchor="middle" fill="#7f8c8d" font-size="13">event 중심</text>
+    <path d="M105 200 L175 160 L245 185 L315 115" fill="none" stroke="#3498db" stroke-width="4"/>
+    <circle cx="105" cy="200" r="5" fill="#3498db"/>
+    <circle cx="175" cy="160" r="5" fill="#3498db"/>
+    <circle cx="245" cy="185" r="5" fill="#3498db"/>
+    <circle cx="315" cy="115" r="5" fill="#3498db"/>
+    <text x="225" y="235" text-anchor="middle" fill="#2c3e50" font-size="13">relative frequency of event</text>
+
+    <rect x="480" y="55" width="350" height="210" fill="#fff8e1" stroke="#e67e22" stroke-width="2" rx="10"/>
+    <text x="655" y="90" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="18">Bayesian</text>
+    <text x="655" y="125" text-anchor="middle" fill="#7f8c8d" font-size="13">hypothesis 중심</text>
+    <path d="M530 225 C585 205, 625 140, 655 105 C690 140, 725 205, 785 225" fill="none" stroke="#e67e22" stroke-width="4"/>
+    <circle cx="655" cy="105" r="6" fill="#e74c3c"/>
+    <text x="655" y="255" text-anchor="middle" fill="#2c3e50" font-size="13">degree of belief in hypothesis</text>
+  </svg>
+  <div class="figure-caption">Frequentist는 event의 반복 빈도를, Bayesian은 hypothesis에 대한 믿음의 정도를 확률로 해석한다.</div>
+</div>
+
+<table>
+  <tr><th>관점</th><th>확률의 의미</th><th>대표 질문</th><th>수식 형태</th></tr>
+  <tr><td><strong>Frequentist</strong></td><td>반복 시행의 상대도수</td><td>이 event는 장기적으로 얼마나 자주 일어나는가?</td><td><code>P(E)</code></td></tr>
+  <tr><td><strong>Bayesian</strong></td><td>hypothesis에 대한 믿음</td><td>이 data를 본 뒤 H를 얼마나 믿는가?</td><td><code>P(H|E)</code></td></tr>
+</table>
+
+<div class="warning">
+Bayesian probability의 "subjective"는 아무렇게나 믿는다는 뜻이 아니다. 관찰된 data와 명시된 prior에 따라 posterior를 계산한다는 뜻이다.
+</div>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. Frequentist vs Bayesian — 치료 예시와 관점 차이 <span class="timestamp">36:38</span></h2>
+
+<p>교수님은 의료 상황을 예로 들어 두 관점을 구분한다. "비슷한 환자 100명 중 몇 명에게 효과가 있을까?"는 frequency를 묻는 말이고, "내가 이 치료에 돈을 걸어야 한다면 어느 쪽에 걸까?"는 belief를 묻는 말이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[40:01]</span>
+  <div class="english">"Out of 100 patients treated under similar conditions, how many times would you expect it to work? This is based on the frequency definition. But if you have to bet whether it will work or not, that is about degree of belief."</div>
+  <div class="korean">"비슷한 조건에서 치료받은 100명의 환자 중 몇 번 효과가 있을 것으로 기대하나요? 이것은 frequency definition에 기반합니다. 하지만 효과가 있을지 없을지에 돈을 걸어야 한다면, 그것은 degree of belief에 관한 질문입니다."</div>
+  <span class="interpret">💬 풀어쓰면: 같은 '확률'이라는 말도 질문의 형식에 따라 event frequency가 되기도 하고, belief가 되기도 한다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: 같은 치료 확률 질문, 두 가지 해석</div>
+  <svg viewBox="0 0 880 340">
+    <defs>
+      <marker id="arrMed11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="50" y="55" width="340" height="215" fill="#eef5fb" stroke="#3498db" stroke-width="2" rx="10"/>
+    <text x="220" y="88" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="17">Frequency Question</text>
+    <g fill="#3498db">
+      <circle cx="125" cy="145" r="9"/><circle cx="155" cy="145" r="9"/><circle cx="185" cy="145" r="9"/><circle cx="215" cy="145" r="9"/>
+      <circle cx="245" cy="145" r="9"/><circle cx="275" cy="145" r="9"/><circle cx="305" cy="145" r="9"/>
+      <circle cx="125" cy="180" r="9"/><circle cx="155" cy="180" r="9"/><circle cx="185" cy="180" r="9"/><circle cx="215" cy="180" r="9"/>
+      <circle cx="245" cy="180" r="9"/><circle cx="275" cy="180" r="9"/><circle cx="305" cy="180" r="9"/>
+    </g>
+    <text x="220" y="230" text-anchor="middle" fill="#2c3e50" font-size="13">100명 중 몇 명에게 효과?</text>
+    <line x1="400" y1="162" x2="480" y2="162" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrMed11)"/>
+    <rect x="500" y="55" width="330" height="215" fill="#fff8e1" stroke="#e67e22" stroke-width="2" rx="10"/>
+    <text x="665" y="88" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="17">Belief Question</text>
+    <rect x="575" y="120" width="180" height="70" fill="#e67e22" rx="8"/>
+    <text x="665" y="151" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Bet?</text>
+    <text x="665" y="174" text-anchor="middle" fill="#fff8e1" font-size="12">will it work for this case?</text>
+    <text x="665" y="230" text-anchor="middle" fill="#2c3e50" font-size="13">이 환자에게 효과 있다고 믿는가?</text>
+  </svg>
+  <div class="figure-caption">Frequentist 질문은 반복 집단의 비율을 묻고, Bayesian 질문은 특정 hypothesis에 대한 현재 믿음을 묻는다.</div>
+</div>
+
+<div class="key">
+Bayesian 관점에서는 확률이 개인의 의사결정과 직접 연결된다. 데이터와 prior가 주어진 상태에서 어떤 hypothesis에 베팅할지 결정하는 문제다.
+</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. Bayes Theorem — P(H|E)를 계산하는 법 <span class="timestamp">40:41</span></h2>
+
+<p>이제 본격적으로 Bayes theorem이 등장한다. H는 hypothesis, E는 experience, evidence, data, observation으로 해석할 수 있다. 우리가 궁극적으로 알고 싶은 것은 <code>P(H|E)</code>, 즉 데이터를 본 뒤 hypothesis를 얼마나 믿는가다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[40:41 ~ 41:33]</span>
+  <div class="english">"The Bayes theorem starts with this notation H and E. H stands for hypothesis and E is experience. You can think of it as data or observation."</div>
+  <div class="korean">"Bayes theorem은 H와 E라는 notation에서 시작합니다. H는 hypothesis를 뜻하고, E는 experience입니다. data나 observation으로 생각해도 됩니다."</div>
+  <span class="interpret">💬 풀어쓰면: H는 믿고 싶은 가설, E는 새로 들어온 정보다. Bayesian update는 항상 이 둘의 관계를 계산한다.</span>
+</div>
+
+<div class="formula-block">
+Goal: P(H | E)<br><br>
+H = hypothesis &nbsp;&nbsp; | &nbsp;&nbsp; E = experience, evidence, data, observation
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[43:06]</span>
+  <div class="english">"You can plug in P(E given H) times P(H) divided by P(E). This one is important. We are going to think of this as a measure of degree of belief."</div>
+  <div class="korean">"P(E|H)와 P(H)를 곱하고 P(E)로 나눈 형태로 쓸 수 있습니다. 이게 중요합니다. 우리는 이것을 degree of belief의 measure로 생각할 겁니다."</div>
+  <span class="interpret">💬 풀어쓰면: Bayes theorem은 posterior belief를 prior와 likelihood로 분해해 계산하게 해준다.</span>
+</div>
+
+<div class="formula-block">
+P(H | E) = P(E | H)P(H) / P(E)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: Bayes Theorem의 세 조각</div>
+  <svg viewBox="0 0 880 330">
+    <defs>
+      <marker id="arrBayes12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="50" y="80" width="175" height="95" fill="#eafaf1" stroke="#16a085" stroke-width="2" rx="8"/>
+    <text x="137" y="115" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="15">Posterior</text>
+    <text x="137" y="143" text-anchor="middle" fill="#7f8c8d" font-size="13">P(H|E)</text>
+    <line x1="235" y1="127" x2="300" y2="127" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrBayes12)"/>
+    <rect x="310" y="80" width="175" height="95" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="8"/>
+    <text x="397" y="115" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="15">Likelihood</text>
+    <text x="397" y="143" text-anchor="middle" fill="#7f8c8d" font-size="13">P(E|H)</text>
+    <text x="505" y="134" text-anchor="middle" fill="#2c3e50" font-size="24">×</text>
+    <rect x="530" y="80" width="140" height="95" fill="#eef5fb" stroke="#3498db" stroke-width="2" rx="8"/>
+    <text x="600" y="115" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="15">Prior</text>
+    <text x="600" y="143" text-anchor="middle" fill="#7f8c8d" font-size="13">P(H)</text>
+    <text x="700" y="134" text-anchor="middle" fill="#2c3e50" font-size="24">÷</text>
+    <rect x="725" y="80" width="110" height="95" fill="#f8d7da" stroke="#e74c3c" stroke-width="2" rx="8"/>
+    <text x="780" y="115" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="15">Evidence</text>
+    <text x="780" y="143" text-anchor="middle" fill="#7f8c8d" font-size="13">P(E)</text>
+    <text x="440" y="238" text-anchor="middle" fill="#7f8c8d" font-size="13">H를 바꾸며 비교할 때 P(E)는 상수라서, 보통 posterior ∝ likelihood × prior만 보면 된다.</text>
+  </svg>
+  <div class="figure-caption">Bayes theorem은 posterior를 likelihood, prior, evidence로 분해한다.</div>
+</div>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. Prior, Likelihood, Posterior — 세 이름의 역할 <span class="timestamp">44:17</span></h2>
+
+<p>Bayes theorem에서 가장 중요한 계산 목표는 posterior다. 하지만 posterior를 직접 이해하기 어렵기 때문에, 교수님은 prior와 likelihood가 각각 어떤 뜻을 갖는지 정리한다. H가 바뀌고 E가 고정되어 있을 때 <code>P(E)</code>는 상수이므로 최적 hypothesis를 찾는 데는 numerator가 핵심이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[44:17 ~ 45:10]</span>
+  <div class="english">"E is given, so E is fixed and H changes. There are many H's. We want to find the H that maximizes P(H given E). P(E) is fixed, just a constant."</div>
+  <div class="korean">"E는 주어진 것이므로 고정되어 있고 H가 변합니다. H는 여러 개가 있죠. 우리는 P(H|E)를 최대화하는 H를 찾고 싶습니다. P(E)는 고정된 상수입니다."</div>
+  <span class="interpret">💬 풀어쓰면: 데이터를 이미 봤으니 E는 고정이다. 이제 여러 hypothesis 중 posterior가 가장 큰 것을 고르면 된다.</span>
+</div>
+
+<details class="toggle-section">
+  <summary>🔍 [자세히] E는 고정이고 H가 변한다는 말이 왜 중요한가? <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>여기서 헷갈리기 쉬운 지점은 <strong>무엇을 비교하고 있는가</strong>다. Bayesian update에서 우리는 이미 어떤 데이터를 봤다. 예를 들어 동전을 세 번 던져 <code>E = H,H,H</code>를 관찰했다고 하자. 그러면 E는 더 이상 움직이는 변수가 아니다. 이미 칠판에 적힌 관찰값이다.</p>
+
+    <p>반대로 움직이는 것은 후보 hypothesis들이다. 예를 들어 다음처럼 여러 H를 놓고 비교한다.</p>
+
+    <table>
+      <tr><th>후보 hypothesis</th><th>뜻</th><th>질문</th></tr>
+      <tr><td><code>H₁: θ = 0.5</code></td><td>공정한 동전</td><td>이 가설 아래에서 H,H,H가 얼마나 그럴듯한가?</td></tr>
+      <tr><td><code>H₂: θ = 0.9</code></td><td>앞면이 잘 나오는 동전</td><td>이 가설 아래에서 H,H,H가 얼마나 그럴듯한가?</td></tr>
+      <tr><td><code>H₃: θ = 0.1</code></td><td>앞면이 거의 안 나오는 동전</td><td>이 가설 아래에서 H,H,H가 얼마나 그럴듯한가?</td></tr>
+    </table>
+
+    <div class="formula-block">
+      P(H | E) = P(E | H)P(H) / P(E)
+    </div>
+
+    <p>이 식을 <code>H₁</code>, <code>H₂</code>, <code>H₃</code>에 각각 적용해 보면, 분모의 <code>P(E)</code>는 모두 똑같다. 왜냐하면 셋 다 같은 데이터 <code>E = H,H,H</code>를 본 뒤의 계산이기 때문이다.</p>
+
+    <div class="formula-block">
+      P(H₁ | E) = P(E | H₁)P(H₁) / P(E)<br>
+      P(H₂ | E) = P(E | H₂)P(H₂) / P(E)<br>
+      P(H₃ | E) = P(E | H₃)P(H₃) / P(E)
+    </div>
+
+    <p>따라서 <strong>어떤 H가 가장 큰 posterior를 가지는지</strong>만 찾을 때는 같은 분모 <code>P(E)</code>가 순위를 바꾸지 않는다. 모든 후보 점수를 똑같은 숫자로 나누는 것과 같기 때문이다.</p>
+
+    <div class="key">
+      <code>argmax</code>는 "최댓값 자체"가 아니라 <strong>그 최댓값을 만드는 후보</strong>를 고르는 기호다. 예를 들어 <code>f(H₁)=0.2, f(H₂)=0.7, f(H₃)=0.4</code>이면 <code>max f(H)=0.7</code>이고, <code>argmax f(H)=H₂</code>다.
+    </div>
+
+    <div class="formula-block">
+      argmax<sub>H</sub> P(H | E)<br>
+      = argmax<sub>H</sub> [ P(E | H)P(H) / P(E) ]<br>
+      = argmax<sub>H</sub> P(E | H)P(H)
+    </div>
+
+    <div class="example">
+      <code>E = H,H,H</code>이고 prior가 같다고 해보자. <code>H₁: θ=0.5</code>이면 likelihood는 <code>0.5³ = 0.125</code>, <code>H₂: θ=0.9</code>이면 likelihood는 <code>0.9³ = 0.729</code>다. 둘 다 같은 <code>P(E)</code>로 나누므로, posterior 비교에서는 <code>H₂</code>가 더 커진다.
+    </div>
+
+    <div class="warning">
+      <code>P(E)</code>가 쓸모없다는 뜻은 아니다. posterior의 실제 확률값을 정확히 계산하려면 필요하다. 다만 <strong>가장 큰 H를 찾는 argmax 문제</strong>에서는 모든 후보에 공통으로 붙는 정규화 상수라서 잠시 무시할 수 있다.
+    </div>
+
+    <p>한 줄로 정리하면: <strong>E는 이미 관찰된 데이터라 고정, H는 우리가 바꿔 보는 후보, P(E)는 모든 후보에 똑같이 붙는 분모</strong>다. 그래서 best hypothesis를 고를 때는 <code>P(E|H)P(H)</code>, 즉 likelihood × prior만 비교해도 된다.</p>
+
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="formula-block">
+P(H | E) = P(E | H)P(H) / P(E)<br><br>
+E fixed ⇒ P(H | E) ∝ P(E | H)P(H)
+</div>
+
+<table>
+  <tr><th>이름</th><th>수식</th><th>뜻</th><th>동전 예시</th></tr>
+  <tr><td><strong>Prior</strong></td><td><code>P(H)</code></td><td>data 보기 전 믿음</td><td>보통 동전은 θ≈0.5일 것</td></tr>
+  <tr><td><strong>Likelihood</strong></td><td><code>P(E|H)</code></td><td>H가 참일 때 data가 얼마나 그럴듯한가</td><td>θ가 주어졌을 때 k heads가 나올 확률</td></tr>
+  <tr><td><strong>Posterior</strong></td><td><code>P(H|E)</code></td><td>data를 본 뒤 H에 대한 믿음</td><td>관찰 후 업데이트된 θ 분포</td></tr>
+  <tr><td><strong>Evidence</strong></td><td><code>P(E)</code></td><td>정규화 상수</td><td>전체 hypothesis에서 data가 나올 총확률</td></tr>
+</table>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[46:09 ~ 47:34]</span>
+  <div class="english">"P(H) is called the prior, because this is the probability or degree of belief in a hypothesis before observing data. P(H given E) is called the posterior. P(E given H) is called the likelihood."</div>
+  <div class="korean">"P(H)는 prior라고 부릅니다. 데이터를 관찰하기 전 hypothesis에 대한 probability 또는 degree of belief이기 때문입니다. P(H|E)는 posterior, P(E|H)는 likelihood라고 부릅니다."</div>
+  <span class="interpret">💬 풀어쓰면: 이름을 외울 때 시간 순서로 보면 쉽다. prior는 전, posterior는 후, likelihood는 hypothesis가 data를 설명하는 정도다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: Posterior는 Likelihood와 Prior가 함께 만든다</div>
+  <svg viewBox="0 0 880 380">
+    <defs>
+      <marker id="arrPost13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <path d="M85 275 L795 275" stroke="#2c3e50" stroke-width="2"/>
+    <text x="440" y="320" text-anchor="middle" fill="#2c3e50" font-size="14">θ</text>
+    <path d="M100 260 C220 225, 330 120, 440 95 C545 120, 650 225, 780 260" fill="none" stroke="#3498db" stroke-width="3.5"/>
+    <text x="250" y="95" fill="#3498db" font-weight="bold" font-size="13">prior</text>
+    <path d="M100 272 C280 268, 450 250, 610 150 C700 95, 760 100, 790 145" fill="none" stroke="#e67e22" stroke-width="3.5"/>
+    <text x="675" y="80" fill="#e67e22" font-weight="bold" font-size="13">likelihood</text>
+    <line x1="370" y1="58" x2="510" y2="58" stroke="#2c3e50" stroke-width="2.2" marker-end="url(#arrPost13)"/>
+    <text x="440" y="48" text-anchor="middle" fill="#2c3e50" font-size="13">multiply &amp; normalize</text>
+    <path d="M105 272 C300 270, 450 235, 585 130 C650 82, 710 83, 765 150" fill="none" stroke="#16a085" stroke-width="4.5"/>
+    <text x="565" y="108" fill="#16a085" font-weight="bold" font-size="13">posterior</text>
+    <circle cx="625" cy="104" r="6" fill="#e74c3c"/>
+    <text x="625" y="74" text-anchor="middle" fill="#e74c3c" font-weight="bold" font-size="13">posterior peak</text>
+  </svg>
+  <div class="figure-caption">Posterior는 likelihood만으로 결정되지 않는다. prior가 함께 곱해져 업데이트된 belief curve를 만든다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[49:41 ~ 50:50]</span>
+  <div class="english">"The most important thing is always posterior. To predict the future we want to find the best hypothesis based on the data, so we want to maximize the posterior."</div>
+  <div class="korean">"가장 중요한 것은 항상 posterior입니다. 미래를 예측하기 위해 우리는 data를 바탕으로 best hypothesis를 찾고 싶고, 그래서 posterior를 maximize하고 싶습니다."</div>
+  <span class="interpret">💬 풀어쓰면: likelihood는 중간 도구일 뿐, Bayesian learning의 최종 목표는 posterior maximization이다.</span>
+</div>
+
+<div class="key">
+오늘 강의의 표어: <code>posterior ∝ likelihood × prior</code>. 데이터 적합도만 보는 것이 아니라, 기존 믿음과 함께 posterior를 만든다.
+</div>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. Bernoulli Likelihood — 동전 데이터의 수식화 <span class="timestamp">51:23</span></h2>
+
+<p>Posterior가 가장 중요하지만, posterior는 직관적으로 어렵다. 그래서 교수님은 먼저 likelihood를 계산하는 예시로 들어간다. 데이터는 N번의 동전 던지기 결과이고, k번 앞면이 관찰되었다고 하자. Hypothesis는 "각 데이터가 앞면 확률 θ인 같은 Bernoulli distribution에서 독립적으로 나왔다"는 것이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[51:23 ~ 52:33]</span>
+  <div class="english">"We did N IID Bernoulli trials and observed data x₁, x₂, ..., xₙ. Each xᵢ is either head or tail. We observed k heads and N-k tails."</div>
+  <div class="korean">"우리는 N번의 IID Bernoulli trial을 했고 x₁, x₂, ..., xₙ이라는 데이터를 관찰했습니다. 각 xᵢ는 head 또는 tail입니다. k개의 head와 N-k개의 tail을 관찰한 거죠."</div>
+  <span class="interpret">💬 풀어쓰면: 이제 belief update를 실제 계산 문제로 바꾸기 위해 데이터를 독립 Bernoulli trial로 모델링한다.</span>
+</div>
+
+<div class="formula-block">
+Data: E = (x₁, x₂, ..., xₙ), &nbsp;&nbsp; xᵢ ∈ {H, T}<br>
+Observation: #H = k, &nbsp;&nbsp; #T = N − k<br><br>
+Hypothesis H<sub>θ</sub>: xᵢ are IID Bernoulli(θ), &nbsp;&nbsp; P(H) = θ
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: Bernoulli trial setup — 데이터와 hypothesis</div>
+  <svg viewBox="0 0 880 330">
+    <defs>
+      <marker id="arrBern14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="40" y="50" width="800" height="225" fill="#fdfdfd" stroke="#bdc3c7" rx="10"/>
+    <text x="440" y="86" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="17">N IID Bernoulli Trials</text>
+    <g>
+      <circle cx="125" cy="145" r="28" fill="#3498db"/><text x="125" y="152" text-anchor="middle" fill="white" font-weight="bold" font-size="17">H</text>
+      <circle cx="205" cy="145" r="28" fill="#3498db"/><text x="205" y="152" text-anchor="middle" fill="white" font-weight="bold" font-size="17">H</text>
+      <circle cx="285" cy="145" r="28" fill="#e74c3c"/><text x="285" y="152" text-anchor="middle" fill="white" font-weight="bold" font-size="17">T</text>
+      <circle cx="365" cy="145" r="28" fill="#3498db"/><text x="365" y="152" text-anchor="middle" fill="white" font-weight="bold" font-size="17">H</text>
+      <text x="445" y="152" text-anchor="middle" fill="#7f8c8d" font-size="20">...</text>
+      <circle cx="525" cy="145" r="28" fill="#e74c3c"/><text x="525" y="152" text-anchor="middle" fill="white" font-weight="bold" font-size="17">T</text>
+      <circle cx="605" cy="145" r="28" fill="#3498db"/><text x="605" y="152" text-anchor="middle" fill="white" font-weight="bold" font-size="17">H</text>
+    </g>
+    <line x1="440" y1="185" x2="440" y2="220" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrBern14)"/>
+    <rect x="285" y="225" width="310" height="38" fill="#fff3cd" stroke="#f39c12" rx="6"/>
+    <text x="440" y="249" text-anchor="middle" fill="#2c3e50" font-size="13">likelihood: P(E | θ) = θᵏ(1−θ)ᴺ⁻ᵏ</text>
+  </svg>
+  <div class="figure-caption">데이터는 H/T의 sequence지만, likelihood는 head 개수 k와 tail 개수 N−k로 요약된다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 수식 설명</span>
+  <span class="timestamp-inline">[55:32 ~ 59:00]</span>
+  <div class="english">"First, we use independence. We can write this as a product. There are k heads and N-k tails, so we multiply the probability of head k times and the probability of tail N-k times."</div>
+  <div class="korean">"먼저 independence를 사용합니다. 이것을 product로 쓸 수 있어요. k개의 head와 N-k개의 tail이 있으므로 head 확률을 k번 곱하고 tail 확률을 N-k번 곱합니다."</div>
+  <span class="interpret">💬 풀어쓰면: IID 가정 덕분에 전체 데이터 확률이 각 시행 확률의 곱으로 분해된다.</span>
+</div>
+
+<div class="formula-block">
+P(E | θ) = Πᵢ₌₁ᴺ P(xᵢ | θ)<br><br>
+P(E | θ) = θᵏ(1 − θ)ᴺ⁻ᵏ
+</div>
+
+<details class="toggle-section">
+  <summary>📐 [심화] 왜 조합계수 C(N,k)가 보이지 않는가? <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>여기서 E를 "정확한 sequence"로 보면 <code>HHTH...</code> 같은 순서까지 포함한 하나의 관찰이다. 그 경우 likelihood는 단순히 각 관찰값의 확률을 곱한 <code>θᵏ(1−θ)ᴺ⁻ᵏ</code>가 된다.</p>
+    <p>만약 E를 "N번 중 k번 앞면이 나왔다는 count event"로 정의하면 조합계수 <code>C(N,k)</code>가 붙는다. 하지만 θ를 maximize할 때 <code>C(N,k)</code>는 θ와 무관한 상수라서 argmax에는 영향을 주지 않는다.</p>
+    <div class="formula-block">
+      P(#H = k | θ) = C(N,k) θᵏ(1−θ)ᴺ⁻ᵏ<br>
+      argmax<sub>θ</sub> C(N,k)θᵏ(1−θ)ᴺ⁻ᵏ = argmax<sub>θ</sub> θᵏ(1−θ)ᴺ⁻ᵏ
+    </div>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. Maximum Likelihood — θ̂ = k/n과 작은 데이터의 함정 <span class="timestamp">59:00</span></h2>
+
+<p>마지막 부분에서는 likelihood를 maximize하는 θ를 계산한다. 직접 미분하기 어렵기 때문에 log를 취한다. log는 단조증가 함수이므로 likelihood를 maximize하는 θ와 log-likelihood를 maximize하는 θ는 같다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 수식 설명</span>
+  <span class="timestamp-inline">[59:28 ~ 1:00:55]</span>
+  <div class="english">"We want to find θ* that maximizes the likelihood. Let's think of the log of likelihood, because log function is monotonically increasing. If we maximize this one, then it naturally maximizes the likelihood together."</div>
+  <div class="korean">"우리는 likelihood를 maximize하는 θ*를 찾고 싶습니다. log-likelihood를 생각해 봅시다. log function은 monotonically increasing이기 때문에, 이것을 maximize하면 likelihood도 함께 maximize됩니다."</div>
+  <span class="interpret">💬 풀어쓰면: 곱으로 된 likelihood는 미분이 번거로우므로 log를 취해 합으로 바꾼 뒤 최대점을 찾는다.</span>
+</div>
+
+<div class="formula-block">
+L(θ) = P(E | θ) = θᵏ(1−θ)ᴺ⁻ᵏ<br><br>
+ℓ(θ) = log L(θ) = k log θ + (N−k) log(1−θ)
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 15: Likelihood와 Log-Likelihood의 최대점은 같다</div>
+  <svg viewBox="0 0 880 360">
+    <path d="M90 285 L790 285" stroke="#2c3e50" stroke-width="2"/>
+    <path d="M90 285 L90 55" stroke="#2c3e50" stroke-width="2"/>
+    <text x="440" y="330" text-anchor="middle" fill="#2c3e50" font-size="14">θ</text>
+    <path d="M110 276 C180 260, 250 215, 340 140 C410 82, 485 78, 560 135 C650 205, 725 255, 780 275" fill="none" stroke="#e67e22" stroke-width="4"/>
+    <path d="M110 286 C190 278, 275 238, 360 180 C425 135, 490 132, 555 178 C645 240, 725 278, 780 287" fill="none" stroke="#3498db" stroke-width="3" stroke-dasharray="7 6"/>
+    <line x1="450" y1="285" x2="450" y2="82" stroke="#e74c3c" stroke-width="2" stroke-dasharray="5 5"/>
+    <circle cx="450" cy="82" r="6" fill="#e74c3c"/>
+    <text x="450" y="60" text-anchor="middle" fill="#e74c3c" font-weight="bold" font-size="13">same argmax</text>
+    <rect x="610" y="65" width="205" height="70" fill="white" stroke="#bdc3c7" rx="8"/>
+    <line x1="630" y1="92" x2="680" y2="92" stroke="#e67e22" stroke-width="4"/>
+    <text x="695" y="97" fill="#2c3e50" font-size="12">likelihood</text>
+    <line x1="630" y1="118" x2="680" y2="118" stroke="#3498db" stroke-width="3" stroke-dasharray="7 6"/>
+    <text x="695" y="123" fill="#2c3e50" font-size="12">log-likelihood</text>
+  </svg>
+  <div class="figure-caption">log는 단조증가 함수이므로 curve의 모양은 달라져도 최대가 되는 θ 위치는 변하지 않는다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 수식 설명</span>
+  <span class="timestamp-inline">[1:05:53 ~ 1:06:48]</span>
+  <div class="english">"If you take the derivative of the log function, we want to find θ that makes this zero. If θ is less than k over N, it increases; if θ is larger than k over N, it decreases. The maximum is θ equals k over N."</div>
+  <div class="korean">"log function을 미분하면, 이것을 0으로 만드는 θ를 찾고 싶습니다. θ가 k/N보다 작으면 증가하고, k/N보다 크면 감소합니다. 최대점은 θ = k/N입니다."</div>
+  <span class="interpret">💬 풀어쓰면: Bernoulli likelihood의 maximum likelihood estimator는 관찰된 앞면 비율이다.</span>
+</div>
+
+<div class="formula-block">
+ℓ'(θ) = k/θ − (N−k)/(1−θ)<br><br>
+ℓ'(θ) = 0 ⇒ k(1−θ) − (N−k)θ = 0 ⇒ k − Nθ = 0<br><br>
+θ̂<sub>MLE</sub> = k/N
+</div>
+
+<p>하지만 교수님은 여기서 바로 문제점을 제기한다. 세 번 던져 세 번 모두 앞면이면 <code>θ̂ = 1</code>이 된다. 한 번 던져 한 번 앞면이어도 <code>θ̂ = 1</code>이다. 이 결론은 데이터가 충분하지 않을 때 지나치게 확신한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[1:07:36 ~ 1:09:46]</span>
+  <div class="english">"We did three coin tossings and observed three heads. Then the conclusion is that this coin is always head. What is the problem? We don't have enough data. When you have not enough data, this approach has a problem."</div>
+  <div class="korean">"동전을 세 번 던져 세 번 모두 head가 나왔다고 합시다. 그러면 결론은 이 동전이 항상 head라는 것이 됩니다. 문제가 뭘까요? 데이터가 충분하지 않다는 겁니다. 데이터가 충분하지 않을 때 이 접근법은 문제가 있습니다."</div>
+  <span class="interpret">💬 풀어쓰면: likelihood만 maximize하면 작은 데이터에서도 극단적인 결론을 쉽게 내린다.</span>
+</div>
+
+<table>
+  <tr><th>관찰</th><th>MLE θ̂ = k/N</th><th>직관적 평가</th></tr>
+  <tr><td>1번 던져 1번 head</td><td>1</td><td>너무 성급함</td></tr>
+  <tr><td>3번 던져 3번 head</td><td>1</td><td>아직 데이터 부족</td></tr>
+  <tr><td>1,000번 던져 1,000번 head</td><td>1</td><td>꽤 강한 증거</td></tr>
+  <tr><td>1,000,000번 던져 전부 head</td><td>1</td><td>θ=1이 매우 plausible</td></tr>
+</table>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 16: 작은 데이터에서 MLE가 과감해지는 문제</div>
+  <svg viewBox="0 0 880 340">
+    <defs>
+      <marker id="arrMLE16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="40" y="60" width="220" height="185" fill="#f8d7da" stroke="#e74c3c" stroke-width="2" rx="10"/>
+    <text x="150" y="95" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="16">Small Data</text>
+    <text x="150" y="130" text-anchor="middle" fill="#2c3e50" font-size="13">N=3, k=3</text>
+    <text x="150" y="160" text-anchor="middle" fill="#e74c3c" font-weight="bold" font-size="18">θ̂ = 1</text>
+    <text x="150" y="195" text-anchor="middle" fill="#7f8c8d" font-size="12">세 번 모두 앞면이라도</text>
+    <text x="150" y="216" text-anchor="middle" fill="#7f8c8d" font-size="12">항상 앞면이라고 단정하기 어려움</text>
+    <line x1="270" y1="152" x2="390" y2="152" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrMLE16)"/>
+    <rect x="405" y="60" width="220" height="185" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="10"/>
+    <text x="515" y="95" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="16">Need Prior</text>
+    <text x="515" y="130" text-anchor="middle" fill="#2c3e50" font-size="13">보통 동전은 0.5 근처</text>
+    <text x="515" y="160" text-anchor="middle" fill="#e67e22" font-weight="bold" font-size="18">posterior 완화</text>
+    <text x="515" y="195" text-anchor="middle" fill="#7f8c8d" font-size="12">data + prior를 함께 반영</text>
+    <line x1="635" y1="152" x2="735" y2="152" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrMLE16)"/>
+    <rect x="750" y="60" width="90" height="185" fill="#eafaf1" stroke="#16a085" stroke-width="2" rx="10"/>
+    <text x="795" y="130" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="15">MAP</text>
+    <text x="795" y="160" text-anchor="middle" fill="#16a085" font-size="13">next</text>
+    <text x="795" y="184" text-anchor="middle" fill="#16a085" font-size="13">lecture</text>
+  </svg>
+  <div class="figure-caption">MLE는 likelihood만 보므로 데이터가 적을 때 prior가 주는 완충 효과를 사용하지 못한다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[1:10:29]</span>
+  <div class="english">"Actually we did maximum likelihood, so-called maximum likelihood, which is not our goal. We want to maximize the posterior, not the likelihood. Tomorrow we are going to talk about maximum posterior."</div>
+  <div class="korean">"사실 우리는 maximum likelihood를 한 겁니다. 그런데 이것은 우리의 목표가 아닙니다. 우리는 likelihood가 아니라 posterior를 maximize하고 싶어요. 내일 maximum posterior를 이야기할 겁니다."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘 마지막 메시지는 MLE의 계산법이 아니라, 왜 MLE만으로는 부족하고 MAP이 필요한가다.</span>
+</div>
+
+<div class="formula-block">
+MLE: θ̂ = argmax<sub>θ</sub> P(E | θ)<br><br>
+Bayesian goal: θ̂ = argmax<sub>θ</sub> P(θ | E) = argmax<sub>θ</sub> P(E | θ)P(θ)
+</div>
+
+<div class="quote">
+다음 강의의 자연스러운 주제는 <strong>maximum posterior</strong>, 즉 MAP estimation이다. 오늘 만든 likelihood에 prior를 곱하면, 작은 데이터에서 MLE가 지나치게 극단으로 가는 문제를 완화할 수 있다.
+</div>
+
+<!-- ============ SUMMARY ============ -->
+<h2 id="summary">15. 최종 요약 — Bayesian Reasoning 한 장 정리 <span class="timestamp">1:10:29</span></h2>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 17: 오늘 강의 전체 지도 — Data로 Hypothesis를 업데이트한다</div>
+  <svg viewBox="0 0 880 520">
+    <defs>
+      <marker id="arrSummary17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+    <rect x="40" y="35" width="800" height="440" fill="#fdfdfd" stroke="#bdc3c7" rx="12"/>
+    <text x="440" y="72" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="20">Bayesian Probability Flow</text>
+
+    <rect x="80" y="110" width="160" height="80" fill="#eef5fb" stroke="#3498db" stroke-width="2" rx="8"/>
+    <text x="160" y="142" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="14">Prior</text>
+    <text x="160" y="165" text-anchor="middle" fill="#7f8c8d" font-size="12">P(H), P(θ)</text>
+
+    <rect x="360" y="110" width="160" height="80" fill="#fff3cd" stroke="#f39c12" stroke-width="2" rx="8"/>
+    <text x="440" y="142" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="14">Data</text>
+    <text x="440" y="165" text-anchor="middle" fill="#7f8c8d" font-size="12">E = observations</text>
+
+    <rect x="640" y="110" width="160" height="80" fill="#f8d7da" stroke="#e74c3c" stroke-width="2" rx="8"/>
+    <text x="720" y="142" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="14">Likelihood</text>
+    <text x="720" y="165" text-anchor="middle" fill="#7f8c8d" font-size="12">P(E|H)</text>
+
+    <line x1="245" y1="150" x2="350" y2="150" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrSummary17)"/>
+    <line x1="525" y1="150" x2="630" y2="150" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrSummary17)"/>
+
+    <rect x="250" y="250" width="380" height="85" fill="#eafaf1" stroke="#16a085" stroke-width="2.5" rx="10"/>
+    <text x="440" y="283" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="16">Posterior</text>
+    <text x="440" y="309" text-anchor="middle" fill="#16a085" font-weight="bold" font-size="14">P(H|E) ∝ P(E|H)P(H)</text>
+    <line x1="160" y1="195" x2="335" y2="245" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrSummary17)"/>
+    <line x1="720" y1="195" x2="545" y2="245" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrSummary17)"/>
+
+    <rect x="105" y="390" width="250" height="55" fill="#fff8e1" stroke="#e67e22" stroke-width="2" rx="8"/>
+    <text x="230" y="424" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="13">MLE: maximize likelihood only</text>
+    <rect x="525" y="390" width="250" height="55" fill="#e8f4f8" stroke="#5dade2" stroke-width="2" rx="8"/>
+    <text x="650" y="424" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="13">MAP: maximize posterior</text>
+    <line x1="390" y1="335" x2="270" y2="385" stroke="#2c3e50" stroke-width="2.2" marker-end="url(#arrSummary17)"/>
+    <line x1="490" y1="335" x2="610" y2="385" stroke="#2c3e50" stroke-width="2.2" marker-end="url(#arrSummary17)"/>
+
+    <text x="440" y="500" text-anchor="middle" fill="#7f8c8d" font-size="13">오늘의 결론: likelihood 계산은 중요하지만, Bayesian의 목표는 posterior를 최대화하는 것이다.</text>
+  </svg>
+  <div class="figure-caption">귀납추론은 data를 통해 hypothesis를 바꾸는 과정이고, Bayesian probability는 그 변화를 prior→posterior로 수식화한다.</div>
+</div>
+
+<div class="summary-box">
+  <h3>🎯 4_28 확률통계론 핵심 정리 — Bayesian Probability와 Likelihood</h3>
+
+  <h4>1. Reasoning의 두 종류</h4>
+  <ul>
+    <li><strong>Deduction</strong>: hypothesis first → observation. 인간 지식과 규칙에서 출발.</li>
+    <li><strong>Induction</strong>: observation first → tentative hypothesis. 데이터 기반 AI와 연결.</li>
+    <li>귀납은 데이터를 기반으로 하지만, 반례 가능성과 데이터 부족 문제가 항상 남는다.</li>
+  </ul>
+
+  <h4>2. Bayesian Probability의 정의</h4>
+  <ul>
+    <li>Frequentist probability는 event의 relative frequency를 측정한다.</li>
+    <li>Bayesian probability는 hypothesis에 대한 subjective degree of belief를 수치화한다.</li>
+    <li>동전 예시에서는 θ = P(head)의 각 값이 하나의 hypothesis가 된다.</li>
+  </ul>
+
+  <h4>3. Belief Update</h4>
+  <div class="formula-block">
+    prior belief + observation ⟶ posterior belief<br>
+    P(H) + E ⟶ P(H|E)
+  </div>
+  <ul>
+    <li>Prior는 데이터를 보기 전의 믿음이다.</li>
+    <li>Observation이 들어오면 belief curve가 이동한다.</li>
+    <li>Best hypothesis는 posterior belief를 가장 크게 만드는 hypothesis다.</li>
+  </ul>
+
+  <h4>4. Bayes Theorem</h4>
+  <div class="formula-block">
+    P(H|E) = P(E|H)P(H) / P(E)<br>
+    E fixed ⇒ P(H|E) ∝ P(E|H)P(H)
+  </div>
+  <ul>
+    <li><strong>Prior</strong>: P(H), data 전 믿음.</li>
+    <li><strong>Likelihood</strong>: P(E|H), H가 참일 때 data가 얼마나 그럴듯한가.</li>
+    <li><strong>Posterior</strong>: P(H|E), data 후 믿음. 항상 최종 목표.</li>
+  </ul>
+
+  <h4>5. Bernoulli Likelihood와 MLE</h4>
+  <div class="formula-block">
+    P(E|θ) = θᵏ(1−θ)ᴺ⁻ᵏ<br>
+    log P(E|θ) = k log θ + (N−k) log(1−θ)<br>
+    θ̂<sub>MLE</sub> = k/N
+  </div>
+  <ul>
+    <li>IID assumption 덕분에 likelihood가 곱으로 분해된다.</li>
+    <li>log를 취하면 곱이 합으로 바뀌고, 최대점은 변하지 않는다.</li>
+    <li>Bernoulli의 MLE는 관찰된 head 비율이다.</li>
+  </ul>
+
+  <h4>6. MLE의 한계와 다음 강의</h4>
+  <ul>
+    <li>3번 던져 3번 head이면 MLE는 θ=1을 준다.</li>
+    <li>데이터가 적을 때 likelihood만 보면 지나치게 극단적인 결론이 나온다.</li>
+    <li>Bayesian의 진짜 목표는 likelihood가 아니라 posterior를 maximize하는 것. 다음 강의는 <strong>maximum posterior / MAP estimation</strong>으로 이어진다.</li>
+  </ul>
+</div>
+
+<div class="quote">
+오늘 강의의 마지막 한 줄: <strong>우리는 likelihood를 maximize하고 싶은 것이 아니라 posterior를 maximize하고 싶다.</strong> MLE 계산은 MAP으로 가기 위한 중간 다리다.
+</div>
+
+<p style="color:#7f8c8d; font-style:italic; text-align:center; margin-top: 30px;">
+다음 강의: Maximum A Posteriori (MAP) estimation — prior를 넣어 작은 데이터 문제를 다루기 →
+</p>
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+  <p>📚 강의 정리: 4_28 확률통계론 | 강의자: 이성윤 교수님 | 학생: 조지훈 | 강의일: 2026.04.28</p>
+  <p>📜 자료 출처: 강의 녹음 transcript (Clova Note)</p>
+  <p>💡 강의 녹음 transcript 기반 자동 정리 노트. 교수님 직접 발언 인용 박스 28개 + 다이어그램 17종 포함.</p>
+</footer>
+
+</body>
+</html>

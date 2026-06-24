@@ -1,0 +1,437 @@
+
+참석자 1 02:41
+some students already ask how to study the REM exam.
+We have a text
+
+참석자 1 03:05
+this is our textbook so you can, actually,
+
+참석자 1 03:13
+I'm not sure you can find the group is
+
+참석자 1 03:24
+you can easily find the book
+
+참석자 1 03:33
+somewhere
+
+참석자 1 03:47
+you can find the book. Most mid-term exam problems are similar to the quiz problem or exactly the same as the quiz problem.
+So please prepare for the Bom exam with the quiz problem plus problems in this book.
+I think QUI problems are enough for you to study the victims Any questions about the victims
+
+참석자 1 04:33
+one more thing I want you to write down the explanation to get the answer always not the answer answer there is no points for the answer.
+Always write down how you get the answer details.
+So the, so we got three hours, three hours for the IN exam but it does not mean that we have many problems.
+You have to write down all the details to get the answer.
+That is why we have three hours for the meeting.
+Any questions about 10 problems I guess.
+
+참석자 1 05:31
+So similar to the z problem.
+
+참석자 1 05:52
+Today we are going to talk about the functions of random variable and then tomorrow we are going to summarize all the topics we've brought so far.
+
+참석자 1 06:13
+One more thing, the lecture note lecture I updated the lecture notde yesterday so please refer to this section mode.
+This is the most recent version.
+
+참석자 1 06:32
+So I, today we are going to talk about the function of ning variable.
+
+참석자 1 06:53
+So let's consider something like that we are given a random variable x which is uniform over this interval 0 and 1..
+Then x is a function from sample space to re line.
+We are going to consider something like this f circle x.
+So in other words, we have a s here we have an r here and then we also consider function this is x this is f.
+So we consider the composite of these two functions f circle x.
+For example, for example, x of something is scared for something.
+
+참석자 1 07:59
+So for example, if x is a uniform over this interval, then all x outputs are non-negative.
+So you can think of this square root function.
+So in this case you can write down a new random variable y square root of x.
+This is just a composite of two functions random variable and some real-to-real function.
+
+참석자 1 08:32
+We want to compute the PDF for this new random variable y.
+So here we know the for the random variable x, we are given a function from x to y.
+Then we want to compute the PTF for the new random variable y.
+So we are going to start from this CDF function CDF function for the y for the y is by definition the probability of y less than or equal to.
+
+참석자 1 09:13
+This is just by definition definition of the CDF function.
+And then from this CDF function we apply y is square root of x.
+So here probability of square root of x is less than or equal to y.
+These two is the same okay then you can obtain that this is the same as the probability of x less than or equal to y squared.
+Here we know that x is uniformly distributed x is uniform over 0 and 1..
+Then we know the PDF function called this x PDF function is looks something like this.
+
+참석자 1 10:15
+So what is the CDF function for this?
+This is p x of x what is c x of
+
+참석자 1 10:39
+this? So in this case we only consider the
+
+참석자 1 10:53
+if x is smaller than 0 if x is in the interval, x is larger than 1.
+
+참석자 1 11:05
+If x is smaller than zero CDF function is by definition probability of random variable x less than or equal to the value x.
+If x is small, x is smaller than zero.
+If x is negative, then this probability becomes zero and if x is larger than 1, then this probability is 1..
+If x is in the interval, let's say our x is here, then the probability of random variable x is smaller than x is this area which is x we are have a height of 1 and a width of x.
+So this area,
+
+참석자 1 12:02
+which is the probability of MDA vari x less than or equal to x is x is so this is x if we draw the PDF function
+
+참석자 1 12:28
+from 0 to 1 linearly increases in between the during one.
+So because of this you can compute this value.
+This is the PDF function and CDF function for y squared and for y squared, this is just a y squared.
+
+참석자 1 13:11
+So in this interval we compute the CDF function.
+So from the CDF function, we can compute the PDF function by taking derivative with respect to y.
+So we take the derivative with respect to y then we obtain 2 y.
+In other words,
+
+참석자 1 13:35
+from 0 to 1, CDF function is y square, y square and PDF function is 2.
+It is the height is going to be 2..
+Then what is the PDF function outside of the interval?
+What is our y is larger than 1 or something like that?
+So same as seeing is here we're going to do something like that.
+First y is smaller than zero second, y is greater than 1..
+First case again, we start with the probability CF y, which is probability of
+
+참석자 1 14:35
+y less than or equal to y. This is the same as probability of square root of x less than or equal to y.
+But if y is negative value, then square root of x cannot be less than or equal to some negative value.
+This is always non-negative.
+If y is smaller than zero, then this probability is going to be zero.
+So in other words, PDF it's also zero then if y is longer than 1.
+
+참석자 1 15:24
+C function function square to x equal to kay if this y is greater than 1, then this probability or you can x squared this is larger than 1..
+So this is the same as PDF for the y squared this y squared is larger than 1..
+So we know that because of this part this is just one.
+So we know the CDF is 1 PDF is going to be zero
+
+참석자 1 16:13
+and we have to be very careful at the edge point.
+If y is equal to 1, then this should be I'm sorry actually it doesn't matter.
+You can pick any of
+
+참석자 1 16:41
+you don't have to specify the points at the y equals 1..
+This is the PDF function.
+This is a CDF function for the from the number of x.
+
+참석자 1 17:07
+So similar to this problem, we're going to solve this one.
+Now our random variable from s to r to, we're going to consider this function.
+So don't worry now let me give you a five minutes to solve this problem.
+
+참석자 1 17:38
+Very similar to the previous problem we are given the variable x which is uniform on the integral i and then consider this y which is x squared the PDF of number similar to the previous
+
+참석자 1 18:22
+start from the CD you should start something like this and then take the derivative.
+
+참석자 1 22:46
+You can similar resolve this problem starting from the cdfo y by definition this probability of random variable y less than or equal to y and y is x squared.
+The probability of x squared is less than or equal to y probability of x between this relative square to y and square to because our x only uniformly distributed on this interval is the same as this probability this probability so this is the CDF for x and we already completed the CDF of x
+
+참석자 1 23:46
+square to y is just square to y.
+So if you take a derivative, it is square to y.
+We can obtain this in this interval.
+If y is smaller than zero, this is this probability is just 1.
+If is smaller than zero, this probability is zero.
+If y is larger than 1, then this probability is 1..
+Okay CDF function is constant so this PDF function is zero
+
+참석자 1 24:28
+here we do not specify the PDF function at the edge point so we don't know the py of zero
+
+참석자 1 24:52
+for this definition you don't have to specify this probability.
+
+참석자 1 25:02
+Okay let's move on to this case.
+Now our new random variable y is a linear function with respect to x.
+Okay so again from s to this is random variable x.
+This is a linear function from x to x plus p.
+Let's say our a is non-zero.
+We want to compute the py from the CDF function from the CDF function.
+So our sta function by definition is as follows y less than or equal to y and we replace this y with the AX plus b just like the previous example then we move this b to
+
+참석자 1 25:56
+right hand side and then divide this by a.
+Before that you have to be careful this a might be positive or negative.
+If a is positive, this probability is same as this probability because this a is positive you just divide this by a but if a is negative, then this less than or equal to sign becomes greater than or equal to sign.
+So we obtain this one if a is negative anyway, focus on the first one.
+
+참석자 1 26:37
+In this case this is the CDF function for the x CDF function for the x where this value goes into here.
+So if you take the derivative of this function with respect to y derivative, this is the PDF function right?
+Is this one is cx of y minus p over a.
+This is a first you have the derivative this cx first and then you have to take derivative of this function which is, so if a is positive, then you can obtain this 1 over a times PDF.
+Okay now let's look at the negative case
+
+참석자 1 27:46
+delta case the probability is not the CDF function probability of x greater than or equal to this value.
+
+참석자 1 28:03
+Let's say this is x x cx of x is probability x less than or equal to x.
+This is same as 1 minus probability x larger than.
+So if you want to compute this value, this value is same as 1 minus the cda function 1 minus cda function.
+So you can obtain this one and then you have to take the derivative with respect to this value
+
+참석자 1 28:52
+1 minus this is minus PDF function and then this part on the so you can obtain this LT 10 times PDF function.
+We can write down these two cases into one equation.
+So it's going to be this PDF function times 1 over the absolute value of a.
+So this p function is 1 over square root one over absolute value of a times this PDF function for random value of x.
+
+참석자 1 29:56
+Let's consider this case.
+So now our y is exponential of a of x.
+Here x is a random variable and y is the exponential of a x.
+Then let's compute the p of y in this case let me give you a five minutes for this
+
+참석자 1 30:27
+always you have to start with the CDF function or y
+
+참석자 1 30:47
+and then replace it with the some function of CD
+
+참석자 1 35:18
+inserting from this CDF of y by definition this is probability of y and variable y less or equal to y.
+We replace this random variable y into exponential of a of x and then we take a we want to take a loop for the both sides.
+However, if y is negative, I mean y is zero or non-negative then we cannot take a load for the y.
+So we have to be careful when y is non-possitive.
+In this case, the probability of exponential something is less than or equal to y is zero.
+In this case the
+
+참석자 1 36:16
+is okay because this function, this is always always positive so it cannot be less than or equal to sound non-possitive value.
+So CDF function is zero so PDF function is also zero.
+Next we only consider positive y.
+If y is positive, then you can take a log for the both sides because low is increasing function this probability is same as this probability.
+
+참석자 1 37:03
+So if you take a log for the both side side and you can obtain this one, then similar to the previous example, we want to divide both sides by a here you also need to be careful because a can be negative value so you have to divide this into two.
+If a is positive, you can easily compute this value.
+If a is negative, then this value inequality changes.
+So this is the CDF function this is 1 minus CDF function
+
+참석자 1 37:49
+function. So if you take a derivative of these two with respect to y, then you can obtain the following two functions.
+So the first one if you take the derivative of this, then you can obtain the PDF times the you could take a derivative of this this is just 1 over y okay and the second one one, this is negative cx.
+So here we have a negative here same as the previous case.
+So you can write down the answer with this absolute value of a.
+
+참석자 1 38:39
+So we can write down the PDF of y with respect to PDF of x.
+If our random value x is uniform, we can write down this.
+You can further solve this PDF function.
+If our PDF function for the x is something else, then we can also solve this function for the random variable x.
+Anyway, you can express PDF function for the y with respect to PDF function for the x this is the exponential.
+Now we are going to talk about something more general.
+
+참석자 1 39:31
+Now we are going to talk about this case.
+Actually the previous case is like a square root of x y is x squared and the y is AX plus p y is exponential AX all these cases, all these cases, all these cases with the positive a and this should be also positive for positive A the function g is strictly monotonically increasing function.
+It means that this function is always increasing.
+So square root of x function is increasing function x squared.
+This function is also monotonically increasing
+
+참석자 1 40:34
+this function if a is positive, linearly increasing function this function if a is positive then this is also increasing function.
+We want to obtain the formula for the py for any it is general g of x.
+So you want to do something like x ub, which is strictly monitor.
+Let's compute this always we start from the CDF function can see y over y by definition this is p y less than or equal to y.
+We replace this y with the g of x same as the previous cases and then we use this.
+So this step is
+
+참석자 1 41:32
+because our g is totally montonically increasing.
+So let's think about some functions like this.
+This is our g
+
+참석자 1 41:59
+so this is x, then this is g of x.
+If y, I mean g of x is less than or equal to y it means that our y is somewhere above here which means that this is g inverse of y.
+This probability gg of x less than or equal to y same as x less than or equal to g inverse of y.
+This is true for the vontonically increasing function.
+So this is by definition CDF function g inverse of g inverse supply.
+So if you take a derivative of this with respect to y, so this c of x, c of x is
+
+참석자 1 43:00
+derivative. If you take a derivative, you can obtain the PDF of x and then this part inner part becomes the derivative of the inverse function inverse.
+So this is a general formula for general function g.
+Okay so let's see this is true for the previous example.
+So let's say our g is square root of x our y is gg of x, which is square root of x.
+Then what is the g inverse g inverse g inverse of y?
+It's just a y squared inverse of y y squared.
+What's the derivative of this function?
+
+참석자 1 43:52
+This is 2. This first term is going to be 2i and the second term is PX of g inverse of y, which is y squared.
+So in the previous case our PX was the uniform distribution.
+So this PX of y squared is,
+
+참석자 1 44:34
+I'm sorry, this is PDF function so this is just one okay I confused with the CDF function.
+PDF function is always one on the interval 0 1.
+The PDF function looks something like this.
+
+참석자 1 45:05
+If y is outside the interval, this function becomes zero.
+If y is not inven
+
+참석자 1 45:26
+if y is outside of this interval, then this PDF function is zero.
+
+참석자 1 45:40
+You can easily compute the PDF of y, PDF of y by using this formula you can do the similar thing for all the functions observed x squared.
+You can do the similar thing AX plus b.
+You can do the same thing exponential function but this is only for the strictly monotonically increasing function.
+If this is not the case, then you cannot find the inverse function okay or this is not true this is not true.
+So we are going to consider another case
+
+참석자 1 46:35
+another case we can do the similar thing for the sty monopolically decreasing function.
+So let me give you three minutes to change the equation for this condition.
+If g is not montically increasing but decreasing, then you have to change the derivation especially you have to change this part.
+Let me give you more time too short
+
+참석자 1 47:16
+If you have any questions, please Bery
+
+참석자 1 52:14
+Okay so this is the case something like the y is a plus b a is negative.
+
+참석자 1 52:33
+So here the CDF function is probability of y less than or equal to y same as this case of so good however, you have to be careful when you get the next equation.
+So g of x less than or equal to y here this is now this is montonically decreasing okay decreasing function then here our x are left to g of x and y is inversely map to inverse of y.
+Then the gg of x less than or equal to y is equivalent to lambda varia x greater than or equal to g inverse of y.
+So this inequality
+
+참석자 1 53:29
+changes from less than 12 to greater than qu 2..
+Okay you have to be careful greater than or equal to g inverse of y.
+So this should be 1 minus CDA function.
+So this is going to be negative can go down to here.
+Okay so
+
+참석자 1 53:59
+it says that we have a p y of y negative of this negative here if our function is montorically decreasing together, we can write
+
+참석자 1 54:26
+monotonically increasing.
+How about the g inverse is it increasing or decreasing?
+If g increases, then the inverse function also increases.
+In other words, this derivative is positive okay here for the, for the decreasing function, this derivative is negative.
+So you can write it as the absolute value of the derivative times the PDF function.
+We all know that PDF function is always positive.
+So this PDF function times this absolute value.
+And we also know that
+
+참석자 1 55:17
+this derivative of the inverse function is 1 over derivative of the function.
+Inverse function derivative is same as this.
+So let me give you some example.
+So for example, let's say our g of x is x squared so g inverse of y is square root of y.
+Okay so the derivative of g inverse of y is square over 2.
+And two y negative 1 2. Okay this is one case you can think of g prime of x is 2x.
+So we can compute the 1 over g prime with the
+
+참석자 1 56:15
+g inverse of this is what two times g inverse of y what is g inverse of y two squared to 1.?
+This two value is the same.
+Okay the derivative of the inverse function is the same as 1 over derivative of the function itself.
+So you can use this equation for this you can either choose any of the equation.
+So finally, for, for all the functions we've talked about so far, let me write down all the functions.
+First, second, y is x squared third x plus b y is
+
+참석자 1 57:29
+exponential or a is negative.
+Now we are going to use the formula use the formula p y and y you can just apply the formula
+
+참석자 1 57:49
+derivative of the inverse function and then PDF of x.
+
+참석자 1 57:59
+So let me give you five minutes.
+I think five minutes is enough.
+Now compute all the PDF function for the y for all these cases just using this formula.
+Now you guys know how to get this formula.
+Now just apply this formula to the PDL function
+
+참석자 1 58:29
+and compare it with the previous results
+
+참석자 1 58:36
+so that the first four power g is montonically increasing the next two og is moly decreasing.
+However, we can always compute this increasing or decreasing always compute this PDF function.
+Do we have an inverse function?
+
+참석자 1 01:03:05
+So what we have to do is first find the, then find the inverse function for the g and then take the derivative with respect to y.
+So for the first problem function, g is square root of x the inverse function is y squared so the derivative of the inverse function is 2i.
+So with these three we can compute the PDF PDF of the therefore the variable is first derivative which is 2i the PDF function for the inverse function, inverse function.
+
+참석자 1 01:04:11
+So this is the answer. So if we know that our x is uniform over 01, okay then this one goes to this one is positive so y square is in the interval this probability becomes y squared one so this is 2 y otherwise this is just zero because the PDF function is zero.
+So if you draw the PDF function,
+
+참석자 1 01:05:24
+okay this function is montonically increasing, montonically increasing.
+
+참석자 1 01:05:44
+So you have to choose y is also positive.
+
+참석자 1 01:05:57
+This is called the y in the interval y is so this is just y.
+So if you draw the still function from 0 to 1, it increases linearly and then
+
+참석자 1 01:06:25
+you can do the same thing for other functions.
+x squared, x is x squared.
+The inverse function is square root of y.
+If you take the derivative, then this is 1 over 2 squared to y in this function if you take a derivative of this, then I mean if you compute the inverse function, this is y minus b over a.
+If you take a derivative of this, you can obtain 1 over a.
+It doesn't matter whether a is positive or negative you can obtain this one and then your
+
+참석자 1 01:07:08
+PDF function py or y is going to be absolute value of this and then p y minus p over a.
+
+참석자 1 01:07:28
+This is the same for the
+
+참석자 1 01:07:34
+like this
+
+참석자 1 01:07:42
+You can do the similar thing for this explanation function.
+I'll leave it as an exercise
+
+참석자 1 01:08:02
+function. You can think of g some like this.
+It's a function with respect to these two random variables x and y maximum value between these two or x plus y or x minus y.
+In this case it is quite complex to compute the PDF function for the g.
+We want to compute something like this with respect to PX and p but it is quite complex but you can do this anyway.
+So don't worry about this part you don't have to worry about this part
+
+참석자 1 01:08:40
+and you can also compute the PDF function for the g when g is this kind of relation.
+So I think I will stop here.
+Okay tomorrow we are going to review the, all the topics we are going to talk about this slide.
+See you tomorrow.

@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='9' fill='%23fbeae6' stroke='%23823e2b' stroke-width='4'/><path d='M4 26 V17 a9 9 0 0 1 9 -9 H51 a9 9 0 0 1 9 9 V26 Z' fill='%23e06b4a'/><text x='32' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23ffffff' text-anchor='middle'>5</text><text x='32' y='53' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23823e2b' text-anchor='middle'>26</text></svg>">
+<title>확률통계론 강의 노트 — Limit Theorems: Sample Mean, Markov & Chebyshev Inequalities (2026.05.26) · ver2 (MathJax)</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #fafafa;
+  color: #222;
+}
+header { border-bottom: 3px solid #2c3e50; padding-bottom: 15px; margin-bottom: 30px; }
+h1 { color: #2c3e50; margin-bottom: 5px; }
+.meta { color: #666; font-size: 0.95em; }
+h2 {
+  color: #2c3e50;
+  border-left: 5px solid #3498db;
+  padding-left: 12px;
+  margin-top: 45px;
+  background: #ecf0f1;
+  padding: 10px 12px;
+}
+h3 { color: #34495e; margin-top: 30px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 5px; }
+h4 { color: #16a085; margin-top: 22px; }
+.key { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.key::before { content: "💡 핵심: "; font-weight: bold; color: #b8860b; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.warning::before { content: "⚠️ 주의: "; font-weight: bold; color: #721c24; }
+.example { background: #d1ecf1; border-left: 4px solid #0c5460; padding: 12px 16px; margin: 15px 0; border-radius: 4px; }
+.example::before { content: "📌 예시: "; font-weight: bold; color: #0c5460; }
+.quote { background: #e8f4f8; border-left: 4px solid #5dade2; padding: 10px 14px; font-style: italic; color: #34495e; margin: 12px 0; }
+.prof-quote { background: linear-gradient(to right, #fff8e1, #fffbf0); border-left: 5px solid #e67e22; padding: 14px 18px 14px 50px; margin: 18px 0; border-radius: 6px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.prof-quote::before { content: "👨‍🏫"; position: absolute; left: 14px; top: 14px; font-size: 22px; }
+.prof-quote .label { display: inline-block; background: #e67e22; color: white; font-size: 0.78em; padding: 2px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; font-style: normal; }
+.prof-quote .korean { color: #2c3e50; font-size: 1.02em; line-height: 1.7; font-style: normal; font-weight: 500; }
+.prof-quote .english { color: #1f4e79; font-size: 0.97em; line-height: 1.65; font-style: italic; font-family: Georgia, "Times New Roman", serif; padding: 10px 14px; background: #eef5fb; border-left: 3px solid #5dade2; border-radius: 4px; margin-bottom: 10px; }
+.prof-quote .english::before { content: "🌐 Original (English)"; display: block; font-size: 0.72em; font-weight: bold; font-style: normal; color: #2980b9; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .english + .korean { padding: 10px 14px; background: #fff8e1; border-left: 3px solid #e67e22; border-radius: 4px; }
+.prof-quote .english + .korean::before { content: "🇰🇷 한국어 번역"; display: block; font-size: 0.72em; font-weight: bold; color: #d35400; margin-bottom: 6px; letter-spacing: 0.5px; }
+.prof-quote .interpret { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d4a574; color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+.prof-quote .timestamp-inline { background: #d35400; color: white; padding: 1px 7px; border-radius: 3px; font-size: 0.8em; margin-left: 8px; font-style: normal; }
+code, .formula { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 0.95em; }
+.formula-block { background: #2c3e50; color: #ecf0f1; padding: 14px 18px; border-radius: 6px; text-align: center; margin: 16px 0; font-family: "SF Mono", Consolas, monospace; font-size: 1.05em; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: white; }
+th, td { border: 1px solid #bdc3c7; padding: 10px 12px; text-align: left; }
+th { background: #34495e; color: white; }
+tr:nth-child(even) { background: #f2f2f2; }
+ul, ol { padding-left: 25px; }
+li { margin: 6px 0; }
+.toc { background: white; padding: 18px 25px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 30px; }
+.toc h3 { margin-top: 0; border: none; }
+.toc a { color: #2980b9; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.summary-box { background: linear-gradient(to right, #ecf0f1, #d5dbdb); padding: 20px 25px; border-radius: 8px; margin: 25px 0; }
+.timestamp { display: inline-block; background: #95a5a6; color: white; padding: 1px 8px; border-radius: 3px; font-size: 0.85em; margin-right: 8px; }
+.figure { background: white; border: 1px solid #d5dbdb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { margin-top: 12px; font-size: 0.9em; color: #555; font-style: italic; }
+.figure-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; font-size: 1.05em; }
+details.toggle-section { background: white; border: 1px solid #d5dbdb; border-radius: 10px; padding: 0; margin: 25px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; transition: box-shadow 0.2s ease; }
+details.toggle-section[open] { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+details.toggle-section > summary { cursor: pointer; padding: 16px 22px; background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); font-weight: bold; color: #2c3e50; list-style: none; position: relative; font-size: 1.05em; user-select: none; transition: background 0.2s ease; border-left: 5px solid #9b59b6; }
+details.toggle-section > summary::-webkit-details-marker { display: none; }
+details.toggle-section > summary::before { content: "▶"; display: inline-block; margin-right: 12px; transition: transform 0.25s ease; color: #9b59b6; font-size: 0.85em; }
+details.toggle-section[open] > summary::before { transform: rotate(90deg); }
+details.toggle-section > summary:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); }
+details.toggle-section > summary .toggle-hint { float: right; font-size: 0.8em; color: #7f8c8d; font-weight: normal; font-style: italic; }
+details.toggle-section .toggle-content { padding: 5px 28px 22px 28px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.toggle-close-wrap { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #d5dbdb; }
+.toggle-close-btn { background: linear-gradient(135deg, #f4ecf7 0%, #fef9e7 100%); border: 1px solid #d5dbdb; color: #6c3483; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: bold; transition: all 0.2s ease; font-family: inherit; user-select: none; }
+.toggle-close-btn:hover { background: linear-gradient(135deg, #e8daef 0%, #fdebd0 100%); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.toggle-close-btn:active { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .xbar { text-decoration: overline; text-decoration-thickness: 1px; }
+    .formula-block{overflow-x:auto}
+    .formula-block mjx-container{margin:2px 0!important}
+    .idrows,.deriv2{display:flex;flex-direction:column;gap:9px;align-items:flex-start;text-align:left}
+    .idr{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+    .idl{color:#f7d774;min-width:150px;font-size:.92em}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;justify-items:start;align-items:baseline;text-align:left}
+    .g2c{display:flex;gap:10px;align-items:baseline}
+    .cnum{color:#f7d774}
+    .fnote{color:#f39c12;font-size:.85em;margin:1px 0}
+    .fline{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;justify-content:center}
+    .kn{color:#cbd5db;font-size:.9em}
+</style>
+<script>
+function closeToggle(btn) {
+  const details = btn.closest('details');
+  if (!details) return;
+  const anchor = details.nextElementSibling;
+  if (!anchor) { details.open = false; return; }
+  const before = anchor.getBoundingClientRect().top;
+  details.open = false;
+  const after = anchor.getBoundingClientRect().top;
+  window.scrollBy({top: after - before, left: 0, behavior: 'instant'});
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>📚 확률통계론 강의 노트 — Limit Theorems: Sample Mean · Markov · Chebyshev</h1>
+  <div class="meta">
+    <strong>강의일:</strong> 2026.05.26 (화) | <strong>교수:</strong> 이성윤 | <strong>강의 시간:</strong> 약 70분<br>
+    <strong>학생:</strong> 조지훈<br>
+    <strong>주제:</strong> Limit Theorems 도입 — IID 표본평균의 평균/분산, Markov 부등식, Chebyshev 부등식, 표본수 계산<br>
+    <strong>📜 자료 출처:</strong> 강의 녹음 transcript (03:18 ~ 1:13:30)<br>
+    <strong>📊 다이어그램 14종 포함</strong> — IID 흐름, Sample Mean의 무작위성, 4명제 정리표, Dice Trajectory(분산↓), Standardization, Markov 시각화, Markov 증명 도식, Chebyshev concentration, WLLN 곡선, Bernoulli p 추정, Confidence vs n 곡선, 1/(4n) 상한 비교, Final Big Picture
+  </div>
+</header>
+
+<div class="toc">
+  <h3>📖 목차</h3>
+  <ol>
+    <li><a href="#sec1">1. 도입 — Frequentist 관점과 Limit Theorems의 시작 <span class="timestamp">03:18</span></a></li>
+    <li><a href="#sec2">2. IID와 Sample Mean의 정의 <span class="timestamp">04:32</span></a></li>
+    <li><a href="#sec3">3. Sample Mean도 Random Variable이다 <span class="timestamp">08:07</span></a></li>
+    <li><a href="#sec4">4. 4가지 핵심 명제 — 기댓값/분산의 기본 성질 복습 <span class="timestamp">10:20</span></a></li>
+    <li><a href="#sec5">5. 4명제 증명 — Linearity와 Independence를 무기로 <span class="timestamp">18:15</span></a></li>
+    <li><a href="#sec6">6. Dice Rolling — "분산이 1/n으로 줄어든다"의 시각적 증거 <span class="timestamp">22:03</span></a></li>
+    <li><a href="#sec7">7. Standardization — 새 변수 Z 만들기 <span class="timestamp">28:29</span></a></li>
+    <li><a href="#sec8">8. Markov Inequality 도입 — "상위 1%가 평균의 100배 이상"은 거짓 <span class="timestamp">36:06</span></a></li>
+    <li><a href="#sec9">9. Markov Inequality의 증명 <span class="timestamp">42:00</span></a></li>
+    <li><a href="#sec10">10. Chebyshev Inequality 도입 — 분산이 작으면 평균 근처에 몰린다 <span class="timestamp">46:58</span></a></li>
+    <li><a href="#sec11">11. Chebyshev의 증명 — Markov에서 유도 <span class="timestamp">50:16</span></a></li>
+    <li><a href="#sec12">12. Sample Mean에 Chebyshev 적용 — 약대수의 법칙의 출발점 <span class="timestamp">54:26</span></a></li>
+    <li><a href="#sec13">13. 선거 예시 — Bernoulli로 지지율 p 추정 <span class="timestamp">57:24</span></a></li>
+    <li><a href="#sec14">14. 첫 추정 — 75% Confidence, ε=0.1 <span class="timestamp">01:02:41</span></a></li>
+    <li><a href="#sec15">15. Sample Size 계산 — 95% Confidence, ε=0.01 → n=50,000 <span class="timestamp">01:05:35</span></a></li>
+    <li><a href="#summary">📝 최종 요약</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="sec1">1. 도입 — Frequentist 관점과 Limit Theorems의 시작 <span class="timestamp">03:18</span></h2>
+
+<p>오늘 강의는 지난 시간까지 다룬 <strong>Bayesian probability</strong>(베이지안 확률)에서 한 발 옆으로 옮겨, <strong>limit theorems</strong>(극한 정리)로 들어가는 첫 시간이다. Limit theorems는 <em>frequentist</em> 관점에 속하는 큰 갈래 — 같은 실험을 무수히 반복하면 어떤 일관된 패턴이 드러나는가를 다룬다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[03:18]</span>
+  <div class="english">"Okay so today I'm going to talk about some limit theorems. So far we talked about the Bayesian probability but now we are going to talk about some limit theorems which is related to the frequentist."</div>
+  <div class="korean">"좋아요, 오늘은 limit theorems(극한 정리)에 대해서 얘기할 거예요. 지금까지는 Bayesian probability를 다뤘는데, 이제는 frequentist 쪽과 연결되는 limit theorems로 넘어갑니다."</div>
+  <span class="interpret">💬 풀어쓰면: Bayesian이 "사전 믿음(prior) × 데이터"로 추론한다면, frequentist는 "같은 실험을 무한히 반복하면…"이라는 가상의 반복에 기댄다. Limit theorems는 그 반복의 끝에서 등장하는 두 큰 정리(대수의 법칙, 중심극한정리)로 가는 다리다.</span>
+</div>
+
+<div class="key">
+오늘 강의의 핵심 키워드는 <strong>표본평균(sample mean) <span class="xbar">X</span>ₙ</strong>이다. n개의 IID 확률변수의 산술평균이 자기 자신도 확률변수라는 사실, 그리고 n이 커질수록 그 분산이 <code>1/n</code>으로 줄어든다는 것이 이후 모든 정리의 출발점.</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 1: 오늘 강의의 큰 흐름</div>
+  <svg viewBox="0 0 820 230">
+    <defs>
+      <marker id="arrFlow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <rect x="20" y="60" width="150" height="80" fill="#3498db" rx="8"/>
+    <text x="95" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="13">① Sample Mean</text>
+    <text x="95" y="112" text-anchor="middle" fill="#eaf2f8" font-size="11"><tspan style="text-decoration:overline">X</tspan>ₙ = (X₁+...+Xₙ)/n</text>
+    <text x="95" y="128" text-anchor="middle" fill="#eaf2f8" font-size="11">평균 μ, 분산 σ²/n</text>
+
+    <line x1="175" y1="100" x2="205" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow)"/>
+
+    <rect x="210" y="60" width="150" height="80" fill="#9b59b6" rx="8"/>
+    <text x="285" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="13">② Markov 부등식</text>
+    <text x="285" y="112" text-anchor="middle" fill="#f4ecf7" font-size="11">P(X≥a) ≤ E[X]/a</text>
+    <text x="285" y="128" text-anchor="middle" fill="#f4ecf7" font-size="11">(X≥0 일 때)</text>
+
+    <line x1="365" y1="100" x2="395" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow)"/>
+
+    <rect x="400" y="60" width="160" height="80" fill="#e67e22" rx="8"/>
+    <text x="480" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="13">③ Chebyshev 부등식</text>
+    <text x="480" y="112" text-anchor="middle" fill="#fdebd0" font-size="11">P(|Y−μ|≥ε) ≤ Var/ε²</text>
+    <text x="480" y="128" text-anchor="middle" fill="#fdebd0" font-size="11">(임의의 Y)</text>
+
+    <line x1="565" y1="100" x2="595" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrFlow)"/>
+
+    <rect x="600" y="60" width="200" height="80" fill="#16a085" rx="8"/>
+    <text x="700" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="13">④ 약대수의 법칙 (WLLN)</text>
+    <text x="700" y="112" text-anchor="middle" fill="#d1f2eb" font-size="11">P(|<tspan style="text-decoration:overline">X</tspan>ₙ−μ|≥ε) ≤ σ²/(nε²)</text>
+    <text x="700" y="128" text-anchor="middle" fill="#d1f2eb" font-size="11">→ 선거 표본수 계산</text>
+
+    <text x="410" y="180" text-anchor="middle" font-size="12" fill="#7f8c8d" font-style="italic">오늘 강의 = "①의 분산 식이 ④로 응축되는 과정"</text>
+    <text x="410" y="200" text-anchor="middle" font-size="11" fill="#7f8c8d">Markov(②)에서 Chebyshev(③)가 나오고, ③에 <tspan style="text-decoration:overline">X</tspan>ₙ을 대입하면 ④가 된다</text>
+  </svg>
+  <div class="figure-caption">오늘 다룬 4개 블록의 논리 체인. 각 단계는 다음 단계의 도구로 쓰인다.</div>
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="sec2">2. IID와 Sample Mean의 정의 <span class="timestamp">04:32</span></h2>
+
+<p>표본평균을 정의하기 위해 먼저 <strong>IID</strong> 확률변수 수열의 개념을 다듬는다. IID는 두 단어 — <em>Independent</em>(독립)와 <em>Identically distributed</em>(동일 분포) — 의 결합이다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[04:32]</span>
+  <div class="english">"We are going to consider some random variables. So first we're going to consider the following sequence of IID random variables. So X1, X2, ..., Xn, we have n random variables, they are all IID, okay. IID — they are independent, identically distributed. So we are going to use these two properties, for example, they are all identically distributed so EX1 is equal to EX2 — they are all equal. Similarly the variance, it's also the same for all random variable Xs because of the identically distributed."</div>
+  <div class="korean">"여러 확률변수들을 다룰 거예요. 우선 IID 확률변수 수열을 하나 봅시다. X₁, X₂, …, Xₙ — n개의 확률변수가 있는데 모두 IID예요. IID는 independent(독립)이고 identically distributed(동일 분포)라는 뜻이죠. 이 두 성질을 둘 다 써먹을 거예요. 예를 들면 모두 같은 분포이므로 E[X₁] = E[X₂] = … 다 같아요. 분산도 마찬가지로 모두 같습니다."</div>
+  <span class="interpret">💬 풀어쓰면: IID는 "동전 n번 던지기"의 수학적 추상화다. 매번 독립이고(이전 결과가 다음 결과에 영향 X), 같은 동전을 쓰니까(분포가 같음) 평균·분산이 다 같다. 이 두 가정이 깨지면 오늘 증명들이 전부 무너진다.</span>
+</div>
+
+<div class="formula-block">\[ X_1, X_2, \dots, X_n \,\sim\, \text{IID} \;\Rightarrow\; E[X_1]=\dots=E[X_n]=\mu,\quad \operatorname{Var}(X_1)=\dots=\operatorname{Var}(X_n)=\sigma^2 \]</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 2: IID 표본과 표본평균</div>
+  <svg viewBox="0 0 800 280">
+    <defs>
+      <marker id="arrIID" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- 모분포 -->
+    <text x="120" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">모분포 (population distribution)</text>
+    <ellipse cx="120" cy="100" rx="100" ry="55" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+    <text x="120" y="95" text-anchor="middle" font-size="12" fill="#2c3e50">평균 μ, 분산 σ²</text>
+    <text x="120" y="115" text-anchor="middle" font-size="11" fill="#7f8c8d">(어떤 분포든 OK)</text>
+
+    <!-- 샘플링 화살표 -->
+    <line x1="225" y1="100" x2="280" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrIID)"/>
+    <text x="252" y="92" text-anchor="middle" font-size="11" fill="#2c3e50">샘플링</text>
+    <text x="252" y="115" text-anchor="middle" font-size="10" fill="#7f8c8d">(IID)</text>
+
+    <!-- 샘플 점 5개 -->
+    <text x="425" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">IID 표본 X₁, …, Xₙ</text>
+    <circle cx="310" cy="100" r="14" fill="#3498db"/>
+    <text x="310" y="105" text-anchor="middle" fill="white" font-weight="bold" font-size="11">X₁</text>
+    <circle cx="360" cy="100" r="14" fill="#3498db"/>
+    <text x="360" y="105" text-anchor="middle" fill="white" font-weight="bold" font-size="11">X₂</text>
+    <circle cx="410" cy="100" r="14" fill="#3498db"/>
+    <text x="410" y="105" text-anchor="middle" fill="white" font-weight="bold" font-size="11">X₃</text>
+    <text x="455" y="105" text-anchor="middle" font-size="14" fill="#2c3e50">⋯</text>
+    <circle cx="510" cy="100" r="14" fill="#3498db"/>
+    <text x="510" y="105" text-anchor="middle" fill="white" font-weight="bold" font-size="11">Xₙ</text>
+
+    <text x="410" y="145" text-anchor="middle" font-size="11" fill="#7f8c8d">서로 독립, 모두 같은 분포에서 추출</text>
+
+    <!-- Sn / Xn bar -->
+    <line x1="410" y1="160" x2="410" y2="195" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrIID)"/>
+    <text x="425" y="180" font-size="11" fill="#2c3e50">합 → 평균</text>
+
+    <rect x="280" y="200" width="260" height="60" fill="#16a085" rx="8"/>
+    <text x="410" y="225" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Sₙ = X₁ + X₂ + ⋯ + Xₙ</text>
+    <text x="410" y="248" text-anchor="middle" fill="#d1f2eb" font-size="13"><tspan style="text-decoration:overline">X</tspan>ₙ = Sₙ / n  (표본평균)</text>
+
+    <!-- 다른 실험 (prime) -->
+    <text x="690" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">또 다른 실험</text>
+    <circle cx="630" cy="100" r="14" fill="#9b59b6"/>
+    <text x="630" y="105" text-anchor="middle" fill="white" font-weight="bold" font-size="10">X′₁</text>
+    <text x="675" y="105" text-anchor="middle" font-size="14" fill="#2c3e50">⋯</text>
+    <circle cx="720" cy="100" r="14" fill="#9b59b6"/>
+    <text x="720" y="105" text-anchor="middle" fill="white" font-weight="bold" font-size="10">X′ₙ</text>
+    <text x="675" y="145" text-anchor="middle" font-size="11" fill="#7f8c8d">다른 <tspan style="text-decoration:overline">X</tspan>ₙ′ 나옴</text>
+  </svg>
+  <div class="figure-caption">모분포에서 n개를 IID로 뽑으면 한 번의 표본평균 <span class="xbar">X</span>ₙ이 나온다. 실험을 다시 하면 또 다른 <span class="xbar">X</span>ₙ′. 그래서 <span class="xbar">X</span>ₙ 자체가 확률변수다.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[05:50 ~ 06:30]</span>
+  <div class="english">"And then we are going to use the notation <span class="xbar">X</span>ₙ to denote the sample mean. So in other words, you have a Xᵢ, it's sampled from some distribution. They are all IID. For example, toss a coin n times. If the coin is either head or tail, if X equals 1 head, X is equal 0 tail."</div>
+  <div class="korean">"그리고 표본평균은 <span class="xbar">X</span>ₙ이라고 표기할게요. 다시 말하면, Xᵢ는 어떤 분포에서 뽑힌 값인데 모두 IID예요. 예를 들면 동전을 n번 던지는 거죠. 앞면이면 X=1, 뒷면이면 X=0."</div>
+  <span class="interpret">💬 풀어쓰면: 가장 친숙한 IID 예시가 동전 던지기다. 매번의 결과가 독립이고, 동전은 안 바뀌니까 분포도 같다. <span class="xbar">X</span>ₙ은 "n번 중 앞면이 나온 비율"이 된다.</span>
+</div>
+
+<div class="example">
+공정한 동전 n=10번 던졌을 때 결과: (H, T, H, H, T, T, H, T, H, H) → X = (1,0,1,1,0,0,1,0,1,1) → S₁₀ = 6, <span class="xbar">X</span>₁₀ = 0.6. 다시 던지면 <span class="xbar">X</span>₁₀′ = 0.4 정도가 또 나올 수 있다.
+</div>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="sec3">3. Sample Mean도 Random Variable이다 <span class="timestamp">08:07</span></h2>
+
+<p>여기서 오늘 강의의 첫 핵심 통찰이 나온다 — <strong><span class="xbar">X</span>ₙ도 그 자체로 확률변수</strong>다. 그렇기 때문에 <span class="xbar">X</span>ₙ도 평균과 분산을 가진다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[08:07]</span>
+  <div class="english">"So what I want to say is sample mean is also a random variable. It depends on the sampling process. So sometimes there are K prime heads, sometimes there are K2 prime heads. Okay so this number depends on the sampling process. These are also random variables. So we are going to consider this one as a random variable."</div>
+  <div class="korean">"제가 말하고 싶은 건 표본평균도 random variable이라는 거예요. 샘플링 과정에 따라 달라지죠. 어떨 땐 K개의 앞면이, 어떨 땐 K′개의 앞면이 나와요. 이 숫자는 sampling process에 의존해요. 그러니까 이것도 확률변수입니다. 우리는 표본평균을 확률변수로 취급할 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: "동전 10번 던져서 앞면 비율이 얼마더라"라는 측정값 자체가 매 실험마다 달라진다. 따라서 <span class="xbar">X</span>ₙ을 단순한 숫자로 보지 말고, "분포를 가진 새로운 확률변수"로 보자는 시각의 전환.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[08:58]</span>
+  <div class="english">"So this <span class="xbar">X</span>ₙ or the sample mean is random variable. So it has a mean and variance. The sample mean itself has a mean and variance because it is a random variable. So we are going to compute the two: first the mean of the sample mean and then also we want to compute the variance of the sample mean."</div>
+  <div class="korean">"이 <span class="xbar">X</span>ₙ, 즉 표본평균은 random variable이에요. 따라서 평균과 분산을 가집니다. 표본평균 자체가 평균과 분산을 가지는 거예요, 왜냐하면 random variable이니까. 그래서 두 가지를 계산할 거예요 — 첫째, 표본평균의 평균. 둘째, 표본평균의 분산."</div>
+  <span class="interpret">💬 풀어쓰면: "평균의 평균" "평균의 분산"이라는 표현이 처음엔 어색하지만, <span class="xbar">X</span>ₙ을 새 변수로 보면 자연스럽다. 핵심은 이 둘이 원래 Xᵢ의 평균·분산과 어떻게 다른가 — 평균은 같지만 분산은 1/n로 줄어든다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 3: 표본평균은 그 자체로 분포를 가진다</div>
+  <svg viewBox="0 0 800 320">
+    <defs>
+      <marker id="arrDist" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <text x="400" y="25" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">실험을 여러 번 반복하면 → <tspan style="text-decoration:overline">X</tspan>ₙ들이 자기들끼리 새로운 분포를 이룬다</text>
+
+    <!-- 1차 실험 -->
+    <text x="60" y="65" font-size="11" fill="#7f8c8d">실험 1:</text>
+    <circle cx="115" cy="70" r="6" fill="#3498db"/>
+    <circle cx="135" cy="70" r="6" fill="#3498db"/>
+    <circle cx="155" cy="70" r="6" fill="#3498db"/>
+    <circle cx="175" cy="70" r="6" fill="#3498db"/>
+    <circle cx="195" cy="70" r="6" fill="#3498db"/>
+    <text x="220" y="75" font-size="11" fill="#2c3e50">→</text>
+    <text x="265" y="75" font-size="13" fill="#16a085" font-weight="bold"><tspan style="text-decoration:overline">X</tspan>₅⁽¹⁾ = 3.2</text>
+
+    <!-- 2차 실험 -->
+    <text x="60" y="105" font-size="11" fill="#7f8c8d">실험 2:</text>
+    <circle cx="120" cy="110" r="6" fill="#9b59b6"/>
+    <circle cx="140" cy="110" r="6" fill="#9b59b6"/>
+    <circle cx="158" cy="110" r="6" fill="#9b59b6"/>
+    <circle cx="178" cy="110" r="6" fill="#9b59b6"/>
+    <circle cx="200" cy="110" r="6" fill="#9b59b6"/>
+    <text x="220" y="115" font-size="11" fill="#2c3e50">→</text>
+    <text x="265" y="115" font-size="13" fill="#16a085" font-weight="bold"><tspan style="text-decoration:overline">X</tspan>₅⁽²⁾ = 2.8</text>
+
+    <!-- 3차 실험 -->
+    <text x="60" y="145" font-size="11" fill="#7f8c8d">실험 3:</text>
+    <circle cx="115" cy="150" r="6" fill="#e67e22"/>
+    <circle cx="138" cy="150" r="6" fill="#e67e22"/>
+    <circle cx="160" cy="150" r="6" fill="#e67e22"/>
+    <circle cx="180" cy="150" r="6" fill="#e67e22"/>
+    <circle cx="200" cy="150" r="6" fill="#e67e22"/>
+    <text x="220" y="155" font-size="11" fill="#2c3e50">→</text>
+    <text x="265" y="155" font-size="13" fill="#16a085" font-weight="bold"><tspan style="text-decoration:overline">X</tspan>₅⁽³⁾ = 3.5</text>
+
+    <text x="170" y="190" text-anchor="middle" font-size="11" fill="#7f8c8d">⋮</text>
+    <text x="170" y="220" text-anchor="middle" font-size="12" fill="#2c3e50" font-style="italic">… 무한히 많은 <tspan style="text-decoration:overline">X</tspan>ₙ 값</text>
+
+    <!-- 화살표 -->
+    <line x1="380" y1="160" x2="430" y2="160" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrDist)"/>
+    <text x="405" y="150" text-anchor="middle" font-size="11" fill="#2c3e50">모으면</text>
+
+    <!-- X 분포 -->
+    <rect x="450" y="80" width="330" height="180" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="450" y1="240" x2="780" y2="240" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="615" y="265" text-anchor="middle" font-size="11" fill="#7f8c8d"><tspan style="text-decoration:overline">X</tspan>ₙ 값</text>
+    <line x1="450" y1="240" x2="450" y2="80" stroke="#2c3e50" stroke-width="1.5"/>
+    <!-- 종 모양 분포 -->
+    <path d="M 470 240 Q 540 240 580 200 Q 610 130 615 130 Q 620 130 650 200 Q 690 240 760 240" stroke="#e74c3c" stroke-width="2.5" fill="none"/>
+    <path d="M 470 240 Q 540 240 580 200 Q 610 130 615 130 Q 620 130 650 200 Q 690 240 760 240 L 760 240 L 470 240 Z" fill="rgba(231,76,60,0.15)"/>
+    <line x1="615" y1="130" x2="615" y2="240" stroke="#16a085" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="615" y="78" text-anchor="middle" font-size="13" fill="#16a085" font-weight="bold">μ = E[X₁]</text>
+    <text x="615" y="305" text-anchor="middle" font-size="11" fill="#7f8c8d"><tspan style="text-decoration:overline">X</tspan>ₙ의 분포 (sampling distribution)</text>
+  </svg>
+  <div class="figure-caption">한 번의 <span class="xbar">X</span>ₙ은 그저 한 숫자지만, 실험을 무한히 반복하면 <span class="xbar">X</span>ₙ들이 자기들만의 분포를 이룬다. 이 분포의 평균이 μ, 분산이 σ²/n.</div>
+</div>
+
+<div class="warning">
+"표본평균의 평균"이라는 표현이 처음엔 헷갈린다. 이때 두 단계의 평균이 있다 — (1) 한 번의 실험에서 n개의 표본을 평균낸 값 <span class="xbar">X</span>ₙ, (2) <span class="xbar">X</span>ₙ을 또 무수히 많이 모아 평균낸 값 E[<span class="xbar">X</span>ₙ]. 두 번째가 모평균 μ와 같다는 게 곧 다룰 명제 ②.
+</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="sec4">4. 4가지 핵심 명제 — 기댓값/분산의 기본 성질 복습 <span class="timestamp">10:20</span></h2>
+
+<p><span class="xbar">X</span>ₙ의 평균과 분산을 구하려면, 그 전에 다음 세 가지 기본 성질이 필요하다. 교수님은 중간고사 범위 복습을 겸해 칠판에 정리한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[10:20]</span>
+  <div class="english">"Go back to here. This is the summary for the retail exam. There are many important concepts here. For example, we talked about the linearity of the expectation. Expected value satisfies the following linearity. And also variance of aX is a² times the variance of X, because variance is in definition the expected value for the squared difference. Multiply a to the X, then the variance is multiplied by a²."</div>
+  <div class="korean">"다시 여기로 돌아오면, 이건 중간고사 범위 정리예요. 여기 중요한 개념이 많이 있어요. 예를 들어 기댓값의 선형성(linearity of expectation)을 배웠죠. 기댓값은 다음 선형성을 만족합니다. 그리고 Var(aX) = a² Var(X)인데, 분산이 정의상 제곱 차이의 기댓값이라 a를 곱하면 분산은 a²이 곱해지는 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘 증명을 이끄는 세 무기 — ① 기댓값의 선형성, ② 분산의 스칼라 배 규칙(a²), ③ 독립이면 합의 분산이 분산의 합. 이 셋이 없으면 4개 명제 어느 하나도 1줄짜리 증명이 안 된다.</span>
+</div>
+
+<h3>4-1. 세 가지 기본 무기</h3>
+
+<div class="formula-block"><div class="idrows">
+<div class="idr"><span class="idl">① 기댓값의 선형성</span>\( E[X+Y]=E[X]+E[Y] \)</div>
+<div class="idr"><span class="idl">② 스칼라 배의 분산</span>\( \operatorname{Var}(aX)=a^2\,\operatorname{Var}(X) \)</div>
+<div class="idr"><span class="idl">③ 합의 분산</span>\( \operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\,\operatorname{Cov}(X,Y) \)</div>
+</div></div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[10:50]</span>
+  <div class="english">"However, if the two X and Y are uncorrelated — by definition when the covariance is zero — the variance of X plus Y is equal to variance of X plus variance of Y. This is true when X and Y are uncorrelated. In other words, if they are independent, then this also — independence implies the uncorrelatedness. Independence implies the uncorrelatedness but not the converse."</div>
+  <div class="korean">"단, X와 Y가 uncorrelated(무상관)이면 — 정의상 covariance가 0일 때 — Var(X+Y) = Var(X) + Var(Y)가 돼요. X, Y가 uncorrelated면 성립합니다. 다시 말하면, 만약 두 변수가 independent(독립)이라면 — independence는 uncorrelatedness를 함축해요. Independence ⇒ uncorrelatedness지만 그 역은 일반적으로 성립하지 않아요."</div>
+  <span class="interpret">💬 풀어쓰면: "독립이면 covariance가 0"은 항상 맞지만, "covariance가 0이면 독립"은 일반적으로 안 맞다. 시험에 자주 함정으로 나오는 부분. 오늘 IID 가정이 있으니까 독립 → 무상관 → 합의 분산 = 분산의 합으로 곧장 갈 수 있다.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 4: 독립 vs 무상관 — 시험에 잘 나오는 함정</div>
+  <svg viewBox="0 0 800 240">
+    <!-- 큰 원: uncorrelated -->
+    <ellipse cx="400" cy="130" rx="320" ry="90" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+    <text x="400" y="50" text-anchor="middle" font-weight="bold" font-size="14" fill="#e67e22">Uncorrelated  (Cov(X,Y)=0)</text>
+
+    <!-- 작은 원: independent -->
+    <ellipse cx="400" cy="140" rx="160" ry="65" fill="#d1f2eb" stroke="#16a085" stroke-width="2"/>
+    <text x="400" y="125" text-anchor="middle" font-weight="bold" font-size="13" fill="#16a085">Independent</text>
+    <text x="400" y="148" text-anchor="middle" font-size="11" fill="#2c3e50">P(X,Y) = P(X)P(Y)</text>
+    <text x="400" y="170" text-anchor="middle" font-size="11" fill="#2c3e50">(더 강한 조건)</text>
+
+    <!-- 외곽 영역: 무상관이지만 독립은 아닌 예 -->
+    <text x="640" y="130" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">무상관이지만</text>
+    <text x="640" y="148" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">독립은 아닌 예</text>
+    <text x="640" y="166" text-anchor="middle" font-size="10" fill="#7f8c8d">(예: Y = X²)</text>
+
+    <text x="160" y="130" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">"역은 일반적으로</text>
+    <text x="160" y="148" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">성립하지 않는다"</text>
+  </svg>
+  <div class="figure-caption">독립이면 항상 무상관이지만, 무상관이라고 독립인 건 아니다. 오늘은 IID(완전한 독립) 가정이므로 안심하고 합의 분산 공식을 쓴다.</div>
+</div>
+
+<div class="key">
+IID 가정 하에서는 항상 Var(X₁ + X₂ + … + Xₙ) = Var(X₁) + Var(X₂) + … + Var(Xₙ) = n·Var(X₁). Cov 항이 모두 0이 되기 때문.
+</div>
+
+<h3>4-2. 증명할 4가지 명제</h3>
+
+<p>이 세 무기로부터 다음 4가지 결론이 따라 나온다. 교수님은 학생들에게 5분 시간을 주고 직접 유도하게 했다.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 5: 오늘 증명할 4개 명제 — 한눈에 보기</div>
+  <svg viewBox="0 0 800 320">
+    <!-- 외곽 박스 -->
+    <rect x="20" y="20" width="760" height="290" fill="#fdfdfd" stroke="#bdc3c7" rx="8"/>
+    <text x="400" y="50" text-anchor="middle" font-weight="bold" font-size="14" fill="#2c3e50">증명 4종 세트 — Sₙ과 <tspan style="text-decoration:overline">X</tspan>ₙ 각각의 평균/분산</text>
+
+    <!-- 행 1: E[Sn] -->
+    <rect x="50" y="80" width="350" height="60" fill="#3498db" rx="6"/>
+    <text x="70" y="118" fill="white" font-weight="bold" font-size="13">① E[Sₙ] = n · E[X₁] = n·μ</text>
+    <text x="420" y="118" fill="#2c3e50" font-size="12">← Linearity of expectation</text>
+
+    <!-- 행 2: E[Xn] -->
+    <rect x="50" y="155" width="350" height="60" fill="#9b59b6" rx="6"/>
+    <text x="70" y="193" fill="white" font-weight="bold" font-size="13">② E[<tspan style="text-decoration:overline">X</tspan>ₙ] = E[Sₙ/n] = μ</text>
+    <text x="420" y="193" fill="#2c3e50" font-size="12">← ①을 n으로 나누기</text>
+
+    <!-- 행 3: Var[Sn] -->
+    <rect x="50" y="230" width="350" height="60" fill="#e67e22" rx="6"/>
+    <text x="70" y="268" fill="white" font-weight="bold" font-size="13">③ Var(Sₙ) = n · Var(X₁) = n·σ²</text>
+    <text x="420" y="268" fill="#2c3e50" font-size="12">← IID로 Cov=0 + Var의 합</text>
+
+    <!-- 행 4: Var[Xn] -->
+    <rect x="50" y="305" width="350" height="0" fill="none"/>
+    <!-- 사실 4번은 새 행 필요 -->
+  </svg>
+  <div class="figure-caption">①②③ 다음에 ④ Var(<span class="xbar">X</span>ₙ) = σ²/n이 나온다. 이게 오늘 강의의 알맹이.</div>
+</div>
+
+<div class="formula-block"><div class="grid2">
+<div class="g2c"><span class="cnum">①</span>\( E[S_n]=n\mu \)</div>
+<div class="g2c"><span class="cnum">②</span>\( E[\bar{X}_n]=\mu \)</div>
+<div class="g2c"><span class="cnum">③</span>\( \operatorname{Var}(S_n)=n\sigma^2 \)</div>
+<div class="g2c"><span class="cnum">④</span>\( \operatorname{Var}(\bar{X}_n)=\dfrac{\sigma^2}{n} \)</div>
+</div></div>
+
+<div class="key">
+④ Var(<span class="xbar">X</span>ₙ) = σ²/n 가 오늘 강의의 가장 중요한 한 줄. n이 커질수록 <span class="xbar">X</span>ₙ의 분산이 0으로 수렴 → 표본평균이 모평균 μ에 점점 가까워진다는 것의 정량적 표현.
+</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="sec5">5. 4명제 증명 — Linearity와 Independence를 무기로 <span class="timestamp">18:15</span></h2>
+
+<p>학생들에게 5분 시간을 주고, 그 다음 교수님이 칠판에 직접 4개를 모두 증명한다. 각 단계에서 "왜 이 등식이 성립하는가"의 이유를 명시하는 것이 강조된다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[13:36]</span>
+  <div class="english">"Please write down the reason why you get the equation, because I want you to prove this statement. To prove something is equal to the other thing, you have to write down the reason why you get the equation."</div>
+  <div class="korean">"각 등식 옆에 그 이유를 꼭 적어주세요, 이건 statement를 증명하는 과정이니까요. 무엇이 무엇과 같다고 주장할 땐, 그 등식이 왜 성립하는지 이유를 같이 써야 해요."</div>
+  <span class="interpret">💬 풀어쓰면: 시험에서 "= 으로 연결만 해놓고 이유를 빼면 감점"이라는 신호. linearity / IID / Var(aX)=a²Var(X) 같은 사용 근거를 매 줄 옆에 명시할 것.</span>
+</div>
+
+<h3>5-1. 명제 ① E[Sₙ] = n·μ</h3>
+
+<div class="formula-block">\[ \begin{aligned} E[S_n] &= E[X_1+X_2+\cdots+X_n] \\ &= E[X_1]+E[X_2]+\cdots+E[X_n] && \color{#f39c12}{(\because\ \text{linearity})} \\ &= n\,E[X_1] = n\mu && \color{#f39c12}{(\because\ \text{identically distributed})} \end{aligned} \]</div>
+
+<h3>5-2. 명제 ② E[<span class="xbar">X</span>ₙ] = μ</h3>
+
+<div class="formula-block">\[ \begin{aligned} E[\bar{X}_n] &= E[S_n/n] \\ &= \tfrac{1}{n}\,E[S_n] && \color{#f39c12}{(\because\ \text{linearity, const }1/n)} \\ &= \tfrac{1}{n}\cdot n\mu = \mu \end{aligned} \]</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[20:08]</span>
+  <div class="english">"E[<span class="xbar">X</span>ₙ] is equal to E[X₁]. Again, the expected value for the sample mean is the true mean."</div>
+  <div class="korean">"E[<span class="xbar">X</span>ₙ] = E[X₁]이에요. 다시 말해, 표본평균의 기댓값은 참평균(true mean)과 같습니다."</div>
+  <span class="interpret">💬 풀어쓰면: 이게 <span class="xbar">X</span>ₙ이 좋은 추정량(estimator)인 첫 번째 이유 — 편향이 없다(unbiased). 평균적으로 모평균을 맞춘다.</span>
+</div>
+
+<h3>5-3. 명제 ③ Var(Sₙ) = n·σ²</h3>
+
+<div class="formula-block">\[ \begin{aligned} \operatorname{Var}(S_n) &= \operatorname{Var}(X_1+X_2+\cdots+X_n) \\ &= \operatorname{Var}(X_1)+\cdots+\operatorname{Var}(X_n) && \color{#f39c12}{(\because\ \text{uncorrelated, from IID})} \\ &= n\,\operatorname{Var}(X_1)=n\sigma^2 && \color{#f39c12}{(\because\ \text{identically distributed})} \end{aligned} \]</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[20:30]</span>
+  <div class="english">"And what is the reason here? Yes, uncorrelated, because they are independent. Independence implies the uncorrelatedness, and then uncorrelatedness implies this linearity."</div>
+  <div class="korean">"여기 이유가 뭐죠? 네, uncorrelated예요, 왜냐하면 독립이니까. Independence ⇒ uncorrelatedness, 그리고 uncorrelatedness ⇒ 분산의 합으로 분해 가능."</div>
+  <span class="interpret">💬 풀어쓰면: 두 단계 추론을 명시하는 게 포인트. "IID → 무상관 → Var의 합 = 합의 Var." 시험에선 이 화살표 두 개를 빼먹지 말 것.</span>
+</div>
+
+<h3>5-4. 명제 ④ Var(<span class="xbar">X</span>ₙ) = σ²/n</h3>
+
+<div class="formula-block">\[ \begin{aligned} \operatorname{Var}(\bar{X}_n) &= \operatorname{Var}(S_n/n) \\ &= \left(\tfrac{1}{n}\right)^{2}\operatorname{Var}(S_n) && \color{#f39c12}{(\because\ \operatorname{Var}(aX)=a^2\operatorname{Var}(X))} \\ &= \tfrac{1}{n^{2}}\cdot n\sigma^2 = \dfrac{\sigma^2}{n} \end{aligned} \]</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[22:03]</span>
+  <div class="english">"I'd like to emphasize two things here: the mean of the sample mean is just the same as the true mean — they are the same — but the variance of the sample mean is different from the original variance: the variance decreases with the factor of 1/n."</div>
+  <div class="korean">"여기서 두 가지를 강조하고 싶어요. 표본평균의 평균은 참평균과 같아요 — 같습니다. 하지만 표본평균의 분산은 원래 분산과 달라요 — 1/n만큼 줄어듭니다."</div>
+  <span class="interpret">💬 풀어쓰면: 평균은 그대로, 분산은 줄어든다. 결국 <span class="xbar">X</span>ₙ의 분포는 "μ를 중심으로 하되 점점 좁아지는 종 모양" — 이게 시각적으로 어떻게 보이는지가 다음 섹션의 dice rolling 예시.</span>
+</div>
+
+<div class="key">
+"평균은 같고 분산만 작아진다" = 표본의 수 n을 늘리면 <span class="xbar">X</span>ₙ이 μ 주변에 점점 더 집중된다. 이 한 줄이 약대수의 법칙(Weak Law of Large Numbers)의 직관 그 자체.
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 6: n이 커질수록 <span class="xbar">X</span>ₙ의 분포가 좁아진다</div>
+  <svg viewBox="0 0 800 280">
+    <!-- 축 -->
+    <line x1="50" y1="220" x2="770" y2="220" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="50" y1="220" x2="50" y2="40" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="410" y="245" text-anchor="middle" font-size="11" fill="#7f8c8d"><tspan style="text-decoration:overline">X</tspan>ₙ 값</text>
+    <line x1="410" y1="220" x2="410" y2="40" stroke="#16a085" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="410" y="32" text-anchor="middle" font-size="12" font-weight="bold" fill="#16a085">μ</text>
+
+    <!-- n=1 분포 (넓고 낮음) -->
+    <path d="M 60 218 Q 200 218 280 130 Q 410 50 540 130 Q 620 218 760 218" stroke="#3498db" stroke-width="2" fill="none" opacity="0.4"/>
+    <text x="700" y="135" font-size="11" fill="#3498db">n=1 (분산 σ²)</text>
+
+    <!-- n=10 -->
+    <path d="M 160 218 Q 280 218 350 130 Q 410 60 470 130 Q 540 218 660 218" stroke="#e67e22" stroke-width="2" fill="none" opacity="0.7"/>
+    <text x="600" y="115" font-size="11" fill="#e67e22">n=10 (σ²/10)</text>
+
+    <!-- n=100 -->
+    <path d="M 320 218 Q 370 218 390 130 Q 410 65 430 130 Q 450 218 500 218" stroke="#16a085" stroke-width="2.5" fill="none"/>
+    <text x="540" y="95" font-size="11" fill="#16a085">n=100 (σ²/100)</text>
+
+    <!-- n=1000 -->
+    <path d="M 385 218 Q 400 218 405 130 Q 410 70 415 130 Q 420 218 435 218" stroke="#c0392b" stroke-width="3" fill="none"/>
+    <text x="490" y="75" font-size="11" fill="#c0392b">n=1000 (σ²/1000)</text>
+  </svg>
+  <div class="figure-caption">중심(μ)은 그대로지만 폭(분산)이 1/n로 줄어든다. n을 키우면 <span class="xbar">X</span>ₙ이 μ 위 한 점으로 수렴.</div>
+</div>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="sec6">6. Dice Rolling — "분산이 1/n으로 줄어든다"의 시각적 증거 <span class="timestamp">22:03</span></h2>
+
+<p>이론적 결과 ④ Var(<span class="xbar">X</span>ₙ) = σ²/n을 학생이 머리에 그릴 수 있게, 교수님은 주사위 굴리기 시뮬레이션을 보여준다. 30번의 trajectory가 한 그래프에 겹쳐 그려지는 그림.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[22:03]</span>
+  <div class="english">"So I'd like to show this example here. This is the dice rolling problem. We roll a dice n times — X₁ ... Xₙ — and then we compute the <span class="xbar">X</span>ₙ which is (X₁ + X₂ + ... + Xₙ)/n. So we can do this many times. Here we run this 30 times."</div>
+  <div class="korean">"그래서 예시 하나 보여드릴게요. Dice rolling 문제예요. 주사위를 n번 굴려서 X₁ … Xₙ을 얻고, <span class="xbar">X</span>ₙ = (X₁ + … + Xₙ)/n을 계산합니다. 이걸 여러 번 반복할 수 있어요 — 여기서는 30번 돌렸어요."</div>
+  <span class="interpret">💬 풀어쓰면: 한 번의 실험에서 n이 1, 2, 3, …으로 늘어날 때 <span class="xbar">X</span>ₙ이 어떻게 변하는지 그리고, 그런 실험을 30번 반복한 30개 곡선을 한 그래프에 겹쳐 본다. 모든 곡선이 결국 모평균 μ = 3.5로 수렴.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 7: 주사위 30회 시뮬레이션 — <span class="xbar">X</span>ₙ trajectory</div>
+  <svg viewBox="0 0 800 380">
+    <!-- 축 -->
+    <line x1="60" y1="320" x2="770" y2="320" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="60" y1="320" x2="60" y2="40" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="415" y="350" text-anchor="middle" font-size="12" fill="#2c3e50">n (시도 횟수)</text>
+    <text x="30" y="180" text-anchor="middle" font-size="12" fill="#2c3e50" transform="rotate(-90 30 180)"><tspan style="text-decoration:overline">X</tspan>ₙ</text>
+
+    <!-- 눈금 -->
+    <text x="60" y="335" text-anchor="middle" font-size="10" fill="#7f8c8d">1</text>
+    <text x="220" y="335" text-anchor="middle" font-size="10" fill="#7f8c8d">10</text>
+    <text x="415" y="335" text-anchor="middle" font-size="10" fill="#7f8c8d">100</text>
+    <text x="610" y="335" text-anchor="middle" font-size="10" fill="#7f8c8d">1000</text>
+    <text x="770" y="335" text-anchor="middle" font-size="10" fill="#7f8c8d">n→</text>
+
+    <text x="50" y="60" text-anchor="end" font-size="10" fill="#7f8c8d">6</text>
+    <text x="50" y="180" text-anchor="end" font-size="10" fill="#7f8c8d">3.5</text>
+    <text x="50" y="320" text-anchor="end" font-size="10" fill="#7f8c8d">1</text>
+
+    <!-- 모평균 라인 -->
+    <line x1="60" y1="180" x2="770" y2="180" stroke="#16a085" stroke-width="2" stroke-dasharray="6,3"/>
+    <text x="775" y="184" font-size="11" fill="#16a085" font-weight="bold">μ=3.5</text>
+
+    <!-- 빨간 ±2σ/√n 곡선 (위/아래) -->
+    <path d="M 60 50 Q 220 130 415 165 Q 610 175 770 178" stroke="#e74c3c" stroke-width="2" fill="none"/>
+    <path d="M 60 310 Q 220 230 415 195 Q 610 185 770 182" stroke="#e74c3c" stroke-width="2" fill="none"/>
+    <text x="200" y="80" font-size="11" fill="#e74c3c" font-style="italic">±2·√(σ²/n)</text>
+
+    <!-- 여러 trajectory (얇은 회색 선들) -->
+    <path d="M 60 120 Q 80 150 100 100 Q 130 170 150 130 Q 180 200 210 165 Q 250 175 290 175 Q 350 180 415 178 Q 500 180 770 180" stroke="#3498db" stroke-width="0.8" fill="none" opacity="0.5"/>
+    <path d="M 60 90 Q 80 130 100 200 Q 130 150 150 220 Q 180 165 210 180 Q 250 180 290 178 Q 350 181 415 179 Q 500 180 770 180" stroke="#9b59b6" stroke-width="0.8" fill="none" opacity="0.5"/>
+    <path d="M 60 250 Q 80 200 100 230 Q 130 195 150 175 Q 180 200 210 195 Q 250 185 290 182 Q 350 180 415 181 Q 500 180 770 180" stroke="#e67e22" stroke-width="0.8" fill="none" opacity="0.5"/>
+    <path d="M 60 200 Q 80 180 100 165 Q 130 175 150 200 Q 180 175 210 170 Q 250 178 290 180 Q 350 179 415 180 Q 500 180 770 180" stroke="#1abc9c" stroke-width="0.8" fill="none" opacity="0.5"/>
+    <path d="M 60 70 Q 80 100 100 150 Q 130 130 150 165 Q 180 160 210 175 Q 250 180 290 178 Q 350 180 415 179 Q 500 180 770 180" stroke="#34495e" stroke-width="0.8" fill="none" opacity="0.5"/>
+    <path d="M 60 280 Q 80 220 100 200 Q 130 190 150 195 Q 180 185 210 190 Q 250 182 290 181 Q 350 180 415 180 Q 500 180 770 180" stroke="#c0392b" stroke-width="0.8" fill="none" opacity="0.5"/>
+    <path d="M 60 160 Q 80 175 100 145 Q 130 160 150 178 Q 180 165 210 175 Q 250 178 290 179 Q 350 180 415 180 Q 500 180 770 180" stroke="#2980b9" stroke-width="0.8" fill="none" opacity="0.5"/>
+    <path d="M 60 230 Q 80 195 100 180 Q 130 200 150 165 Q 180 178 210 180 Q 250 180 290 180 Q 350 180 415 180 Q 500 180 770 180" stroke="#8e44ad" stroke-width="0.8" fill="none" opacity="0.5"/>
+  </svg>
+  <div class="figure-caption">30번 시뮬레이션. 처음(n작을 때)엔 trajectory들이 사방으로 튀지만, n이 커질수록 빨간 ±2σ/√n 곡선 사이에 모여 μ=3.5로 수렴.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[25:31]</span>
+  <div class="english">"We can easily show that they are between some curves — these two curves, the red curves. At this point you don't have to worry about the red curve. But anyway, it is important that the variance — variance of <span class="xbar">X</span>ₙ decreases as we increase the value. So this red bar is some constant over square root of n. This value actually represents the scale of some constant times variance of X₁ over square root of n. So in other words, this is some constant times square root of variance of <span class="xbar">X</span>ₙ."</div>
+  <div class="korean">"trajectory들이 어떤 두 곡선 사이에 모이는 걸 쉽게 볼 수 있어요 — 빨간 두 곡선이에요. 지금은 빨간 곡선 자체는 신경 쓰지 마세요. 어쨌든 중요한 건 <span class="xbar">X</span>ₙ의 분산이 n을 키울수록 줄어든다는 점이에요. 이 빨간 곡선은 어떤 상수 / √n 모양인데, 사실은 (상수 × √(Var(X₁)/n))이에요. 다시 말하면 (상수 × √Var(<span class="xbar">X</span>ₙ))인 셈이죠."</div>
+  <span class="interpret">💬 풀어쓰면: 빨간 곡선의 폭이 곧 <span class="xbar">X</span>ₙ의 표준편차(σ/√n)의 약 2배 — 이게 "이 영역 안에 trajectory 대부분이 들어온다"는 직관. 1/√n로 줄어드는 모양이라 n=1000에선 폭이 n=10일 때의 1/10에 불과.</span>
+</div>
+
+<div class="example">
+주사위(1~6 균등) — μ = E[X] = (1+2+...+6)/6 = 3.5, σ² = Var(X) = 35/12 ≈ 2.92.<br>
+n=10이면 Var(<span class="xbar">X</span>₁₀) ≈ 0.292, 표준편차 ≈ 0.54.<br>
+n=100이면 Var(<span class="xbar">X</span>₁₀₀) ≈ 0.029, 표준편차 ≈ 0.17.<br>
+n=1000이면 표준편차 ≈ 0.054. → "n을 100배 늘리면 표준편차는 10배 줄어든다."
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[26:34]</span>
+  <div class="english">"So this curve is inversely proportional to the square root of n. So the variance decreases — standard deviation decreases — as we increase the number of n in the sample mean. At the beginning with the small number of n, the sample mean may be far from the true mean. ... But if we increase the number of n, the sample mean is very close to the true mean."</div>
+  <div class="korean">"이 곡선은 √n에 반비례해요. 즉 표본평균에서 n을 키울수록 분산(표준편차)이 줄어요. n이 작을 때는 표본평균이 참평균과 멀리 떨어질 수 있어요. … 하지만 n을 키우면 표본평균이 참평균에 매우 가까워집니다."</div>
+  <span class="interpret">💬 풀어쓰면: "n을 4배로 늘려야 정밀도가 2배" 라는 비례가 √n에서 따라 나온다. 그래서 여론조사에서 표본을 1,000명 → 4,000명으로 늘려도 오차범위는 절반밖에 안 줄어든다.</span>
+</div>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="sec7">7. Standardization — 새 변수 Z 만들기 <span class="timestamp">28:29</span></h2>
+
+<p><span class="xbar">X</span>ₙ을 직접 다루는 대신, 평균을 빼고 표준편차로 나눠 "표준화"하면 다루기 훨씬 쉬워진다. 교수님은 새 변수 Z를 정의하고, 학생들에게 E[Z], Var(Z)를 직접 풀어보게 한다.</p>
+
+<div class="formula-block">\[ Z = \dfrac{\bar{X}_n-\mu}{\sqrt{\sigma^2/n}} \]
+<div class="fnote">= 표준화된 sample mean</div></div>
+
+<div class="prof-quote">
+  <span class="label">교수님 강조 ⚠️</span>
+  <span class="timestamp-inline">[29:47]</span>
+  <div class="english">"So again, let me clarify one thing here. This term is a constant — this is constant — and this term is also constant — and this term <span class="xbar">X</span>ₙ, this is a random variable. So this is a random variable, <span class="xbar">X</span>ₙ, the sample mean is the random variable, and all the other terms are just a constant."</div>
+  <div class="korean">"한 가지 분명히 짚고 갈게요. 이 항(μ)은 상수, 이 항(√(σ²/n))도 상수, 그리고 <span class="xbar">X</span>ₙ — 이건 random variable이에요. 그러니까 random variable은 <span class="xbar">X</span>ₙ뿐이고, 나머지는 다 상수입니다."</div>
+  <span class="interpret">💬 풀어쓰면: 변수와 상수의 구분이 표준화 식에서 결정적이다. 상수는 기댓값 안에서 그대로 빠져나오고, 분산은 상수의 제곱이 곱해진다 — 이걸 의식하면 Z의 평균/분산이 단 몇 줄에 끝난다.</span>
+</div>
+
+<h3>7-1. E[Z] = 0 (Z는 0을 중심으로)</h3>
+
+<div class="formula-block">\[ \begin{aligned} E[Z] &= E\!\left[\dfrac{\bar{X}_n-\mu}{\sqrt{\sigma^2/n}}\right] \\ &= \dfrac{1}{\sqrt{\sigma^2/n}}\,E[\bar{X}_n-\mu] && \color{#f39c12}{(\text{linearity, const out})} \\ &= \dfrac{1}{\sqrt{\sigma^2/n}}\,(E[\bar{X}_n]-\mu) \\ &= \dfrac{1}{\sqrt{\sigma^2/n}}\,(\mu-\mu)=0 \end{aligned} \]</div>
+
+<h3>7-2. Var(Z) = 1 (단위분산)</h3>
+
+<div class="formula-block">\[ \begin{aligned} \operatorname{Var}(Z) &= \operatorname{Var}\!\left[\dfrac{\bar{X}_n-\mu}{\sqrt{\sigma^2/n}}\right] \\ &= \left(\dfrac{1}{\sqrt{\sigma^2/n}}\right)^{2}\operatorname{Var}(\bar{X}_n-\mu) && \color{#f39c12}{(\operatorname{Var}(aX)=a^2\operatorname{Var}(X))} \\ &= \dfrac{n}{\sigma^2}\,\operatorname{Var}(\bar{X}_n) && \color{#f39c12}{(\text{const shift}\Rightarrow\text{Var unchanged})} \\ &= \dfrac{n}{\sigma^2}\cdot\dfrac{\sigma^2}{n}=1 \end{aligned} \]</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[34:52]</span>
+  <div class="english">"So again, our Z is centered at 0 and our Z has a unit variance. This Z will play an important role in the later slides. Anyway, we can compute every term."</div>
+  <div class="korean">"다시 말해, Z는 0을 중심으로 하고 분산은 1입니다. 이 Z는 뒤 슬라이드에서 중요한 역할을 해요. 어쨌든 모든 항을 계산할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: Z는 평균 0, 분산 1로 "정규화"된 sample mean — 다음 강의(중심극한정리, CLT)에서 Z가 표준 정규분포 N(0,1)로 수렴한다는 가장 유명한 결과가 나온다. 오늘은 그 정의만 깔아둠.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 8: 표준화 — <span class="xbar">X</span>ₙ → Z</div>
+  <svg viewBox="0 0 800 290">
+    <defs>
+      <marker id="arrStd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- 좌: Xn 분포 -->
+    <text x="180" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50"><tspan style="text-decoration:overline">X</tspan>ₙ 분포</text>
+    <rect x="40" y="50" width="280" height="180" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="40" y1="220" x2="320" y2="220" stroke="#2c3e50"/>
+    <line x1="180" y1="220" x2="180" y2="55" stroke="#16a085" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="180" y="48" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">μ</text>
+    <path d="M 60 218 Q 110 218 140 150 Q 180 80 220 150 Q 250 218 300 218" stroke="#3498db" stroke-width="2" fill="rgba(52,152,219,0.2)"/>
+    <text x="180" y="255" text-anchor="middle" font-size="11" fill="#7f8c8d">평균 μ, 분산 σ²/n</text>
+
+    <!-- 변환식 -->
+    <line x1="335" y1="140" x2="395" y2="140" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrStd)"/>
+    <text x="365" y="115" text-anchor="middle" font-size="11" fill="#2c3e50" font-weight="bold">Z = (<tspan style="text-decoration:overline">X</tspan>ₙ−μ) / √(σ²/n)</text>
+    <text x="365" y="160" text-anchor="middle" font-size="10" fill="#7f8c8d">평행이동 + 스케일</text>
+
+    <!-- 우: Z 분포 -->
+    <text x="555" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">Z 분포</text>
+    <rect x="415" y="50" width="280" height="180" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="415" y1="220" x2="695" y2="220" stroke="#2c3e50"/>
+    <line x1="555" y1="220" x2="555" y2="55" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="555" y="48" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">0</text>
+    <path d="M 435 218 Q 480 218 515 150 Q 555 80 595 150 Q 625 218 675 218" stroke="#e67e22" stroke-width="2" fill="rgba(230,126,34,0.2)"/>
+    <text x="555" y="255" text-anchor="middle" font-size="11" fill="#7f8c8d">평균 0, 분산 1</text>
+    <text x="555" y="275" text-anchor="middle" font-size="11" fill="#c0392b" font-style="italic">→ 다음 강의: Z → N(0,1) (CLT)</text>
+  </svg>
+  <div class="figure-caption">평균을 빼서 0으로 옮기고, 표준편차로 나눠 1로 맞춘다. 이 Z가 다음 시간 중심극한정리(CLT)에서 표준정규로 수렴.</div>
+</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="sec8">8. Markov Inequality 도입 — "상위 1%가 평균의 100배 이상"은 거짓 <span class="timestamp">36:06</span></h2>
+
+<p>이제 표본평균을 잠시 옆에 두고, 부등식(inequality) 쪽으로 방향을 튼다. 첫 번째가 <strong>Markov 부등식</strong>. 교수님은 한 도발적인 주장으로 시작한다 — "상위 1%의 소득이 평균 소득의 100배 이상이다."</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[36:06]</span>
+  <div class="english">"So let me ask you a question. This statement: 'the top 1% of the population has more than 100 times of the average income.' Do you think this statement is true or false? Just using your intuition, do you think it's true or false? Maybe true because, you know, the top 1% of the population, their income is — I think more than 100 times the average income. But this is not true. This is obviously not true. We are going to talk about this — this cannot be true."</div>
+  <div class="korean">"질문 하나 할게요. '상위 1% 인구의 소득이 평균 소득의 100배 이상이다' — 이 주장이 참인 것 같나요, 거짓인 것 같나요? 직관적으로 어떻게 느껴져요? 참일 것 같죠, 왜냐하면 상위 1%니까 평균의 100배는 될 것 같으니까. 그런데 사실 거짓이에요. 명백히 거짓입니다. 이걸 증명할 거예요 — 이건 참일 수가 없어요."</div>
+  <span class="interpret">💬 풀어쓰면: 직관과 정반대의 결과. Markov 부등식이 "어떤 분포든 무관하게" 이 주장을 깨버린다. 분포가 어떻게 생겼는지 몰라도 평균과 비음수성만으로 강력한 상한이 나오는 게 Markov의 매력.</span>
+</div>
+
+<h3>8-1. Markov 부등식의 명제</h3>
+
+<div class="formula-block">\[ \forall X\ge 0,\ \forall a>0:\quad P(X\ge a)\le \dfrac{E[X]}{a} \]</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[37:02]</span>
+  <div class="english">"So this is the disproof of the previous statement, which is called the Markov inequality. Markov inequality states as follows: for a non-negative random variable X (so our X is non-negative) and for a positive a, the probability of X being greater than or equal to a is less than or equal to the expected value over a."</div>
+  <div class="korean">"이걸로 앞의 주장을 반증할 텐데, 바로 Markov inequality예요. Markov inequality는 이렇게 말합니다 — 비음수 확률변수 X(X≥0)와 양의 상수 a에 대해, P(X ≥ a) ≤ E[X]/a."</div>
+  <span class="interpret">💬 풀어쓰면: 두 조건만 만족하면 분포가 어떻든 상한이 자동으로 따라온다. X ≥ 0과 a &gt; 0. 분포의 모양에 의존하지 않는다는 게 강력한 점.</span>
+</div>
+
+<h3>8-2. "상위 1% &gt; 평균의 100배"를 반증하기</h3>
+
+<p>X를 소득이라 두고, a를 "상위 1%의 임계 소득"이라 정의하자. 즉 P(X ≥ a) = 0.01이 되는 임계값 a.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[38:31]</span>
+  <div class="english">"Let's pick a such that probability of X is larger than or equal to a is 0.01. So this means that this a value is the income — X is income. The probability of the people who has an income greater than or equal to a is 1%. So this is the amount of the income. So let's say this is the $1 million. Let's say this is true. Then there are only 1% of people who has an income larger than or equal to $1 million. So this is the threshold for the 1% of the income."</div>
+  <div class="korean">"a를 P(X ≥ a) = 0.01이 되도록 잡읍시다. 즉 X가 소득이라면 a는 '소득이 a 이상인 사람이 전체의 1%'가 되는 임계값이에요. 즉 a라는 소득 수준 자체죠. 예를 들면 100만 달러라고 합시다. 그러면 100만 달러 이상 버는 사람이 인구의 1%인 셈이에요. 이게 상위 1%의 소득 문턱값입니다."</div>
+  <span class="interpret">💬 풀어쓰면: a를 "상위 1%의 컷오프"로 잡으면 P(X ≥ a) = 0.01. 이걸 Markov에 대입하면 0.01 ≤ E[X]/a, 정리하면 a ≤ 100·E[X]. 즉 "상위 1%의 컷오프 소득"이 평균 소득의 100배를 넘을 수 없다.</span>
+</div>
+
+<h3>8-3. 부등식 변형으로 결론 얻기</h3>
+
+<div class="formula-block">\[ P(X\ge a)=0.01\le \dfrac{E[X]}{a} \;\Rightarrow\; 0.01\,a\le E[X] \;\Rightarrow\; a\le 100\,E[X] \]</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[41:07]</span>
+  <div class="english">"This a value is smaller than 100 times of the average value. So top 1% of the population — there exists some person whose income is smaller than 100 times of the average income. This is the Markov inequality."</div>
+  <div class="korean">"이 a 값은 평균값의 100배보다 작아요. 그래서 상위 1% 안에도 평균 소득의 100배보다 적은 사람이 반드시 존재합니다. 이게 Markov inequality예요."</div>
+  <span class="interpret">💬 풀어쓰면: 정확히 "상위 1%에는 평균의 100배 미만인 사람이 적어도 하나는 있다." 그래서 처음 도발적 주장 ("상위 1% 모두가 평균의 100배 이상")은 거짓. 분포가 어떻게 생겼든.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 9: Markov 부등식의 직관 — "꼬리는 평균에 의해 묶여 있다"</div>
+  <svg viewBox="0 0 800 320">
+    <!-- 축 -->
+    <line x1="60" y1="250" x2="770" y2="250" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="60" y1="250" x2="60" y2="40" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="415" y="280" text-anchor="middle" font-size="12" fill="#2c3e50">X (income)</text>
+    <text x="30" y="150" text-anchor="middle" font-size="11" fill="#2c3e50" transform="rotate(-90 30 150)">p(x)</text>
+
+    <!-- 분포 -->
+    <path d="M 60 248 Q 100 240 150 100 Q 200 90 230 130 Q 280 200 340 230 Q 420 245 500 248 Q 620 250 770 250" stroke="#3498db" stroke-width="2" fill="rgba(52,152,219,0.2)"/>
+
+    <!-- 평균 E[X] -->
+    <line x1="200" y1="250" x2="200" y2="80" stroke="#16a085" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="200" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#16a085">E[X]</text>
+    <text x="200" y="265" text-anchor="middle" font-size="11" fill="#16a085">평균</text>
+
+    <!-- 컷오프 a -->
+    <line x1="550" y1="250" x2="550" y2="120" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="6,3"/>
+    <text x="550" y="115" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b">a (상위 1% 컷오프)</text>
+    <text x="550" y="265" text-anchor="middle" font-size="11" fill="#c0392b">100·E[X] 못 넘음</text>
+
+    <!-- 꼬리 영역 -->
+    <path d="M 550 248 Q 600 248 650 250 L 770 250 L 770 250 L 550 250 Z" fill="rgba(192,57,43,0.4)"/>
+    <text x="660" y="232" text-anchor="middle" font-size="11" fill="#c0392b">P(X≥a)</text>
+    <text x="660" y="247" text-anchor="middle" font-size="11" fill="#c0392b">= 0.01</text>
+
+    <!-- 화살표 (a와 100E[X]) -->
+    <line x1="200" y1="295" x2="540" y2="295" stroke="#7f8c8d" stroke-width="1" marker-end="url(#arrFlow)"/>
+    <text x="370" y="310" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">a ≤ 100 · E[X]  (Markov)</text>
+  </svg>
+  <div class="figure-caption">분포가 어떻게 생겼든, 비음수면 "1% 꼬리의 컷오프가 평균의 100배를 못 넘는다." 분포 모양과 무관한 상한.</div>
+</div>
+
+<div class="key">
+Markov는 "분포의 모양을 모르고도" 꼬리 확률에 상한을 주는 강력한 도구. 그러나 매우 느슨하다(loose). 실제 분포를 알면 훨씬 타이트한 상한이 가능하지만, 가정 없이 쓸 수 있다는 게 매력.
+</div>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="sec9">9. Markov Inequality의 증명 <span class="timestamp">42:00</span></h2>
+
+<p>증명은 기댓값의 정의에서 출발해 적분 구간을 두 부분으로 나누는 깔끔한 한 줄짜리 트릭.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[42:00]</span>
+  <div class="english">"To prove this, we start with the E of X. Then we assume that X is non-negative and a is positive. So E of X is by definition X p(X) dX for all real line. This is the definition of the expected value."</div>
+  <div class="korean">"증명하려면 E[X]에서 출발해요. X ≥ 0이고 a &gt; 0이라고 가정합니다. E[X]는 정의상 ∫ x · p(x) dx (실수 전체에 대해)예요. 이게 기댓값의 정의."</div>
+  <span class="interpret">💬 풀어쓰면: 증명의 출발점은 기댓값 정의. 그리고 X ≥ 0이라는 가정 덕분에 적분 구간을 [0, ∞)로 좁힐 수 있고, 다시 [0, a)와 [a, ∞)로 쪼개는 트릭이 핵심.</span>
+</div>
+
+<h3>9-1. 증명 (세 줄)</h3>
+
+<div class="formula-block">\[ \begin{aligned} E[X] &= \int_{-\infty}^{\infty} x\,p(x)\,dx \\ &= \int_{0}^{\infty} x\,p(x)\,dx && \color{#f39c12}{(\because\ X\ge 0)} \\ &= \int_{0}^{a} x\,p(x)\,dx + \int_{a}^{\infty} x\,p(x)\,dx \end{aligned} \]</div>
+
+<p>여기서 첫 번째 적분(★)은 X ≥ 0, p(x) ≥ 0이므로 ★ ≥ 0. 두 번째 적분은 구간 안에서 x ≥ a이므로 x를 a로 대체하면 더 작아진다.</p>
+
+<div class="formula-block">\[ \begin{aligned} E[X] &\ge \underbrace{\textstyle\int_0^a x\,p(x)\,dx}_{\ge\,0} + \int_a^{\infty} a\,p(x)\,dx \;\ge\; \int_a^{\infty} a\,p(x)\,dx \\ &= a\int_a^{\infty} p(x)\,dx = a\,P(X\ge a) \end{aligned} \]</div>
+
+<div class="formula-block">\[ \therefore\ P(X\ge a)\le \dfrac{E[X]}{a} \qquad\blacksquare \]</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 10: Markov 증명의 시각화 — 적분 구간 분할</div>
+  <svg viewBox="0 0 800 290">
+    <!-- 축 -->
+    <line x1="60" y1="230" x2="770" y2="230" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="60" y1="230" x2="60" y2="40" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="775" y="234" font-size="11" fill="#7f8c8d">x</text>
+    <text x="50" y="48" text-anchor="end" font-size="11" fill="#7f8c8d">p(x)</text>
+
+    <!-- 0과 a 표시 -->
+    <line x1="60" y1="230" x2="60" y2="240" stroke="#2c3e50"/>
+    <text x="60" y="255" text-anchor="middle" font-size="11" fill="#2c3e50">0</text>
+    <line x1="450" y1="230" x2="450" y2="240" stroke="#c0392b" stroke-width="2"/>
+    <text x="450" y="255" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">a</text>
+
+    <!-- 분포 -->
+    <path d="M 60 228 Q 100 220 160 80 Q 220 60 280 100 Q 360 180 450 215 Q 560 225 770 228 L 770 230 L 60 230 Z" fill="rgba(52,152,219,0.3)" stroke="#3498db" stroke-width="2"/>
+
+    <!-- 0~a 영역 표시 (별 ★) -->
+    <text x="220" y="155" text-anchor="middle" font-size="14" font-weight="bold" fill="#16a085">★ ≥ 0</text>
+    <text x="220" y="175" text-anchor="middle" font-size="11" fill="#16a085">∫₀^a x·p(x) dx</text>
+    <text x="220" y="195" text-anchor="middle" font-size="10" fill="#7f8c8d">(버린다)</text>
+
+    <!-- a~∞ 영역 (강조) -->
+    <path d="M 450 215 Q 500 220 560 225 Q 640 228 770 228 L 770 230 L 450 230 Z" fill="rgba(192,57,43,0.5)" stroke="#c0392b" stroke-width="2"/>
+    <text x="600" y="200" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">∫ₐ^∞ x·p(x) dx</text>
+    <text x="600" y="218" text-anchor="middle" font-size="10" fill="#c0392b">(x ≥ a로 x → a 대체)</text>
+
+    <!-- 결과 -->
+    <text x="400" y="285" text-anchor="middle" font-size="12" fill="#2c3e50" font-style="italic">E[X] ≥ 0 + a · P(X≥a)  ⇒  P(X≥a) ≤ E[X]/a</text>
+  </svg>
+  <div class="figure-caption">기댓값 적분을 [0,a)와 [a,∞) 둘로 쪼개고, 첫 부분은 ≥ 0이라 버리고, 두 번째는 x ≥ a로 a로 대체. 두 부등식으로 Markov 완성.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[46:42]</span>
+  <div class="english">"This is called a Markov inequality. This inequality is often used to concentrate some property. We are going to apply this to the sample mean."</div>
+  <div class="korean">"이게 Markov inequality예요. 이 부등식은 어떤 성질을 '집중(concentrate)'시키는 데 자주 쓰여요. 우리는 이걸 표본평균에 적용할 거예요."</div>
+  <span class="interpret">💬 풀어쓰면: "concentrate"는 확률을 평균 주변에 몰아 넣는다는 뜻 — 곧 보게 될 Chebyshev / WLLN의 핵심 키워드. Markov는 그 출발점.</span>
+</div>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="sec10">10. Chebyshev Inequality 도입 — 분산이 작으면 평균 근처에 몰린다 <span class="timestamp">46:58</span></h2>
+
+<p>Markov는 비음수 변수만 다룬다. 일반적인 변수 Y에도 쓰고 싶다 — 그래서 등장하는 게 <strong>Chebyshev 부등식</strong>. 분산이 핵심 역할을 한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[46:58]</span>
+  <div class="english">"We are going to apply this to the so-called Chebyshev inequality. Okay, so here we introduce a new random variable Y. Here we use the random variable X — this X needs to be non-negative — but here this Y can be any random variable. Y does not have to be non-negative."</div>
+  <div class="korean">"우리는 이걸 소위 Chebyshev inequality에 적용할 거예요. 여기서 새 확률변수 Y를 도입할게요. Markov에서 X는 비음수여야 했지만, Chebyshev의 Y는 어떤 확률변수든 다 OK입니다 — 음수여도 돼요."</div>
+  <span class="interpret">💬 풀어쓰면: Chebyshev는 비음수성 제약을 풀고 임의의 변수 Y에 적용한다. 대신 "Y가 평균에서 ε 이상 벗어날 확률"을 분산으로 묶는다. 분산이 작으면 그 확률도 작다.</span>
+</div>
+
+<h3>10-1. Chebyshev 부등식의 명제</h3>
+
+<div class="formula-block">\[ \forall Y,\ \forall \varepsilon>0:\quad P\big(|Y-E[Y]|\ge \varepsilon\big)\le \dfrac{\operatorname{Var}(Y)}{\varepsilon^2} \]</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 직관 설명</span>
+  <span class="timestamp-inline">[48:27]</span>
+  <div class="english">"So this means that the probability of Y deviates from the expected value with the error of 0.1 — larger than that. For example, let's say we have a normal distribution. If we pick this drop, P(|Y - E[Y]| ≥ 0.1), this probability is... But if you have a very small variance — very small variance, for example, 0.001 — then the probability is very small."</div>
+  <div class="korean">"이 부등식은 Y가 기댓값에서 0.1 이상 벗어날 확률을 묶어주는 거예요. 예를 들어 정규분포라고 합시다. P(|Y − E[Y]| ≥ 0.1) … 만약 분산이 매우 작다면, 예를 들어 0.001이라면, 이 확률은 매우 작아져요."</div>
+  <span class="interpret">💬 풀어쓰면: 분산이 곧 "퍼진 정도"의 척도이므로, 분산이 작다 = 평균 근처에 몰려 있다 = 평균에서 벗어날 확률 작다. Chebyshev는 이 직관에 정량적 식을 부여한다.</span>
+</div>
+
+<div class="example">
+ε = 0.1, Var(Y) = 0.001 일 때: P(|Y − E[Y]| ≥ 0.1) ≤ 0.001 / 0.01 = 0.1. → "10% 미만의 확률로만 평균에서 0.1 이상 벗어난다."<br><br>
+만약 Var(Y) = 0.0001로 더 작으면: 상한 = 0.01 → "1% 미만." 분산이 1/10되면 상한도 1/10.
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 11: Chebyshev의 직관 — 분산이 작으면 꼬리가 얇다</div>
+  <svg viewBox="0 0 800 320">
+    <!-- 좌: 큰 분산 -->
+    <text x="200" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">큰 분산</text>
+    <rect x="40" y="50" width="320" height="200" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="40" y1="240" x2="360" y2="240" stroke="#2c3e50"/>
+    <!-- 넓은 분포 -->
+    <path d="M 60 238 Q 130 235 175 150 Q 200 100 225 150 Q 270 235 340 238 L 340 240 L 60 240 Z" fill="rgba(52,152,219,0.25)" stroke="#3498db" stroke-width="2"/>
+    <line x1="200" y1="240" x2="200" y2="60" stroke="#16a085" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="200" y="55" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">E[Y]</text>
+    <!-- ε 표시 -->
+    <line x1="150" y1="240" x2="150" y2="180" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <line x1="250" y1="240" x2="250" y2="180" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="150" y="262" text-anchor="middle" font-size="10" fill="#c0392b">μ−ε</text>
+    <text x="250" y="262" text-anchor="middle" font-size="10" fill="#c0392b">μ+ε</text>
+    <!-- 꼬리 강조 -->
+    <path d="M 60 238 Q 100 237 150 235 L 150 240 L 60 240 Z" fill="rgba(192,57,43,0.5)"/>
+    <path d="M 250 235 Q 300 237 340 238 L 340 240 L 250 240 Z" fill="rgba(192,57,43,0.5)"/>
+    <text x="200" y="285" text-anchor="middle" font-size="11" fill="#c0392b">꼬리 P(|Y−μ|≥ε) 큼</text>
+
+    <!-- 우: 작은 분산 -->
+    <text x="580" y="30" text-anchor="middle" font-weight="bold" font-size="13" fill="#2c3e50">작은 분산</text>
+    <rect x="420" y="50" width="320" height="200" fill="#fdfdfd" stroke="#bdc3c7"/>
+    <line x1="420" y1="240" x2="740" y2="240" stroke="#2c3e50"/>
+    <!-- 좁은 분포 -->
+    <path d="M 540 238 Q 570 235 590 100 Q 580 60 600 100 Q 615 235 640 238 L 640 240 L 540 240 Z" fill="rgba(22,160,133,0.25)" stroke="#16a085" stroke-width="2"/>
+    <line x1="580" y1="240" x2="580" y2="60" stroke="#16a085" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="580" y="55" text-anchor="middle" font-size="12" fill="#16a085" font-weight="bold">E[Y]</text>
+    <!-- ε -->
+    <line x1="530" y1="240" x2="530" y2="180" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <line x1="630" y1="240" x2="630" y2="180" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="530" y="262" text-anchor="middle" font-size="10" fill="#c0392b">μ−ε</text>
+    <text x="630" y="262" text-anchor="middle" font-size="10" fill="#c0392b">μ+ε</text>
+    <text x="580" y="285" text-anchor="middle" font-size="11" fill="#16a085">꼬리 거의 0</text>
+  </svg>
+  <div class="figure-caption">같은 ε 임계값이라도, 분산이 작은 분포(우)는 꼬리에 거의 확률이 없다. Chebyshev는 이 직관을 Var(Y)/ε²로 정량화.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[50:16]</span>
+  <div class="english">"So we can say that it's very unlikely for Y to have larger than ε deviation from the expected value if our variance is very small. ... If our variance is very small, then we can concentrate our Y around the expected value. And you can control how much the Y can deviate from the expected value using this term. This is called the Chebyshev inequality."</div>
+  <div class="korean">"분산이 매우 작으면, Y가 기댓값에서 ε 이상 벗어날 가능성이 매우 낮다고 말할 수 있어요. … 분산이 매우 작으면 Y를 기댓값 주변에 집중(concentrate)시킬 수 있어요. 그리고 이 식으로 Y가 기댓값에서 얼마나 벗어날 수 있는지를 제어할 수 있죠. 이게 Chebyshev inequality입니다."</div>
+  <span class="interpret">💬 풀어쓰면: "concentrate"라는 단어가 다시 등장. Chebyshev = "분산 작으면 평균 주변에 몰아넣을 수 있다"라는 정량적 보장.</span>
+</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="sec11">11. Chebyshev의 증명 — Markov에서 유도 <span class="timestamp">50:16</span></h2>
+
+<p>증명의 핵심 아이디어: Y는 음수도 가능하지만, (Y − E[Y])²은 항상 ≥ 0. 이걸 Markov의 X로 삼는다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[51:11]</span>
+  <div class="english">"So we are going to apply this to prove this one. So to apply the Markov inequality, we need some random variable that is non-negative. So with the Y, Y is just any random variable so Y is not non-negative. But using Y, we may make some non-negative random variable from Y which is (Y − E[Y])². We are going to use this one as X."</div>
+  <div class="korean">"Markov를 써서 Chebyshev를 증명할 거예요. Markov를 쓰려면 비음수 확률변수가 필요한데, Y는 그냥 임의의 확률변수라서 비음수가 아니에요. 하지만 Y를 사용해서 비음수 확률변수를 만들 수 있어요 — (Y − E[Y])²이죠. 이걸 Markov의 X로 사용하는 겁니다."</div>
+  <span class="interpret">💬 풀어쓰면: 음수일 수도 있는 Y를 곧장 못 쓰니까, 제곱해서 항상 ≥ 0인 새 변수 (Y − μ)²을 만든다. 그러면 Markov에 그대로 대입 가능. 이게 증명의 한 줄 트릭.</span>
+</div>
+
+<h3>11-1. 증명 (네 줄)</h3>
+
+<p><strong>① Markov 부등식 (X ≥ 0, a &gt; 0):</strong></p>
+<div class="formula-block">\[ P(X\ge a)\le \dfrac{E[X]}{a} \]</div>
+
+<p><strong>② X = (Y − E[Y])², a = ε² 대입:</strong></p>
+<div class="formula-block">\[ P\big((Y-E[Y])^2\ge \varepsilon^2\big)\le \dfrac{E[(Y-E[Y])^2]}{\varepsilon^2} \]</div>
+
+<p><strong>③ 좌변 정리:</strong> (Y − E[Y])² ≥ ε² ⇔ |Y − E[Y]| ≥ ε</p>
+<div class="formula-block">\[ P\big(|Y-E[Y]|\ge \varepsilon\big)\le \dfrac{E[(Y-E[Y])^2]}{\varepsilon^2} \]</div>
+
+<p><strong>④ 우변 정리:</strong> E[(Y − E[Y])²] = Var(Y) (분산의 정의)</p>
+<div class="formula-block">\[ \therefore\ P\big(|Y-E[Y]|\ge \varepsilon\big)\le \dfrac{\operatorname{Var}(Y)}{\varepsilon^2} \qquad\blacksquare \]</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 12: Markov → Chebyshev 변환 한눈에</div>
+  <svg viewBox="0 0 800 280">
+    <defs>
+      <marker id="arrDeriv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- Markov -->
+    <rect x="40" y="80" width="280" height="120" fill="#9b59b6" rx="8"/>
+    <text x="180" y="110" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Markov</text>
+    <text x="180" y="140" text-anchor="middle" fill="#f4ecf7" font-size="12">X ≥ 0, a &gt; 0:</text>
+    <text x="180" y="165" text-anchor="middle" fill="white" font-size="13" font-family="SF Mono">P(X≥a) ≤ E[X]/a</text>
+
+    <!-- 변환 화살표 -->
+    <line x1="335" y1="140" x2="475" y2="140" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrDeriv)"/>
+    <text x="405" y="115" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">X := (Y−E[Y])²</text>
+    <text x="405" y="135" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">a := ε²</text>
+    <text x="405" y="160" text-anchor="middle" font-size="11" fill="#7f8c8d" font-style="italic">제곱하면 ≥ 0</text>
+
+    <!-- Chebyshev -->
+    <rect x="485" y="80" width="290" height="120" fill="#e67e22" rx="8"/>
+    <text x="630" y="110" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Chebyshev</text>
+    <text x="630" y="140" text-anchor="middle" fill="#fdebd0" font-size="12">임의의 Y, ε &gt; 0:</text>
+    <text x="630" y="165" text-anchor="middle" fill="white" font-size="13" font-family="SF Mono">P(|Y−μ|≥ε) ≤ Var(Y)/ε²</text>
+
+    <text x="400" y="240" text-anchor="middle" font-size="12" fill="#2c3e50" font-style="italic">한 트릭으로 비음수 제약을 풀고 분산을 끌어들이는 변환</text>
+  </svg>
+  <div class="figure-caption">Y를 (Y−E[Y])²로 바꿔서 Markov의 비음수 조건을 만족시키고, ε을 ε²으로 대입. 단 두 치환으로 Chebyshev 완성.</div>
+</div>
+
+<details class="toggle-section">
+  <summary>📐 [심화] 한 줄짜리 변형 — 왜 (Y − E[Y])² ≥ ε² ⇔ |Y − E[Y]| ≥ ε 인가 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>두 부등식이 동치임을 보이는 건 단순하지만, 시험에서 빼먹기 쉬운 부분.</p>
+    <p>제곱 함수는 ≥ 0 영역에서 단조 증가이므로:</p>
+    <ul>
+      <li>|Y − E[Y]| ≥ ε ⇔ (|Y − E[Y]|)² ≥ ε² ⇔ (Y − E[Y])² ≥ ε²</li>
+      <li>(왜냐하면 (|a|)² = a²)</li>
+    </ul>
+    <p>그래서 Markov에서 P(X ≥ a)로 표현된 좌변이 Chebyshev에서 P(|Y − μ| ≥ ε)로 자연스럽게 옮겨진다.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="key">
+Chebyshev는 (1) 분포 모양 불문, (2) 분산만 알면 OK, (3) ε² 분모 덕에 ε이 클수록 빠르게 작아진다. 약점은 일반적으로 매우 느슨하다는 것 — Gaussian처럼 더 강한 가정이 있으면 훨씬 타이트한 상한이 가능.
+</div>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="sec12">12. Sample Mean에 Chebyshev 적용 — 약대수의 법칙의 출발점 <span class="timestamp">54:26</span></h2>
+
+<p>이제 Chebyshev의 Y에 표본평균 <span class="xbar">X</span>ₙ을 대입한다. 우리는 이미 E[<span class="xbar">X</span>ₙ] = μ, Var(<span class="xbar">X</span>ₙ) = σ²/n을 알고 있다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[54:26]</span>
+  <div class="english">"So this one measures how unlikely for Y to deviate from the expected value. So we are going to use this to prove some important limit theorems. So one important theorem is as follows. Instead of Y, we use this <span class="xbar">X</span>ₙ. So our focus is the sample mean. We apply the Chebyshev inequality for the sample mean."</div>
+  <div class="korean">"이 부등식은 Y가 기댓값에서 얼마나 벗어나기 어려운지를 측정해줘요. 우리는 이걸 써서 중요한 limit theorems를 증명할 거예요. 첫 번째 중요한 정리는 다음과 같아요. Y 대신 표본평균 <span class="xbar">X</span>ₙ을 넣을 거예요. 즉 우리의 관심사는 sample mean이고, Chebyshev를 sample mean에 적용합니다."</div>
+  <span class="interpret">💬 풀어쓰면: Chebyshev의 Y 자리에 <span class="xbar">X</span>ₙ을 대입하면, 곧장 약대수의 법칙(WLLN)의 정량적 형태가 나온다. 그래서 오늘 강의의 모든 조각이 여기서 하나로 모인다 — IID → Var(<span class="xbar">X</span>ₙ)=σ²/n → Chebyshev로 묶음.</span>
+</div>
+
+<h3>12-1. Y = <span class="xbar">X</span>ₙ 대입</h3>
+
+<div class="formula-block"><div class="deriv2">
+<div>Chebyshev: \( P(|Y-E[Y]|\ge \varepsilon)\le \dfrac{\operatorname{Var}(Y)}{\varepsilon^2} \)</div>
+<div class="fnote">\( Y=\bar{X}_n \) 대입</div>
+<div>\( P\big(|\bar{X}_n-E[\bar{X}_n]|\ge \varepsilon\big)\le \dfrac{\operatorname{Var}(\bar{X}_n)}{\varepsilon^2} \)</div>
+<div class="fnote">\( E[\bar{X}_n]=\mu,\ \operatorname{Var}(\bar{X}_n)=\sigma^2/n \) 대입</div>
+<div>\( P\big(|\bar{X}_n-\mu|\ge \varepsilon\big)\le \dfrac{\sigma^2}{n\,\varepsilon^2} \)</div>
+</div></div>
+
+<div class="key">
+P(|<span class="xbar">X</span>ₙ − μ| ≥ ε) ≤ σ² / (n·ε²) — 이것이 <strong>약대수의 법칙(Weak Law of Large Numbers)</strong>의 정량적 형태. n → ∞일 때 우변 → 0, 따라서 표본평균이 모평균에 확률수렴.
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 13: WLLN — n이 커질수록 우변이 0으로</div>
+  <svg viewBox="0 0 800 290">
+    <!-- 축 -->
+    <line x1="60" y1="230" x2="770" y2="230" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="60" y1="230" x2="60" y2="40" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="415" y="260" text-anchor="middle" font-size="12" fill="#2c3e50">n (표본 수)</text>
+    <text x="30" y="135" text-anchor="middle" font-size="11" fill="#2c3e50" transform="rotate(-90 30 135)">상한 σ²/(n·ε²)</text>
+
+    <!-- 1/n 곡선 -->
+    <path d="M 80 50 Q 150 100 250 160 Q 400 210 770 220" stroke="#e67e22" stroke-width="3" fill="none"/>
+    <text x="160" y="50" font-size="12" fill="#e67e22" font-weight="bold">σ²/(n·ε²)</text>
+
+    <!-- 가로 라인 (1) -->
+    <line x1="60" y1="60" x2="770" y2="60" stroke="#c0392b" stroke-width="1" stroke-dasharray="4,3"/>
+    <text x="775" y="64" font-size="10" fill="#c0392b">= 1 (trivial bound)</text>
+
+    <!-- 0 라인 -->
+    <line x1="60" y1="230" x2="770" y2="230" stroke="#16a085" stroke-width="1" stroke-dasharray="4,3"/>
+    <text x="775" y="234" font-size="10" fill="#16a085">→ 0</text>
+
+    <!-- 화살표 표시 -->
+    <text x="400" y="100" text-anchor="middle" font-size="13" fill="#2c3e50">P(|<tspan style="text-decoration:overline">X</tspan>ₙ − μ| ≥ ε) ≤ σ²/(n·ε²)  →  0   as n → ∞</text>
+
+    <!-- 눈금 -->
+    <text x="60" y="245" text-anchor="middle" font-size="10" fill="#7f8c8d">10</text>
+    <text x="200" y="245" text-anchor="middle" font-size="10" fill="#7f8c8d">100</text>
+    <text x="400" y="245" text-anchor="middle" font-size="10" fill="#7f8c8d">1,000</text>
+    <text x="600" y="245" text-anchor="middle" font-size="10" fill="#7f8c8d">10,000</text>
+    <text x="750" y="245" text-anchor="middle" font-size="10" fill="#7f8c8d">∞</text>
+  </svg>
+  <div class="figure-caption">우변 σ²/(n·ε²)이 n에 반비례. n이 충분히 크면 좌변(벗어날 확률)이 임의로 작아진다. 이게 WLLN의 의미.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[56:18]</span>
+  <div class="english">"So we know these values: what is this expected value for the sample mean — is just the true mean. Then the variance of the sample mean is true variance over n. So probability of sample mean deviates from the true mean is upper-bounded by variance of X₁ over n·ε squared."</div>
+  <div class="korean">"우리는 이미 알아요 — 표본평균의 기댓값은 참평균 μ. 표본평균의 분산은 σ²/n. 그러니까 '표본평균이 참평균에서 벗어날 확률'은 Var(X₁) / (n·ε²)로 상한이 잡힙니다."</div>
+  <span class="interpret">💬 풀어쓰면: 4명제 + Chebyshev + IID를 하나로 묶은 결론. 이 식 하나가 모든 통계적 추론(여론조사, 임상시험 표본 결정)의 가장 기본 도구.</span>
+</div>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="sec13">13. 선거 예시 — Bernoulli로 지지율 p 추정 <span class="timestamp">57:24</span></h2>
+
+<p>이론을 구체화하기 위해 교수님이 든 예 — 다음 주 선거(election day). n명을 뽑아 후보 지지 여부를 물어보고, "전체 인구의 지지율 p"를 추정하려 한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[57:24]</span>
+  <div class="english">"Actually we have a national holiday next week — election day. This is going to be an example. Let's say our p is a fraction of voters who support a particular candidate. So this p is in the interval [0, 1] — the fraction of voters who support the particular candidate."</div>
+  <div class="korean">"다음 주에 공휴일이 있어요, 선거일이죠. 이걸 예시로 들게요. p를 어떤 후보를 지지하는 유권자 비율이라고 합시다. 그러니까 p는 [0, 1] 구간의 값이고, 그 후보를 지지하는 사람들의 비율이에요."</div>
+  <span class="interpret">💬 풀어쓰면: p는 모집단 전체에서 후보 지지율 — 우리는 모르고 추정하고 싶은 값. 이걸 추정하려고 n명의 표본을 추출.</span>
+</div>
+
+<h3>13-1. Bernoulli 모델</h3>
+
+<div class="formula-block"><div class="deriv2">
+<div>\( X_i=1 \) <span class="kn">(지지)</span> 또는 \( X_i=0 \) <span class="kn">(비지지)</span>, \( X_i\sim\text{Bernoulli}(p) \)</div>
+<div>\( E[X_i]=p,\quad \operatorname{Var}(X_i)=p(1-p) \)</div>
+<div>\( M_n=\dfrac{X_1+X_2+\cdots+X_n}{n} \) <span class="kn">(= 표본 내 지지율 = 표본평균)</span></div>
+</div></div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[59:18]</span>
+  <div class="english">"In other words, this p is the expected value for the Bernoulli distribution. Let's say we sample n voters X₁, X₂..., and then compute whether the person supports the candidate or not. So 1 represents support. And we compute the sum of these values and divide this value by n. Then this Mₙ is the fraction of voters who support the candidate."</div>
+  <div class="korean">"바꿔 말하면 p는 Bernoulli 분포의 기댓값이에요. n명의 유권자 X₁, X₂…를 뽑고, 각자가 후보를 지지하는지 여부를 기록해요. 1이 지지를 뜻하고요. 그 값들을 합해서 n으로 나누면 Mₙ — 표본 내 지지율이 됩니다."</div>
+  <span class="interpret">💬 풀어쓰면: Mₙ은 <span class="xbar">X</span>ₙ의 다른 이름 — Bernoulli 표본일 때 특별히 "비율"이라는 명칭이 붙는다. 의미는 같다.</span>
+</div>
+
+<div class="example">
+n = 100명을 뽑아서 60명이 지지 → Mₙ = 0.6.<br>
+"전체 인구의 지지율 p"가 0.6 근처일 거라 추정하고 싶다. 그런데 얼마나 정확한가? Mₙ과 p의 차이는 얼마나 될까? — 이게 Chebyshev로 답하는 문제.
+</div>
+
+<h3>13-2. Var(Xᵢ) = p(1−p) ≤ 1/4</h3>
+
+<p>Bernoulli의 분산 p(1−p)는 p의 함수. p가 미지(unknown)지만, p(1−p)의 최댓값은 p=1/2에서 1/4. 이게 핵심 상한.</p>
+
+<div class="formula-block"><div class="fline">\( p(1-p),\quad p\in[0,1] \) <span class="kn">위에서</span> \( \max=\dfrac{1}{4} \) <span class="kn">(p = 1/2 일 때)</span></div></div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 14: Bernoulli 분산 p(1−p)의 상한 1/4</div>
+  <svg viewBox="0 0 700 280">
+    <!-- 축 -->
+    <line x1="70" y1="220" x2="650" y2="220" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="70" y1="220" x2="70" y2="40" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="655" y="225" font-size="11" fill="#7f8c8d">p</text>
+    <text x="60" y="48" text-anchor="end" font-size="11" fill="#7f8c8d">p(1−p)</text>
+
+    <!-- 눈금 -->
+    <text x="70" y="240" text-anchor="middle" font-size="11" fill="#7f8c8d">0</text>
+    <text x="360" y="240" text-anchor="middle" font-size="11" fill="#7f8c8d">0.5</text>
+    <text x="650" y="240" text-anchor="middle" font-size="11" fill="#7f8c8d">1</text>
+    <text x="60" y="65" text-anchor="end" font-size="11" fill="#7f8c8d">1/4</text>
+    <line x1="65" y1="60" x2="75" y2="60" stroke="#2c3e50"/>
+
+    <!-- 1/4 가로 라인 -->
+    <line x1="70" y1="60" x2="650" y2="60" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="555" y="55" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">상한 = 1/4</text>
+
+    <!-- 포물선 -->
+    <path d="M 70 220 Q 360 -100 650 220" stroke="#3498db" stroke-width="3" fill="none"/>
+
+    <!-- 최댓값 표시 -->
+    <circle cx="360" cy="60" r="5" fill="#c0392b"/>
+    <line x1="360" y1="60" x2="360" y2="220" stroke="#c0392b" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="360" y="270" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">p=0.5에서 최대</text>
+  </svg>
+  <div class="figure-caption">p(1−p)는 0.5에서 최댓값 1/4. 모르는 p에 대해 Var(Xᵢ) ≤ 1/4로 안전하게 상한 처리.</div>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[01:01:45]</span>
+  <div class="english">"This p times (1 minus p) which is a — quadratic function with respect to p — which is maximized at the point 1 over 2. So this value is upper bounded by 1 over 4. So you plug in here — this value is upper bounded by 1 over 4."</div>
+  <div class="korean">"p(1−p)는 p에 대한 이차함수예요 — 최댓값이 p=1/2에서 나옵니다. 그래서 이 값은 1/4로 상한이 잡혀요. 그러니까 여기 대입하면, 이 값은 1/4로 상한이 잡힙니다."</div>
+  <span class="interpret">💬 풀어쓰면: p를 모르지만 Chebyshev를 쓸 수 있다 — Var를 모르는 대신 그것의 상한 1/4을 쓰면 된다. 결과는 더 느슨해지지만(보수적이지만) 어쨌든 유효한 상한.</span>
+</div>
+
+<h3>13-3. 선거 예시에 Chebyshev 적용</h3>
+
+<div class="formula-block">\[ P(|M_n-p|\ge \varepsilon)\le \dfrac{\operatorname{Var}(X_1)}{n\,\varepsilon^2}=\dfrac{p(1-p)}{n\,\varepsilon^2}\le \dfrac{1}{4n\,\varepsilon^2} \]</div>
+
+<div class="key">
+선거 표본의 정확성 보장: P(|Mₙ − p| ≥ ε) ≤ 1 / (4nε²) — 단 두 개의 파라미터 ε(허용오차)와 n(표본 수)으로 보장. p를 몰라도 상한이 닫힌다.
+</div>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="sec14">14. 첫 추정 — 75% Confidence, ε=0.1 <span class="timestamp">01:02:41</span></h2>
+
+<p>이제 구체적 숫자를 넣어 보자. n=100명 뽑았고 Mₙ = 0.6이라 가정. 우리는 "p가 Mₙ에서 ε=0.1 이내일 확률"이 얼마인지 알고 싶다.</p>
+
+<h3>14-1. 계산</h3>
+
+<div class="formula-block">\[ P(|M_{100}-p|\ge 0.1)\le \dfrac{1}{4\cdot 100\cdot 0.1^2}=\dfrac{1}{4\cdot 100\cdot 0.01}=\dfrac{1}{4} \]</div>
+
+<p>"벗어날 확률"이 ≤ 1/4. 뒤집으면 "벗어나지 않을 확률(=confidence)"이 ≥ 1 − 1/4 = 3/4 = 75%.</p>
+
+<div class="formula-block">\[ \text{Confidence}=P(|M_{100}-p|<0.1)\ge 1-\dfrac{1}{4\cdot100\cdot0.01}=\dfrac{3}{4}=75\% \]</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀</span>
+  <span class="timestamp-inline">[01:03:30]</span>
+  <div class="english">"To compute this n, we want our estimate to be very accurate with the error of 0.1. So let's say our Mₙ is 0.6 in the previous example. Probability of true value of p deviates from the 0.6 is larger than 0.1, it can be upper-bounded by 1/(4·100·0.1²) which is 1/4. Which means that we know that the true mean is between 0.5 and 0.7. The probability of this... can be upper-bounded by 1/4."</div>
+  <div class="korean">"표본 100명을 써서 ε = 0.1 오차로 정확하게 추정하고 싶다고 합시다. 앞 예시에서 Mₙ = 0.6이라 했죠. 그러면 'p가 0.6에서 0.1 이상 떨어질 확률'은 1/(4·100·0.1²) = 1/4로 상한이 잡혀요. 즉 '참평균 p가 0.5와 0.7 사이에 있을' 확률에 대해 (벗어날) 확률이 1/4로 상한."</div>
+  <span class="interpret">💬 풀어쓰면: n=100, ε=0.1로 얻은 confidence는 75%. 즉 표본을 100명 뽑았을 때, "참 지지율이 추정값 ±0.1 이내"라고 말할 수 있는 확신은 75%. 매우 약한 보장이다.</span>
+</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 비교 설명</span>
+  <span class="timestamp-inline">[01:04:34]</span>
+  <div class="english">"So we are quite sure that our p is between these two values 0.5 to 0.7. But we have a very large error here. We want to minimize this so we'd like to have high confidence. This is very low confidence. ... We have 75% of confidence — P is in this interval, the probability is over 75%. This is the confidence. So this is 1 minus 1/(4n·ε²). This is confidence."</div>
+  <div class="korean">"p가 0.5에서 0.7 사이에 있다고 어느 정도 확신할 수 있어요. 하지만 오차가 너무 커요. 이걸 줄여서 높은 confidence를 얻고 싶어요. 지금은 매우 낮은 confidence예요. … 75% confidence — p가 이 구간에 들어 있을 확률이 75% 이상. 이게 confidence이고, 1 − 1/(4n·ε²)로 표현됩니다."</div>
+  <span class="interpret">💬 풀어쓰면: 두 개 다 부족하다 — 오차 ±0.1은 너무 크고, 75%는 너무 낮은 확신. "오차 더 줄이고 confidence 더 높이려면 n을 얼마나 키워야 하는가?" 이게 다음 섹션의 본론.</span>
+</div>
+
+<table>
+  <tr><th>지표</th><th>값</th><th>해석</th></tr>
+  <tr><td><strong>n</strong></td><td>100</td><td>표본 수</td></tr>
+  <tr><td><strong>ε</strong></td><td>0.1</td><td>허용 오차 (Mₙ과 p의 차이)</td></tr>
+  <tr><td><strong>벗어날 확률 상한</strong></td><td>≤ 1/4 = 25%</td><td>1/(4·100·0.01)</td></tr>
+  <tr><td><strong>Confidence</strong></td><td>≥ 75%</td><td>1 − 1/4</td></tr>
+  <tr><td><strong>판정</strong></td><td>부족</td><td>일반적으로 95%+ confidence 필요</td></tr>
+</table>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="sec15">15. Sample Size 계산 — 95% Confidence, ε=0.01 → n=50,000 <span class="timestamp">01:05:35</span></h2>
+
+<p>이제 본격 질문 — "95% confidence와 ε = 0.01 오차를 동시에 만족하려면 표본을 몇 명 뽑아야 하는가?" 교수님은 학생들에게 3분 시간을 주고 풀게 한다.</p>
+
+<div class="prof-quote">
+  <span class="label">교수님 도입 발언</span>
+  <span class="timestamp-inline">[01:05:35]</span>
+  <div class="english">"So this is the confidence. We only have 75% confidence now but we want higher confidence. Let's say you want confidence of 95%, and that our estimate will be very accurate within 0.01. Our epsilon is now 0.01. And then our confidence needs to be larger than just let's say 95% or 0.95. In this case, we want many samples. So the question is: how many voters do we need to have this high confidence and small error?"</div>
+  <div class="korean">"75% confidence밖에 못 얻었으니 더 높이고 싶어요. 95% confidence와 0.01 오차 — 즉 ε = 0.01, confidence ≥ 0.95를 동시에 원해요. 이 경우 많은 표본이 필요해요. 그래서 질문은 — 이 높은 confidence와 작은 오차를 얻으려면 유권자 몇 명을 뽑아야 할까요?"</div>
+  <span class="interpret">💬 풀어쓰면: ε을 10배 줄이고(0.1 → 0.01) confidence를 20%p 올린다(75% → 95%). n에 어떤 영향을 줄까? ε이 분모의 ε²에 들어가니 100배 영향. 결과를 미리 짐작하면 매우 많은 표본이 필요할 것.</span>
+</div>
+
+<h3>15-1. 부등식 설정</h3>
+
+<div class="formula-block">\[ \begin{aligned} \text{Confidence}\ge 0.95 \;&\iff\; 1-\dfrac{1}{4n\varepsilon^2}\ge 0.95 \\ &\iff\; \dfrac{1}{4n\varepsilon^2}\le 0.05 \;\iff\; n\ge \dfrac{1}{4\cdot0.05\cdot\varepsilon^2}=\dfrac{1}{0.2\,\varepsilon^2} \end{aligned} \]</div>
+
+<h3>15-2. ε = 0.01 대입</h3>
+
+<div class="formula-block">\[ n\ge \dfrac{1}{0.2\cdot 0.01^2}=\dfrac{1}{0.2\cdot0.0001}=\dfrac{1}{0.00002}=50{,}000 \]</div>
+
+<div class="prof-quote">
+  <span class="label">교수님 핵심 발언</span>
+  <span class="timestamp-inline">[01:11:40]</span>
+  <div class="english">"So let me finish with the explanation. This is the confidence 1 − 1/(4n·ε²). To have confidence larger than 0.95, we need... larger than 0.95. We need n larger than this value. So to satisfy this equation, our n is 50,000. But if our n is larger than 50,000, then the confidence gets higher than 0.95. We may require 50,000 or more samples to have a confidence larger than 0.95."</div>
+  <div class="korean">"정리할게요. Confidence는 1 − 1/(4n·ε²)이에요. 0.95 이상이려면 n이 어떤 값 이상이어야 해요. 이 식을 풀면 n = 50,000. n이 50,000보다 크면 confidence가 0.95보다 높아져요. 즉 confidence ≥ 95%를 보장하려면 50,000명 또는 그 이상의 표본이 필요합니다."</div>
+  <span class="interpret">💬 풀어쓰면: 답이 5만 명. 이는 Chebyshev의 매우 느슨한 상한 때문이고, 실제로는 분포 가정(Gaussian)을 추가하면 훨씬 작은 n으로도 충분(보통 ~1,000명 수준). Chebyshev는 "분포를 모르고도 보장"의 대가가 큰 표본 수.</span>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 15: Confidence가 n과 ε에 따라 변하는 모습</div>
+  <svg viewBox="0 0 800 320">
+    <!-- 축 -->
+    <line x1="60" y1="270" x2="770" y2="270" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="60" y1="270" x2="60" y2="40" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="415" y="295" text-anchor="middle" font-size="12" fill="#2c3e50">n (표본 수, 로그스케일)</text>
+    <text x="30" y="155" text-anchor="middle" font-size="11" fill="#2c3e50" transform="rotate(-90 30 155)">Confidence</text>
+
+    <!-- 눈금 -->
+    <text x="60" y="285" text-anchor="middle" font-size="10" fill="#7f8c8d">100</text>
+    <text x="220" y="285" text-anchor="middle" font-size="10" fill="#7f8c8d">1,000</text>
+    <text x="380" y="285" text-anchor="middle" font-size="10" fill="#7f8c8d">10,000</text>
+    <text x="540" y="285" text-anchor="middle" font-size="10" fill="#7f8c8d">50,000</text>
+    <text x="700" y="285" text-anchor="middle" font-size="10" fill="#7f8c8d">100,000</text>
+
+    <text x="50" y="275" text-anchor="end" font-size="10" fill="#7f8c8d">0</text>
+    <text x="50" y="55" text-anchor="end" font-size="10" fill="#7f8c8d">1</text>
+    <text x="50" y="75" text-anchor="end" font-size="10" fill="#7f8c8d">0.95</text>
+    <line x1="55" y1="75" x2="65" y2="75" stroke="#2c3e50"/>
+
+    <!-- ε=0.1 곡선 -->
+    <path d="M 60 105 Q 100 65 220 60 Q 380 56 770 55" stroke="#3498db" stroke-width="2.5" fill="none"/>
+    <text x="700" y="50" font-size="11" fill="#3498db">ε = 0.1</text>
+
+    <!-- ε=0.01 곡선 (위로 천천히) -->
+    <path d="M 60 270 Q 200 268 380 220 Q 460 130 540 75 Q 650 60 770 56" stroke="#e67e22" stroke-width="2.5" fill="none"/>
+    <text x="350" y="160" font-size="11" fill="#e67e22">ε = 0.01</text>
+
+    <!-- 95% 라인 -->
+    <line x1="60" y1="75" x2="770" y2="75" stroke="#16a085" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="775" y="80" font-size="11" fill="#16a085" font-weight="bold">95%</text>
+
+    <!-- n=50,000 위치 표시 -->
+    <line x1="540" y1="270" x2="540" y2="75" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <circle cx="540" cy="75" r="6" fill="#c0392b"/>
+    <text x="540" y="265" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">n=50,000</text>
+  </svg>
+  <div class="figure-caption">ε=0.1이면 n=100에서 이미 75% confidence를 넘는다. 하지만 ε=0.01이면 n=50,000에서야 95%에 도달.</div>
+</div>
+
+<details class="toggle-section">
+  <summary>🎓 [심화] Chebyshev vs Hoeffding vs Gaussian — 같은 95% confidence에 필요한 n 비교 <span class="toggle-hint">클릭해서 펼치기 / 접기</span></summary>
+  <div class="toggle-content">
+    <p>오늘 강의에서 Chebyshev로 얻은 n = 50,000은 매우 보수적. 분포 가정을 추가하면 훨씬 작은 n으로도 95% confidence를 얻을 수 있다.</p>
+    <table>
+      <tr><th>방법</th><th>가정</th><th>ε=0.01, 95% conf에 필요한 n</th></tr>
+      <tr><td>Chebyshev</td><td>Var만 (또는 상한 1/4)</td><td>~50,000</td></tr>
+      <tr><td>Hoeffding</td><td>유계(bounded) IID</td><td>~18,000</td></tr>
+      <tr><td>Gaussian 근사 (CLT)</td><td>n이 크면 정규로 근사</td><td>~9,600</td></tr>
+    </table>
+    <p>실제 여론조사들이 1,000~2,000명만 뽑고도 "오차범위 ±3%" 같은 결과를 발표하는 건 ε이 0.03 정도이고 Gaussian 근사를 쓰기 때문. 같은 신뢰도를 ε=0.01로 쪼이면 표본이 9배(= 0.03²/0.01²) 늘어난다.</p>
+    <p>교수님은 강의 마지막에 "Chebyshev로 얻은 추정치는 매우 거친(rough) 것"이라고 명시 — 다음 강의에서 더 정교한 추정을 다룬다고 예고.</p>
+    <div class="toggle-close-wrap">
+      <button class="toggle-close-btn" onclick="closeToggle(this)">▲ 접기</button>
+    </div>
+  </div>
+</details>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (흐름 정리)</span>
+  <span class="timestamp-inline">[01:12:41]</span>
+  <div class="english">"In other words, let's say our estimate is 0.6. We don't know the true p-value but the true p-value is within the error of 0.01. The probability of P deviating from the estimate with the error of 0.01 is larger than 0.95. We have larger than 50,000. So we have many samples and we can ensure that the p is between these two values."</div>
+  <div class="korean">"다시 말하면, 추정값이 0.6이라고 합시다. 참 p-값은 모르지만 추정값에서 0.01 오차 이내. 'p가 추정값에서 0.01 오차 이내'일 확률이 0.95 이상이려면 n ≥ 50,000. 그래서 표본이 많으면 p가 이 두 값(0.59와 0.61) 사이에 있음을 보장할 수 있어요."</div>
+  <span class="interpret">💬 풀어쓰면: 결과 정리 — 50,000명 표본에서 추정값 0.6을 얻으면, 참 지지율이 [0.59, 0.61] 사이에 있다고 95% 이상 확신할 수 있다. 매우 정밀한 추정.</span>
+</div>
+
+<div class="example">
+실제 선거 여론조사 (대선급): 약 1,000~2,000명 표본, 오차범위 ±2~3%, 신뢰수준 95%.<br>
+오늘 계산: 50,000명 표본, 오차범위 ±1%, 신뢰수준 95% — Chebyshev가 매우 보수적이어서 더 큰 표본 요구.<br>
+실제 발표 수치는 Gaussian 근사 + CLT 기반으로 훨씬 작은 표본으로도 가능.
+</div>
+
+<h3>15-3. 다음 강의 예고</h3>
+
+<div class="prof-quote">
+  <span class="label">교수님 말씀 (다음 강의 예고)</span>
+  <span class="timestamp-inline">[01:13:30]</span>
+  <div class="english">"So it is very important to estimate the number of n — the number of samples we require to predict the true value within the error of a given value with the confidence higher than some given value. This can be done by so-called Chebyshev inequality but this estimate is very rough estimate. We may require much smaller number to ensure this. Actually we are going to talk about that in the next lecture, so we'll see you tomorrow."</div>
+  <div class="korean">"주어진 오차 범위와 신뢰도로 참값을 예측하려면 표본 수 n을 얼마나 잡아야 하는지 추정하는 게 정말 중요해요. Chebyshev inequality로 할 수 있긴 한데, 이 추정은 매우 거친(rough) 거예요. 실제로는 훨씬 적은 수로도 보장이 가능합니다. 그건 다음 강의에서 다룰 거예요, 내일 봐요."</div>
+  <span class="interpret">💬 풀어쓰면: 오늘은 가장 일반적이지만 가장 느슨한 도구(Chebyshev)로 표본수를 잡았다. 다음 시간에는 더 강한 분포 가정 — 중심극한정리(CLT) 또는 Hoeffding — 으로 훨씬 작은 n으로도 충분함을 보일 예정.</span>
+</div>
+
+<div class="quote">
+다음 강의 예고: 오늘은 Chebyshev로 얻은 매우 거친 표본수 추정. 다음 시간에는 더 정교한 도구 — 중심극한정리(CLT)와 Gaussian 근사 — 로 같은 신뢰도를 훨씬 작은 n으로 달성하는 방법을 다룬다.
+</div>
+
+<!-- ============ SUMMARY ============ -->
+<h2 id="summary">📝 최종 요약 <span class="timestamp">전체 정리</span></h2>
+
+<p>오늘 70분 강의를 한 흐름으로 정리한다 — IID에서 출발해 Markov, Chebyshev를 거쳐 표본수 계산까지.</p>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 16: Big Picture — 오늘 강의 한 페이지 정리</div>
+  <svg viewBox="0 0 800 540">
+    <defs>
+      <marker id="arrBig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#2c3e50"/>
+      </marker>
+    </defs>
+
+    <!-- 1단 -->
+    <rect x="50" y="20" width="700" height="65" fill="#3498db" rx="8"/>
+    <text x="400" y="48" text-anchor="middle" fill="white" font-weight="bold" font-size="14">① IID 표본 X₁, …, Xₙ → 표본평균 <tspan style="text-decoration:overline">X</tspan>ₙ = (X₁+⋯+Xₙ)/n도 random variable</text>
+    <text x="400" y="70" text-anchor="middle" fill="#eaf2f8" font-size="12">E[X₁] = μ, Var(X₁) = σ²  (모두 동일)</text>
+
+    <line x1="400" y1="90" x2="400" y2="115" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrBig)"/>
+
+    <!-- 2단: 4명제 -->
+    <rect x="50" y="120" width="700" height="80" fill="#9b59b6" rx="8"/>
+    <text x="400" y="145" text-anchor="middle" fill="white" font-weight="bold" font-size="14">② 4명제 (Linearity + IID + Var(aX)=a²Var(X))</text>
+    <text x="200" y="172" text-anchor="middle" fill="#f4ecf7" font-size="12">E[Sₙ] = nμ</text>
+    <text x="400" y="172" text-anchor="middle" fill="#f4ecf7" font-size="12">E[<tspan style="text-decoration:overline">X</tspan>ₙ] = μ</text>
+    <text x="600" y="172" text-anchor="middle" fill="#f4ecf7" font-size="12">Var(Sₙ) = nσ²</text>
+    <text x="400" y="192" text-anchor="middle" fill="white" font-weight="bold" font-size="13">★ Var(<tspan style="text-decoration:overline">X</tspan>ₙ) = σ²/n  ← 핵심</text>
+
+    <line x1="400" y1="205" x2="400" y2="230" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrBig)"/>
+
+    <!-- 3단: Markov & Chebyshev -->
+    <rect x="50" y="235" width="340" height="100" fill="#e67e22" rx="8"/>
+    <text x="220" y="262" text-anchor="middle" fill="white" font-weight="bold" font-size="14">③ Markov (X ≥ 0)</text>
+    <text x="220" y="288" text-anchor="middle" fill="#fdebd0" font-size="12">P(X ≥ a) ≤ E[X]/a</text>
+    <text x="220" y="313" text-anchor="middle" fill="#fdebd0" font-size="11">"상위 1% &lt; 평균의 100배"</text>
+
+    <rect x="410" y="235" width="340" height="100" fill="#16a085" rx="8"/>
+    <text x="580" y="262" text-anchor="middle" fill="white" font-weight="bold" font-size="14">④ Chebyshev (임의 Y)</text>
+    <text x="580" y="288" text-anchor="middle" fill="#d1f2eb" font-size="12">P(|Y−μ| ≥ ε) ≤ Var(Y)/ε²</text>
+    <text x="580" y="313" text-anchor="middle" fill="#d1f2eb" font-size="11">"분산 작으면 평균 주변 집중"</text>
+
+    <!-- Markov → Chebyshev 화살표 -->
+    <line x1="395" y1="285" x2="405" y2="285" stroke="#c0392b" stroke-width="2" marker-end="url(#arrBig)"/>
+
+    <line x1="400" y1="345" x2="400" y2="370" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrBig)"/>
+
+    <!-- 4단: WLLN -->
+    <rect x="50" y="375" width="700" height="75" fill="#c0392b" rx="8"/>
+    <text x="400" y="402" text-anchor="middle" fill="white" font-weight="bold" font-size="14">⑤ Weak Law of Large Numbers (WLLN)</text>
+    <text x="400" y="427" text-anchor="middle" fill="#fadbd8" font-size="13" font-family="SF Mono">P(|<tspan style="text-decoration:overline">X</tspan>ₙ − μ| ≥ ε) ≤ σ² / (n · ε²)  →  0  as n → ∞</text>
+
+    <line x1="400" y1="460" x2="400" y2="485" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrBig)"/>
+
+    <!-- 5단: 응용 -->
+    <rect x="50" y="490" width="700" height="50" fill="#2c3e50" rx="8"/>
+    <text x="400" y="520" text-anchor="middle" fill="white" font-weight="bold" font-size="13">⑥ 응용: 선거 표본수 — 95% conf, ε=0.01 → n=50,000 (Chebyshev로 보수적 추정)</text>
+  </svg>
+  <div class="figure-caption">강의 전체의 6단계 흐름. 각 단계가 위 단계의 직접적 결과로 따라 나옴.</div>
+</div>
+
+<div class="summary-box">
+  <h3>🎯 오늘 강의 핵심 정리</h3>
+
+  <h4>1. IID와 표본평균 (Sample Mean)</h4>
+  <ul>
+    <li>IID = Independent + Identically distributed. 두 성질이 모든 증명의 무기.</li>
+    <li><span class="xbar">X</span>ₙ = (X₁ + ⋯ + Xₙ)/n도 random variable. 자기만의 평균과 분산을 가진다.</li>
+    <li>실험을 반복하면 <span class="xbar">X</span>ₙ들이 자기들끼리 "샘플링 분포"를 이룬다.</li>
+  </ul>
+
+  <h4>2. 4가지 핵심 명제</h4>
+  <ul>
+    <li><strong>E[Sₙ] = n·μ</strong> (Linearity)</li>
+    <li><strong>E[<span class="xbar">X</span>ₙ] = μ</strong> (편향 없음, unbiased)</li>
+    <li><strong>Var(Sₙ) = n·σ²</strong> (IID로 Cov=0, Var의 합)</li>
+    <li><strong>Var(<span class="xbar">X</span>ₙ) = σ²/n</strong> ★ 핵심 — n으로 분산이 1/n 줄어듦</li>
+  </ul>
+
+  <h4>3. Standardization</h4>
+  <ul>
+    <li>Z = (<span class="xbar">X</span>ₙ − μ) / √(σ²/n) → E[Z] = 0, Var(Z) = 1</li>
+    <li>이 Z가 다음 강의 CLT에서 N(0,1)로 수렴</li>
+  </ul>
+
+  <h4>4. Markov 부등식 (X ≥ 0)</h4>
+  <ul>
+    <li><strong>P(X ≥ a) ≤ E[X] / a</strong></li>
+    <li>분포 모양 불문, 비음수와 평균만으로 꼬리 상한</li>
+    <li>증명: 기댓값을 [0, a)와 [a, ∞)로 쪼개기</li>
+    <li>예시: 상위 1% 소득이 평균의 100배 이상은 거짓</li>
+  </ul>
+
+  <h4>5. Chebyshev 부등식 (임의의 Y)</h4>
+  <ul>
+    <li><strong>P(|Y − E[Y]| ≥ ε) ≤ Var(Y) / ε²</strong></li>
+    <li>분산이 작으면 평균 근처 집중(concentrate)</li>
+    <li>증명: Markov에 X = (Y − E[Y])², a = ε² 대입</li>
+  </ul>
+
+  <h4>6. WLLN — 약대수의 법칙</h4>
+  <ul>
+    <li>Chebyshev의 Y에 <span class="xbar">X</span>ₙ 대입: <strong>P(|<span class="xbar">X</span>ₙ − μ| ≥ ε) ≤ σ²/(n·ε²)</strong></li>
+    <li>n → ∞이면 우변 → 0 → 표본평균이 모평균에 확률수렴</li>
+  </ul>
+
+  <h4>7. 선거 예시 — 표본수 결정</h4>
+  <ul>
+    <li>Bernoulli(p): E[X] = p, Var(X) = p(1−p) ≤ 1/4</li>
+    <li>n=100, ε=0.1: confidence ≥ 75%</li>
+    <li><strong>n=50,000, ε=0.01: confidence ≥ 95%</strong> (Chebyshev 기준)</li>
+    <li>실제 여론조사는 Gaussian 근사로 훨씬 작은 n 사용</li>
+  </ul>
+
+  <h4>8. 다음 강의 예고</h4>
+  <ul>
+    <li>Chebyshev 추정은 매우 거친(rough) 상한</li>
+    <li>중심극한정리(CLT)로 분포 모양을 알면 훨씬 작은 n으로도 같은 confidence 가능</li>
+  </ul>
+</div>
+
+<div class="figure">
+  <div class="figure-title">📊 그림 17: 부등식 3종 한눈에 — Markov / Chebyshev / WLLN</div>
+  <svg viewBox="0 0 800 280">
+    <!-- Markov -->
+    <rect x="40" y="40" width="230" height="200" fill="#9b59b6" rx="8"/>
+    <text x="155" y="70" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Markov</text>
+    <text x="155" y="100" text-anchor="middle" fill="#f4ecf7" font-size="12">조건: X ≥ 0, a &gt; 0</text>
+    <text x="155" y="135" text-anchor="middle" fill="white" font-size="13" font-family="SF Mono">P(X≥a) ≤ E[X]/a</text>
+    <text x="155" y="165" text-anchor="middle" fill="#f4ecf7" font-size="11">필요: 평균만</text>
+    <text x="155" y="195" text-anchor="middle" fill="#f4ecf7" font-size="11">강도: 매우 약함</text>
+    <text x="155" y="220" text-anchor="middle" fill="#fadbd8" font-size="11" font-style="italic">반례용/시작점</text>
+
+    <!-- Chebyshev -->
+    <rect x="285" y="40" width="230" height="200" fill="#e67e22" rx="8"/>
+    <text x="400" y="70" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Chebyshev</text>
+    <text x="400" y="100" text-anchor="middle" fill="#fdebd0" font-size="12">조건: 임의 Y, ε &gt; 0</text>
+    <text x="400" y="135" text-anchor="middle" fill="white" font-size="13" font-family="SF Mono">P(|Y−μ|≥ε) ≤ Var/ε²</text>
+    <text x="400" y="165" text-anchor="middle" fill="#fdebd0" font-size="11">필요: 평균 + 분산</text>
+    <text x="400" y="195" text-anchor="middle" fill="#fdebd0" font-size="11">강도: 약~중간</text>
+    <text x="400" y="220" text-anchor="middle" fill="#fadbd8" font-size="11" font-style="italic">집중(concentrate)</text>
+
+    <!-- WLLN -->
+    <rect x="530" y="40" width="230" height="200" fill="#16a085" rx="8"/>
+    <text x="645" y="70" text-anchor="middle" fill="white" font-weight="bold" font-size="14">WLLN</text>
+    <text x="645" y="100" text-anchor="middle" fill="#d1f2eb" font-size="12">조건: IID, ε &gt; 0</text>
+    <text x="645" y="135" text-anchor="middle" fill="white" font-size="13" font-family="SF Mono">P(|<tspan style="text-decoration:overline">X</tspan>ₙ−μ|≥ε) ≤ σ²/(nε²)</text>
+    <text x="645" y="165" text-anchor="middle" fill="#d1f2eb" font-size="11">필요: σ², n</text>
+    <text x="645" y="195" text-anchor="middle" fill="#d1f2eb" font-size="11">강도: n→∞이면 0</text>
+    <text x="645" y="220" text-anchor="middle" fill="#fadbd8" font-size="11" font-style="italic">표본수 결정 실용</text>
+  </svg>
+  <div class="figure-caption">왼쪽일수록 가정이 약하고 결과가 느슨, 오른쪽일수록 가정이 강하고 결과가 정량적. Chebyshev가 둘 사이의 다리.</div>
+</div>
+
+<div class="key">
+오늘 강의는 결국 "표본평균이 왜 좋은 추정량인가"에 대한 정량적 답이다. 모평균을 편향 없이 맞추고(E[<span class="xbar">X</span>ₙ]=μ), 분산이 1/n으로 줄어들며(Var=σ²/n), 따라서 n을 늘리면 임의의 정밀도와 신뢰도로 모평균을 추정할 수 있다(WLLN). 다음 시간엔 더 정교한 도구로 같은 결과를 더 적은 표본으로.
+</div>
+
+<hr>
+<footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #2c3e50; color: #7f8c8d; font-size: 0.9em;">
+  <p>📚 강의 정리: 5_26 확률통계론 | 강의자: 이성윤 교수님 | 학생: 조지훈 | 강의일: 2026.05.26</p>
+  <p>📜 자료 출처: 강의 녹음 transcript (03:18 ~ 1:13:30, 약 70분)</p>
+  <p>💡 이 노트는 강의 녹음 transcript 기반 자동 정리 노트. 교수님 직접 발언 인용 박스 25개 + 인라인 SVG 다이어그램 17개 포함.</p>
+</footer>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+</script>
+<script src="tex-svg-full.js" id="MathJax-script" async></script>
+</body>
+</html>
